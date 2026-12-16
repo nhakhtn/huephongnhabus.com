@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b4f4a"/>
+      <stop offset=".55" stop-color="#14857a"/>
+      <stop offset="1" stop-color="#f3c77a"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd1c7"/>
+      <stop offset="1" stop-color="#2a9d8f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4d6"/>
+      <stop offset=".6" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <circle cx="1180" cy="330" r="170" fill="url(#sun)"/>
+  <circle cx="1180" cy="330" r="62" fill="#ffe7a8"/>
+  <!-- núi đá vôi xa -->
+  <path fill="#2f8f83" opacity=".55" d="M0 430 C60 330 90 300 130 380 C160 250 210 230 250 360 C290 300 320 290 360 390 C420 260 470 250 520 380 C560 330 600 320 640 400 C700 270 760 260 800 380 C850 320 880 310 930 400 C980 280 1040 270 1080 380 C1120 330 1160 320 1200 400 C1260 280 1320 270 1360 380 C1400 330 1440 320 1480 400 C1520 330 1560 320 1600 380 L1600 640 L0 640 Z"/>
+  <!-- núi gần -->
+  <path fill="#1d6f66" d="M0 480 C50 400 80 360 120 440 C150 330 200 300 240 420 C280 370 320 360 350 450 C400 320 460 300 500 440 C560 380 600 370 640 470 C690 360 740 340 780 450 C820 400 860 390 900 470 C950 350 1010 330 1050 450 C1090 400 1130 390 1170 470 C1220 360 1290 340 1330 450 C1380 390 1420 380 1460 470 C1510 400 1560 390 1600 440 L1600 640 L0 640 Z"/>
+  <!-- sông -->
+  <path fill="url(#river)" d="M0 520 C300 500 520 540 800 525 C1080 510 1300 540 1600 520 L1600 640 L0 640 Z"/>
+  <path fill="none" stroke="#e8fbf8" stroke-width="3" stroke-linecap="round" opacity=".6" d="M120 560 h90 M420 585 h140 M760 556 h80 M1040 590 h120 M1340 565 h90"/>
+  <!-- đường -->
+  <path fill="#0d3b36" d="M0 600 C400 585 1200 585 1600 600 L1600 640 L0 640 Z"/>
+  <path fill="none" stroke="#f3c77a" stroke-width="3" stroke-dasharray="26 22" d="M0 618 C400 604 1200 604 1600 618"/>
+  <!-- xe khách -->
+  <g transform="translate(1010 548)">
+    <rect x="0" y="0" width="190" height="56" rx="12" fill="#ffffff"/>
+    <rect x="0" y="34" width="190" height="10" fill="#f59e0b"/>
+    <rect x="12" y="9" width="30" height="20" rx="4" fill="#9fd8d0"/>
+    <rect x="48" y="9" width="30" height="20" rx="4" fill="#9fd8d0"/>
+    <rect x="84" y="9" width="30" height="20" rx="4" fill="#9fd8d0"/>
+    <rect x="120" y="9" width="30" height="20" rx="4" fill="#9fd8d0"/>
+    <path d="M158 9 h18 q10 0 12 12 v8 h-30 z" fill="#9fd8d0"/>
+    <circle cx="40" cy="58" r="12" fill="#1f2937"/><circle cx="40" cy="58" r="5" fill="#d1d5db"/>
+    <circle cx="150" cy="58" r="12" fill="#1f2937"/><circle cx="150" cy="58" r="5" fill="#d1d5db"/>
+  </g>
+</svg>

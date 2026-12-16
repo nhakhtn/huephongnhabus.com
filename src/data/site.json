@@ -5,7 +5,17 @@
   "hotline": "0900 000 000",
   "zalo": "0900 000 000",
   "email": "lienhe@huephongnhabus.com",
+  "workingHours": "",
+  "facebook": "",
   "currency": "VND",
+  "company": {
+    "legalName": "",
+    "taxCode": "",
+    "address": "",
+    "license": ""
+  },
+  "paymentMethods": [],
+  "policyUpdated": "16/12/2026",
   "sampleDataNotice": "Trang đang chạy thử với dữ liệu mẫu. Giờ chạy, giá vé và nhà xe chưa phải thông tin thật.",
   "featuredRoutes": [
     "hue-phong-nha",

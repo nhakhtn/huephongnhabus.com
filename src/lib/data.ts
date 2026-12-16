@@ -36,8 +36,12 @@ export const tripsOf = (routeId: string) =>
 
 export const minPrice = (routeId: string) => Math.min(...tripsOf(routeId).map((t) => t.price));
 
-export const formatPrice = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
-export const formatDuration = (m: number) => {
-  const h = Math.floor(m / 60), mm = m % 60;
-  return mm ? `${h} giờ ${mm} phút` : `${h} giờ`;
-};
+export { formatPrice, formatDuration } from '../shared/render.js';
+
+// Thêm tên nhà xe, tên loại xe để dựng thẻ chuyến (giống dữ liệu Worker đọc từ D1)
+export const tripView = (t: Trip) => ({
+  ...t,
+  operatorName: operator(t.operatorId).name,
+  rating: operator(t.operatorId).rating,
+  busTypeName: busType(t.busType).name,
+});

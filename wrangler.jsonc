@@ -10,7 +10,9 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Cho Worker chạy trước với trang HTML (để điền dữ liệu D1); file tĩnh như CSS, ảnh trả thẳng.
+    "run_worker_first": ["/*", "!/_astro/*", "!/images/*", "!/favicon.svg", "!/logo-mark.svg", "!/robots.txt", "!/sitemap.xml"]
   },
 
   // Cơ sở dữ liệu D1. database_id được GitHub Action tự điền lúc deploy

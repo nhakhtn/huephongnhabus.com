@@ -1,0 +1,23 @@
+---
+import Page from '../../layouts/Page.astro';
+import { site } from '../../lib/site';
+---
+<Page title="Điều khoản sử dụng" crumb="Điều khoản sử dụng" description={`Điều khoản sử dụng trang ${site.name}.`}>
+  <p class="updated">Cập nhật: {site.policyUpdated}</p>
+  <h2>1. Phạm vi</h2>
+  <p>Điều khoản này áp dụng khi bạn truy cập trang {site.url.replace('https://', '')} và giữ chỗ vé xe qua {site.name}.</p>
+  <h2>2. Vai trò của chúng tôi</h2>
+  <p>{site.name} là đại lý bán vé. Dịch vụ vận chuyển do nhà xe thực hiện; nhà xe chịu trách nhiệm về xe, tài xế, giờ chạy và quy định trên xe.</p>
+  <h2>3. Thông tin trên trang</h2>
+  <p>Giờ chạy, giá vé, điểm đón và điểm trả do các nhà xe cung cấp và có thể thay đổi. Thông tin chính thức cho chuyến đi của bạn là thông tin nhân viên xác nhận khi giữ chỗ.</p>
+  <h2>4. Giữ chỗ và thanh toán</h2>
+  <p>Chỗ chỉ được giữ sau khi nhân viên xác nhận. Cách thanh toán xem tại <a href="/thanh-toan/">Hướng dẫn thanh toán</a>; đổi, hủy vé xem tại <a href="/chinh-sach/doi-huy-ve/">Chính sách đổi, hủy vé</a>.</p>
+  <h2>5. Trách nhiệm của khách</h2>
+  <ul>
+    <li>Cung cấp đúng họ tên, số điện thoại và số người đi.</li>
+    <li>Có mặt tại điểm đón đúng giờ nhân viên hoặc nhà xe thông báo.</li>
+    <li>Tuân thủ quy định của nhà xe về hành lý và an toàn.</li>
+  </ul>
+  <h2>6. Liên hệ</h2>
+  <p>Mọi thắc mắc về điều khoản, bạn liên hệ qua trang <a href="/lien-he/">Liên hệ</a>.</p>
+</Page>

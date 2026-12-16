@@ -1,16 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import RouteCard from '../../components/RouteCard.astro';
-import { routes, cities } from '../../lib/data';
-const byFrom = cities.map((c) => ({ city: c, list: routes.filter((r) => r.from === c.id) })).filter((g) => g.list.length);
+import Page from '../../layouts/Page.astro';
+import DirCard from '../../components/DirCard.astro';
+import { routes } from '../../lib/data';
 ---
-<Base title="Các tuyến xe khách" description={`Xe khách Huế đi Phong Nha và Phong Nha đi Huế: giờ chạy, giá vé các nhà xe.`}>
-  <nav class="crumbs"><a href="/">Trang chủ</a> › Các tuyến</nav>
-  <h1>Các tuyến xe khách</h1>
-  {byFrom.map((g) => (
-    <section class="group">
-      <h2>Đi từ {g.city.name}</h2>
-      <div class="grid">{g.list.map((r) => <RouteCard route={r} />)}</div>
-    </section>
-  ))}
-</Base>
+<Page title="Các chiều xe Huế ⇄ Phong Nha" crumb="Các tuyến" description="Xe khách Huế đi Phong Nha và Phong Nha đi Huế: giờ chạy, giá vé các nhà xe." lead="Chọn chiều đi để xem các chuyến trong ngày." prose={false}>
+  <div class="directions" style="margin-top:24px">{routes.map((r) => <DirCard route={r} />)}</div>
+</Page>

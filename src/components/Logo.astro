@@ -1,0 +1,15 @@
+---
+// Logo: núi đá vôi Phong Nha, mặt trời và dòng sông Hương, kèm chữ.
+import { site } from '../lib/site';
+interface Props { href?: string }
+const { href = '/' } = Astro.props;
+---
+<a href={href} class="logo" aria-label={`${site.name}, về trang chủ`}>
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="#0f766e"/>
+    <circle cx="44" cy="20" r="7" fill="#fbbf24"/>
+    <path d="M6 46 C10 34 13 30 17 38 C20 24 25 22 29 36 C32 30 35 29 38 38 C42 26 47 25 51 37 C54 33 57 32 58 36 V58 H6 Z" fill="#fff"/>
+    <path d="M6 48 C20 44 40 52 58 47 V58 H6 Z" fill="#5eead4"/>
+  </svg>
+  <span class="logo-text"><strong>Huế Phong Nha <span>Bus</span></strong><small>Xe khách Huế ⇄ Phong Nha</small></span>
+</a>

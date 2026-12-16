@@ -1,0 +1,10 @@
+export function esc(v: unknown): string;
+export function formatPrice(n: number): string;
+export function formatDuration(m: number): string;
+export function tripCard(t: any): string;
+export function tripList(trips: any[]): string;
+export function filterOptions(trips: any[], idKey: string, nameKey: string): string;
+export function minPrice(trips: { price: number }[]): number | null;
+export function routeJsonLd(o: any): object[];
+export function jsonForScript(v: unknown): string;
+export function routeDescription(o: any): string;

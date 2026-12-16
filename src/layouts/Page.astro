@@ -1,0 +1,18 @@
+---
+// Khung cho các trang thông tin: dải tiêu đề màu, rồi nội dung.
+import Base from './Base.astro';
+interface Props { title: string; description: string; lead?: string; crumb?: string; jsonLd?: object | object[]; prose?: boolean }
+const { title, description, lead, crumb = title, jsonLd, prose = true } = Astro.props;
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Trang chủ</a> › {crumb}</nav>
+      <h1>{title}</h1>
+      {lead && <p>{lead}</p>}
+    </div>
+  </section>
+  <div class="wrap">
+    {prose ? <article class="prose"><slot /></article> : <slot />}
+  </div>
+</Base>

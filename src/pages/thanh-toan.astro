@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import { site, telHref } from '../lib/site';
+---
+<Page title="Hướng dẫn thanh toán" description={`Cách thanh toán vé xe tại ${site.name}.`} lead="Bạn thanh toán sau khi nhân viên đã xác nhận còn chỗ trên chuyến bạn chọn.">
+  <h2>Khi nào thanh toán</h2>
+  <p>Sau khi bạn giữ chỗ qua hotline hoặc Zalo, nhân viên kiểm tra với nhà xe và xác nhận lại chuyến, ngày đi, số ghế và tổng tiền. Bạn chỉ thanh toán sau bước xác nhận này.</p>
+  {site.paymentMethods.length > 0 ? (
+    <>
+      <h2>Hình thức thanh toán</h2>
+      <ul>{site.paymentMethods.map((m: string) => <li>{m}</li>)}</ul>
+    </>
+  ) : (
+    <>
+      <h2>Hình thức thanh toán</h2>
+      <p>Nhân viên sẽ gửi hướng dẫn thanh toán cụ thể khi xác nhận chỗ cho bạn.</p>
+    </>
+  )}
+  <h2>Lưu ý an toàn</h2>
+  <ul>
+    <li>Chỉ thanh toán theo hướng dẫn gửi từ hotline hoặc Zalo chính thức <strong>{site.hotline}</strong>.</li>
+    <li>Kiểm tra lại tên chuyến, ngày đi và số tiền trước khi chuyển.</li>
+    <li>Giữ lại biên nhận hoặc ảnh chụp giao dịch cho đến khi hoàn thành chuyến đi.</li>
+  </ul>
+  <p class="note">Có thắc mắc về thanh toán? Gọi <a href={telHref(site.hotline)}>{site.hotline}</a>.</p>
+</Page>

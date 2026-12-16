@@ -1,60 +1,71 @@
 # huephongnhabus.com
 
-Trang bán vé xe khách nhiều nhà xe, làm bằng [Astro](https://astro.build). Mọi trang được dựng sẵn thành HTML (tốt cho SEO) và chạy trên Cloudflare Pages.
+Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](https://astro.build) và chạy trên Cloudflare Workers.
 
-> Bản hiện tại dùng **dữ liệu mẫu**. Nút "Đặt chỗ" mới chỉ hiện hướng dẫn gọi hotline.
+- Trang được dựng sẵn thành HTML (tốt cho SEO).
+- Khi khách mở trang, Worker điền giờ chạy, giá vé, dòng thông báo **thật từ D1**, nên sửa trong trang quản trị là trang khách đổi ngay, không cần build lại.
+- Nút "Đặt chỗ" hiện hướng dẫn gọi hotline hoặc nhắn Zalo.
+
+## Trang quản trị: `/admin/`
+
+Đăng nhập bằng mật khẩu, rồi:
+
+- **Chuyến xe**: thêm, sửa, tắt/bật, nhân bản, xóa chuyến của từng chiều. Chuyến tắt không hiện trên trang khách.
+- **Nhà xe**, **Loại xe**: thêm, sửa; tắt nhà xe thì mọi chuyến của nhà xe đó ẩn.
+- **Dòng thông báo đầu trang**: sửa ở trang Tổng quan; để trống là ẩn.
+- **Tin nhắn**: lời nhắn khách gửi từ trang Liên hệ.
+
+Đặt mật khẩu: thêm secret `ADMIN_PASSWORD` trong GitHub (Settings → Secrets and variables → Actions), rồi chạy lại Action deploy. Action chuyển mật khẩu sang Worker. Đổi mật khẩu thì mọi phiên đăng nhập cũ hết hiệu lực. Sai mật khẩu 10 lần trong 15 phút sẽ bị chặn 15 phút.
 
 ## Chạy trên máy
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:4321
-npm run build    # dựng trang ra thư mục dist/
+npm run dev               # chỉ trang tĩnh, http://localhost:4321
+npm run db:migrate:local  # tạo D1 trên máy
+npm run dev:worker        # trang + Worker + D1 trên máy, http://localhost:8787
 ```
+
+Muốn thử trang quản trị trên máy, tạo file `.dev.vars` (không đưa lên Git) với dòng `ADMIN_PASSWORD="mật khẩu thử"`.
 
 Cần Node 22.23.4 trở lên.
 
-## Dữ liệu (thư mục `src/data/`)
+## Thông tin trang (`src/data/site.json`)
 
-| File | Nội dung |
-|---|---|
-| `site.json` | Tên trang, hotline, Zalo, email, dòng thông báo dữ liệu mẫu, các tuyến nổi bật ở trang chủ |
-| `cities.json` | Điểm đi, điểm đến (`id` dùng trong địa chỉ trang, ví dụ `hue`, `phong-nha`) |
-| `operators.json` | Nhà xe |
-| `bus-types.json` | Loại xe |
-| `routes.json` | Tuyến. `id` = `<điểm đi>-<điểm đến>`, thành địa chỉ `/tuyen/<id>/` |
-| `trips.json` | Chuyến: `routeId`, `operatorId`, `busType`, giờ đi, giờ đến, giá, số chỗ còn, điểm đón/trả |
+Tên trang, hotline, Zalo, email, giờ làm việc, Facebook, thông tin doanh nghiệp (`company`: tên, mã số thuế, địa chỉ, giấy phép), hình thức thanh toán (`paymentMethods`). Ô nào để trống thì không hiện trên trang. Sửa xong đẩy lên `main` là trang tự build lại.
 
-Thêm tuyến: thêm một dòng vào `routes.json` và các chuyến của nó vào `trips.json` (dùng `id` có sẵn trong `cities.json`, `operators.json`, `bus-types.json`). Đẩy lên GitHub là Cloudflare tự dựng lại trang.
-
-Muốn tắt dòng "dữ liệu mẫu" thì để `sampleDataNotice` thành chuỗi rỗng và bỏ khối `.notice` trong `src/layouts/Base.astro`.
-
-Code đọc dữ liệu nằm ở `src/lib/data.ts`. Khi có nguồn dữ liệu thật, chỉ cần đổi file này.
+Các file JSON khác trong `src/data/` (tuyến, chuyến, nhà xe...) chỉ là **dữ liệu dự phòng** khi không đọc được D1, và dùng để sinh dữ liệu mẫu. Dữ liệu thật nhập ở `/admin/`.
 
 ## Cấu trúc trang
 
-- `/` trang chủ: ô tìm tuyến, tuyến nổi bật, tất cả tuyến
-- `/tuyen/` danh sách tuyến
-- `/tuyen/<id>/` một tuyến: các chuyến, lọc theo nhà xe, loại xe, sắp xếp theo giờ hoặc giá
+- `/` trang chủ: banner, 2 chiều xe, lý do chọn, 3 bước đặt vé, điểm đến, hỏi đáp
+- `/tuyen/hue-phong-nha/`, `/tuyen/phong-nha-hue/`: các chuyến, lọc theo nhà xe, loại xe, sắp xếp
+- `/huong-dan-dat-ve/`, `/thanh-toan/`, `/cau-hoi-thuong-gap/`, `/gioi-thieu/`, `/lien-he/`
+- `/chinh-sach/dieu-khoan/`, `/chinh-sach/doi-huy-ve/`, `/chinh-sach/bao-mat/`
 - `/sitemap.xml`, `/robots.txt`
+
+Code chính:
+
+- `src/shared/render.js`: HTML thẻ chuyến xe, dùng chung cho bản build và Worker
+- `worker/index.js`: điều hướng; `worker/live.js`: điền dữ liệu D1 vào trang; `worker/admin.js`, `worker/auth.js`: trang quản trị
+- `src/layouts/Base.astro`: header, menu, footer; `src/styles/global.css`: giao diện
 
 ## Cơ sở dữ liệu D1 và kho ảnh R2
 
-- `migrations/0001_tao_bang.sql`: các bảng `cities`, `operators`, `bus_types`, `routes`, `trips`, `bookings`. Cột `*_key` giữ đường dẫn ảnh trong R2.
-- `migrations/0002_du_lieu_mau.sql`, `0003_chi_hue_phong_nha.sql`: dữ liệu mẫu, sinh từ JSON bằng `node scripts/make-seed.mjs migrations/<file mới>.sql`. File mới nạp lại tuyến, chuyến từ JSON và giữ nguyên đơn đặt chỗ.
-- Migration chỉ chạy một lần mỗi file. Muốn đổi bảng thì thêm file mới (`0003_...sql`), đừng sửa file cũ.
-- Trang công khai hiện vẫn đọc từ JSON. D1 sẽ dùng khi có đặt chỗ và trang quản trị.
-- `worker/index.js`: `/media/<key>` trả ảnh từ R2, `/api/health` báo số tuyến, số chuyến trong D1.
-
-Chạy thử cả Worker trên máy: `npm run db:migrate:local` rồi `npm run dev:worker`.
+- `migrations/0001_tao_bang.sql`: bảng tuyến, chuyến, nhà xe, loại xe, đơn đặt chỗ
+- `migrations/0002`, `0003`: dữ liệu mẫu ban đầu
+- `migrations/0004_cai_dat_tin_nhan.sql`: cài đặt (dòng thông báo), tin nhắn liên hệ, nhật ký đăng nhập sai
+- Migration chỉ chạy một lần mỗi file. Muốn đổi bảng thì thêm file mới, đừng sửa file cũ.
+- `/media/<key>` trả ảnh từ R2, `/api/health` báo số tuyến và số chuyến đang bán.
 
 ## Đưa lên Cloudflare (GitHub Actions)
 
-File `.github/workflows/deploy.yml` chạy mỗi lần đẩy code lên `main`: build, tạo D1 `huephongnhabus-db` và R2 `huephongnhabus-media` nếu chưa có, chạy migration, rồi deploy Worker `huephongnhabus`.
+`.github/workflows/deploy.yml` chạy mỗi lần đẩy code lên `main`: build, tạo D1 `huephongnhabus-db` và R2 `huephongnhabus-media` nếu chưa có, chạy migration, deploy Worker `huephongnhabus`, rồi đặt mật khẩu quản trị nếu có.
 
-Cần 2 secret trong repo (Settings → Secrets and variables → Actions → New repository secret):
+Secret trong repo (Settings → Secrets and variables → Actions):
 
-- `CLOUDFLARE_API_TOKEN`: token có quyền Account → Workers Scripts: Edit, D1: Edit, Workers R2 Storage: Edit
+- `CLOUDFLARE_API_TOKEN`: quyền Account → Workers Scripts: Edit, D1: Edit, Workers R2 Storage: Edit
 - `CLOUDFLARE_ACCOUNT_ID`: mã tài khoản Cloudflare
+- `ADMIN_PASSWORD`: mật khẩu trang quản trị
 
 Tắt Workers Builds (kết nối Git trong Worker trên Cloudflare) để không có hai nơi cùng deploy.

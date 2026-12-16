@@ -1,0 +1,20 @@
+---
+import Page from '../layouts/Page.astro';
+import { site, telHref } from '../lib/site';
+---
+<Page title="Giới thiệu" description={`${site.name}: đại lý vé xe khách tuyến Huế – Phong Nha.`} lead="Chúng tôi giúp bạn tìm và giữ chỗ xe khách giữa Huế và Phong Nha nhanh, rõ ràng.">
+  <h2>Chúng tôi là ai</h2>
+  <p>{site.name} là đại lý bán vé xe khách chuyên tuyến Huế – Phong Nha. Thay vì gọi từng nhà xe, bạn xem giờ chạy, loại xe và giá vé của nhiều nhà xe trên cùng một trang, rồi giữ chỗ qua hotline hoặc Zalo.</p>
+  <h2>Chúng tôi làm gì</h2>
+  <ul>
+    <li>Tổng hợp lịch chạy và giá vé các nhà xe tuyến Huế ⇄ Phong Nha.</li>
+    <li>Kiểm tra chỗ trống với nhà xe và giữ chỗ cho bạn.</li>
+    <li>Tư vấn chọn chuyến, loại xe và điểm đón phù hợp với lịch trình.</li>
+  </ul>
+  <h2>Cam kết</h2>
+  <ul>
+    <li>Giá hiện trên trang là giá của từng chuyến; nếu nhà xe đổi giá, chúng tôi báo bạn trước khi thanh toán.</li>
+    <li>Thông tin cá nhân của bạn chỉ dùng để giữ chỗ và liên hệ về chuyến đi. Xem <a href="/chinh-sach/bao-mat/">Chính sách bảo mật</a>.</li>
+  </ul>
+  <p class="note">Cần tư vấn? Gọi <a href={telHref(site.hotline)}>{site.hotline}</a> hoặc xem trang <a href="/lien-he/">Liên hệ</a>.</p>
+</Page>

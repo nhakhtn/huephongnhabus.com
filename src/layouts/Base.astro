@@ -1,11 +1,17 @@
 ---
-import site from '../data/site.json';
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref, zaloHref, mainNav } from '../lib/site';
+import { routes, routeName } from '../lib/data';
 
 interface Props { title: string; description: string; jsonLd?: object | object[] }
 const { title, description, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+const path = Astro.url.pathname;
+const c = site.company;
+const hasCompany = c.legalName || c.taxCode || c.address || c.license;
 ---
 <!doctype html>
 <html lang="vi">
@@ -16,34 +22,92 @@ const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${ti
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="vi_VN" />
     <meta name="theme-color" content="#0f766e" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" id="page-jsonld" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <div class="notice">{site.sampleDataNotice}</div>
+    <div class="notice" data-live="notice">{site.sampleDataNotice}</div>
     <header class="site-header">
       <div class="wrap header-row">
-        <a href="/" class="logo">🚌 {site.name}</a>
-        <nav>
-          <a href="/tuyen/">Các tuyến</a>
-          <a href={`tel:${site.hotline.replace(/\s/g, '')}`} class="hotline">☎ {site.hotline}</a>
+        <Logo />
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+        <label for="menu-toggle" class="menu-btn" aria-label="Mở menu">☰</label>
+        <nav class="main-nav" aria-label="Menu chính">
+          {mainNav.map((n) => (
+            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+          ))}
         </nav>
+        <a href={telHref(site.hotline)} class="btn-hotline header-hotline"><Icon name="phone" /> {site.hotline}</a>
       </div>
     </header>
-    <main class="wrap">
+
+    <main>
       <slot />
     </main>
+
     <footer class="site-footer">
-      <div class="wrap">
-        <p><strong>{site.name}</strong>: {site.tagline}.</p>
-        <p>Hotline/Zalo: {site.hotline} · Email: {site.email}</p>
-        <p class="muted">© {new Date().getFullYear()} {site.name}</p>
+      <div class="wrap footer-grid">
+        <div>
+          <Logo />
+          <p>Đại lý vé xe khách tuyến Huế – Phong Nha. Xem giờ chạy, giá vé của các nhà xe và giữ chỗ qua hotline, Zalo.</p>
+          <ul>
+            <li>Hotline: <a href={telHref(site.hotline)}>{site.hotline}</a></li>
+            <li>Zalo: <a href={zaloHref(site.zalo)} rel="noopener">{site.zalo}</a></li>
+            <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.workingHours && <li>Giờ làm việc: {site.workingHours}</li>}
+            {site.facebook && <li><a href={site.facebook} rel="noopener">Facebook</a></li>}
+          </ul>
+        </div>
+        <div>
+          <h4>Tuyến xe</h4>
+          <ul>{routes.map((r) => <li><a href={`/tuyen/${r.id}/`}>Xe {routeName(r)}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4>Hỗ trợ khách hàng</h4>
+          <ul>
+            <li><a href="/huong-dan-dat-ve/">Hướng dẫn đặt vé</a></li>
+            <li><a href="/thanh-toan/">Hướng dẫn thanh toán</a></li>
+            <li><a href="/cau-hoi-thuong-gap/">Câu hỏi thường gặp</a></li>
+            <li><a href="/lien-he/">Liên hệ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Về chúng tôi</h4>
+          <ul>
+            <li><a href="/gioi-thieu/">Giới thiệu</a></li>
+            <li><a href="/chinh-sach/dieu-khoan/">Điều khoản sử dụng</a></li>
+            <li><a href="/chinh-sach/doi-huy-ve/">Chính sách đổi, hủy vé</a></li>
+            <li><a href="/chinh-sach/bao-mat/">Chính sách bảo mật</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-company">
+        <div class="wrap">
+          {hasCompany && (
+            <>
+              {c.legalName && <p><strong>{c.legalName}</strong></p>}
+              {c.taxCode && <p>Mã số thuế: {c.taxCode}</p>}
+              {c.license && <p>{c.license}</p>}
+              {c.address && <p>Địa chỉ: {c.address}</p>}
+            </>
+          )}
+          <p>© {new Date().getFullYear()} {site.name}. Giờ chạy và giá vé do các nhà xe cung cấp, có thể thay đổi.</p>
+        </div>
       </div>
     </footer>
+
+    <div class="float-contact">
+      <a href={zaloHref(site.zalo)} class="fc-zalo" aria-label="Nhắn Zalo" rel="noopener">Zalo</a>
+      <a href={telHref(site.hotline)} class="fc-call" aria-label="Gọi hotline"><Icon name="phone" /></a>
+    </div>
   </body>
 </html>

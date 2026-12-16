@@ -1,0 +1,25 @@
+---
+// Thẻ một chiều xe. Các ô có data-live được Worker điền lại bằng số liệu D1 khi khách mở trang.
+import { city, tripsOf, formatPrice, formatDuration, type Route } from '../lib/data';
+import { minPrice } from '../shared/render.js';
+interface Props { route: Route }
+const { route } = Astro.props;
+const list = tripsOf(route.id);
+const min = minPrice(list);
+const ops = new Set(list.map((t) => t.operatorId)).size;
+---
+<a class="dir-card" href={`/tuyen/${route.id}/`}>
+  <div class="dir-top">
+    <div class="dir-name">{city(route.from).name}<span aria-hidden="true">→</span>{city(route.to).name}</div>
+  </div>
+  <div class="dir-meta">
+    <span><b data-live="trip-count" data-route={route.id}>{list.length}</b> chuyến mỗi ngày</span>
+    <span><b data-live="op-count" data-route={route.id}>{ops}</b> nhà xe</span>
+    <span>Sớm nhất <b data-live="first-dep" data-route={route.id}>{list[0]?.departure ?? '--:--'}</b></span>
+    <span>Khoảng {formatDuration(route.durationMinutes)}</span>
+  </div>
+  <div class="dir-foot">
+    <div class="dir-price">Giá từ <strong data-live="min-price" data-route={route.id}>{min ? formatPrice(min) : 'liên hệ'}</strong></div>
+    <span class="dir-go">Xem chuyến →</span>
+  </div>
+</a>

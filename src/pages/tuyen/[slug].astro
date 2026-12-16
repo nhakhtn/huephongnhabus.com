@@ -1,9 +1,10 @@
 ---
+// Trang một chiều xe. Bản build dùng dữ liệu JSON làm dự phòng;
+// khi khách mở trang, Worker thay danh sách chuyến bằng dữ liệu D1 (xem worker/live.js).
 import Base from '../../layouts/Base.astro';
-import TripCard from '../../components/TripCard.astro';
-import RouteCard from '../../components/RouteCard.astro';
-import site from '../../data/site.json';
-import { routes, city, operator, busType, tripsOf, minPrice, formatPrice, formatDuration, routeName, type Route } from '../../lib/data';
+import { site, telHref, zaloHref } from '../../lib/site';
+import { routes, city, tripsOf, tripView, formatDuration, routeName, type Route } from '../../lib/data';
+import { tripList, filterOptions, minPrice, formatPrice, routeJsonLd, routeDescription } from '../../shared/render.js';
 
 export function getStaticPaths() {
   return routes.map((route) => ({ params: { slug: route.id }, props: { route } }));
@@ -11,80 +12,59 @@ export function getStaticPaths() {
 
 const { route } = Astro.props as { route: Route };
 const from = city(route.from), to = city(route.to);
-const list = tripsOf(route.id);
-const reverse = routes.find((r) => r.from === route.to && r.to === route.from);
-const related = routes.filter((r) => r.id !== route.id && r.id !== reverse?.id && (r.from === route.from || r.to === route.to)).slice(0, 4);
-const opIds = [...new Set(list.map((t) => t.operatorId))];
-const typeIds = [...new Set(list.map((t) => t.busType))];
+const list = tripsOf(route.id).map(tripView);
+const min = minPrice(list);
 const pageUrl = new URL(`/tuyen/${route.id}/`, Astro.site).href;
-
 const title = `Xe khách ${from.name} đi ${to.name}: giờ chạy, giá vé`;
-const description = `Vé xe ${from.name} đi ${to.name} từ ${formatPrice(minPrice(route.id))}. ${list.length} chuyến mỗi ngày của ${opIds.length} nhà xe, quãng đường ${route.distanceKm} km, đi khoảng ${formatDuration(route.durationMinutes)}.`;
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: site.url + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Các tuyến', item: site.url + '/tuyen/' },
-      { '@type': 'ListItem', position: 3, name: routeName(route), item: pageUrl },
-    ],
-  },
-  ...list.map((t) => ({
-    '@context': 'https://schema.org', '@type': 'BusTrip',
-    name: `${from.name} - ${to.name} ${t.departure}`,
-    departureBusStop: { '@type': 'BusStop', name: t.pickup },
-    arrivalBusStop: { '@type': 'BusStop', name: t.dropoff },
-    provider: { '@type': 'Organization', name: operator(t.operatorId).name },
-    offers: { '@type': 'Offer', price: t.price, priceCurrency: site.currency, url: pageUrl },
-  })),
-];
+const description = routeDescription({ fromName: from.name, toName: to.name, trips: list, distanceKm: route.distanceKm, durationMinutes: route.durationMinutes });
+const jsonLd = routeJsonLd({ siteUrl: site.url, currency: site.currency, pageUrl, routeLabel: routeName(route), fromName: from.name, toName: to.name, trips: list });
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
-  <nav class="crumbs"><a href="/">Trang chủ</a> › <a href="/tuyen/">Các tuyến</a> › {routeName(route)}</nav>
-  <h1>Xe khách {from.name} đi {to.name}</h1>
-  <ul class="facts">
-    <li><span class="muted">Quãng đường</span><strong>{route.distanceKm} km</strong></li>
-    <li><span class="muted">Thời gian</span><strong>khoảng {formatDuration(route.durationMinutes)}</strong></li>
-    <li><span class="muted">Giá từ</span><strong>{formatPrice(minPrice(route.id))}</strong></li>
-    <li><span class="muted">Số chuyến</span><strong>{list.length} chuyến/ngày</strong></li>
-  </ul>
-  {reverse && <p><a href={`/tuyen/${reverse.id}/`}>⇄ Xem chiều ngược lại: {routeName(reverse)}</a></p>}
+  <section class="page-head" style="padding-bottom:48px">
+    <div class="wrap">
+      <nav class="crumbs"><a href="/">Trang chủ</a> › Xe {routeName(route)}</nav>
+      <h1>Xe khách {from.name} đi {to.name}</h1>
+      <p>Các chuyến chạy hằng ngày. Chọn chuyến rồi bấm Đặt chỗ để giữ chỗ qua hotline hoặc Zalo.</p>
+      <nav class="tabs" aria-label="Chọn chiều">
+        {routes.map((r) => <a href={`/tuyen/${r.id}/`} aria-current={r.id === route.id ? 'page' : undefined}>{city(r.from).name} → {city(r.to).name}</a>)}
+      </nav>
+    </div>
+  </section>
 
-  <div class="filters" id="filters">
-    <label>Nhà xe
-      <select name="op"><option value="">Tất cả</option>{opIds.map((id) => <option value={id}>{operator(id).name}</option>)}</select>
-    </label>
-    <label>Loại xe
-      <select name="type"><option value="">Tất cả</option>{typeIds.map((id) => <option value={id}>{busType(id).name}</option>)}</select>
-    </label>
-    <label>Sắp xếp
-      <select name="sort"><option value="dep">Giờ đi sớm nhất</option><option value="price">Giá thấp nhất</option></select>
-    </label>
+  <div class="wrap" data-route-page={route.id}>
+    <ul class="facts">
+      <li><span class="muted">Quãng đường</span><strong>{route.distanceKm} km</strong></li>
+      <li><span class="muted">Thời gian</span><strong>khoảng {formatDuration(route.durationMinutes)}</strong></li>
+      <li><span class="muted">Giá từ</span><strong data-live="min-price" data-route={route.id}>{min ? formatPrice(min) : 'liên hệ'}</strong></li>
+      <li><span class="muted">Số chuyến</span><strong><span data-live="trip-count" data-route={route.id}>{list.length}</span> chuyến/ngày</strong></li>
+    </ul>
+
+    <div class="filters" id="filters">
+      <label>Nhà xe<select name="op" data-live="op-options" set:html={filterOptions(list, 'operatorId', 'operatorName')} /></label>
+      <label>Loại xe<select name="type" data-live="type-options" set:html={filterOptions(list, 'busType', 'busTypeName')} /></label>
+      <label>Sắp xếp
+        <select name="sort"><option value="dep">Giờ đi sớm nhất</option><option value="price">Giá thấp nhất</option></select>
+      </label>
+    </div>
+
+    <section class="trips" id="trips" data-live="trips" set:html={tripList(list)} />
+
+    <section class="prose route-about">
+      <h2>Thông tin tuyến {from.name} đi {to.name}</h2>
+      <p>{route.description}</p>
+      <p>Giờ chạy và giá vé do các nhà xe cung cấp và có thể thay đổi. Bạn gọi <a href={telHref(site.hotline)}>{site.hotline}</a> để kiểm tra chỗ trống trước khi đi.</p>
+    </section>
   </div>
 
-  <section class="trips" id="trips">
-    {list.map((t) => <TripCard trip={t} />)}
-    <p class="empty muted" hidden>Không có chuyến khớp bộ lọc.</p>
-  </section>
-
-  <section class="about-route">
-    <h2>Thông tin tuyến {from.name} đi {to.name}</h2>
-    <p>{route.description}</p>
-  </section>
-
-  {related.length > 0 && (
-    <section>
-      <h2>Tuyến liên quan</h2>
-      <div class="grid">{related.map((r) => <RouteCard route={r} />)}</div>
-    </section>
-  )}
-
   <dialog id="book-dialog">
-    <h3>Đặt chỗ sắp mở</h3>
-    <p>Chức năng đặt chỗ trực tuyến đang được hoàn thiện. Để giữ chỗ chuyến này, bạn gọi hoặc nhắn Zalo <strong>{site.hotline}</strong>.</p>
+    <h3>Giữ chỗ chuyến <span id="book-trip-label"></span></h3>
+    <p>Bạn gọi hoặc nhắn Zalo cho chúng tôi kèm <strong>giờ chạy, ngày đi và số người</strong>. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn.</p>
     <p class="muted small">Mã chuyến: <span id="book-trip"></span></p>
-    <form method="dialog"><button class="btn">Đóng</button></form>
+    <div class="dialog-actions">
+      <a class="btn btn-accent" href={telHref(site.hotline)}>Gọi {site.hotline}</a>
+      <a class="btn btn-primary" href={zaloHref(site.zalo)} rel="noopener">Nhắn Zalo</a>
+      <form method="dialog"><button class="btn">Đóng</button></form>
+    </div>
   </dialog>
 </Base>
 
@@ -105,7 +85,10 @@ const jsonLd = [
       ? Number(a.dataset.price) - Number(b.dataset.price)
       : a.dataset.dep!.localeCompare(b.dataset.dep!));
     cards.forEach((c) => box.insertBefore(c, empty));
-    empty.hidden = shown > 0;
+    if (cards.length) {
+      empty.hidden = shown > 0;
+      empty.textContent = 'Không có chuyến khớp bộ lọc.';
+    }
   }
   filters.addEventListener('change', apply);
 
@@ -113,7 +96,9 @@ const jsonLd = [
   box.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
     if (!btn) return;
+    const card = btn.closest<HTMLElement>('.trip')!;
     document.getElementById('book-trip')!.textContent = btn.dataset.trip || '';
+    document.getElementById('book-trip-label')!.textContent = (card.dataset.dep || '') + ' · ' + (card.querySelector('.op')?.firstChild?.textContent || '');
     dialog.showModal();
   });
 </script>
