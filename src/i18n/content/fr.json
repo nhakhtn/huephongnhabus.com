@@ -51,6 +51,7 @@
     "badges": [
       "Plusieurs compagnies",
       "Bus couchettes et limousines",
+      "Porte à porte à Hué",
       "Réservation via WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Pourquoi nous choisir",
@@ -69,8 +70,8 @@
         "Chaque départ affiche son prix, inutile d'appeler pour le demander."
       ],
       [
-        "Lieux de prise en charge clairs",
-        "Chaque départ indique où il prend et dépose les passagers."
+        "Porte à porte à Hué",
+        "Toutes les compagnies viennent vous chercher à votre hôtel ou adresse dans la ville de Hué et, au retour de Phong Nha, vous y déposent."
       ]
     ],
     "stepsEyebrow": "Réservation",
@@ -141,7 +142,9 @@
     "tripCode": "Code du trajet",
     "call": "Appeler le {phone}",
     "zalo": "Écrire sur Zalo",
-    "close": "Fermer"
+    "close": "Fermer",
+    "hueTransferPick": "Toutes les compagnies viennent vous chercher à votre hôtel ou à votre adresse dans la ville de Hué. Indiquez-la lors de la réservation.",
+    "hueTransferDrop": "Toutes les compagnies vous déposent à votre hôtel ou à votre adresse dans la ville de Hué. Indiquez-la lors de la réservation."
   },
   "faq": [
     [
@@ -154,7 +157,7 @@
     ],
     [
       "Où le bus prend-il et dépose-t-il les passagers ?",
-      "Chaque départ indique ses lieux de prise en charge et de dépose. Certaines compagnies viennent chercher les passagers à l'hôtel en centre-ville ; demandez-le lors de la réservation."
+      "À Hué, toutes les compagnies viennent vous chercher à votre hôtel ou à votre adresse en ville (vers Phong Nha) et vous y déposent au retour (vers Hué). Indiquez-la lors de la réservation. À Phong Nha, chaque départ indique son point de prise en charge et de dépose."
     ],
     [
       "Puis-je modifier ou annuler mon billet ?",
@@ -270,7 +273,9 @@
       "zalo": "Zalo",
       "phone": "Appel ou SMS",
       "email": "E-mail"
-    }
+    },
+    "addrPick": "Hôtel ou adresse à Hué pour la prise en charge (facultatif)",
+    "addrDrop": "Hôtel ou adresse à Hué pour la dépose (facultatif)"
   },
   "lookup": {
     "title": "Suivre ma réservation",
@@ -285,7 +290,7 @@
     "trip": "Trajet",
     "date": "Date",
     "seats": "Passagers",
-    "pickup": "Prise en charge",
+    "pickup": "Hôtel ou adresse à Hué",
     "total": "Total estimé",
     "note": "Message de notre équipe",
     "st": {

@@ -51,6 +51,7 @@
     "badges": [
       "Mehrere Busunternehmen",
       "Schlafbusse und Limousinen",
+      "Von Tür zu Tür in Hue",
       "Buchung über WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Warum wir",
@@ -69,8 +70,8 @@
         "Jede Abfahrt zeigt ihren Preis, Sie müssen nicht nachfragen."
       ],
       [
-        "Klare Abholorte",
-        "Jede Abfahrt zeigt, wo sie Fahrgäste abholt und absetzt."
+        "Von Tür zu Tür in Hue",
+        "Alle Busunternehmen holen Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab und bringen Sie auf der Rückfahrt von Phong Nha wieder bis dorthin."
       ]
     ],
     "stepsEyebrow": "Buchung",
@@ -141,7 +142,9 @@
     "tripCode": "Fahrtcode",
     "call": "{phone} anrufen",
     "zalo": "Auf Zalo schreiben",
-    "close": "Schließen"
+    "close": "Schließen",
+    "hueTransferPick": "Alle Busunternehmen holen Sie an Ihrem Hotel oder Ihrer Adresse in der Stadt Hue ab. Geben Sie sie bei der Buchung an.",
+    "hueTransferDrop": "Alle Busunternehmen bringen Sie bis zu Ihrem Hotel oder Ihrer Adresse in der Stadt Hue. Geben Sie sie bei der Buchung an."
   },
   "faq": [
     [
@@ -154,7 +157,7 @@
     ],
     [
       "Wo holt der Bus ab und wo setzt er ab?",
-      "Jede Abfahrt zeigt ihre Abhol- und Absetzorte. Manche Busunternehmen holen Fahrgäste am Hotel im Stadtzentrum ab; fragen Sie bei der Buchung danach."
+      "In Hue holen alle Busunternehmen Sie an Ihrem Hotel oder Ihrer Adresse in der Stadt ab (Richtung Phong Nha) und bringen Sie auf der Rückfahrt wieder dorthin (Richtung Hue). Geben Sie sie bei der Buchung an. In Phong Nha steht bei jeder Abfahrt, wo Sie ein- und aussteigen."
     ],
     [
       "Kann ich mein Ticket ändern oder stornieren?",
@@ -270,7 +273,9 @@
       "zalo": "Zalo",
       "phone": "Anruf oder SMS",
       "email": "E-Mail"
-    }
+    },
+    "addrPick": "Hotel oder Adresse in Hue für die Abholung (optional)",
+    "addrDrop": "Hotel oder Adresse in Hue zum Absetzen (optional)"
   },
   "lookup": {
     "title": "Buchung prüfen",
@@ -285,7 +290,7 @@
     "trip": "Fahrt",
     "date": "Datum",
     "seats": "Fahrgäste",
-    "pickup": "Abholung",
+    "pickup": "Hotel oder Adresse in Hue",
     "total": "Voraussichtlicher Gesamtpreis",
     "note": "Nachricht von uns",
     "st": {

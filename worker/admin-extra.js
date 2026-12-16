@@ -264,7 +264,7 @@ ${row('Họ tên', esc(b.customer_name))}
 ${row('Điện thoại', `<a href="tel:${esc(b.customer_phone.replace(/[^\d+]/g, ''))}">${esc(b.customer_phone)}</a> · <a href="${esc(waLink(b.customer_phone))}" target="_blank" rel="noopener">Nhắn WhatsApp</a> · <a href="https://zalo.me/${esc(b.customer_phone.replace(/\D/g, ''))}" target="_blank" rel="noopener">Zalo</a>`)}
 ${row('Email', b.customer_email ? `<a href="mailto:${esc(b.customer_email)}">${esc(b.customer_email)}</a>` : '<span class="muted">không có</span>')}
 ${row('Muốn liên hệ qua', prefHtml(b))}
-${row('Điểm đón', esc(b.pickup))}${row('Ghi chú của khách', `<span style="white-space:pre-wrap">${esc(b.note)}</span>`)}
+${row('Khách sạn, địa chỉ ở Huế', esc(b.pickup))}${row('Ghi chú của khách', `<span style="white-space:pre-wrap">${esc(b.note)}</span>`)}
 ${row('Ngôn ngữ khách', esc(LANG_NAME[b.lang] || b.lang || ''))}${row('Lúc đặt', esc(vnTime(b.created_at)))}${row('Cập nhật', b.updated_at ? esc(vnTime(b.updated_at)) : '')}
 </table></div>
 ${await invoiceBox(env, b)}

@@ -289,3 +289,7 @@ dialog h3 { margin-top: 0; }
 .contact-list .ico-wa { background: #dcfce7; color: #128c7e; }
 .contact-list .ico-tg { background: #e0f2fe; color: #0369a1; }
 .contact-list .ico-zalo { background: #dbeafe; color: #0068ff; }
+
+/* Đón, trả tận nơi trong TP Huế */
+.hue-door { color: #047857; font-weight: 600; margin-top: 2px; }
+.hue-door-note { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: var(--radius); padding: 10px 14px; margin: 0 0 16px; font-weight: 600; }

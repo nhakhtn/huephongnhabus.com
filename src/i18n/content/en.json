@@ -51,6 +51,7 @@
     "badges": [
       "Several bus companies",
       "Sleeper buses and limousines",
+      "Door to door in Hue",
       "Reserve via WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Why book with us",
@@ -69,8 +70,8 @@
         "Each departure shows its fare right away, no need to call and ask."
       ],
       [
-        "Clear pick-up and drop-off",
-        "Every departure lists where it picks up and drops off, so you can choose the most convenient one."
+        "Door to door in Hue",
+        "Every bus company picks you up at your hotel or address in Hue city, and on the way back from Phong Nha drops you off at your hotel or address in Hue."
       ]
     ],
     "stepsEyebrow": "Booking",
@@ -141,7 +142,9 @@
     "tripCode": "Trip code",
     "call": "Call {phone}",
     "zalo": "Message on Zalo",
-    "close": "Close"
+    "close": "Close",
+    "hueTransferPick": "Every bus company picks you up at your hotel or address in Hue city. Add it when you book.",
+    "hueTransferDrop": "Every bus company drops you off at your hotel or address in Hue city. Add it when you book."
   },
   "faq": [
     [
@@ -154,7 +157,7 @@
     ],
     [
       "Where does the bus pick up and drop off?",
-      "Each departure shows its pick-up and drop-off points. Some companies pick up from hotels in the city centre; ask us when you reserve."
+      "In Hue, every bus company picks you up at your hotel or address in the city (towards Phong Nha) and drops you off at your hotel or address (back to Hue). Add it when you book. In Phong Nha, each departure lists its pick-up and drop-off point."
     ],
     [
       "Can I change or cancel my ticket?",
@@ -270,7 +273,9 @@
       "zalo": "Zalo",
       "phone": "Phone call or SMS",
       "email": "Email"
-    }
+    },
+    "addrPick": "Hotel or address in Hue for pickup (optional)",
+    "addrDrop": "Hotel or address in Hue for drop-off (optional)"
   },
   "lookup": {
     "title": "Check your booking",
@@ -285,7 +290,7 @@
     "trip": "Trip",
     "date": "Date",
     "seats": "Passengers",
-    "pickup": "Pickup",
+    "pickup": "Hotel or address in Hue",
     "total": "Estimated total",
     "note": "Message from us",
     "st": {

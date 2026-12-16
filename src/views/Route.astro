@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { routes, city, tripsOf, tripView, type Route } from '../lib/data';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, formatDuration, jsonForScript } from '../shared/render.js';
 import { pageUrl } from '../i18n/langs.js';
-import { cityName } from '../i18n/ui.js';
+import { cityName, hueSide } from '../i18n/ui.js';
 import { t, fill, fillText, contacts } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import site from '../data/site.json';
@@ -16,11 +16,12 @@ const r = c.route;
 const vi = lang === 'vi';
 const cn = (id: string) => cityName(id, city(id).name, lang);
 const from = cn(route.from), to = cn(route.to);
+const side = hueSide(route.from, route.to);
 const vars = { from, to, km: route.distanceKm, d: formatDuration(route.durationMinutes, lang) };
 const list = tripsOf(route.id).map((x) => tripView(x, lang));
 const pageUrlAbs = site.url + pageUrl('route', lang, route.id);
 const title = fillText(r.title, lang, vars);
-const description = routeDescription({ fromName: from, toName: to, trips: list, distanceKm: route.distanceKm, durationMinutes: route.durationMinutes, lang });
+const description = routeDescription({ fromName: from, toName: to, trips: list, distanceKm: route.distanceKm, durationMinutes: route.durationMinutes, lang, side });
 const jsonLd = routeJsonLd({
   siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
   currency: site.currency, pageUrl: pageUrlAbs, routeLabel: fillText(r.crumb, lang, vars), fromName: from, toName: to, trips: list,
@@ -56,7 +57,9 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
       </label>
     </div>
 
-    <section class="trips" id="trips" data-live="trips" set:html={tripList(list, lang)} />
+    {side && <p class="hue-door-note">{side === 'pick' ? r.hueTransferPick : r.hueTransferDrop}</p>}
+
+    <section class="trips" id="trips" data-live="trips" set:html={tripList(list, lang, side)} />
 
     <section class="prose route-about">
       <h2>{fillText(r.aboutTitle, lang, vars)}</h2>
@@ -81,7 +84,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
         <label>{b.phone}<input name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder={vi ? '0912 345 678' : '+44 7700 900123'} /></label>
         <label>{b.email}<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
         <label>{b.contact}<select name="contact">{['whatsapp', 'telegram', 'zalo', 'phone', 'email'].map((k) => <option value={k} selected={k === (vi ? 'zalo' : 'whatsapp')}>{b.via[k]}</option>)}</select></label>
-        <label>{b.pickup}<input name="pickup" maxlength="200" /></label>
+        <label>{side === 'drop' ? b.addrDrop : side === 'pick' ? b.addrPick : b.pickup}<input name="pickup" maxlength="200" autocomplete="street-address" /></label>
         <label>{b.note}<textarea name="note" maxlength="1000" rows="2"></textarea></label>
         <label class="hp" aria-hidden="true">-<input name="website" tabindex="-1" autocomplete="off" /></label>
         <p class="small muted" set:html={fill(c.pages.contact.privacy, lang)} />

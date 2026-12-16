@@ -51,6 +51,7 @@
     "badges": [
       "Nhiều nhà xe",
       "Giường nằm và limousine",
+      "Đón, trả tận nơi ở Huế",
       "Giữ chỗ qua Zalo, WhatsApp, Telegram"
     ],
     "featuresEyebrow": "Vì sao chọn chúng tôi",
@@ -69,8 +70,8 @@
         "Giá từng chuyến hiện ngay trên thẻ chuyến, không cần gọi hỏi."
       ],
       [
-        "Rõ điểm đón, điểm trả",
-        "Mỗi chuyến ghi nơi đón và nơi trả khách để bạn chọn chuyến tiện đường."
+        "Đón, trả tận nơi ở Huế",
+        "Mọi nhà xe đều đón bạn tận khách sạn hoặc địa chỉ trong TP Huế, và chiều từ Phong Nha về cũng trả tận nơi trong TP Huế."
       ]
     ],
     "stepsEyebrow": "Đặt vé",
@@ -141,7 +142,9 @@
     "call": "Gọi {phone}",
     "zalo": "Nhắn Zalo",
     "close": "Đóng",
-    "aboutText": "Xe khách tuyến {from} đi {to}, quãng đường khoảng {km} km, đi khoảng {d}."
+    "aboutText": "Xe khách tuyến {from} đi {to}, quãng đường khoảng {km} km, đi khoảng {d}.",
+    "hueTransferPick": "Mọi nhà xe đều đón tận nơi trong thành phố Huế: ghi khách sạn hoặc địa chỉ của bạn khi đặt vé.",
+    "hueTransferDrop": "Mọi nhà xe đều trả tận nơi trong thành phố Huế: ghi khách sạn hoặc địa chỉ của bạn khi đặt vé."
   },
   "faq": [
     [
@@ -154,7 +157,7 @@
     ],
     [
       "Xe đón và trả khách ở đâu?",
-      "Mỗi chuyến ghi điểm đón và điểm trả ngay trên thẻ chuyến. Một số nhà xe có đón trả tận nơi trong nội thành; bạn hỏi thêm khi giữ chỗ."
+      "Ở Huế, mọi nhà xe đều đón tận nơi (chiều đi Phong Nha) và trả tận nơi (chiều về Huế) trong thành phố: bạn ghi khách sạn hoặc địa chỉ khi đặt vé. Ở Phong Nha, mỗi chuyến ghi rõ điểm đón và điểm trả."
     ],
     [
       "Tôi có đổi hoặc hủy vé được không?",
@@ -270,7 +273,9 @@
       "zalo": "Zalo",
       "phone": "Gọi điện hoặc tin nhắn SMS",
       "email": "Email"
-    }
+    },
+    "addrPick": "Khách sạn hoặc địa chỉ đón ở TP Huế (không bắt buộc)",
+    "addrDrop": "Khách sạn hoặc địa chỉ trả ở TP Huế (không bắt buộc)"
   },
   "lookup": {
     "title": "Tra cứu vé",
@@ -285,7 +290,7 @@
     "trip": "Chuyến",
     "date": "Ngày đi",
     "seats": "Số khách",
-    "pickup": "Điểm đón",
+    "pickup": "Khách sạn, địa chỉ ở Huế",
     "total": "Tạm tính",
     "note": "Lời nhắn từ chúng tôi",
     "st": {

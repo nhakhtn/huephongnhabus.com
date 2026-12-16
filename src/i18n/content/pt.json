@@ -51,6 +51,7 @@
     "badges": [
       "Várias empresas",
       "Ônibus leito e limusines",
+      "Porta a porta em Hue",
       "Reserva por WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Por que nós",
@@ -69,8 +70,8 @@
         "Cada saída mostra o preço, sem precisar ligar para perguntar."
       ],
       [
-        "Locais de embarque claros",
-        "Cada saída mostra onde embarca e desembarca os passageiros."
+        "Porta a porta em Hue",
+        "Todas as empresas buscam você no hotel ou endereço na cidade de Hue e, na volta de Phong Nha, deixam você no hotel ou endereço em Hue."
       ]
     ],
     "stepsEyebrow": "Reserva",
@@ -141,7 +142,9 @@
     "tripCode": "Código da viagem",
     "call": "Ligar para {phone}",
     "zalo": "Falar no Zalo",
-    "close": "Fechar"
+    "close": "Fechar",
+    "hueTransferPick": "Todas as empresas buscam você no hotel ou endereço dentro da cidade de Hue. Informe-o ao reservar.",
+    "hueTransferDrop": "Todas as empresas deixam você no hotel ou endereço dentro da cidade de Hue. Informe-o ao reservar."
   },
   "faq": [
     [
@@ -154,7 +157,7 @@
     ],
     [
       "Onde o ônibus embarca e desembarca?",
-      "Cada saída mostra seus locais de embarque e desembarque. Algumas empresas buscam no hotel no centro; pergunte ao reservar."
+      "Em Hue, todas as empresas buscam você no hotel ou endereço na cidade (sentido Phong Nha) e deixam você lá na volta (sentido Hue). Informe-o ao reservar. Em Phong Nha, cada partida mostra o ponto de embarque e desembarque."
     ],
     [
       "Posso alterar ou cancelar minha passagem?",
@@ -270,7 +273,9 @@
       "zalo": "Zalo",
       "phone": "Ligação ou SMS",
       "email": "E-mail"
-    }
+    },
+    "addrPick": "Hotel ou endereço em Hue para a busca (opcional)",
+    "addrDrop": "Hotel ou endereço em Hue para o desembarque (opcional)"
   },
   "lookup": {
     "title": "Consultar minha reserva",
@@ -285,7 +290,7 @@
     "trip": "Viagem",
     "date": "Data",
     "seats": "Passageiros",
-    "pickup": "Embarque",
+    "pickup": "Hotel ou endereço em Hue",
     "total": "Total estimado",
     "note": "Mensagem da nossa equipe",
     "st": {

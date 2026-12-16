@@ -119,7 +119,7 @@ async function notifyNewBooking(env, b) {
       `Tạm tính: ${b.total_price ? formatVnd(b.total_price) : 'chưa có'}${b.invoice_usd ? ` · Số tiền hóa đơn PayPal: ${formatUsd(b.invoice_usd, 'vi')}` : ''}`, '',
       `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email (gửi hóa đơn PayPal): ${b.customer_email || '(không có)'}`,
       `Khách muốn liên hệ qua: ${CONTACT_PREF_VI[b.contact_pref] || '(không chọn)'}`,
-      `Điểm đón: ${b.pickup || '(không có)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`, '',
+      `Khách sạn, địa chỉ đón/trả ở Huế: ${b.pickup || '(khách chưa ghi)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`, '',
       'Các bước: hỏi chỗ nhà xe → nhắn khách xác nhận chỗ → gửi hóa đơn PayPal tới email khách → khách trả xong thì đổi trạng thái đơn.',
       `Xử lý đơn: ${site.url}/admin/dat-ve/${encodeURIComponent(b.code)}/`,
       'Trả lời thư này là gửi thẳng cho khách.',

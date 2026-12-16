@@ -10,14 +10,15 @@ export const esc = (v) =>
 
 // trip: { id, operatorId, operatorName, rating, busType, busTypeName, departure, arrival,
 //         arrivesNextDay, durationMinutes, price, pickup, dropoff }
-export function tripCard(t, lang = 'vi') {
+export function tripCard(t, lang = 'vi', side = null) {
   const u = ui(lang);
+  const door = (s) => (side === s ? `<div class="hue-door small">${esc(s === 'pick' ? u.hotelPick : u.hotelDrop)}</div>` : '');
   const rating = t.rating ? ` <span class="rating">★ ${esc(t.rating)}</span>` : '';
   return `<article class="trip" data-type="${esc(t.busType)}" data-op="${esc(t.operatorId)}" data-price="${esc(t.price)}" data-dep="${esc(t.departure)}">
   <div class="trip-time">
-    <div><strong class="big">${esc(t.departure)}</strong><div class="muted small">${esc(t.pickup)}</div></div>
+    <div><strong class="big">${esc(t.departure)}</strong><div class="muted small">${esc(t.pickup)}</div>${door('pick')}</div>
     <div class="trip-dur muted small">${esc(formatDuration(t.durationMinutes, lang))}</div>
-    <div><strong class="big">${esc(t.arrival)}</strong>${t.arrivesNextDay ? `<sup class="next-day"> ${esc(u.nextDay)}</sup>` : ''}<div class="muted small">${esc(t.dropoff)}</div></div>
+    <div><strong class="big">${esc(t.arrival)}</strong>${t.arrivesNextDay ? `<sup class="next-day"> ${esc(u.nextDay)}</sup>` : ''}<div class="muted small">${esc(t.dropoff)}</div>${door('drop')}</div>
   </div>
   <div class="trip-info">
     ${t.photo ? `<a class="trip-photo" href="${esc(t.photo)}" target="_blank" rel="noopener"><img src="${esc(t.photo)}" alt="${esc(t.operatorName)}" loading="lazy" width="96" height="64"></a>` : ''}
@@ -31,9 +32,9 @@ export function tripCard(t, lang = 'vi') {
 </article>`;
 }
 
-export function tripList(trips, lang = 'vi') {
+export function tripList(trips, lang = 'vi', side = null) {
   const u = ui(lang);
-  return trips.map((t) => tripCard(t, lang)).join('\n') + '\n<p class="empty muted"' + (trips.length ? ' hidden' : '') + ` data-nomatch="${esc(u.noMatch)}">` +
+  return trips.map((t) => tripCard(t, lang, side)).join('\n') + '\n<p class="empty muted"' + (trips.length ? ' hidden' : '') + ` data-nomatch="${esc(u.noMatch)}">` +
     esc(trips.length ? u.noMatch : u.noTrips) + '</p>';
 }
 
@@ -68,10 +69,13 @@ export function routeJsonLd({ siteUrl, homeUrl, routesUrl, homeLabel, routesLabe
   ];
 }
 
-export function routeDescription({ fromName, toName, trips, distanceKm, durationMinutes, lang = 'vi' }) {
+export function routeDescription({ fromName, toName, trips, distanceKm, durationMinutes, lang = 'vi', side = null }) {
   const min = minPrice(trips);
   const ops = new Set(trips.map((t) => t.operatorId)).size;
-  return ui(lang).desc(fromName, toName, min ? formatPrice(min, lang) : '', trips.length, ops, distanceKm, formatDuration(durationMinutes, lang));
+  const base = ui(lang).desc(fromName, toName, min ? formatPrice(min, lang) : '', trips.length, ops, distanceKm, formatDuration(durationMinutes, lang));
+  if (!side) return base;
+  const extra = side === 'pick' ? ui(lang).hotelPick : ui(lang).hotelDrop;
+  return ['zh', 'ja'].includes(lang) ? `${base}${extra}。` : lang === 'th' ? `${base} ${extra}` : `${base} ${extra}.`;
 }
 
 // JSON an toàn để nhét vào <script>

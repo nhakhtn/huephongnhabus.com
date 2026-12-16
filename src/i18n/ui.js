@@ -15,7 +15,7 @@ export const UI = {
     desc: (f, t, p, n, o, km, d) => `Billets de bus ${f} – ${t}${p ? ` à partir de ${p}` : ''}. ${n} départs par jour avec ${o} compagnies, ${km} km, environ ${d}.` },
   de: { book: 'Buchen', nextDay: '+1 Tag', all: 'Alle', noMatch: 'Keine Fahrten entsprechen Ihren Filtern.', noTrips: 'Der Fahrplan für diese Strecke wird gerade aktualisiert. Bitte rufen Sie unsere Hotline an.', contact: 'auf Anfrage',
     dur: (h, m) => D(h, m, ' Std.', ' Min.'),
-    desc: (f, t, p, n, o, km, d) => `Bustickets ${f} – ${t}${p ? ` ab ${p}` : ''}. ${n} Abfahrten täglich von ${o} Busunternehmen, ${km} km, etwa ${d}.` },
+    desc: (f, t, p, n, o, km, d) => `Bustickets ${f} – ${t}${p ? ` ab ${p}` : ''}. ${n} Abfahrten täglich von ${o} Busunternehmen, ${km} km, etwa ${String(d).replace(/\.$/, "")}.` },
   es: { book: 'Reservar', nextDay: '+1 día', all: 'Todos', noMatch: 'Ningún viaje coincide con los filtros.', noTrips: 'Estamos actualizando los horarios de esta ruta. Llame a nuestra línea de atención.', contact: 'consultar',
     dur: (h, m) => D(h, m, ' h', ' min'),
     desc: (f, t, p, n, o, km, d) => `Billetes de autobús de ${f} a ${t}${p ? ` desde ${p}` : ''}. ${n} salidas diarias de ${o} empresas, ${km} km, unas ${d}.` },
@@ -45,6 +45,57 @@ export const CITY_NAMES = {
   'phong-nha': { zh: '峰牙', ja: 'フォンニャ', ko: '퐁냐', th: 'ฟองญา', ru: 'Фонгня', en: 'Phong Nha' },
 };
 export const cityName = (id, viName, lang) => CITY_NAMES[id]?.[lang] || viName;
+
+// Đón (chiều đi từ Huế) và trả (chiều về Huế) tận nơi trong thành phố Huế: mọi nhà xe đều có
+export const HUE_DOOR = {
+  vi: [
+    "Đón tận nơi trong TP Huế",
+    "Trả tận nơi trong TP Huế"
+  ],
+  en: [
+    "Hotel pickup in Hue city",
+    "Hotel drop-off in Hue city"
+  ],
+  fr: [
+    "Prise en charge à l’hôtel à Hué",
+    "Dépose à l’hôtel à Hué"
+  ],
+  de: [
+    "Abholung am Hotel in Hue",
+    "Absetzen am Hotel in Hue"
+  ],
+  es: [
+    "Recogida en su hotel en Hue",
+    "Le dejamos en su hotel en Hue"
+  ],
+  pt: [
+    "Busca no seu hotel em Hue",
+    "Desembarque no seu hotel em Hue"
+  ],
+  zh: [
+    "顺化市区上门接客",
+    "顺化市区送到酒店"
+  ],
+  ja: [
+    "フエ市内のホテルでお迎え",
+    "フエ市内のホテルまでお送り"
+  ],
+  ko: [
+    "후에 시내 호텔 픽업",
+    "후에 시내 호텔 하차"
+  ],
+  th: [
+    "รับถึงที่พักในตัวเมืองเว้",
+    "ส่งถึงที่พักในตัวเมืองเว้"
+  ],
+  ru: [
+    "Встреча у отеля в Хюэ",
+    "Высадка у отеля в Хюэ"
+  ]
+};
+for (const [l, [pick, drop]] of Object.entries(HUE_DOOR)) Object.assign(UI[l], { hotelPick: pick, hotelDrop: drop });
+// Phía Huế của một tuyến: 'pick' khi đi từ Huế, 'drop' khi về Huế
+export const hueSide = (fromCity, toCity) => (fromCity === 'hue' ? 'pick' : toCity === 'hue' ? 'drop' : null);
 
 export const ui = (lang) => UI[lang] || UI.vi;
 

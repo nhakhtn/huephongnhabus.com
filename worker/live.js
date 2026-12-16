@@ -3,7 +3,7 @@
 import site from '../src/data/site.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
-import { cityName, localName, toUsd } from '../src/i18n/ui.js';
+import { cityName, localName, toUsd, hueSide } from '../src/i18n/ui.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import en from '../src/i18n/content/en.json';
 import vi from '../src/i18n/content/vi.json';
@@ -117,14 +117,15 @@ export function rewrite(response, live, pathname) {
   if (route) {
     const from = cityName(route.from_city, route.from_name, lang), to = cityName(route.to_city, route.to_name, lang);
     const page = site.url + pageUrl('route', lang, routeId);
-    const description = routeDescription({ fromName: from, toName: to, trips, distanceKm: route.distance_km, durationMinutes: route.duration_minutes, lang });
+    const side = hueSide(route.from_city, route.to_city);
+    const description = routeDescription({ fromName: from, toName: to, trips, distanceKm: route.distance_km, durationMinutes: route.duration_minutes, lang, side });
     const label = c.route.crumb.replace('{from}', from).replace('{to}', to);
     const jsonLd = routeJsonLd({
       siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
       currency: site.currency, pageUrl: page, routeLabel: label, fromName: from, toName: to, trips,
     });
     rw = rw
-      .on('[data-live="trips"]', { element(el) { el.setInnerContent(tripList(trips, lang), { html: true }); } })
+      .on('[data-live="trips"]', { element(el) { el.setInnerContent(tripList(trips, lang, side), { html: true }); } })
       .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'operatorId', 'operatorName', lang), { html: true }); } })
       .on('[data-live="type-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'busType', 'busTypeName', lang), { html: true }); } })
       .on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(jsonLd), { html: true }); } })
