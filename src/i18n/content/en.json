@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Hue to Phong Nha Sleeper Bus Tickets",
-    "homeDesc": "Book a Hue to Phong Nha or Phong Nha to Hue sleeper bus online. Compare cabin sleeper buses and limousines from several bus companies, see times, fares and pick-up points, and reserve by WhatsApp, Telegram or Zalo."
+    "homeDesc": "Book a Hue to Phong Nha or Phong Nha to Hue sleeper bus online. Compare times, fares and pick-up points of several bus companies and reserve in minutes."
   },
   "nav": {
     "guide": "How to book",
@@ -82,7 +82,7 @@
       ],
       [
         "Reserve",
-        "Tap Book, then call, message us on WhatsApp or use the contact form with your date and number of passengers."
+        "Tap Book, fill in your date, number of passengers, name and phone number, and send. You can also call or message us on WhatsApp."
       ],
       [
         "Get confirmation",
@@ -120,7 +120,7 @@
     "title": "{from} to {to} Sleeper Bus: Timetable and Fares",
     "crumb": "Bus {from} to {to}",
     "h1": "{from} to {to} sleeper bus",
-    "lead": "Daily sleeper buses and limousines. Choose a bus and tap Book to reserve your seat by WhatsApp, Telegram, Zalo or phone.",
+    "lead": "Daily sleeper buses and limousines. Choose a bus and tap Book to send your request, or reserve by WhatsApp, Telegram, Zalo or phone.",
     "tabs": "Choose direction",
     "distance": "Distance",
     "time": "Travel time",
@@ -150,7 +150,7 @@
     ],
     [
       "How do I book?",
-      "Choose a departure, then call or message us on WhatsApp with the time, date and number of passengers. You can also use the contact form. We check availability with the bus company and confirm with you."
+      "Choose a departure, tap Book and fill in your date, number of passengers, name and phone number. You get a booking code to check your booking. We check availability with the bus company and confirm with you. You can also call or message us on WhatsApp."
     ],
     [
       "Where does the bus pick up and drop off?",
@@ -181,7 +181,7 @@
       "title": "How to book",
       "desc": "How to book a Hue – Phong Nha bus with {site}.",
       "lead": "Four steps to a seat on the Hue ⇄ Phong Nha bus.",
-      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want, then call {hotline} or message us on {whatsapp} with:</p><ul><li>Departure time and bus company (or the trip code shown in the Book box)</li><li>Travel date and number of passengers</li><li>Passenger name and phone number</li><li>Preferred pick-up point, if the company picks up from hotels</li></ul><p>You can also send these details through our <a href=\"{url:contact}\">contact form</a>.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
+      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want and fill in the form:</p><ul><li>Travel date and number of passengers</li><li>Full name and phone number of the traveller</li><li>Email, if you want the confirmation by email</li><li>Pick-up point or hotel, if the bus company offers hotel pick-up</li></ul><p>After you send it, you get a booking code to check its status on the <a href=\"{url:lookup}\">Check your booking</a> page. You can also call {hotline} or message us on {whatsapp}.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
     },
     "payment": {
       "title": "Payment",

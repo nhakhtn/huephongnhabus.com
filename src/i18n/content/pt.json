@@ -82,7 +82,7 @@
       ],
       [
         "Reserve",
-        "Toque em Reservar e ligue, mande mensagem no WhatsApp ou use o formulário com a data e o número de passageiros."
+        "Toque em Reservar, informe a data, o número de passageiros, seu nome e telefone e envie. Você também pode ligar ou falar no WhatsApp."
       ],
       [
         "Receba a confirmação",
@@ -120,7 +120,7 @@
     "title": "Ônibus {from} – {to}: horários e preços",
     "crumb": "Ônibus {from} – {to}",
     "h1": "Ônibus de {from} para {to}",
-    "lead": "Saídas diárias. Escolha um ônibus e toque em Reservar para garantir seu lugar por telefone ou WhatsApp.",
+    "lead": "Saídas diárias. Escolha um ônibus e toque em Reservar para enviar seu pedido, ou reserve por telefone ou WhatsApp.",
     "tabs": "Escolher sentido",
     "distance": "Distância",
     "time": "Duração",
@@ -150,7 +150,7 @@
     ],
     [
       "Como reservo?",
-      "Escolha uma saída e ligue ou fale no WhatsApp com o horário, a data e o número de passageiros. Você também pode usar o formulário de contato. Verificamos com a empresa e confirmamos para você."
+      "Escolha uma saída, toque em Reservar e informe a data, o número de passageiros, seu nome e telefone. Você recebe um código de reserva para acompanhá-la. Verificamos com a empresa e confirmamos para você. Você também pode ligar ou falar no WhatsApp."
     ],
     [
       "Onde o ônibus embarca e desembarca?",
@@ -181,7 +181,7 @@
       "title": "Como reservar",
       "desc": "Como reservar um ônibus Hue – Phong Nha com {site}.",
       "lead": "Quatro passos para garantir um lugar no ônibus Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Escolha o sentido</h2><p>No menu, toque em <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. A página mostra todas as saídas nesse sentido.</p><h2>2. Escolha uma saída</h2><p>Filtre por empresa ou tipo de ônibus, ou ordene por horário ou preço. Cada saída mostra o horário de saída, a chegada prevista, os locais de embarque e desembarque e o preço.</p><h2>3. Reserve</h2><p>Toque em <strong>Reservar</strong> no ônibus escolhido e ligue para {hotline} ou fale conosco no {whatsapp} com:</p><ul><li>O horário de saída e a empresa (ou o código da viagem exibido)</li><li>A data e o número de passageiros</li><li>Nome e telefone do passageiro</li><li>O local de embarque preferido, se a empresa busca no hotel</li></ul><p>Você também pode enviar esses dados pelo nosso <a href=\"{url:contact}\">formulário de contato</a>.</p><h2>4. Confirmação e pagamento</h2><p>Verificamos com a empresa, confirmamos e enviamos as instruções de pagamento. Veja também <a href=\"{url:payment}\">Pagamento</a> e <a href=\"{url:cancel}\">Alterações e cancelamentos</a>.</p>"
+      "body": "<h2>1. Escolha o sentido</h2><p>No menu, toque em <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. A página mostra todas as saídas nesse sentido.</p><h2>2. Escolha uma saída</h2><p>Filtre por empresa ou tipo de ônibus, ou ordene por horário ou preço. Cada saída mostra o horário de saída, a chegada prevista, os locais de embarque e desembarque e o preço.</p><h2>3. Reserve</h2><p>Toque em <strong>Reservar</strong> no ônibus desejado e preencha o formulário:</p><ul><li>Data da viagem e número de passageiros</li><li>Nome completo e telefone do viajante</li><li>E-mail, se quiser receber a confirmação por e-mail</li><li>Local de embarque ou hotel, se a empresa buscar no hotel</li></ul><p>Depois de enviar, você recebe um código de reserva para acompanhar o status na página <a href=\"{url:lookup}\">Consultar minha reserva</a>. Você também pode ligar para {hotline} ou falar conosco no {whatsapp}.</p><h2>4. Confirmação e pagamento</h2><p>Verificamos com a empresa, confirmamos e enviamos as instruções de pagamento. Veja também <a href=\"{url:payment}\">Pagamento</a> e <a href=\"{url:cancel}\">Alterações e cancelamentos</a>.</p>"
     },
     "payment": {
       "title": "Pagamento",

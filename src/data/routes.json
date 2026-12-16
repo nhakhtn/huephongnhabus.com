@@ -5,7 +5,7 @@
     "to": "phong-nha",
     "distanceKm": 210,
     "durationMinutes": 270,
-    "description": "Xe khách tuyến Huế đi Phong Nha (Quảng Bình), quãng đường khoảng 210 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+    "description": "Xe khách tuyến Huế đi Phong Nha (Quảng Bình), quãng đường khoảng 210 km."
   },
   {
     "id": "phong-nha-hue",
@@ -13,6 +13,6 @@
     "to": "hue",
     "distanceKm": 210,
     "durationMinutes": 270,
-    "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Huế, quãng đường khoảng 210 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+    "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Huế, quãng đường khoảng 210 km."
   }
 ]

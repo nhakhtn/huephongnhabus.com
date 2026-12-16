@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Billets de bus Hué – Phong Nha",
-    "homeDesc": "Réservez vos billets de bus de Hué à Phong Nha et de Phong Nha à Hué. Comparez les horaires et les prix de plusieurs compagnies et réservez par téléphone, WhatsApp ou formulaire."
+    "homeDesc": "Billets de bus Hué – Phong Nha dans les deux sens. Comparez horaires, prix et lieux de prise en charge de plusieurs compagnies et réservez en ligne."
   },
   "nav": {
     "guide": "Comment réserver",
@@ -82,7 +82,7 @@
       ],
       [
         "Réservez",
-        "Touchez Réserver, puis appelez-nous, écrivez sur WhatsApp ou utilisez le formulaire avec la date et le nombre de passagers."
+        "Touchez Réserver, indiquez la date, le nombre de passagers, votre nom et votre téléphone, puis envoyez. Vous pouvez aussi nous appeler ou écrire sur WhatsApp."
       ],
       [
         "Recevez la confirmation",
@@ -120,7 +120,7 @@
     "title": "Bus {from} – {to} : horaires et prix",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus de {from} à {to}",
-    "lead": "Départs quotidiens. Choisissez un bus et touchez Réserver pour garder votre place par téléphone ou WhatsApp.",
+    "lead": "Départs quotidiens. Choisissez un bus et touchez Réserver pour envoyer votre demande, ou réservez par téléphone ou WhatsApp.",
     "tabs": "Choisir le sens",
     "distance": "Distance",
     "time": "Durée",
@@ -150,7 +150,7 @@
     ],
     [
       "Comment réserver ?",
-      "Choisissez un départ, puis appelez-nous ou écrivez sur WhatsApp avec l'heure, la date et le nombre de passagers. Vous pouvez aussi utiliser le formulaire de contact. Nous vérifions auprès de la compagnie et vous confirmons."
+      "Choisissez un départ, touchez Réserver et indiquez la date, le nombre de passagers, votre nom et votre téléphone. Vous recevez un code de réservation pour la suivre. Nous vérifions auprès de la compagnie et vous confirmons. Vous pouvez aussi nous appeler ou écrire sur WhatsApp."
     ],
     [
       "Où le bus prend-il et dépose-t-il les passagers ?",
@@ -181,7 +181,7 @@
       "title": "Comment réserver",
       "desc": "Comment réserver un bus Hué – Phong Nha avec {site}.",
       "lead": "Quatre étapes pour une place dans le bus Hué ⇄ Phong Nha.",
-      "body": "<h2>1. Choisissez le sens</h2><p>Dans le menu, touchez <a href=\"{route:hue-phong-nha}\">Hué → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hué</a>. La page affiche tous les départs de ce sens.</p><h2>2. Choisissez un départ</h2><p>Filtrez par compagnie ou type de bus, ou triez par heure ou prix. Chaque départ indique l'heure de départ, l'heure d'arrivée estimée, les lieux de prise en charge et de dépose et le prix.</p><h2>3. Réservez</h2><p>Touchez <strong>Réserver</strong> sur le bus choisi, puis appelez le {hotline} ou écrivez-nous sur {whatsapp} avec :</p><ul><li>L'heure de départ et la compagnie (ou le code du trajet affiché)</li><li>La date et le nombre de passagers</li><li>Le nom et le téléphone du passager</li><li>Le lieu de prise en charge souhaité, si la compagnie vient à l'hôtel</li></ul><p>Vous pouvez aussi envoyer ces informations via notre <a href=\"{url:contact}\">formulaire de contact</a>.</p><h2>4. Confirmation et paiement</h2><p>Nous vérifions auprès de la compagnie, vous confirmons et envoyons les instructions de paiement. Voir aussi <a href=\"{url:payment}\">Paiement</a> et <a href=\"{url:cancel}\">Modifications et annulations</a>.</p>"
+      "body": "<h2>1. Choisissez le sens</h2><p>Dans le menu, touchez <a href=\"{route:hue-phong-nha}\">Hué → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hué</a>. La page affiche tous les départs de ce sens.</p><h2>2. Choisissez un départ</h2><p>Filtrez par compagnie ou type de bus, ou triez par heure ou prix. Chaque départ indique l'heure de départ, l'heure d'arrivée estimée, les lieux de prise en charge et de dépose et le prix.</p><h2>3. Réservez</h2><p>Touchez <strong>Réserver</strong> sur le bus choisi et remplissez le formulaire :</p><ul><li>Date du voyage et nombre de passagers</li><li>Nom complet et numéro de téléphone du voyageur</li><li>E-mail, si vous souhaitez recevoir la confirmation par e-mail</li><li>Lieu de prise en charge ou hôtel, si la compagnie vient vous chercher</li></ul><p>Après l'envoi, vous recevez un code de réservation pour suivre son statut sur la page <a href=\"{url:lookup}\">Suivre ma réservation</a>. Vous pouvez aussi nous appeler au {hotline} ou nous écrire sur {whatsapp}.</p><h2>4. Confirmation et paiement</h2><p>Nous vérifions auprès de la compagnie, vous confirmons et envoyons les instructions de paiement. Voir aussi <a href=\"{url:payment}\">Paiement</a> et <a href=\"{url:cancel}\">Modifications et annulations</a>.</p>"
     },
     "payment": {
       "title": "Paiement",

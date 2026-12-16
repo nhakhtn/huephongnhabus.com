@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Busfahrkarten Hue – Phong Nha",
-    "homeDesc": "Busfahrkarten von Hue nach Phong Nha und von Phong Nha nach Hue. Vergleichen Sie Abfahrtszeiten und Preise mehrerer Busunternehmen und reservieren Sie per Telefon, WhatsApp oder Kontaktformular."
+    "homeDesc": "Busfahrkarten Hue – Phong Nha und zurück. Vergleichen Sie Abfahrtszeiten, Preise und Abholorte mehrerer Busunternehmen und reservieren Sie online."
   },
   "nav": {
     "guide": "So buchen Sie",
@@ -82,7 +82,7 @@
       ],
       [
         "Reservieren",
-        "Tippen Sie auf Buchen und rufen Sie an, schreiben Sie auf WhatsApp oder nutzen Sie das Formular mit Datum und Anzahl der Fahrgäste."
+        "Tippen Sie auf Buchen, geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein und senden Sie ab. Sie können auch anrufen oder auf WhatsApp schreiben."
       ],
       [
         "Bestätigung erhalten",
@@ -120,7 +120,7 @@
     "title": "Bus {from} – {to}: Abfahrtszeiten und Preise",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus von {from} nach {to}",
-    "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihren Platz per Telefon oder WhatsApp zu reservieren.",
+    "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihre Anfrage zu senden, oder reservieren Sie per Telefon oder WhatsApp.",
     "tabs": "Richtung wählen",
     "distance": "Entfernung",
     "time": "Fahrzeit",
@@ -150,7 +150,7 @@
     ],
     [
       "Wie buche ich?",
-      "Wählen Sie eine Abfahrt und rufen Sie an oder schreiben Sie auf WhatsApp mit Uhrzeit, Datum und Anzahl der Fahrgäste. Sie können auch das Kontaktformular nutzen. Wir prüfen beim Busunternehmen und bestätigen Ihnen die Buchung."
+      "Wählen Sie eine Abfahrt, tippen Sie auf Buchen und geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein. Sie erhalten einen Buchungscode, mit dem Sie Ihre Buchung prüfen können. Wir prüfen beim Busunternehmen und bestätigen Ihnen die Buchung. Sie können auch anrufen oder auf WhatsApp schreiben."
     ],
     [
       "Wo holt der Bus ab und wo setzt er ab?",
@@ -181,7 +181,7 @@
       "title": "So buchen Sie",
       "desc": "So buchen Sie einen Bus Hue – Phong Nha bei {site}.",
       "lead": "Vier Schritte zu einem Platz im Bus Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und rufen Sie {hotline} an oder schreiben Sie uns auf {whatsapp} mit:</p><ul><li>Abfahrtszeit und Busunternehmen (oder dem angezeigten Fahrtcode)</li><li>Reisedatum und Anzahl der Fahrgäste</li><li>Name und Telefonnummer des Fahrgasts</li><li>Gewünschtem Abholort, falls das Busunternehmen am Hotel abholt</li></ul><p>Sie können diese Angaben auch über unser <a href=\"{url:contact}\">Kontaktformular</a> senden.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen beim Busunternehmen, bestätigen Ihnen die Buchung und senden die Zahlungshinweise. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
+      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und füllen Sie das Formular aus:</p><ul><li>Reisedatum und Anzahl der Fahrgäste</li><li>Vollständiger Name und Telefonnummer des Reisenden</li><li>E-Mail, wenn Sie die Bestätigung per E-Mail erhalten möchten</li><li>Abholort oder Hotel, falls das Busunternehmen am Hotel abholt</li></ul><p>Nach dem Absenden erhalten Sie einen Buchungscode, mit dem Sie den Status auf der Seite <a href=\"{url:lookup}\">Buchung prüfen</a> prüfen können. Sie können uns auch unter {hotline} anrufen oder auf {whatsapp} schreiben.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen beim Busunternehmen, bestätigen Ihnen die Buchung und senden die Zahlungshinweise. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
     },
     "payment": {
       "title": "Bezahlung",

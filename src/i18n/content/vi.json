@@ -82,7 +82,7 @@
       ],
       [
         "Giữ chỗ",
-        "Bấm Đặt chỗ rồi gọi hotline hoặc nhắn Zalo kèm ngày đi và số người."
+        "Bấm Đặt chỗ, điền ngày đi, số khách, họ tên, số điện thoại rồi gửi. Bạn cũng có thể gọi hotline hoặc nhắn Zalo."
       ],
       [
         "Nhận xác nhận",
@@ -92,7 +92,7 @@
     "stepsMore": "Xem hướng dẫn chi tiết →",
     "placesEyebrow": "Điểm đến",
     "placesTitle": "Hai đầu của hành trình",
-    "hue": "Cố đô với Quần thể di tích Cố đô Huế, sông Hương và ẩm thực đặc trưng. Điểm xuất phát thuận tiện cho chuyến đi Phong Nha.",
+    "hue": "Thành phố di sản với Quần thể di tích Cố đô Huế, sông Hương và ẩm thực đặc trưng. Điểm xuất phát thuận tiện cho chuyến đi Phong Nha.",
     "phongNha": "Vườn quốc gia được UNESCO công nhận Di sản thiên nhiên thế giới, nổi tiếng với động Phong Nha, động Thiên Đường và sông Son.",
     "phongNhaName": "Phong Nha – Kẻ Bàng",
     "faqEyebrow": "Hỏi đáp",
@@ -120,7 +120,7 @@
     "title": "Xe khách {from} đi {to}: giờ chạy, giá vé",
     "crumb": "Xe {from} đi {to}",
     "h1": "Xe khách {from} đi {to}",
-    "lead": "Các chuyến chạy hằng ngày. Chọn chuyến rồi bấm Đặt chỗ để giữ chỗ qua hotline hoặc Zalo.",
+    "lead": "Các chuyến chạy hằng ngày. Chọn chuyến rồi bấm Đặt chỗ để gửi yêu cầu, hoặc giữ chỗ qua hotline và Zalo.",
     "tabs": "Chọn chiều",
     "distance": "Quãng đường",
     "time": "Thời gian",
@@ -150,7 +150,7 @@
     ],
     [
       "Đặt vé như thế nào?",
-      "Chọn chuyến phù hợp rồi gọi hotline hoặc nhắn Zalo cho chúng tôi kèm giờ chạy, ngày đi và số người. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn."
+      "Chọn chuyến phù hợp, bấm Đặt chỗ rồi điền ngày đi, số khách, họ tên và số điện thoại. Bạn sẽ nhận mã đặt vé để tra cứu. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn. Bạn cũng có thể gọi hotline hoặc nhắn Zalo."
     ],
     [
       "Xe đón và trả khách ở đâu?",
@@ -181,7 +181,7 @@
       "title": "Hướng dẫn đặt vé",
       "desc": "Các bước đặt vé xe Huế – Phong Nha tại {site}.",
       "lead": "Bốn bước để có chỗ trên xe Huế ⇄ Phong Nha.",
-      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi, rồi gọi {hotline} hoặc nhắn {zalo} với các thông tin:</p><ul><li>Giờ chạy và nhà xe (hoặc mã chuyến hiện trong hộp Đặt chỗ)</li><li>Ngày đi và số người</li><li>Họ tên, số điện thoại người đi</li><li>Điểm đón mong muốn, nếu nhà xe có đón tận nơi</li></ul><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe, xác nhận lại với bạn và gửi hướng dẫn thanh toán. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
+      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi rồi điền vào mẫu:</p><ul><li>Ngày đi và số khách</li><li>Họ tên và số điện thoại người đi</li><li>Email, nếu bạn muốn nhận xác nhận qua email</li><li>Điểm đón hoặc khách sạn, nếu nhà xe có đón tận nơi</li></ul><p>Gửi xong, bạn nhận được mã đặt vé để xem trạng thái ở trang <a href=\"{url:lookup}\">Tra cứu vé</a>. Bạn cũng có thể gọi {hotline} hoặc nhắn {zalo} để giữ chỗ.</p><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe, xác nhận lại với bạn và gửi hướng dẫn thanh toán. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
     },
     "payment": {
       "title": "Hướng dẫn thanh toán",
@@ -209,7 +209,7 @@
       "ok": "Đã gửi lời nhắn. Chúng tôi sẽ liên hệ lại sớm.",
       "err": "Chưa gửi được, bạn thử lại hoặc gọi hotline.",
       "badPhone": "Số điện thoại chưa đúng.",
-      "missing": "Bạn nhập họ tên và nội dung giúp mình nhé.",
+      "missing": "Bạn nhập họ tên và nội dung nhé.",
       "tooMany": "Bạn đã gửi nhiều lời nhắn. Vui lòng gọi hotline để được hỗ trợ ngay."
     },
     "terms": {

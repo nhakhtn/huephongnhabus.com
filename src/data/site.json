@@ -18,8 +18,8 @@
   },
   "paymentMethods": [],
   "policyUpdated": "16/12/2026",
-  "sampleDataNotice": "Trang đang chạy thử với dữ liệu mẫu. Giờ chạy, giá vé và nhà xe chưa phải thông tin thật.",
-  "sampleDataNoticeEn": "This site is running a test with sample data. Departure times, prices and bus companies are not real yet.",
+  "sampleDataNotice": "",
+  "sampleDataNoticeEn": "",
   "featuredRoutes": [
     "hue-phong-nha",
     "phong-nha-hue"
