@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers: phục vụ trang tĩnh đã build trong thư mục dist
+  // "name" phải trùng tên Worker trong bảng điều khiển Cloudflare.
+  "name": "huephongnhabus",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

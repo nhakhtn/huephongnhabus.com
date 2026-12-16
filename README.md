@@ -38,11 +38,11 @@ Code đọc dữ liệu nằm ở `src/lib/data.ts`. Khi có nguồn dữ liệu
 - `/tuyen/<id>/` một tuyến: các chuyến, lọc theo nhà xe, loại xe, sắp xếp theo giờ hoặc giá
 - `/sitemap.xml`, `/robots.txt`
 
-## Đưa lên Cloudflare Pages
+## Đưa lên Cloudflare (Workers)
 
-Workers & Pages → Create → Pages → Connect to Git → chọn repo này.
+File `wrangler.jsonc` báo Cloudflare phục vụ thư mục `dist`. Trong Worker → Settings → Build:
 
-- Framework preset: Astro
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
+- Tên Worker phải trùng `name` trong `wrangler.jsonc` (đang là `huephongnhabus`)
 - Biến môi trường (nếu build báo Node cũ): `NODE_VERSION` = `22.23.5`
