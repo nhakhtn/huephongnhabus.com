@@ -1,7 +1,7 @@
 {
   "meta": {
-    "tagline": "Hue – Phong Nha bus tickets",
-    "homeDesc": "Book bus tickets from Hue to Phong Nha and Phong Nha to Hue. Compare departure times and fares of several bus companies and reserve a seat by phone, WhatsApp or our contact form."
+    "tagline": "Hue to Phong Nha Sleeper Bus Tickets",
+    "homeDesc": "Book a Hue to Phong Nha sleeper bus online. Compare cabin sleeper buses and limousines from several bus companies, see departure times, fares and pick-up points, and reserve by WhatsApp, Telegram or Zalo."
   },
   "nav": {
     "guide": "How to book",
@@ -46,7 +46,7 @@
   },
   "home": {
     "eyebrow": "Hue ⇄ Phong Nha – Ke Bang",
-    "h1": "From Hue to Phong Nha: pick your bus in a minute",
+    "h1": "Hue to Phong Nha sleeper bus: pick your bus in a minute",
     "lead": "See departure times and fares of several bus companies, choose the one that fits your plans, then reserve a seat by phone, WhatsApp or our contact form.",
     "badges": [
       "Several bus companies",
@@ -54,7 +54,7 @@
       "Reserve via WhatsApp"
     ],
     "featuresEyebrow": "Why book with us",
-    "featuresTitle": "An easier way to travel Hue – Phong Nha",
+    "featuresTitle": "An easier way to book a Hue – Phong Nha sleeper bus",
     "features": [
       [
         "All bus companies in one place",
@@ -111,16 +111,16 @@
     "view": "See departures →"
   },
   "routes": {
-    "title": "Hue ⇄ Phong Nha bus routes",
+    "title": "Hue ⇄ Phong Nha sleeper bus routes",
     "crumb": "Routes",
-    "desc": "Buses from Hue to Phong Nha and Phong Nha to Hue: timetables and fares of all bus companies.",
+    "desc": "Sleeper buses from Hue to Phong Nha and Phong Nha to Hue: timetables and fares of all bus companies.",
     "lead": "Choose your direction to see today's departures."
   },
   "route": {
-    "title": "Bus from {from} to {to}: timetable and fares",
+    "title": "{from} to {to} Sleeper Bus: Timetable and Fares",
     "crumb": "Bus {from} to {to}",
-    "h1": "Bus from {from} to {to}",
-    "lead": "Daily departures. Choose a bus and tap Book to reserve your seat by phone or WhatsApp.",
+    "h1": "{from} to {to} sleeper bus",
+    "lead": "Daily sleeper buses and limousines. Choose a bus and tap Book to reserve your seat by WhatsApp, Telegram, Zalo or phone.",
     "tabs": "Choose direction",
     "distance": "Distance",
     "time": "Travel time",
@@ -134,7 +134,7 @@
     "sortDep": "Earliest departure",
     "sortPrice": "Lowest price",
     "aboutTitle": "About the {from} – {to} route",
-    "aboutText": "Buses from {from} to {to} cover about {km} km and take about {d}.",
+    "aboutText": "Sleeper buses from {from} to {to} cover about {km} km and take about {d}. Most departures are limousine sleeper buses with private cabins, some with an on-board toilet, and there are also limousine vans with reclining seats.",
     "note": "Timetables and fares are provided by the bus companies and may change. Call {hotline} to check availability before you travel.",
     "dialogTitle": "Reserve this bus",
     "dialogBody": "Call or message us on WhatsApp with the <strong>departure time, travel date and number of passengers</strong>. We check availability with the bus company and confirm with you.",

@@ -9,7 +9,7 @@ export const UI = {
     desc: (f, t, p, n, o, km, d) => `Vé xe ${f} đi ${t}${p ? ` từ ${p}` : ''}. ${n} chuyến mỗi ngày của ${o} nhà xe, quãng đường ${km} km, đi khoảng ${d}.` },
   en: { book: 'Book', nextDay: '+1 day', all: 'All', noMatch: 'No trips match your filters.', noTrips: 'The timetable for this route is being updated. Please call our hotline.', contact: 'on request',
     dur: (h, m) => D(h, m, 'h', 'm'),
-    desc: (f, t, p, n, o, km, d) => `Bus tickets from ${f} to ${t}${p ? ` from ${p}` : ''}. ${n} departures a day by ${o} bus companies, ${km} km, about ${d}.` },
+    desc: (f, t, p, n, o, km, d) => `${f} to ${t} sleeper bus tickets${p ? ` from ${p}` : ''}. ${n} departures a day by ${o} bus companies, ${km} km, about ${d}. Book by WhatsApp, Telegram or Zalo.` },
   fr: { book: 'Réserver', nextDay: '+1 jour', all: 'Tous', noMatch: 'Aucun trajet ne correspond à vos filtres.', noTrips: 'Les horaires de cette ligne sont en cours de mise à jour. Appelez notre hotline.', contact: 'sur demande',
     dur: (h, m) => D(h, m, ' h', ' min'),
     desc: (f, t, p, n, o, km, d) => `Billets de bus ${f} – ${t}${p ? ` à partir de ${p}` : ''}. ${n} départs par jour avec ${o} compagnies, ${km} km, environ ${d}.` },

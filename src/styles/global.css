@@ -113,6 +113,14 @@ h3 { font-size: 1.1rem; margin: 1.25rem 0 .5rem; }
 .feature .ico svg { width: 26px; height: 26px; }
 .feature h3 { margin: 0 0 6px; }
 .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 560px) {
+  .features { gap: 10px; }
+  .feature { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; padding: 14px 16px; align-items: start; }
+  .feature .ico { width: 40px; height: 40px; border-radius: 10px; margin: 2px 0 0; grid-row: span 2; }
+  .feature .ico svg { width: 22px; height: 22px; }
+  .feature h3 { font-size: 1.02rem; margin-bottom: 2px; }
+  .feature p { font-size: .9rem; line-height: 1.5; }
+}
 
 .steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: step; padding: 0; list-style: none; margin: 0; }
 .steps li { position: relative; background: var(--card); border-radius: var(--radius); padding: 22px 22px 22px 76px; border: 1px solid var(--line); }
@@ -248,6 +256,17 @@ dialog h3 { margin-top: 0; }
 .float-contact .fc-wa svg, .float-contact .fc-tg svg { width: 28px; height: 28px; }
 .float-contact .fc-call { background: var(--accent-dark); }
 .float-contact svg { width: 24px; height: 24px; }
+.float-contact .fc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Điện thoại: thanh liên hệ mỏng ở đáy màn hình, không che nội dung */
+@media (max-width: 720px) {
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .float-contact { left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.08); }
+  .float-contact a { flex: 1 1 0; min-width: 0; width: auto; height: 46px; border-radius: 10px; box-shadow: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; font-size: .82rem; }
+  .float-contact .fc-l { position: static; width: auto; height: auto; clip: auto; overflow: hidden; text-overflow: ellipsis; }
+  .float-contact svg, .float-contact .fc-wa svg, .float-contact .fc-tg svg { width: 20px; height: 20px; flex: none; }
+  .float-contact .fc-zalo { font-size: .95rem; }
+}
+@media (max-width: 400px) { .float-contact .fc-wa .fc-l, .float-contact .fc-tg .fc-l { display: none; } }
 
 /* Hộp đặt vé */
 .book-dialog { max-width: 520px; max-height: calc(100vh - 32px); overflow-y: auto; }
