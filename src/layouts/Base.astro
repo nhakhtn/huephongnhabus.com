@@ -20,7 +20,7 @@ const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : `${title}
 const vi = lang === 'vi';
 const cn = (id: string) => cityName(id, city(id).name, lang);
 const nav = [
-  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, from: `${cn(r.from)} →`, to: cn(r.to), dir: true })),
+  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, ...(r.from === 'hue' ? { from: `${cn(r.from)} →`, to: cn(r.to) } : { from: cn(r.from), to: `→ ${cn(r.to)}` }), dir: true })),
   { href: pageUrl('guide', lang), label: c.nav.guide },
   { href: pageUrl('lookup', lang), label: c.nav.lookup },
   { href: pageUrl('contact', lang), label: c.nav.contact },
