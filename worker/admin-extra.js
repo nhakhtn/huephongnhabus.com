@@ -16,9 +16,9 @@ const vnTime = (utc) => {
 // ================= Thông tin liên hệ và công ty =================
 const CONTACT_FIELDS = {
   hotline: ['Hotline', 'Nên ghi kèm mã nước để khách nước ngoài gọi được, ví dụ +84 912 345 678.'],
-  whatsapp: ['Số WhatsApp', 'Kênh chính cho khách nước ngoài. Để trống thì dùng số hotline.'],
+  whatsapp: ['Số WhatsApp', 'Hiện cho khách mọi ngôn ngữ. Để trống thì dùng số hotline.'],
   telegram: ['Telegram', 'Tên người dùng (ví dụ @huephongnhabus) hoặc số điện thoại. Để trống thì ẩn nút Telegram.'],
-  zalo: ['Số Zalo', 'Hiện cho khách tiếng Việt. Để trống thì dùng số hotline.'],
+  zalo: ['Số Zalo', 'Hiện cho khách mọi ngôn ngữ. Để trống thì dùng số hotline.'],
   email: ['Email liên hệ', 'Hiện ở chân trang và trang Liên hệ. Để trống thì ẩn.'],
   hours: ['Giờ làm việc', 'Ví dụ: 7:00 – 22:00 hằng ngày. Để trống thì ẩn.'],
   facebook: ['Facebook', 'Địa chỉ trang Facebook (https://…). Để trống thì ẩn.'],

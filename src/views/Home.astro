@@ -106,9 +106,9 @@ const icons = ['compare', 'chat', 'tag', 'pin'];
         </div>
         <div class="cta-actions">
           <a class="btn btn-accent" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(h.ctaCall, lang)} />
-          {vi
-            ? <a class="btn btn-ghost" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">{h.ctaZalo}</a>
-            : <a class="btn btn-ghost" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">{c.ch.wa}</a>}
+          <a class="btn btn-ghost" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">{c.ch.wa}</a>
+          <a class="btn btn-ghost" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">{c.ch.tg}</a>
+          <a class="btn btn-ghost" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">{c.ch.zalo}</a>
         </div>
       </div>
     </div>

@@ -89,10 +89,9 @@ const hidden = (k: string) => !contacts[k];
           <p>{c.footer.blurb}</p>
           <ul class="footer-contact">
             <li>{c.footer.hotline}: <Fragment set:html={chLink('hotline')} /></li>
-            {vi
-              ? <li>{c.footer.zalo}: <Fragment set:html={chLink('zalo')} /></li>
-              : <li>WhatsApp: <Fragment set:html={chLink('whatsapp')} /></li>}
+            <li>WhatsApp: <Fragment set:html={chLink('whatsapp')} /></li>
             <li data-cs="telegram" hidden={hidden('telegram')}>Telegram: <Fragment set:html={chLink('telegram')} /></li>
+            <li>{c.footer.zalo}: <Fragment set:html={chLink('zalo')} /></li>
             <li data-cs="email" hidden={hidden('email')}>{c.footer.email}: <Fragment set:html={chLink('email')} /></li>
             <li data-cs="hours" hidden={hidden('hours')}>{c.footer.hours}: <span data-ct="hours">{contacts.hours}</span></li>
             <li data-cs="facebook" hidden={hidden('facebook')}><Fragment set:html={chLink('facebook', 'Facebook')} /></li>
@@ -134,14 +133,9 @@ const hidden = (k: string) => !contacts[k];
     </footer>
 
     <div class="float-contact">
-      {vi ? (
-        <a href={contactHref('zalo', contacts.zalo)} data-ch="zalo" class="fc-zalo" aria-label={c.float.zalo} rel="noopener" target="_blank">Zalo</a>
-      ) : (
-        <>
-          <a href={contactHref('whatsapp', contacts.whatsapp)} data-ch="whatsapp" class="fc-wa" aria-label={c.ch.wa} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z"/></svg></a>
-          <a href={contactHref('telegram', contacts.telegram)} data-ch="telegram" data-cs="telegram" hidden={hidden('telegram')} class="fc-tg" aria-label={c.ch.tg} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.2l8.5-5.4c.4-.2.7-.1.4.2l-7 6.4-.3 3-1.6-4.2z"/></svg></a>
-        </>
-      )}
+      <a href={contactHref('whatsapp', contacts.whatsapp)} data-ch="whatsapp" class="fc-wa" aria-label={c.ch.wa} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z"/></svg></a>
+      <a href={contactHref('telegram', contacts.telegram)} data-ch="telegram" data-cs="telegram" hidden={hidden('telegram')} class="fc-tg" aria-label={c.ch.tg} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.2l8.5-5.4c.4-.2.7-.1.4.2l-7 6.4-.3 3-1.6-4.2z"/></svg></a>
+      <a href={contactHref('zalo', contacts.zalo)} data-ch="zalo" class="fc-zalo" aria-label={c.ch.zalo} rel="noopener" target="_blank">Zalo</a>
       <a href={contactHref('hotline', contacts.hotline)} data-ch="hotline" class="fc-call" aria-label={c.float.call}><Icon name="phone" /></a>
     </div>
 

@@ -16,10 +16,10 @@ const hidden = (k: string) => !contacts[k];
     <div class="card">
       <h2>{p.info}</h2>
       <ul class="contact-list">
-        {!vi && <li><span class="ico ico-wa"><Icon name="chat" /></span><span>WhatsApp<br /><strong set:html={chLink('whatsapp')} /></span></li>}
-        {!vi && <li data-cs="telegram" hidden={hidden('telegram')}><span class="ico ico-tg"><Icon name="chat" /></span><span>Telegram<br /><strong set:html={chLink('telegram')} /></span></li>}
+        <li><span class="ico ico-wa"><Icon name="chat" /></span><span>WhatsApp<br /><strong set:html={chLink('whatsapp')} /></span></li>
+        <li data-cs="telegram" hidden={hidden('telegram')}><span class="ico ico-tg"><Icon name="chat" /></span><span>Telegram<br /><strong set:html={chLink('telegram')} /></span></li>
+        <li><span class="ico ico-zalo"><Icon name="chat" /></span><span>Zalo<br /><strong set:html={chLink('zalo')} /></span></li>
         <li><span class="ico"><Icon name="phone" /></span><span>{c.footer.hotline}<br /><strong set:html={chLink('hotline')} /></span></li>
-        {vi && <li><span class="ico"><Icon name="chat" /></span><span>Zalo<br /><strong set:html={chLink('zalo')} /></span></li>}
         <li data-cs="email" hidden={hidden('email')}><span class="ico"><Icon name="mail" /></span><span>{c.footer.email}<br /><Fragment set:html={chLink('email')} /></span></li>
         <li data-cs="hours" hidden={hidden('hours')}><span class="ico"><Icon name="clock" /></span><span>{c.footer.hours}<br /><span data-ct="hours">{contacts.hours}</span></span></li>
         <li data-cs="address" hidden={hidden('address')}><span class="ico"><Icon name="pin" /></span><span>{c.footer.address}<br /><span data-ct="address">{contacts.address}</span></span></li>

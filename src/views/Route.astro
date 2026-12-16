@@ -92,10 +92,9 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
       </form>
       <div class="book-quick">
         <span class="small muted">{b.orQuick}</span>
-        {vi
-          ? <a class="btn btn-sm" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">Zalo</a>
-          : <a class="btn btn-sm" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">WhatsApp</a>}
-        {!vi && <a class="btn btn-sm" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">Telegram</a>}
+        <a class="btn btn-sm" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">WhatsApp</a>
+        <a class="btn btn-sm" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">Telegram</a>
+        <a class="btn btn-sm" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">Zalo</a>
         <a class="btn btn-sm" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(r.call, lang)} />
       </div>
     </div>

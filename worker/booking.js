@@ -78,7 +78,7 @@ export async function customerMailText(env, b, kind) {
   if (b.admin_note) lines.push(`${L.note}: ${b.admin_note}`);
   const cts = await contactsOf(env);
   const link = site.url + pageUrl('lookup', lang) + '?code=' + encodeURIComponent(b.code);
-  const reach = [lang === 'vi' ? `Hotline/Zalo: ${cts.hotline}` : `WhatsApp: ${cts.whatsapp}`, cts.telegram && lang !== 'vi' ? `Telegram: ${cts.telegram}` : '', cts.email ? `Email: ${cts.email}` : ''].filter(Boolean);
+  const reach = [cts.whatsapp ? `WhatsApp: ${cts.whatsapp}` : '', cts.telegram ? `Telegram: ${cts.telegram}` : '', cts.zalo ? `Zalo: ${cts.zalo}` : '', cts.hotline ? `Hotline: ${cts.hotline}` : '', cts.email ? `Email: ${cts.email}` : ''].filter(Boolean);
   const name = lang === 'vi' ? site.nameVi : site.name;
   const text = [sub(m.hello), '', sub(kind === 'received' ? m.received : m.update), '', ...lines, '', m.check, link, '', m.contact, ...reach, '', name, site.url].join('\n');
   return { subject: sub(kind === 'received' ? m.receivedSubject : m.updateSubject), text };
