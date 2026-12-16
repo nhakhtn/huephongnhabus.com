@@ -16,10 +16,11 @@ export function contactDefaults(site) {
   };
 }
 
-// Giá trị dùng thật: WhatsApp và Zalo để trống thì dùng số hotline
+// Giá trị dùng thật: WhatsApp, Telegram và Zalo để trống thì dùng số hotline
 export function effective(raw) {
   const c = { ...raw };
   if (!c.whatsapp) c.whatsapp = c.hotline;
+  if (!c.telegram) c.telegram = c.hotline;
   if (!c.zalo) c.zalo = c.hotline;
   return c;
 }
