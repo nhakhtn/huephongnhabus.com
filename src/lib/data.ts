@@ -4,6 +4,8 @@ import operatorsJson from '../data/operators.json';
 import busTypesJson from '../data/bus-types.json';
 import routesJson from '../data/routes.json';
 import tripsJson from '../data/trips.json';
+import site from '../data/site.json';
+import { toUsd } from '../i18n/ui.js';
 
 export interface City { id: string; name: string; region: string }
 export interface Operator { id: string; name: string; rating: number | null; phone: string; description: string }
@@ -12,14 +14,15 @@ export interface Route { id: string; from: string; to: string; distanceKm: numbe
 export interface Trip {
   id: string; routeId: string; operatorId: string; busType: string;
   departure: string; arrival: string; arrivesNextDay: boolean; durationMinutes: number;
-  price: number; seatsLeft: number; pickup: string; dropoff: string;
+  price: number; priceVnd?: number; seatsLeft: number; pickup: string; dropoff: string;
 }
 
 export const cities = citiesJson as City[];
 export const operators = operatorsJson as Operator[];
 export const busTypes = busTypesJson as BusType[];
 export const routes = routesJson as Route[];
-export const trips = tripsJson as Trip[];
+// Giá trang khách: đô la Mỹ (làm tròn lên); giữ giá gốc tiền đồng ở priceVnd
+export const trips = (tripsJson as Trip[]).map((t) => ({ ...t, priceVnd: t.price, price: toUsd(t.price, site.usdRate) }));
 
 const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
 const cityMap = byId(cities);

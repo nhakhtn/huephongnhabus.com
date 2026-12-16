@@ -3,7 +3,7 @@
 import site from '../src/data/site.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
-import { cityName, localName } from '../src/i18n/ui.js';
+import { cityName, localName, toUsd } from '../src/i18n/ui.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import en from '../src/i18n/content/en.json';
 import vi from '../src/i18n/content/vi.json';
@@ -39,10 +39,12 @@ export async function loadLive(db) {
     byRoute.get(r.route_id).push(r);
   }
   const set = Object.fromEntries(settings.results.map((s) => [s.key, s.value]));
+  const rate = Number(set.usd_rate) || site.usdRate;
   let saved = {};
   try { saved = JSON.parse(set.contact || '{}'); } catch { saved = {}; }
   return {
     settings: set,
+    usdRate: rate,
     contacts: effective({ ...contactDefaults(site), ...saved }),
     faqs,
     routes: new Map(routes.results.map((r) => [r.id, r])),
@@ -50,7 +52,7 @@ export async function loadLive(db) {
       id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang),
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
-      price: r.price, pickup: r.pickup, dropoff: r.dropoff,
+      price: toUsd(r.price, rate), priceVnd: r.price, pickup: r.pickup, dropoff: r.dropoff,
     })),
   };
 }

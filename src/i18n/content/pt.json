@@ -162,7 +162,7 @@
     ],
     [
       "Como pago?",
-      "Por fatura do PayPal. Depois de confirmarmos seu lugar, enviamos por e-mail uma fatura que você paga com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Detalhes na página Pagamento."
+      "Por fatura do PayPal. Depois de confirmarmos seu lugar, enviamos por e-mail uma fatura que você paga com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Detalhes na página Pagamento. A fatura é em dólares americanos."
     ]
   ],
   "pages": {
@@ -187,9 +187,9 @@
       "title": "Pagamento",
       "desc": "Como pagar sua passagem de ônibus com {site}.",
       "lead": "Você paga por fatura do PayPal, somente depois de confirmarmos seu lugar.",
-      "when": "<h2>Como funciona</h2><ol><li>Você envia um pedido na página do ônibus, ou fala conosco por telefone, WhatsApp, Telegram ou Zalo.</li><li>Verificamos os lugares com a empresa e confirmamos a saída, a data, o número de lugares e o preço total pelo canal que você escolheu.</li><li>Enviamos por e-mail uma fatura do PayPal com seu código de reserva.</li><li>Você paga a fatura com PayPal ou com cartão de crédito ou débito. Não precisa ter conta PayPal.</li><li>Depois do pagamento, confirmamos sua passagem.</li></ol>",
+      "when": "<h2>Como funciona</h2><ol><li>Você envia um pedido na página do ônibus, ou fala conosco por telefone, WhatsApp, Telegram ou Zalo.</li><li>Verificamos os lugares com a empresa e confirmamos a saída, a data, o número de lugares e o preço total pelo canal que você escolheu.</li><li>Enviamos por e-mail uma fatura do PayPal com seu código de reserva. A fatura é em dólares americanos.</li><li>Você paga a fatura com PayPal ou com cartão de crédito ou débito. Não precisa ter conta PayPal.</li><li>Depois do pagamento, confirmamos sua passagem.</li></ol>",
       "methodsTitle": "Formas de pagamento",
-      "methodsNone": "Fatura do PayPal, paga com sua conta PayPal ou com cartão de crédito ou débito.",
+      "methodsNone": "Fatura do PayPal, paga com sua conta PayPal ou com cartão de crédito ou débito. A fatura é em dólares americanos.",
       "safety": "<h2>Pague com segurança</h2><ul><li>Pague apenas uma fatura do PayPal que mostre seu código de reserva e o valor que confirmamos com você.</li><li>Nunca pedimos o número do seu cartão por mensagem ou telefone.</li><li>Guarde o recibo do PayPal até o fim da viagem.</li></ul><p class=\"note\">Dúvidas sobre o pagamento? Ligue para {hotline} ou fale conosco no WhatsApp, Telegram ou Zalo.</p>"
     },
     "contact": {
@@ -299,7 +299,7 @@
     "via": "Contato por",
     "next": {
       "pending": "Estamos verificando os lugares com a empresa e entraremos em contato pelo canal que você escolheu.",
-      "confirmed": "Seu lugar está confirmado. Enviaremos por e-mail uma fatura do PayPal com o valor total.",
+      "confirmed": "Seu lugar está confirmado. Enviaremos por e-mail uma fatura do PayPal com o valor total. A fatura é em dólares americanos.",
       "invoiced": "Enviamos uma fatura do PayPal para o seu e-mail. Você pode pagar com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Sua reserva fica completa depois do pagamento.",
       "paid": "Obrigado, recebemos seu pagamento. Enviaremos os dados da sua passagem.",
       "done": "Sua passagem foi emitida. Esteja no local de embarque antes do horário de saída."

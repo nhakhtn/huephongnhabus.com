@@ -3,7 +3,18 @@ import site from '../src/data/site.json';
 import { CONTENT } from './live.js';
 import { clientIp } from './auth.js';
 import { pageUrl, langInfo, CODES } from '../src/i18n/langs.js';
-import { cityName, localName, formatPrice } from '../src/i18n/ui.js';
+import { cityName, localName, toUsd, formatUsd, formatVnd } from '../src/i18n/ui.js';
+export { formatUsd };
+
+// Tỷ giá đô la Mỹ quản trị đặt ở Tổng quan (mặc định theo site.json)
+export async function usdRate(env) {
+  try {
+    const r = await env.DB.prepare("SELECT value FROM settings WHERE key = 'usd_rate'").first();
+    return Number(r?.value) || site.usdRate;
+  } catch { return site.usdRate; }
+}
+// Số tiền hóa đơn (cent): ô quản trị nhập; đơn cũ chưa có thì quy theo tổng tiền đồng
+const invoiceCents = (b, rate) => b.invoice_usd || (b.total_price ? toUsd(b.total_price / (b.seats || 1), rate) * (b.seats || 1) * 100 : null);
 import { contactDefaults, effective } from '../src/shared/contact.js';
 import { mailConfig, mailReady, sendMail, EMAIL_RE } from './mail.js';
 
@@ -85,7 +96,8 @@ export async function customerMailText(env, b, kind) {
   ];
   if (b.contact_pref && c.book.via?.[b.contact_pref]) lines.push(`${L.via}: ${c.book.via[b.contact_pref]}`);
   if (b.pickup) lines.push(`${L.pickup}: ${b.pickup}`);
-  if (b.total_price) lines.push(`${L.total}: ${formatPrice(b.total_price, lang)}`);
+  const cents = invoiceCents(b, await usdRate(env));
+  if (cents) lines.push(`${L.total}: ${formatUsd(cents, lang)}`);
   if (b.admin_note) lines.push(`${L.note}: ${b.admin_note}`);
   const cts = await contactsOf(env);
   const link = site.url + pageUrl('lookup', lang) + '?code=' + encodeURIComponent(b.code);
@@ -103,8 +115,8 @@ async function notifyNewBooking(env, b) {
     const text = [
       `Có yêu cầu đặt vé mới ${b.code} (chờ duyệt).`, '',
       `Chuyến: ${b.trip_info}`, `Ngày đi: ${b.travel_date}`, `Số khách: ${b.seats}`,
-      `Giá mỗi vé: ${b.unit_price ? formatPrice(b.unit_price, 'vi') : 'chưa có'}`,
-      `Tạm tính: ${b.total_price ? formatPrice(b.total_price, 'vi') : 'chưa có'}`, '',
+      `Giá mỗi vé: ${b.unit_price ? `${formatVnd(b.unit_price)} (khách thấy ${formatUsd(toUsd(b.unit_price, b.rate) * 100, 'vi')})` : 'chưa có'}`,
+      `Tạm tính: ${b.total_price ? formatVnd(b.total_price) : 'chưa có'}${b.invoice_usd ? ` · Số tiền hóa đơn PayPal: ${formatUsd(b.invoice_usd, 'vi')}` : ''}`, '',
       `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email (gửi hóa đơn PayPal): ${b.customer_email || '(không có)'}`,
       `Khách muốn liên hệ qua: ${CONTACT_PREF_VI[b.contact_pref] || '(không chọn)'}`,
       `Điểm đón: ${b.pickup || '(không có)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`, '',
@@ -150,18 +162,19 @@ export async function createBooking(request, env, ctx) {
   if ((recent?.n || 0) >= 5) return json({ error: 'tooMany' }, 429);
   const trip = await env.DB.prepare(TRIP_SQL + ' AND t.active = 1').bind(tripId).first();
   if (!trip) return json({ error: 'err' }, 400);
+  const rate = await usdRate(env);
   const b = {
     trip_id: trip.id, travel_date: date, seats, customer_name: name, customer_phone: phone, customer_email: email || null,
-    note: note || null, total_price: trip.price ? trip.price * seats : null, status: 'moi', lang, pickup: pickup || null,
+    note: note || null, total_price: trip.price ? trip.price * seats : null, invoice_usd: trip.price ? toUsd(trip.price, rate) * seats * 100 : null, status: 'moi', lang, pickup: pickup || null,
     phone_norm: phoneNorm(phone), email_norm: email ? email.toLowerCase() : null, trip_info: tripLabel(trip, 'vi'), ip,
-    contact_pref: contactPref, unit_price: trip.price || null,
+    contact_pref: contactPref, unit_price: trip.price || null, rate,
   };
   for (let i = 0; i < 5; i++) {
     b.code = newCode();
     try {
-      await env.DB.prepare(`INSERT INTO bookings (code, trip_id, travel_date, seats, customer_name, customer_phone, customer_email, note, total_price, status, lang, pickup, phone_norm, email_norm, trip_info, ip, contact_pref)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(b.code, b.trip_id, b.travel_date, b.seats, b.customer_name, b.customer_phone, b.customer_email, b.note, b.total_price, b.status, b.lang, b.pickup, b.phone_norm, b.email_norm, b.trip_info, b.ip, b.contact_pref).run();
+      await env.DB.prepare(`INSERT INTO bookings (code, trip_id, travel_date, seats, customer_name, customer_phone, customer_email, note, total_price, status, lang, pickup, phone_norm, email_norm, trip_info, ip, contact_pref, invoice_usd)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(b.code, b.trip_id, b.travel_date, b.seats, b.customer_name, b.customer_phone, b.customer_email, b.note, b.total_price, b.status, b.lang, b.pickup, b.phone_norm, b.email_norm, b.trip_info, b.ip, b.contact_pref, b.invoice_usd).run();
       break;
     } catch (e) {
       if (!String(e.message || e).includes('UNIQUE') || i === 4) throw e;
@@ -188,11 +201,12 @@ export async function lookupBooking(request, env) {
     : phoneNorm(contact).length >= 8 && b.phone_norm === phoneNorm(contact));
   if (!match) return json({ error: 'notFound' }, 404);
   const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  const rate = await usdRate(env);
   return json({
     booking: {
       code: b.code, status: STATUS[b.status] || 'pending',
       trip: trip ? tripLabel(trip, lang) : b.trip_info, date: formatDate(b.travel_date, lang), seats: b.seats,
-      pickup: b.pickup || '', total: b.total_price ? formatPrice(b.total_price, lang) : '', admin_note: b.admin_note || '',
+      pickup: b.pickup || '', total: (() => { const c = invoiceCents(b, rate); return c ? formatUsd(c, lang) : ''; })(), admin_note: b.admin_note || '',
     },
   });
 }

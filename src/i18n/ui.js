@@ -48,10 +48,17 @@ export const cityName = (id, viName, lang) => CITY_NAMES[id]?.[lang] || viName;
 
 export const ui = (lang) => UI[lang] || UI.vi;
 
-export const formatPrice = (n, lang = 'vi') =>
-  lang === 'vi'
-    ? new Intl.NumberFormat('vi-VN').format(n) + 'đ'
-    : new Intl.NumberFormat(langInfo(lang).locale, { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(n);
+// Giá gốc lưu bằng tiền đồng; trang khách hiện đô la Mỹ = tiền đồng ÷ tỷ giá, luôn làm tròn LÊN đô chẵn.
+export const USD_RATE = 24000;
+export const toUsd = (vnd, rate) => (vnd ? Math.ceil(vnd / (rate > 0 ? rate : USD_RATE)) : vnd);
+const usdFmt = (lang, digits) => new Intl.NumberFormat(langInfo(lang).locale, {
+  style: 'currency', currency: 'USD', currencyDisplay: lang === 'vi' ? 'code' : 'symbol', minimumFractionDigits: digits, maximumFractionDigits: digits,
+});
+// n: số đô la chẵn (đã quy đổi)
+export const formatPrice = (n, lang = 'vi') => usdFmt(lang, 0).format(n);
+// cents: số tiền hóa đơn tính bằng cent
+export const formatUsd = (cents, lang = 'en') => usdFmt(lang, cents % 100 ? 2 : 0).format(cents / 100);
+export const formatVnd = (n) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
 
 export const formatDuration = (m, lang = 'vi') => {
   if (!m && m !== 0) return '';

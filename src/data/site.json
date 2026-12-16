@@ -9,7 +9,8 @@
   "email": "lienhe@huephongnhabus.com",
   "workingHours": "",
   "facebook": "",
-  "currency": "VND",
+  "currency": "USD",
+  "usdRate": 24000,
   "company": {
     "legalName": "",
     "taxCode": "",

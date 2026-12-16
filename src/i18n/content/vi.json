@@ -162,7 +162,7 @@
     ],
     [
       "Thanh toán bằng cách nào?",
-      "Bằng hóa đơn PayPal. Sau khi xác nhận chỗ, chúng tôi gửi hóa đơn qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Xem chi tiết ở trang Hướng dẫn thanh toán."
+      "Bằng hóa đơn PayPal. Sau khi xác nhận chỗ, chúng tôi gửi hóa đơn qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Xem chi tiết ở trang Hướng dẫn thanh toán. Hóa đơn ghi bằng đô la Mỹ."
     ]
   ],
   "pages": {
@@ -187,9 +187,9 @@
       "title": "Hướng dẫn thanh toán",
       "desc": "Cách thanh toán vé xe tại {site}.",
       "lead": "Bạn thanh toán bằng hóa đơn PayPal, sau khi nhân viên đã xác nhận còn chỗ.",
-      "when": "<h2>Các bước</h2><ol><li>Bạn gửi yêu cầu đặt vé trên trang chuyến, hoặc liên hệ qua hotline, Zalo, WhatsApp, Telegram.</li><li>Nhân viên kiểm tra chỗ với nhà xe và xác nhận chuyến, ngày đi, số ghế, tổng tiền qua kênh bạn chọn.</li><li>Chúng tôi gửi hóa đơn PayPal có ghi mã đặt vé của bạn qua email.</li><li>Bạn trả hóa đơn bằng PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Không cần có tài khoản PayPal.</li><li>Thanh toán xong, chúng tôi xác nhận vé cho bạn.</li></ol>",
+      "when": "<h2>Các bước</h2><ol><li>Bạn gửi yêu cầu đặt vé trên trang chuyến, hoặc liên hệ qua hotline, Zalo, WhatsApp, Telegram.</li><li>Nhân viên kiểm tra chỗ với nhà xe và xác nhận chuyến, ngày đi, số ghế, tổng tiền qua kênh bạn chọn.</li><li>Chúng tôi gửi hóa đơn PayPal có ghi mã đặt vé của bạn qua email. Hóa đơn ghi bằng đô la Mỹ.</li><li>Bạn trả hóa đơn bằng PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Không cần có tài khoản PayPal.</li><li>Thanh toán xong, chúng tôi xác nhận vé cho bạn.</li></ol>",
       "methodsTitle": "Hình thức thanh toán",
-      "methodsNone": "Hóa đơn PayPal, trả bằng tài khoản PayPal hoặc thẻ tín dụng, thẻ ghi nợ.",
+      "methodsNone": "Hóa đơn PayPal, trả bằng tài khoản PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Hóa đơn ghi bằng đô la Mỹ.",
       "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ trả hóa đơn PayPal có ghi mã đặt vé và số tiền nhân viên đã xác nhận với bạn.</li><li>Chúng tôi không bao giờ hỏi số thẻ qua tin nhắn hay điện thoại.</li><li>Giữ lại biên nhận PayPal cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram.</p>"
     },
     "contact": {
@@ -299,7 +299,7 @@
     "via": "Liên hệ qua",
     "next": {
       "pending": "Nhân viên đang kiểm tra chỗ với nhà xe và sẽ liên hệ với bạn qua kênh bạn chọn.",
-      "confirmed": "Chỗ của bạn đã được xác nhận. Chúng tôi sẽ gửi hóa đơn PayPal cho tổng tiền qua email.",
+      "confirmed": "Chỗ của bạn đã được xác nhận. Chúng tôi sẽ gửi hóa đơn PayPal cho tổng tiền qua email. Hóa đơn ghi bằng đô la Mỹ.",
       "invoiced": "Chúng tôi đã gửi hóa đơn PayPal qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Thanh toán xong là hoàn tất đặt vé.",
       "paid": "Cảm ơn bạn, chúng tôi đã nhận được tiền. Chúng tôi sẽ gửi thông tin vé cho bạn.",
       "done": "Vé của bạn đã có. Bạn có mặt ở điểm đón trước giờ xe chạy nhé."

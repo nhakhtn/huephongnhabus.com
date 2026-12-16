@@ -162,7 +162,7 @@
     ],
     [
       "¿Cómo pago?",
-      "Con una factura de PayPal. Cuando confirmamos tu plaza, te enviamos por correo una factura que puedes pagar con tu cuenta de PayPal o con tarjeta de crédito o débito, sin cuenta de PayPal. Más detalles en la página Pago."
+      "Con una factura de PayPal. Cuando confirmamos tu plaza, te enviamos por correo una factura que puedes pagar con tu cuenta de PayPal o con tarjeta de crédito o débito, sin cuenta de PayPal. Más detalles en la página Pago. La factura está en dólares estadounidenses."
     ]
   ],
   "pages": {
@@ -187,9 +187,9 @@
       "title": "Pago",
       "desc": "Cómo pagar tu billete de autobús con {site}.",
       "lead": "Pagas con una factura de PayPal, solo después de que confirmemos tu plaza.",
-      "when": "<h2>Cómo funciona</h2><ol><li>Envías una solicitud desde la página del autobús, o nos contactas por teléfono, WhatsApp, Telegram o Zalo.</li><li>Comprobamos las plazas con la compañía y confirmamos la salida, la fecha, el número de plazas y el precio total por el canal que elegiste.</li><li>Te enviamos por correo una factura de PayPal con tu código de reserva.</li><li>Pagas la factura con PayPal o con tarjeta de crédito o débito. No necesitas cuenta de PayPal.</li><li>Una vez pagado, confirmamos tu billete.</li></ol>",
+      "when": "<h2>Cómo funciona</h2><ol><li>Envías una solicitud desde la página del autobús, o nos contactas por teléfono, WhatsApp, Telegram o Zalo.</li><li>Comprobamos las plazas con la compañía y confirmamos la salida, la fecha, el número de plazas y el precio total por el canal que elegiste.</li><li>Te enviamos por correo una factura de PayPal con tu código de reserva. La factura está en dólares estadounidenses.</li><li>Pagas la factura con PayPal o con tarjeta de crédito o débito. No necesitas cuenta de PayPal.</li><li>Una vez pagado, confirmamos tu billete.</li></ol>",
       "methodsTitle": "Formas de pago",
-      "methodsNone": "Factura de PayPal, que se paga con tu cuenta de PayPal o con tarjeta de crédito o débito.",
+      "methodsNone": "Factura de PayPal, que se paga con tu cuenta de PayPal o con tarjeta de crédito o débito. La factura está en dólares estadounidenses.",
       "safety": "<h2>Paga con seguridad</h2><ul><li>Paga solo una factura de PayPal que muestre tu código de reserva y el importe que confirmamos contigo.</li><li>Nunca te pedimos el número de tarjeta por mensaje ni por teléfono.</li><li>Guarda el recibo de PayPal hasta terminar tu viaje.</li></ul><p class=\"note\">¿Dudas sobre el pago? Llama al {hotline} o escríbenos por WhatsApp, Telegram o Zalo.</p>"
     },
     "contact": {
@@ -299,7 +299,7 @@
     "via": "Contacto por",
     "next": {
       "pending": "Estamos comprobando las plazas con la compañía y te contactaremos por el canal que elegiste.",
-      "confirmed": "Tu plaza está confirmada. Te enviaremos por correo una factura de PayPal por el total.",
+      "confirmed": "Tu plaza está confirmada. Te enviaremos por correo una factura de PayPal por el total. La factura está en dólares estadounidenses.",
       "invoiced": "Te hemos enviado una factura de PayPal por correo. Puedes pagarla con tu cuenta de PayPal o con tarjeta de crédito o débito, sin cuenta de PayPal. Tu reserva queda completa una vez pagada.",
       "paid": "Gracias, hemos recibido tu pago. Te enviaremos los datos de tu billete.",
       "done": "Tu billete está emitido. Llega al punto de recogida antes de la hora de salida."

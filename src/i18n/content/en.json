@@ -162,7 +162,7 @@
     ],
     [
       "How do I pay?",
-      "By PayPal invoice. After we confirm your seat, we email you an invoice that you can pay with your PayPal account or with a credit or debit card, without a PayPal account. See our Payment page for details."
+      "By PayPal invoice. After we confirm your seat, we email you an invoice that you can pay with your PayPal account or with a credit or debit card, without a PayPal account. See our Payment page for details. The invoice is in US dollars."
     ]
   ],
   "pages": {
@@ -187,9 +187,9 @@
       "title": "Payment",
       "desc": "How to pay for your bus ticket with {site}.",
       "lead": "You pay by PayPal invoice, only after we have confirmed your seat.",
-      "when": "<h2>How it works</h2><ol><li>You send a booking request on the bus page, or contact us by phone, WhatsApp, Telegram or Zalo.</li><li>We check seats with the bus company and confirm the departure, date, number of seats and total price on the channel you chose.</li><li>We email you a PayPal invoice that shows your booking code.</li><li>You pay the invoice with PayPal or with a credit or debit card. You don't need a PayPal account.</li><li>Once you have paid, we confirm your ticket.</li></ol>",
+      "when": "<h2>How it works</h2><ol><li>You send a booking request on the bus page, or contact us by phone, WhatsApp, Telegram or Zalo.</li><li>We check seats with the bus company and confirm the departure, date, number of seats and total price on the channel you chose.</li><li>We email you a PayPal invoice that shows your booking code. The invoice is in US dollars.</li><li>You pay the invoice with PayPal or with a credit or debit card. You don't need a PayPal account.</li><li>Once you have paid, we confirm your ticket.</li></ol>",
       "methodsTitle": "Payment methods",
-      "methodsNone": "PayPal invoice, paid with your PayPal account or with a credit or debit card.",
+      "methodsNone": "PayPal invoice, paid with your PayPal account or with a credit or debit card. The invoice is in US dollars.",
       "safety": "<h2>Stay safe</h2><ul><li>Only pay a PayPal invoice that shows your booking code and the amount we confirmed with you.</li><li>We never ask for your card number by message or phone.</li><li>Keep your PayPal receipt until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline} or message us on WhatsApp, Telegram or Zalo.</p>"
     },
     "contact": {
@@ -299,7 +299,7 @@
     "via": "Contact via",
     "next": {
       "pending": "We are checking seats with the bus company and will contact you on the channel you chose.",
-      "confirmed": "Your seat is confirmed. We will email you a PayPal invoice for the total.",
+      "confirmed": "Your seat is confirmed. We will email you a PayPal invoice for the total. The invoice is in US dollars.",
       "invoiced": "We have emailed you a PayPal invoice. You can pay with your PayPal account or with a credit or debit card, no PayPal account needed. Your booking is complete once paid.",
       "paid": "Thank you, we have received your payment. We will send you your ticket details.",
       "done": "Your ticket is issued. Please be at the pick-up point before the departure time."
