@@ -4,14 +4,7 @@
     "name": "Nhà xe An Phú (mẫu)",
     "rating": 4.6,
     "phone": "0900 000 001",
-    "description": "Dữ liệu mẫu. Chuyên tuyến miền Trung, xe giường nằm đời mới."
-  },
-  {
-    "id": "binh-minh",
-    "name": "Nhà xe Bình Minh (mẫu)",
-    "rating": 4.4,
-    "phone": "0900 000 002",
-    "description": "Dữ liệu mẫu. Chạy tuyến Bắc – Trung, có xe cabin phòng đôi."
+    "description": "Dữ liệu mẫu. Xe giường nằm đời mới tuyến Huế – Phong Nha."
   },
   {
     "id": "cat-tuong",
@@ -33,12 +26,5 @@
     "rating": 4.5,
     "phone": "0900 000 005",
     "description": "Dữ liệu mẫu. Tuyến Quảng Bình đi các tỉnh, đón khách tại Phong Nha."
-  },
-  {
-    "id": "hoang-son",
-    "name": "Nhà xe Hoàng Sơn (mẫu)",
-    "rating": 4.3,
-    "phone": "0900 000 006",
-    "description": "Dữ liệu mẫu. Tuyến Hà Nội đi Ninh Bình, Sa Pa."
   }
 ]

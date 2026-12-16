@@ -1,11 +1,14 @@
 {
   "name": "Huế Phong Nha Bus",
   "url": "https://huephongnhabus.com",
-  "tagline": "Đặt vé xe khách các tuyến miền Trung và cả nước",
+  "tagline": "Đặt vé xe khách Huế – Phong Nha",
   "hotline": "0900 000 000",
   "zalo": "0900 000 000",
   "email": "lienhe@huephongnhabus.com",
   "currency": "VND",
   "sampleDataNotice": "Trang đang chạy thử với dữ liệu mẫu. Giờ chạy, giá vé và nhà xe chưa phải thông tin thật.",
-  "featuredRoutes": ["hue-phong-nha", "phong-nha-hue", "hue-da-nang", "hue-hoi-an", "hue-ha-noi", "phong-nha-ha-noi"]
+  "featuredRoutes": [
+    "hue-phong-nha",
+    "phong-nha-hue"
+  ]
 }

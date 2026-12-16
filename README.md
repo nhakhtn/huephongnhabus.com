@@ -41,7 +41,7 @@ Code đọc dữ liệu nằm ở `src/lib/data.ts`. Khi có nguồn dữ liệu
 ## Cơ sở dữ liệu D1 và kho ảnh R2
 
 - `migrations/0001_tao_bang.sql`: các bảng `cities`, `operators`, `bus_types`, `routes`, `trips`, `bookings`. Cột `*_key` giữ đường dẫn ảnh trong R2.
-- `migrations/0002_du_lieu_mau.sql`: dữ liệu mẫu, sinh từ JSON bằng `npm run db:seed:make`.
+- `migrations/0002_du_lieu_mau.sql`, `0003_chi_hue_phong_nha.sql`: dữ liệu mẫu, sinh từ JSON bằng `node scripts/make-seed.mjs migrations/<file mới>.sql`. File mới nạp lại tuyến, chuyến từ JSON và giữ nguyên đơn đặt chỗ.
 - Migration chỉ chạy một lần mỗi file. Muốn đổi bảng thì thêm file mới (`0003_...sql`), đừng sửa file cũ.
 - Trang công khai hiện vẫn đọc từ JSON. D1 sẽ dùng khi có đặt chỗ và trang quản trị.
 - `worker/index.js`: `/media/<key>` trả ảnh từ R2, `/api/health` báo số tuyến, số chuyến trong D1.

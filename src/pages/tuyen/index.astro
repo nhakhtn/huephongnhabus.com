@@ -4,7 +4,7 @@ import RouteCard from '../../components/RouteCard.astro';
 import { routes, cities } from '../../lib/data';
 const byFrom = cities.map((c) => ({ city: c, list: routes.filter((r) => r.from === c.id) })).filter((g) => g.list.length);
 ---
-<Base title="Các tuyến xe khách" description={`Danh sách ${routes.length} tuyến xe khách: Huế, Phong Nha, Đồng Hới, Đà Nẵng, Hội An, Hà Nội, Ninh Bình, Sa Pa.`}>
+<Base title="Các tuyến xe khách" description={`Xe khách Huế đi Phong Nha và Phong Nha đi Huế: giờ chạy, giá vé các nhà xe.`}>
   <nav class="crumbs"><a href="/">Trang chủ</a> › Các tuyến</nav>
   <h1>Các tuyến xe khách</h1>
   {byFrom.map((g) => (

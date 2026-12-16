@@ -8,35 +8,5 @@
     "id": "phong-nha",
     "name": "Phong Nha",
     "region": "Quảng Bình"
-  },
-  {
-    "id": "dong-hoi",
-    "name": "Đồng Hới",
-    "region": "Quảng Bình"
-  },
-  {
-    "id": "da-nang",
-    "name": "Đà Nẵng",
-    "region": "Đà Nẵng"
-  },
-  {
-    "id": "hoi-an",
-    "name": "Hội An",
-    "region": "Quảng Nam"
-  },
-  {
-    "id": "ha-noi",
-    "name": "Hà Nội",
-    "region": "Hà Nội"
-  },
-  {
-    "id": "ninh-binh",
-    "name": "Ninh Bình",
-    "region": "Ninh Bình"
-  },
-  {
-    "id": "sa-pa",
-    "name": "Sa Pa",
-    "region": "Lào Cai"
   }
 ]
