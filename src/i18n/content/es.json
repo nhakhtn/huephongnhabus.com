@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Billetes de autobús Hue – Phong Nha",
-    "homeDesc": "Billetes de autobús de Hue a Phong Nha y de Phong Nha a Hue. Compara horarios y precios de varias compañías y reserva por teléfono, WhatsApp o formulario."
+    "homeDesc": "Billetes de autobús de Hue a Phong Nha y de Phong Nha a Hue. Compara horarios y precios de varias compañías y reserva por teléfono, WhatsApp, Telegram, Zalo o formulario."
   },
   "nav": {
     "guide": "Cómo reservar",
@@ -16,7 +16,7 @@
   },
   "logoSub": "Autobús Hue ⇄ Phong Nha",
   "footer": {
-    "blurb": "Agencia de billetes de autobús para la ruta Hue – Phong Nha. Compara horarios y precios de varias compañías y reserva por teléfono o WhatsApp.",
+    "blurb": "Agencia de billetes de autobús para la ruta Hue – Phong Nha. Compara horarios y precios de varias compañías y reserva por teléfono, WhatsApp, Telegram o Zalo.",
     "hotline": "Teléfono",
     "zalo": "Zalo",
     "email": "Correo",
@@ -47,11 +47,11 @@
   "home": {
     "eyebrow": "Hue ⇄ Phong Nha – Ke Bang",
     "h1": "De Hue a Phong Nha: elige tu autobús en un minuto",
-    "lead": "Consulta horarios y precios de varias compañías, elige la salida que mejor te venga y reserva por teléfono, WhatsApp o formulario.",
+    "lead": "Consulta horarios y precios de varias compañías, elige la salida que mejor te venga y reserva por teléfono, WhatsApp, Telegram, Zalo o formulario.",
     "badges": [
       "Varias compañías",
       "Autobuses cama y limusinas",
-      "Reserva por WhatsApp"
+      "Reserva por WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Por qué elegirnos",
     "featuresTitle": "Viajar entre Hue y Phong Nha, más fácil",
@@ -82,7 +82,7 @@
       ],
       [
         "Reserva",
-        "Toca Reservar, indica la fecha, el número de pasajeros, tu nombre y teléfono, y envía. También puedes llamarnos o escribir por WhatsApp."
+        "Toca Reservar, indica la fecha, el número de pasajeros, tu nombre y teléfono, y envía. También puedes llamarnos o escribir por WhatsApp, Telegram o Zalo."
       ],
       [
         "Recibe la confirmación",
@@ -98,7 +98,7 @@
     "faqEyebrow": "Preguntas",
     "faqTitle": "Preguntas frecuentes",
     "ctaTitle": "¿Necesitas ayuda con tu viaje?",
-    "ctaText": "Llámanos o escribe por WhatsApp y te recomendamos una salida y un punto de recogida.",
+    "ctaText": "Llámanos o escribe por WhatsApp, Telegram o Zalo y te recomendamos una salida y un punto de recogida.",
     "ctaCall": "Llamar al {phone}",
     "ctaZalo": "Escribir por Zalo"
   },
@@ -120,7 +120,7 @@
     "title": "Autobús {from} – {to}: horarios y precios",
     "crumb": "Autobús {from} – {to}",
     "h1": "Autobús de {from} a {to}",
-    "lead": "Salidas diarias. Elige un autobús y toca Reservar para enviar tu solicitud, o reserva por teléfono o WhatsApp.",
+    "lead": "Salidas diarias. Elige un autobús y toca Reservar para enviar tu solicitud, o reserva por teléfono, WhatsApp, Telegram o Zalo.",
     "tabs": "Elegir sentido",
     "distance": "Distancia",
     "time": "Duración",
@@ -150,7 +150,7 @@
     ],
     [
       "¿Cómo reservo?",
-      "Elige una salida, toca Reservar e indica la fecha, el número de pasajeros, tu nombre y teléfono. Recibes un código de reserva para consultarla. Lo comprobamos con la compañía y te confirmamos. También puedes llamarnos o escribir por WhatsApp."
+      "Elige una salida, toca Reservar e indica la fecha, el número de pasajeros, tu nombre y teléfono. Recibes un código de reserva para consultarla. Lo comprobamos con la compañía y te confirmamos. También puedes llamarnos o escribir por WhatsApp, Telegram o Zalo."
     ],
     [
       "¿Dónde recoge y deja el autobús?",
@@ -175,27 +175,27 @@
       "title": "Quiénes somos",
       "desc": "{site}: agencia de billetes de autobús para la ruta Hue – Phong Nha.",
       "lead": "Te ayudamos a encontrar y reservar un autobús entre Hue y Phong Nha de forma sencilla.",
-      "body": "<h2>Quiénes somos</h2><p>{site} es una agencia de billetes de autobús especializada en la ruta Hue – Phong Nha. En lugar de llamar a cada compañía, comparas en una sola página horarios, tipos de autobús y precios de varias compañías, y reservas por teléfono o WhatsApp.</p><h2>Qué hacemos</h2><ul><li>Reunir horarios y precios de las compañías de la ruta Hue ⇄ Phong Nha.</li><li>Comprobar plazas con la compañía y reservar por ti.</li><li>Aconsejarte sobre la salida, el tipo de autobús y el punto de recogida.</li></ul><h2>Nuestros compromisos</h2><ul><li>El precio mostrado es el de la salida; si la compañía lo cambia, te avisamos antes de pagar.</li><li>Usamos tus datos personales solo para reservar y contactarte sobre tu viaje. Consulta nuestra <a href=\"{url:privacy}\">política de privacidad</a>.</li></ul><p class=\"note\">¿Necesitas ayuda? Llama al {hotline} o visita la página de <a href=\"{url:contact}\">Contacto</a>.</p>"
+      "body": "<h2>Quiénes somos</h2><p>{site} es una agencia de billetes de autobús especializada en la ruta Hue – Phong Nha. En lugar de llamar a cada compañía, comparas en una sola página horarios, tipos de autobús y precios de varias compañías, y reservas por teléfono, WhatsApp, Telegram o Zalo.</p><h2>Qué hacemos</h2><ul><li>Reunir horarios y precios de las compañías de la ruta Hue ⇄ Phong Nha.</li><li>Comprobar plazas con la compañía y reservar por ti.</li><li>Aconsejarte sobre la salida, el tipo de autobús y el punto de recogida.</li></ul><h2>Nuestros compromisos</h2><ul><li>El precio mostrado es el de la salida; si la compañía lo cambia, te avisamos antes de pagar.</li><li>Usamos tus datos personales solo para reservar y contactarte sobre tu viaje. Consulta nuestra <a href=\"{url:privacy}\">política de privacidad</a>.</li></ul><p class=\"note\">¿Necesitas ayuda? Llama al {hotline} o visita la página de <a href=\"{url:contact}\">Contacto</a>.</p>"
     },
     "guide": {
       "title": "Cómo reservar",
       "desc": "Cómo reservar un autobús Hue – Phong Nha con {site}.",
       "lead": "Cuatro pasos para conseguir plaza en el autobús Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Elige el sentido</h2><p>En el menú, toca <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> o <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. La página muestra todas las salidas en ese sentido.</p><h2>2. Elige una salida</h2><p>Filtra por compañía o tipo de autobús, u ordena por hora o precio. Cada salida muestra la hora de salida, la llegada estimada, los puntos de recogida y bajada y el precio.</p><h2>3. Reserva</h2><p>Toca <strong>Reservar</strong> en el autobús que quieras y rellena el formulario:</p><ul><li>Fecha del viaje y número de pasajeros</li><li>Nombre completo y teléfono del viajero</li><li>Correo electrónico, si quieres recibir la confirmación por correo</li><li>Punto de recogida u hotel, si la compañía recoge en el hotel</li></ul><p>Al enviarlo recibes un código de reserva para ver su estado en la página <a href=\"{url:lookup}\">Consultar mi reserva</a>. También puedes llamarnos al {hotline} o escribirnos por {whatsapp}.</p><h2>4. Confirmación y pago</h2><p>Lo comprobamos con la compañía, te confirmamos y te enviamos las instrucciones de pago. Consulta también <a href=\"{url:payment}\">Pago</a> y <a href=\"{url:cancel}\">Cambios y cancelaciones</a>.</p>"
+      "body": "<h2>1. Elige el sentido</h2><p>En el menú, toca <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> o <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. La página muestra todas las salidas en ese sentido.</p><h2>2. Elige una salida</h2><p>Filtra por compañía o tipo de autobús, u ordena por hora o precio. Cada salida muestra la hora de salida, la llegada estimada, los puntos de recogida y bajada y el precio.</p><h2>3. Reserva</h2><p>Toca <strong>Reservar</strong> en el autobús que quieras y rellena el formulario:</p><ul><li>Fecha del viaje y número de pasajeros</li><li>Nombre completo y teléfono del viajero</li><li>Correo electrónico, si quieres recibir la confirmación por correo</li><li>Punto de recogida u hotel, si la compañía recoge en el hotel</li></ul><p>Al enviarlo recibes un código de reserva para ver su estado en la página <a href=\"{url:lookup}\">Consultar mi reserva</a>. También puedes llamarnos al {hotline} o escribirnos por {whatsapp}, {telegram} o {zalo}.</p><h2>4. Confirmación y pago</h2><p>Lo comprobamos con la compañía, te confirmamos y te enviamos las instrucciones de pago. Consulta también <a href=\"{url:payment}\">Pago</a> y <a href=\"{url:cancel}\">Cambios y cancelaciones</a>.</p>"
     },
     "payment": {
       "title": "Pago",
       "desc": "Cómo pagar tu billete de autobús con {site}.",
       "lead": "Solo pagas cuando tu plaza en el autobús elegido está confirmada.",
-      "when": "<h2>Cuándo pagar</h2><p>Tras reservar por teléfono o WhatsApp, lo comprobamos con la compañía y confirmamos la salida, la fecha, el número de plazas y el precio total. Solo pagas después de esa confirmación.</p>",
+      "when": "<h2>Cuándo pagar</h2><p>Tras reservar por teléfono, WhatsApp, Telegram o Zalo, lo comprobamos con la compañía y confirmamos la salida, la fecha, el número de plazas y el precio total. Solo pagas después de esa confirmación.</p>",
       "methodsTitle": "Formas de pago",
       "methodsNone": "Te enviaremos las instrucciones de pago detalladas al confirmar tu plaza.",
-      "safety": "<h2>Consejos de seguridad</h2><ul><li>Paga solo siguiendo las instrucciones de nuestro teléfono o WhatsApp oficial <strong>{phone}</strong>.</li><li>Comprueba la salida, la fecha y el importe antes de pagar.</li><li>Guarda el recibo o una captura del pago hasta terminar el viaje.</li></ul><p class=\"note\">¿Dudas sobre el pago? Llama al {hotline}.</p>"
+      "safety": "<h2>Consejos de seguridad</h2><ul><li>Paga solo siguiendo las instrucciones de nuestro teléfono, WhatsApp, Telegram o Zalo oficiales <strong>{phone}</strong>.</li><li>Comprueba la salida, la fecha y el importe antes de pagar.</li><li>Guarda el recibo o una captura del pago hasta terminar el viaje.</li></ul><p class=\"note\">¿Dudas sobre el pago? Llama al {hotline}.</p>"
     },
     "contact": {
       "title": "Contacto",
-      "desc": "Contacta con {site}: teléfono, WhatsApp, correo y formulario.",
-      "lead": "Llámanos, escribe por WhatsApp o déjanos un mensaje; respondemos lo antes posible.",
+      "desc": "Contacta con {site}: teléfono, WhatsApp, Telegram, Zalo, correo y formulario.",
+      "lead": "Llámanos, escribe por WhatsApp, Telegram o Zalo, o déjanos un mensaje; respondemos lo antes posible.",
       "info": "Datos de contacto",
       "formTitle": "Enviar un mensaje",
       "name": "Nombre completo",
@@ -220,7 +220,7 @@
     "cancel": {
       "title": "Cambios y cancelaciones",
       "desc": "Cómo cambiar o cancelar un billete reservado con {site}.",
-      "body": "<h2>1. Principio general</h2><p>Cada compañía tiene sus propias normas de cambio y cancelación (plazo de aviso, coste del cambio, coste de cancelación). Al reservar te indicamos las normas de la compañía elegida antes de pagar.</p><h2>2. Pedir un cambio o una cancelación</h2><ul><li>Llama al {hotline} o escribe por WhatsApp con el código del viaje, la fecha y el nombre de quien reservó.</li><li>Avísanos lo antes posible antes de la salida para tener más opciones.</li></ul><h2>3. Reembolsos</h2><p>Los reembolsos siguen las normas de la compañía que te indicamos al reservar. Te diremos el importe y el plazo.</p><h2>4. Si la compañía cancela o cambia una salida</h2><p>Te contactamos para pasarte a otra salida o devolverte el dinero según lo acordado con la compañía.</p>"
+      "body": "<h2>1. Principio general</h2><p>Cada compañía tiene sus propias normas de cambio y cancelación (plazo de aviso, coste del cambio, coste de cancelación). Al reservar te indicamos las normas de la compañía elegida antes de pagar.</p><h2>2. Pedir un cambio o una cancelación</h2><ul><li>Llama al {hotline} o escribe por WhatsApp, Telegram o Zalo con el código del viaje, la fecha y el nombre de quien reservó.</li><li>Avísanos lo antes posible antes de la salida para tener más opciones.</li></ul><h2>3. Reembolsos</h2><p>Los reembolsos siguen las normas de la compañía que te indicamos al reservar. Te diremos el importe y el plazo.</p><h2>4. Si la compañía cancela o cambia una salida</h2><p>Te contactamos para pasarte a otra salida o devolverte el dinero según lo acordado con la compañía.</p>"
     },
     "privacy": {
       "title": "Política de privacidad",
@@ -254,7 +254,7 @@
     "submit": "Enviar solicitud de reserva",
     "sending": "Enviando…",
     "okTitle": "Solicitud recibida",
-    "ok": "Tu código de reserva es {code}. Te confirmaremos pronto por WhatsApp o correo. Puedes ver el estado cuando quieras en la página de consulta.",
+    "ok": "Tu código de reserva es {code}. Te confirmaremos pronto por teléfono, WhatsApp, Telegram, Zalo o correo. Puedes ver el estado cuando quieras en la página de consulta.",
     "lookupLink": "Consultar mi reserva",
     "err": "No se pudo enviar. Inténtalo de nuevo o llama a nuestro teléfono.",
     "missing": "Indica la fecha, tu nombre y tu teléfono.",

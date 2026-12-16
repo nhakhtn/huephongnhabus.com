@@ -1,7 +1,7 @@
 {
   "meta": {
     "tagline": "Đặt vé xe khách Huế – Phong Nha",
-    "homeDesc": "Đặt vé xe khách Huế đi Phong Nha và Phong Nha đi Huế. Xem giờ chạy, giá vé các nhà xe, giữ chỗ nhanh qua hotline và Zalo."
+    "homeDesc": "Đặt vé xe khách Huế đi Phong Nha và Phong Nha đi Huế. Xem giờ chạy, giá vé các nhà xe, giữ chỗ nhanh qua hotline, Zalo, WhatsApp hoặc Telegram."
   },
   "nav": {
     "guide": "Hướng dẫn đặt vé",
@@ -16,7 +16,7 @@
   },
   "logoSub": "Xe khách Huế ⇄ Phong Nha",
   "footer": {
-    "blurb": "Đại lý vé xe khách tuyến Huế – Phong Nha. Xem giờ chạy, giá vé của các nhà xe và giữ chỗ qua hotline, Zalo.",
+    "blurb": "Đại lý vé xe khách tuyến Huế – Phong Nha. Xem giờ chạy, giá vé của các nhà xe và giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram.",
     "hotline": "Hotline",
     "zalo": "Zalo",
     "email": "Email",
@@ -47,11 +47,11 @@
   "home": {
     "eyebrow": "Tuyến Huế ⇄ Phong Nha – Kẻ Bàng",
     "h1": "Đi Phong Nha từ Huế, chọn chuyến chỉ trong một phút",
-    "lead": "Xem giờ chạy và giá vé các nhà xe, chọn chuyến hợp lịch rồi giữ chỗ qua hotline hoặc Zalo.",
+    "lead": "Xem giờ chạy và giá vé các nhà xe, chọn chuyến hợp lịch rồi giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram.",
     "badges": [
       "Nhiều nhà xe",
       "Giường nằm và limousine",
-      "Giữ chỗ qua Zalo"
+      "Giữ chỗ qua Zalo, WhatsApp, Telegram"
     ],
     "featuresEyebrow": "Vì sao chọn chúng tôi",
     "featuresTitle": "Đặt vé Huế – Phong Nha gọn hơn",
@@ -61,8 +61,8 @@
         "Giờ chạy, loại xe và giá vé của các nhà xe tuyến Huế – Phong Nha trên cùng một trang."
       ],
       [
-        "Giữ chỗ nhanh qua Zalo",
-        "Nhắn Zalo hoặc gọi hotline, nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn."
+        "Giữ chỗ nhanh qua tin nhắn",
+        "Nhắn Zalo, WhatsApp, Telegram hoặc gọi hotline, nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn."
       ],
       [
         "Xem giá trước khi đặt",
@@ -82,7 +82,7 @@
       ],
       [
         "Giữ chỗ",
-        "Bấm Đặt chỗ, điền ngày đi, số khách, họ tên, số điện thoại rồi gửi. Bạn cũng có thể gọi hotline hoặc nhắn Zalo."
+        "Bấm Đặt chỗ, điền ngày đi, số khách, họ tên, số điện thoại rồi gửi. Bạn cũng có thể gọi hotline hoặc nhắn Zalo, WhatsApp, Telegram."
       ],
       [
         "Nhận xác nhận",
@@ -98,7 +98,7 @@
     "faqEyebrow": "Hỏi đáp",
     "faqTitle": "Câu hỏi thường gặp",
     "ctaTitle": "Cần tư vấn chuyến đi?",
-    "ctaText": "Gọi hoặc nhắn Zalo, chúng tôi gợi ý chuyến hợp lịch và điểm đón gần bạn.",
+    "ctaText": "Gọi hoặc nhắn Zalo, WhatsApp, Telegram, chúng tôi gợi ý chuyến hợp lịch và điểm đón gần bạn.",
     "ctaCall": "Gọi {phone}",
     "ctaZalo": "Nhắn Zalo"
   },
@@ -120,7 +120,7 @@
     "title": "Xe khách {from} đi {to}: giờ chạy, giá vé",
     "crumb": "Xe {from} đi {to}",
     "h1": "Xe khách {from} đi {to}",
-    "lead": "Các chuyến chạy hằng ngày. Chọn chuyến rồi bấm Đặt chỗ để gửi yêu cầu, hoặc giữ chỗ qua hotline và Zalo.",
+    "lead": "Các chuyến chạy hằng ngày. Chọn chuyến rồi bấm Đặt chỗ để gửi yêu cầu, hoặc giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram.",
     "tabs": "Chọn chiều",
     "distance": "Quãng đường",
     "time": "Thời gian",
@@ -150,7 +150,7 @@
     ],
     [
       "Đặt vé như thế nào?",
-      "Chọn chuyến phù hợp, bấm Đặt chỗ rồi điền ngày đi, số khách, họ tên và số điện thoại. Bạn sẽ nhận mã đặt vé để tra cứu. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn. Bạn cũng có thể gọi hotline hoặc nhắn Zalo."
+      "Chọn chuyến phù hợp, bấm Đặt chỗ rồi điền ngày đi, số khách, họ tên và số điện thoại. Bạn sẽ nhận mã đặt vé để tra cứu. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn. Bạn cũng có thể gọi hotline hoặc nhắn Zalo, WhatsApp, Telegram."
     ],
     [
       "Xe đón và trả khách ở đâu?",
@@ -175,27 +175,27 @@
       "title": "Giới thiệu",
       "desc": "{site}: đại lý vé xe khách tuyến Huế – Phong Nha.",
       "lead": "Chúng tôi giúp bạn tìm và giữ chỗ xe khách giữa Huế và Phong Nha nhanh, rõ ràng.",
-      "body": "<h2>Chúng tôi là ai</h2><p>{site} là đại lý bán vé xe khách chuyên tuyến Huế – Phong Nha. Thay vì gọi từng nhà xe, bạn xem giờ chạy, loại xe và giá vé của nhiều nhà xe trên cùng một trang, rồi giữ chỗ qua hotline hoặc Zalo.</p><h2>Chúng tôi làm gì</h2><ul><li>Tổng hợp lịch chạy và giá vé các nhà xe tuyến Huế ⇄ Phong Nha.</li><li>Kiểm tra chỗ trống với nhà xe và giữ chỗ cho bạn.</li><li>Tư vấn chọn chuyến, loại xe và điểm đón phù hợp với lịch trình.</li></ul><h2>Cam kết</h2><ul><li>Giá hiện trên trang là giá của từng chuyến; nếu nhà xe đổi giá, chúng tôi báo bạn trước khi thanh toán.</li><li>Thông tin cá nhân của bạn chỉ dùng để giữ chỗ và liên hệ về chuyến đi. Xem <a href=\"{url:privacy}\">Chính sách bảo mật</a>.</li></ul><p class=\"note\">Cần tư vấn? Gọi {hotline} hoặc xem trang <a href=\"{url:contact}\">Liên hệ</a>.</p>"
+      "body": "<h2>Chúng tôi là ai</h2><p>{site} là đại lý bán vé xe khách chuyên tuyến Huế – Phong Nha. Thay vì gọi từng nhà xe, bạn xem giờ chạy, loại xe và giá vé của nhiều nhà xe trên cùng một trang, rồi giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram.</p><h2>Chúng tôi làm gì</h2><ul><li>Tổng hợp lịch chạy và giá vé các nhà xe tuyến Huế ⇄ Phong Nha.</li><li>Kiểm tra chỗ trống với nhà xe và giữ chỗ cho bạn.</li><li>Tư vấn chọn chuyến, loại xe và điểm đón phù hợp với lịch trình.</li></ul><h2>Cam kết</h2><ul><li>Giá hiện trên trang là giá của từng chuyến; nếu nhà xe đổi giá, chúng tôi báo bạn trước khi thanh toán.</li><li>Thông tin cá nhân của bạn chỉ dùng để giữ chỗ và liên hệ về chuyến đi. Xem <a href=\"{url:privacy}\">Chính sách bảo mật</a>.</li></ul><p class=\"note\">Cần tư vấn? Gọi {hotline} hoặc xem trang <a href=\"{url:contact}\">Liên hệ</a>.</p>"
     },
     "guide": {
       "title": "Hướng dẫn đặt vé",
       "desc": "Các bước đặt vé xe Huế – Phong Nha tại {site}.",
       "lead": "Bốn bước để có chỗ trên xe Huế ⇄ Phong Nha.",
-      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi rồi điền vào mẫu:</p><ul><li>Ngày đi và số khách</li><li>Họ tên và số điện thoại người đi</li><li>Email, nếu bạn muốn nhận xác nhận qua email</li><li>Điểm đón hoặc khách sạn, nếu nhà xe có đón tận nơi</li></ul><p>Gửi xong, bạn nhận được mã đặt vé để xem trạng thái ở trang <a href=\"{url:lookup}\">Tra cứu vé</a>. Bạn cũng có thể gọi {hotline} hoặc nhắn {zalo} để giữ chỗ.</p><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe, xác nhận lại với bạn và gửi hướng dẫn thanh toán. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
+      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi rồi điền vào mẫu:</p><ul><li>Ngày đi và số khách</li><li>Họ tên và số điện thoại người đi</li><li>Email, nếu bạn muốn nhận xác nhận qua email</li><li>Điểm đón hoặc khách sạn, nếu nhà xe có đón tận nơi</li></ul><p>Gửi xong, bạn nhận được mã đặt vé để xem trạng thái ở trang <a href=\"{url:lookup}\">Tra cứu vé</a>. Bạn cũng có thể gọi {hotline} hoặc nhắn {zalo}, {whatsapp} hoặc {telegram} để giữ chỗ.</p><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe, xác nhận lại với bạn và gửi hướng dẫn thanh toán. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
     },
     "payment": {
       "title": "Hướng dẫn thanh toán",
       "desc": "Cách thanh toán vé xe tại {site}.",
       "lead": "Bạn thanh toán sau khi nhân viên đã xác nhận còn chỗ trên chuyến bạn chọn.",
-      "when": "<h2>Khi nào thanh toán</h2><p>Sau khi bạn giữ chỗ qua hotline hoặc Zalo, nhân viên kiểm tra với nhà xe và xác nhận lại chuyến, ngày đi, số ghế và tổng tiền. Bạn chỉ thanh toán sau bước xác nhận này.</p>",
+      "when": "<h2>Khi nào thanh toán</h2><p>Sau khi bạn giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram, nhân viên kiểm tra với nhà xe và xác nhận lại chuyến, ngày đi, số ghế và tổng tiền. Bạn chỉ thanh toán sau bước xác nhận này.</p>",
       "methodsTitle": "Hình thức thanh toán",
       "methodsNone": "Nhân viên sẽ gửi hướng dẫn thanh toán cụ thể khi xác nhận chỗ cho bạn.",
-      "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ thanh toán theo hướng dẫn gửi từ hotline hoặc Zalo chính thức <strong>{phone}</strong>.</li><li>Kiểm tra lại tên chuyến, ngày đi và số tiền trước khi chuyển.</li><li>Giữ lại biên nhận hoặc ảnh chụp giao dịch cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline}.</p>"
+      "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ thanh toán theo hướng dẫn gửi từ hotline, Zalo, WhatsApp hoặc Telegram chính thức <strong>{phone}</strong>.</li><li>Kiểm tra lại tên chuyến, ngày đi và số tiền trước khi chuyển.</li><li>Giữ lại biên nhận hoặc ảnh chụp giao dịch cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline}.</p>"
     },
     "contact": {
       "title": "Liên hệ",
-      "desc": "Liên hệ {site}: hotline, Zalo, email và form gửi tin nhắn.",
-      "lead": "Gọi, nhắn Zalo hoặc để lại lời nhắn, chúng tôi trả lời sớm nhất có thể.",
+      "desc": "Liên hệ {site}: hotline, Zalo, WhatsApp, Telegram, email và form gửi tin nhắn.",
+      "lead": "Gọi, nhắn Zalo, WhatsApp, Telegram hoặc để lại lời nhắn, chúng tôi trả lời sớm nhất có thể.",
       "info": "Thông tin liên hệ",
       "formTitle": "Gửi lời nhắn",
       "name": "Họ tên",
@@ -220,7 +220,7 @@
     "cancel": {
       "title": "Chính sách đổi, hủy vé",
       "desc": "Quy định đổi chuyến, hủy vé khi đặt qua {site}.",
-      "body": "<h2>1. Nguyên tắc chung</h2><p>Mỗi nhà xe có quy định đổi, hủy vé riêng (thời hạn báo trước, phí đổi, phí hủy). Khi giữ chỗ, nhân viên sẽ báo quy định của nhà xe bạn chọn trước khi bạn thanh toán.</p><h2>2. Cách yêu cầu đổi hoặc hủy</h2><ul><li>Gọi {hotline} hoặc nhắn Zalo, kèm mã chuyến, ngày đi và họ tên người đặt.</li><li>Báo càng sớm càng tốt trước giờ xe chạy để có nhiều lựa chọn chuyến thay thế.</li></ul><h2>3. Hoàn tiền</h2><p>Số tiền hoàn lại (nếu có) theo quy định của nhà xe đã báo khi giữ chỗ. Nhân viên sẽ thông báo số tiền và thời gian hoàn cho bạn.</p><h2>4. Khi nhà xe hủy hoặc đổi chuyến</h2><p>Nếu nhà xe hủy chuyến hoặc đổi giờ, chúng tôi liên hệ bạn để chuyển sang chuyến khác hoặc hoàn tiền theo thỏa thuận với nhà xe.</p>"
+      "body": "<h2>1. Nguyên tắc chung</h2><p>Mỗi nhà xe có quy định đổi, hủy vé riêng (thời hạn báo trước, phí đổi, phí hủy). Khi giữ chỗ, nhân viên sẽ báo quy định của nhà xe bạn chọn trước khi bạn thanh toán.</p><h2>2. Cách yêu cầu đổi hoặc hủy</h2><ul><li>Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram, kèm mã chuyến, ngày đi và họ tên người đặt.</li><li>Báo càng sớm càng tốt trước giờ xe chạy để có nhiều lựa chọn chuyến thay thế.</li></ul><h2>3. Hoàn tiền</h2><p>Số tiền hoàn lại (nếu có) theo quy định của nhà xe đã báo khi giữ chỗ. Nhân viên sẽ thông báo số tiền và thời gian hoàn cho bạn.</p><h2>4. Khi nhà xe hủy hoặc đổi chuyến</h2><p>Nếu nhà xe hủy chuyến hoặc đổi giờ, chúng tôi liên hệ bạn để chuyển sang chuyến khác hoặc hoàn tiền theo thỏa thuận với nhà xe.</p>"
     },
     "privacy": {
       "title": "Chính sách bảo mật",
@@ -254,7 +254,7 @@
     "submit": "Gửi yêu cầu đặt vé",
     "sending": "Đang gửi…",
     "okTitle": "Đã nhận yêu cầu",
-    "ok": "Mã đặt vé của bạn là {code}. Chúng tôi sẽ xác nhận qua điện thoại, Zalo hoặc email sớm. Bạn có thể xem trạng thái bất cứ lúc nào ở trang tra cứu vé.",
+    "ok": "Mã đặt vé của bạn là {code}. Chúng tôi sẽ xác nhận qua điện thoại, Zalo, WhatsApp, Telegram hoặc email sớm. Bạn có thể xem trạng thái bất cứ lúc nào ở trang tra cứu vé.",
     "lookupLink": "Tra cứu vé",
     "err": "Chưa gửi được. Bạn thử lại hoặc gọi hotline nhé.",
     "missing": "Bạn điền ngày đi, họ tên và số điện thoại nhé.",

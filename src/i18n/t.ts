@@ -26,6 +26,7 @@ export function fill(str: string, lang: string, vars: Record<string, string | nu
       case 'phone': return `<span data-ct="hotline">${esc(contacts.hotline)}</span>`;
       case 'whatsapp': return chLink('whatsapp', 'WhatsApp');
       case 'zalo': return chLink('zalo', 'Zalo');
+      case 'telegram': return chLink('telegram', 'Telegram');
       case 'url': return pageUrl(arg, lang);
       case 'route': return pageUrl('route', lang, arg);
       default: return k in vars ? String(vars[k]) : m;

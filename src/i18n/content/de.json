@@ -16,7 +16,7 @@
   },
   "logoSub": "Bus Hue ⇄ Phong Nha",
   "footer": {
-    "blurb": "Busticket-Agentur für die Strecke Hue – Phong Nha. Vergleichen Sie Abfahrtszeiten und Preise mehrerer Busunternehmen und buchen Sie per Telefon oder WhatsApp.",
+    "blurb": "Busticket-Agentur für die Strecke Hue – Phong Nha. Vergleichen Sie Abfahrtszeiten und Preise mehrerer Busunternehmen und buchen Sie per Telefon, WhatsApp, Telegram oder Zalo.",
     "hotline": "Hotline",
     "zalo": "Zalo",
     "email": "E-Mail",
@@ -47,11 +47,11 @@
   "home": {
     "eyebrow": "Hue ⇄ Phong Nha – Ke Bang",
     "h1": "Von Hue nach Phong Nha: in einer Minute den passenden Bus finden",
-    "lead": "Sehen Sie Abfahrtszeiten und Preise mehrerer Busunternehmen, wählen Sie Ihre Abfahrt und reservieren Sie per Telefon, WhatsApp oder Formular.",
+    "lead": "Sehen Sie Abfahrtszeiten und Preise mehrerer Busunternehmen, wählen Sie Ihre Abfahrt und reservieren Sie per Telefon, WhatsApp, Telegram, Zalo oder Formular.",
     "badges": [
       "Mehrere Busunternehmen",
       "Schlafbusse und Limousinen",
-      "Buchung über WhatsApp"
+      "Buchung über WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Warum wir",
     "featuresTitle": "Einfacher reisen zwischen Hue und Phong Nha",
@@ -82,7 +82,7 @@
       ],
       [
         "Reservieren",
-        "Tippen Sie auf Buchen, geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein und senden Sie ab. Sie können auch anrufen oder auf WhatsApp schreiben."
+        "Tippen Sie auf Buchen, geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein und senden Sie ab. Sie können auch anrufen oder auf WhatsApp, Telegram oder Zalo schreiben."
       ],
       [
         "Bestätigung erhalten",
@@ -98,7 +98,7 @@
     "faqEyebrow": "Fragen",
     "faqTitle": "Häufige Fragen",
     "ctaTitle": "Brauchen Sie Hilfe bei der Planung?",
-    "ctaText": "Rufen Sie an oder schreiben Sie auf WhatsApp: Wir empfehlen Ihnen eine passende Abfahrt und einen Abholort.",
+    "ctaText": "Rufen Sie an oder schreiben Sie auf WhatsApp, Telegram oder Zalo: Wir empfehlen Ihnen eine passende Abfahrt und einen Abholort.",
     "ctaCall": "{phone} anrufen",
     "ctaZalo": "Auf Zalo schreiben"
   },
@@ -120,7 +120,7 @@
     "title": "Bus {from} – {to}: Abfahrtszeiten und Preise",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus von {from} nach {to}",
-    "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihre Anfrage zu senden, oder reservieren Sie per Telefon oder WhatsApp.",
+    "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihre Anfrage zu senden, oder reservieren Sie per Telefon, WhatsApp, Telegram oder Zalo.",
     "tabs": "Richtung wählen",
     "distance": "Entfernung",
     "time": "Fahrzeit",
@@ -150,7 +150,7 @@
     ],
     [
       "Wie buche ich?",
-      "Wählen Sie eine Abfahrt, tippen Sie auf Buchen und geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein. Sie erhalten einen Buchungscode, mit dem Sie Ihre Buchung prüfen können. Wir prüfen beim Busunternehmen und bestätigen Ihnen die Buchung. Sie können auch anrufen oder auf WhatsApp schreiben."
+      "Wählen Sie eine Abfahrt, tippen Sie auf Buchen und geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein. Sie erhalten einen Buchungscode, mit dem Sie Ihre Buchung prüfen können. Wir prüfen beim Busunternehmen und bestätigen Ihnen die Buchung. Sie können auch anrufen oder auf WhatsApp, Telegram oder Zalo schreiben."
     ],
     [
       "Wo holt der Bus ab und wo setzt er ab?",
@@ -175,27 +175,27 @@
       "title": "Über uns",
       "desc": "{site}: Busticket-Agentur für die Strecke Hue – Phong Nha.",
       "lead": "Wir helfen Ihnen, einen Bus zwischen Hue und Phong Nha einfach zu finden und zu buchen.",
-      "body": "<h2>Wer wir sind</h2><p>{site} ist eine Busticket-Agentur, spezialisiert auf die Strecke Hue – Phong Nha. Statt jedes Busunternehmen einzeln anzurufen, vergleichen Sie auf einer Seite Abfahrtszeiten, Bustypen und Preise mehrerer Unternehmen und buchen per Telefon oder WhatsApp.</p><h2>Was wir tun</h2><ul><li>Abfahrtszeiten und Preise der Busunternehmen auf der Strecke Hue ⇄ Phong Nha zusammentragen.</li><li>Freie Plätze beim Busunternehmen prüfen und für Sie buchen.</li><li>Sie zu Abfahrt, Bustyp und Abholort beraten.</li></ul><h2>Unsere Zusagen</h2><ul><li>Der angezeigte Preis ist der Preis der Abfahrt; ändert ihn das Busunternehmen, sagen wir es Ihnen vor der Zahlung.</li><li>Ihre persönlichen Daten nutzen wir nur für die Buchung und den Kontakt zu Ihrer Fahrt. Siehe unsere <a href=\"{url:privacy}\">Datenschutzerklärung</a>.</li></ul><p class=\"note\">Brauchen Sie Hilfe? Rufen Sie {hotline} an oder besuchen Sie die Seite <a href=\"{url:contact}\">Kontakt</a>.</p>"
+      "body": "<h2>Wer wir sind</h2><p>{site} ist eine Busticket-Agentur, spezialisiert auf die Strecke Hue – Phong Nha. Statt jedes Busunternehmen einzeln anzurufen, vergleichen Sie auf einer Seite Abfahrtszeiten, Bustypen und Preise mehrerer Unternehmen und buchen per Telefon, WhatsApp, Telegram oder Zalo.</p><h2>Was wir tun</h2><ul><li>Abfahrtszeiten und Preise der Busunternehmen auf der Strecke Hue ⇄ Phong Nha zusammentragen.</li><li>Freie Plätze beim Busunternehmen prüfen und für Sie buchen.</li><li>Sie zu Abfahrt, Bustyp und Abholort beraten.</li></ul><h2>Unsere Zusagen</h2><ul><li>Der angezeigte Preis ist der Preis der Abfahrt; ändert ihn das Busunternehmen, sagen wir es Ihnen vor der Zahlung.</li><li>Ihre persönlichen Daten nutzen wir nur für die Buchung und den Kontakt zu Ihrer Fahrt. Siehe unsere <a href=\"{url:privacy}\">Datenschutzerklärung</a>.</li></ul><p class=\"note\">Brauchen Sie Hilfe? Rufen Sie {hotline} an oder besuchen Sie die Seite <a href=\"{url:contact}\">Kontakt</a>.</p>"
     },
     "guide": {
       "title": "So buchen Sie",
       "desc": "So buchen Sie einen Bus Hue – Phong Nha bei {site}.",
       "lead": "Vier Schritte zu einem Platz im Bus Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und füllen Sie das Formular aus:</p><ul><li>Reisedatum und Anzahl der Fahrgäste</li><li>Vollständiger Name und Telefonnummer des Reisenden</li><li>E-Mail, wenn Sie die Bestätigung per E-Mail erhalten möchten</li><li>Abholort oder Hotel, falls das Busunternehmen am Hotel abholt</li></ul><p>Nach dem Absenden erhalten Sie einen Buchungscode, mit dem Sie den Status auf der Seite <a href=\"{url:lookup}\">Buchung prüfen</a> prüfen können. Sie können uns auch unter {hotline} anrufen oder auf {whatsapp} schreiben.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen beim Busunternehmen, bestätigen Ihnen die Buchung und senden die Zahlungshinweise. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
+      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und füllen Sie das Formular aus:</p><ul><li>Reisedatum und Anzahl der Fahrgäste</li><li>Vollständiger Name und Telefonnummer des Reisenden</li><li>E-Mail, wenn Sie die Bestätigung per E-Mail erhalten möchten</li><li>Abholort oder Hotel, falls das Busunternehmen am Hotel abholt</li></ul><p>Nach dem Absenden erhalten Sie einen Buchungscode, mit dem Sie den Status auf der Seite <a href=\"{url:lookup}\">Buchung prüfen</a> prüfen können. Sie können uns auch unter {hotline} anrufen oder auf {whatsapp}, {telegram} oder {zalo} schreiben.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen beim Busunternehmen, bestätigen Ihnen die Buchung und senden die Zahlungshinweise. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
     },
     "payment": {
       "title": "Bezahlung",
       "desc": "So bezahlen Sie Ihr Busticket bei {site}.",
       "lead": "Sie zahlen erst, wenn ein Platz im gewählten Bus bestätigt ist.",
-      "when": "<h2>Wann zahlen</h2><p>Nach Ihrer Buchung per Telefon oder WhatsApp prüfen wir beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis. Sie zahlen erst nach dieser Bestätigung.</p>",
+      "when": "<h2>Wann zahlen</h2><p>Nach Ihrer Buchung per Telefon, WhatsApp, Telegram oder Zalo prüfen wir beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis. Sie zahlen erst nach dieser Bestätigung.</p>",
       "methodsTitle": "Zahlungsarten",
       "methodsNone": "Die genauen Zahlungshinweise senden wir Ihnen mit der Bestätigung Ihres Platzes.",
-      "safety": "<h2>Sicherheitshinweise</h2><ul><li>Zahlen Sie nur nach den Hinweisen unserer offiziellen Hotline oder unseres WhatsApp-Kontos <strong>{phone}</strong>.</li><li>Prüfen Sie Abfahrt, Datum und Betrag vor der Zahlung.</li><li>Bewahren Sie Beleg oder Screenshot der Zahlung bis zum Ende der Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an.</p>"
+      "safety": "<h2>Sicherheitshinweise</h2><ul><li>Zahlen Sie nur nach den Hinweisen unserer offiziellen Hotline oder unserer Konten bei WhatsApp, Telegram oder Zalo <strong>{phone}</strong>.</li><li>Prüfen Sie Abfahrt, Datum und Betrag vor der Zahlung.</li><li>Bewahren Sie Beleg oder Screenshot der Zahlung bis zum Ende der Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an.</p>"
     },
     "contact": {
       "title": "Kontakt",
-      "desc": "Kontakt zu {site}: Hotline, WhatsApp, E-Mail und Kontaktformular.",
-      "lead": "Rufen Sie an, schreiben Sie auf WhatsApp oder hinterlassen Sie eine Nachricht; wir antworten so schnell wie möglich.",
+      "desc": "Kontakt zu {site}: Hotline, WhatsApp, Telegram, Zalo, E-Mail und Kontaktformular.",
+      "lead": "Rufen Sie an, schreiben Sie auf WhatsApp, Telegram oder Zalo, oder hinterlassen Sie eine Nachricht; wir antworten so schnell wie möglich.",
       "info": "Kontaktdaten",
       "formTitle": "Nachricht senden",
       "name": "Vollständiger Name",
@@ -220,7 +220,7 @@
     "cancel": {
       "title": "Umbuchung und Stornierung",
       "desc": "So ändern oder stornieren Sie ein über {site} gebuchtes Ticket.",
-      "body": "<h2>1. Grundsatz</h2><p>Jedes Busunternehmen hat eigene Regeln für Umbuchung und Stornierung (Frist, Umbuchungsgebühr, Stornogebühr). Bei der Buchung nennen wir Ihnen die Regeln des gewählten Unternehmens vor der Zahlung.</p><h2>2. Umbuchung oder Stornierung anfragen</h2><ul><li>Rufen Sie {hotline} an oder schreiben Sie auf WhatsApp mit Fahrtcode, Reisedatum und Namen der buchenden Person.</li><li>Melden Sie sich so früh wie möglich vor der Abfahrt, dann gibt es mehr Möglichkeiten.</li></ul><h2>3. Erstattung</h2><p>Erstattungen richten sich nach den bei der Buchung genannten Regeln des Busunternehmens. Wir nennen Ihnen Betrag und Zeitpunkt.</p><h2>4. Wenn das Busunternehmen eine Fahrt absagt oder ändert</h2><p>Wir melden uns, um Sie auf eine andere Abfahrt umzubuchen oder Ihnen nach Absprache mit dem Unternehmen das Geld zu erstatten.</p>"
+      "body": "<h2>1. Grundsatz</h2><p>Jedes Busunternehmen hat eigene Regeln für Umbuchung und Stornierung (Frist, Umbuchungsgebühr, Stornogebühr). Bei der Buchung nennen wir Ihnen die Regeln des gewählten Unternehmens vor der Zahlung.</p><h2>2. Umbuchung oder Stornierung anfragen</h2><ul><li>Rufen Sie {hotline} an oder schreiben Sie auf WhatsApp, Telegram oder Zalo mit Fahrtcode, Reisedatum und Namen der buchenden Person.</li><li>Melden Sie sich so früh wie möglich vor der Abfahrt, dann gibt es mehr Möglichkeiten.</li></ul><h2>3. Erstattung</h2><p>Erstattungen richten sich nach den bei der Buchung genannten Regeln des Busunternehmens. Wir nennen Ihnen Betrag und Zeitpunkt.</p><h2>4. Wenn das Busunternehmen eine Fahrt absagt oder ändert</h2><p>Wir melden uns, um Sie auf eine andere Abfahrt umzubuchen oder Ihnen nach Absprache mit dem Unternehmen das Geld zu erstatten.</p>"
     },
     "privacy": {
       "title": "Datenschutzerklärung",
@@ -254,7 +254,7 @@
     "submit": "Buchungsanfrage senden",
     "sending": "Wird gesendet…",
     "okTitle": "Anfrage erhalten",
-    "ok": "Ihr Buchungscode lautet {code}. Wir bestätigen bald per WhatsApp oder E-Mail. Den Status können Sie jederzeit auf der Seite Buchung prüfen sehen.",
+    "ok": "Ihr Buchungscode lautet {code}. Wir bestätigen bald per Telefon, WhatsApp, Telegram, Zalo oder E-Mail. Den Status können Sie jederzeit auf der Seite Buchung prüfen sehen.",
     "lookupLink": "Buchung prüfen",
     "err": "Senden nicht möglich. Bitte versuchen Sie es erneut oder rufen Sie unsere Hotline an.",
     "missing": "Bitte geben Sie Datum, Namen und Telefon an.",

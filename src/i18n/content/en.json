@@ -16,7 +16,7 @@
   },
   "logoSub": "Hue ⇄ Phong Nha buses",
   "footer": {
-    "blurb": "Bus ticket agency for the Hue – Phong Nha route. Compare timetables and prices of several bus companies and reserve by phone or WhatsApp.",
+    "blurb": "Bus ticket agency for the Hue – Phong Nha route. Compare timetables and prices of several bus companies and reserve by phone, WhatsApp, Telegram or Zalo.",
     "hotline": "Hotline",
     "zalo": "Zalo",
     "email": "Email",
@@ -47,11 +47,11 @@
   "home": {
     "eyebrow": "Hue ⇄ Phong Nha – Ke Bang",
     "h1": "Hue to Phong Nha sleeper bus: pick your bus in a minute",
-    "lead": "See departure times and fares of several bus companies, choose the one that fits your plans, then reserve a seat by phone, WhatsApp or our contact form.",
+    "lead": "See departure times and fares of several bus companies, choose the one that fits your plans, then reserve a seat by phone, WhatsApp, Telegram, Zalo or our contact form.",
     "badges": [
       "Several bus companies",
       "Sleeper buses and limousines",
-      "Reserve via WhatsApp"
+      "Reserve via WhatsApp, Telegram, Zalo"
     ],
     "featuresEyebrow": "Why book with us",
     "featuresTitle": "An easier way to book a Hue – Phong Nha or Phong Nha – Hue sleeper bus",
@@ -82,7 +82,7 @@
       ],
       [
         "Reserve",
-        "Tap Book, fill in your date, number of passengers, name and phone number, and send. You can also call or message us on WhatsApp."
+        "Tap Book, fill in your date, number of passengers, name and phone number, and send. You can also call or message us on WhatsApp, Telegram or Zalo."
       ],
       [
         "Get confirmation",
@@ -98,7 +98,7 @@
     "faqEyebrow": "Questions",
     "faqTitle": "Frequently asked questions",
     "ctaTitle": "Need help planning your trip?",
-    "ctaText": "Call or message us on WhatsApp and we will suggest a departure and pick-up point that suit you.",
+    "ctaText": "Call or message us on WhatsApp, Telegram or Zalo and we will suggest a departure and pick-up point that suit you.",
     "ctaCall": "Call {phone}",
     "ctaZalo": "Message on Zalo"
   },
@@ -150,7 +150,7 @@
     ],
     [
       "How do I book?",
-      "Choose a departure, tap Book and fill in your date, number of passengers, name and phone number. You get a booking code to check your booking. We check availability with the bus company and confirm with you. You can also call or message us on WhatsApp."
+      "Choose a departure, tap Book and fill in your date, number of passengers, name and phone number. You get a booking code to check your booking. We check availability with the bus company and confirm with you. You can also call or message us on WhatsApp, Telegram or Zalo."
     ],
     [
       "Where does the bus pick up and drop off?",
@@ -175,27 +175,27 @@
       "title": "About us",
       "desc": "{site}: bus ticket agency for the Hue – Phong Nha route.",
       "lead": "We help you find and reserve buses between Hue and Phong Nha quickly and clearly.",
-      "body": "<h2>Who we are</h2><p>{site} is a bus ticket agency specialising in the Hue – Phong Nha route. Instead of calling each bus company, you can compare departure times, bus types and fares of several companies on one page, then reserve by phone or WhatsApp.</p><h2>What we do</h2><ul><li>Collect timetables and fares of the bus companies on the Hue ⇄ Phong Nha route.</li><li>Check seat availability with the bus company and reserve for you.</li><li>Help you choose the departure, bus type and pick-up point that suit your plans.</li></ul><h2>Our promise</h2><ul><li>The fare shown is the fare of that departure; if the bus company changes it, we tell you before you pay.</li><li>Your personal details are only used to reserve your seat and contact you about your trip. See our <a href=\"{url:privacy}\">Privacy policy</a>.</li></ul><p class=\"note\">Need help? Call {hotline} or visit our <a href=\"{url:contact}\">Contact</a> page.</p>"
+      "body": "<h2>Who we are</h2><p>{site} is a bus ticket agency specialising in the Hue – Phong Nha route. Instead of calling each bus company, you can compare departure times, bus types and fares of several companies on one page, then reserve by phone, WhatsApp, Telegram or Zalo.</p><h2>What we do</h2><ul><li>Collect timetables and fares of the bus companies on the Hue ⇄ Phong Nha route.</li><li>Check seat availability with the bus company and reserve for you.</li><li>Help you choose the departure, bus type and pick-up point that suit your plans.</li></ul><h2>Our promise</h2><ul><li>The fare shown is the fare of that departure; if the bus company changes it, we tell you before you pay.</li><li>Your personal details are only used to reserve your seat and contact you about your trip. See our <a href=\"{url:privacy}\">Privacy policy</a>.</li></ul><p class=\"note\">Need help? Call {hotline} or visit our <a href=\"{url:contact}\">Contact</a> page.</p>"
     },
     "guide": {
       "title": "How to book",
       "desc": "How to book a Hue – Phong Nha bus with {site}.",
       "lead": "Four steps to a seat on the Hue ⇄ Phong Nha bus.",
-      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want and fill in the form:</p><ul><li>Travel date and number of passengers</li><li>Full name and phone number of the traveller</li><li>Email, if you want the confirmation by email</li><li>Pick-up point or hotel, if the bus company offers hotel pick-up</li></ul><p>After you send it, you get a booking code to check its status on the <a href=\"{url:lookup}\">Check your booking</a> page. You can also call {hotline} or message us on {whatsapp}.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
+      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want and fill in the form:</p><ul><li>Travel date and number of passengers</li><li>Full name and phone number of the traveller</li><li>Email, if you want the confirmation by email</li><li>Pick-up point or hotel, if the bus company offers hotel pick-up</li></ul><p>After you send it, you get a booking code to check its status on the <a href=\"{url:lookup}\">Check your booking</a> page. You can also call {hotline} or message us on {whatsapp}, {telegram} or {zalo}.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
     },
     "payment": {
       "title": "Payment",
       "desc": "How to pay for your bus ticket with {site}.",
       "lead": "You pay only after we have confirmed a seat on the bus you chose.",
-      "when": "<h2>When to pay</h2><p>After you reserve by phone or WhatsApp, we check with the bus company and confirm the departure, date, number of seats and total price. You pay only after this confirmation.</p>",
+      "when": "<h2>When to pay</h2><p>After you reserve by phone, WhatsApp, Telegram or Zalo, we check with the bus company and confirm the departure, date, number of seats and total price. You pay only after this confirmation.</p>",
       "methodsTitle": "Payment methods",
       "methodsNone": "We will send you detailed payment instructions when we confirm your seat.",
-      "safety": "<h2>Stay safe</h2><ul><li>Only pay following instructions from our official hotline or WhatsApp <strong>{phone}</strong>.</li><li>Check the departure, date and amount before you transfer.</li><li>Keep your receipt or a screenshot of the payment until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline}.</p>"
+      "safety": "<h2>Stay safe</h2><ul><li>Only pay following instructions from our official hotline, WhatsApp, Telegram or Zalo <strong>{phone}</strong>.</li><li>Check the departure, date and amount before you transfer.</li><li>Keep your receipt or a screenshot of the payment until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline}.</p>"
     },
     "contact": {
       "title": "Contact",
-      "desc": "Contact {site}: hotline, WhatsApp, email and contact form.",
-      "lead": "Call, message us on WhatsApp or leave a message and we will reply as soon as we can.",
+      "desc": "Contact {site}: hotline, WhatsApp, Telegram, Zalo, email and contact form.",
+      "lead": "Call, message us on WhatsApp, Telegram or Zalo, or leave a message and we will reply as soon as we can.",
       "info": "Contact details",
       "formTitle": "Send us a message",
       "name": "Full name",
@@ -220,7 +220,7 @@
     "cancel": {
       "title": "Changes and cancellations",
       "desc": "How changes and cancellations work when you book through {site}.",
-      "body": "<h2>1. General rule</h2><p>Each bus company has its own rules for changes and cancellations (notice period, change fee, cancellation fee). When you reserve, we tell you the rules of the company you chose before you pay.</p><h2>2. How to request a change or cancellation</h2><ul><li>Call {hotline} or message us on WhatsApp with your trip code, travel date and the name of the person who booked.</li><li>Tell us as early as possible before departure to have more alternative buses to choose from.</li></ul><h2>3. Refunds</h2><p>Any refund follows the bus company's rules given to you when you reserved. We will tell you the amount and when you will receive it.</p><h2>4. If the bus company cancels or changes a departure</h2><p>If the bus company cancels or reschedules, we contact you to move you to another departure or refund you as agreed with the bus company.</p>"
+      "body": "<h2>1. General rule</h2><p>Each bus company has its own rules for changes and cancellations (notice period, change fee, cancellation fee). When you reserve, we tell you the rules of the company you chose before you pay.</p><h2>2. How to request a change or cancellation</h2><ul><li>Call {hotline} or message us on WhatsApp, Telegram or Zalo with your trip code, travel date and the name of the person who booked.</li><li>Tell us as early as possible before departure to have more alternative buses to choose from.</li></ul><h2>3. Refunds</h2><p>Any refund follows the bus company's rules given to you when you reserved. We will tell you the amount and when you will receive it.</p><h2>4. If the bus company cancels or changes a departure</h2><p>If the bus company cancels or reschedules, we contact you to move you to another departure or refund you as agreed with the bus company.</p>"
     },
     "privacy": {
       "title": "Privacy policy",
@@ -254,7 +254,7 @@
     "submit": "Send booking request",
     "sending": "Sending…",
     "okTitle": "Request received",
-    "ok": "Your booking code is {code}. We'll confirm by WhatsApp or email soon. You can check its status any time on the booking lookup page.",
+    "ok": "Your booking code is {code}. We'll confirm by phone, WhatsApp, Telegram, Zalo or email soon. You can check its status any time on the booking lookup page.",
     "lookupLink": "Check my booking",
     "err": "We couldn't send it. Please try again or call our hotline.",
     "missing": "Please fill in the date, your name and phone.",
