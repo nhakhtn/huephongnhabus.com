@@ -18,8 +18,8 @@
   },
   "paymentMethods": [],
   "policyUpdated": "16/12/2026",
-  "sampleDataNotice": "",
-  "sampleDataNoticeEn": "",
+  "sampleDataNotice": "Trang đang thử nghiệm, chưa nhận đặt vé.",
+  "sampleDataNoticeEn": "This site is in testing and is not taking bookings yet.",
   "featuredRoutes": [
     "hue-phong-nha",
     "phong-nha-hue"
