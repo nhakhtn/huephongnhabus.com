@@ -47,7 +47,7 @@ export async function loadLive(db) {
     faqs,
     routes: new Map(routes.results.map((r) => [r.id, r])),
     tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
-      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
+      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang),
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
       price: r.price, pickup: r.pickup, dropoff: r.dropoff,

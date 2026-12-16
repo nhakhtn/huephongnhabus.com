@@ -286,7 +286,8 @@ ${k.hasActive ? `<label class="chk"><input type="checkbox" name="active" value="
 // Ảnh xe của nhà xe: hiện nhỏ cạnh tên nhà xe trên trang khách
 const PHOTO_MAX = 3 * 1024 * 1024;
 const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-const mediaUrl = (key) => `/media/${key.split('/').map(encodeURIComponent).join('/')}`;
+// Khóa bắt đầu bằng / là ảnh có sẵn trong thư mục public của trang, còn lại là ảnh trong R2
+const mediaUrl = (key) => key.startsWith('/') ? key : `/media/${key.split('/').map(encodeURIComponent).join('/')}`;
 function photoField(key) {
   return `<label>Ảnh xe <span class="hint">JPG, PNG hoặc WebP, tối đa 3 MB. Nên dùng ảnh ngang, ảnh do nhà xe gửi hoặc bạn tự chụp.</span>
 ${key ? `<a href="${esc(mediaUrl(key))}" target="_blank" rel="noopener"><img src="${esc(mediaUrl(key))}" alt="" style="display:block;max-width:240px;max-height:160px;border-radius:8px;margin:6px 0"></a>` : ''}
@@ -348,7 +349,7 @@ async function saveKind(env, kind, form) {
   const cols = Object.keys(v);
   if (id) await env.DB.prepare(`UPDATE ${k.table} SET ${cols.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`).bind(...cols.map((c) => v[c]), id).run();
   else await env.DB.prepare(`INSERT INTO ${k.table} (id, ${cols.join(', ')}) VALUES (?, ${cols.map(() => '?').join(', ')})`).bind(rowId, ...cols.map((c) => v[c])).run();
-  if (oldKey && oldKey !== v.cover_key) await env.MEDIA.delete(oldKey).catch(() => {});
+  if (oldKey && oldKey !== v.cover_key && !oldKey.startsWith('/')) await env.MEDIA.delete(oldKey).catch(() => {});
   return redirect(`/admin/${kind}/?msg=saved`);
 }
 
@@ -360,7 +361,7 @@ async function kindAction(env, kind, id, action) {
     if (used) return redirect(`/admin/${kind}/?msg=in_use`);
     const row = k.photo ? await env.DB.prepare(`SELECT cover_key FROM ${k.table} WHERE id = ?`).bind(id).first() : null;
     await env.DB.prepare(`DELETE FROM ${k.table} WHERE id = ?`).bind(id).run();
-    if (row?.cover_key) await env.MEDIA.delete(row.cover_key).catch(() => {});
+    if (row?.cover_key && !row.cover_key.startsWith('/')) await env.MEDIA.delete(row.cover_key).catch(() => {});
     return redirect(`/admin/${kind}/?msg=deleted`);
   }
   return redirect(`/admin/${kind}/`);
