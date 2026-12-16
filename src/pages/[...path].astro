@@ -1,0 +1,33 @@
+---
+// Mọi trang của mọi ngôn ngữ. Tiếng Việt giữ địa chỉ cũ, ngôn ngữ khác nằm dưới /<mã>/ (xem src/i18n/langs.js).
+import Home from '../views/Home.astro';
+import Routes from '../views/Routes.astro';
+import RouteView from '../views/Route.astro';
+import Info from '../views/Info.astro';
+import Faq from '../views/Faq.astro';
+import Payment from '../views/Payment.astro';
+import Contact from '../views/Contact.astro';
+import Lookup from '../views/Lookup.astro';
+import { LANGS, PAGES, pageUrl } from '../i18n/langs.js';
+import { routes, type Route } from '../lib/data';
+
+export function getStaticPaths() {
+  const out = [];
+  const param = (url: string) => url.replace(/^\/|\/$/g, '') || undefined;
+  for (const l of LANGS) {
+    for (const key of Object.keys(PAGES)) out.push({ params: { path: param(pageUrl(key, l.code)) }, props: { lang: l.code, key } });
+    for (const r of routes) out.push({ params: { path: param(pageUrl('route', l.code, r.id)) }, props: { lang: l.code, key: 'route', route: r } });
+  }
+  return out;
+}
+
+const { lang, key, route } = Astro.props as { lang: string; key: string; route?: Route };
+---
+{key === 'home' && <Home lang={lang} />}
+{key === 'routes' && <Routes lang={lang} />}
+{key === 'route' && route && <RouteView lang={lang} route={route} />}
+{['about', 'guide', 'terms', 'cancel', 'privacy'].includes(key) && <Info lang={lang} pageKey={key} />}
+{key === 'faq' && <Faq lang={lang} />}
+{key === 'payment' && <Payment lang={lang} />}
+{key === 'contact' && <Contact lang={lang} />}
+{key === 'lookup' && <Lookup lang={lang} />}

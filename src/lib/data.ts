@@ -7,7 +7,7 @@ import tripsJson from '../data/trips.json';
 
 export interface City { id: string; name: string; region: string }
 export interface Operator { id: string; name: string; rating: number; phone: string; description: string }
-export interface BusType { id: string; name: string }
+export interface BusType { id: string; name: string; names?: Record<string, string> }
 export interface Route { id: string; from: string; to: string; distanceKm: number; durationMinutes: number; description: string }
 export interface Trip {
   id: string; routeId: string; operatorId: string; busType: string;
@@ -29,7 +29,6 @@ const typeMap = byId(busTypes);
 export const city = (id: string) => cityMap.get(id)!;
 export const operator = (id: string) => opMap.get(id)!;
 export const busType = (id: string) => typeMap.get(id)!;
-export const routeName = (r: Route) => `${city(r.from).name} đi ${city(r.to).name}`;
 
 export const tripsOf = (routeId: string) =>
   trips.filter((t) => t.routeId === routeId).sort((a, b) => a.departure.localeCompare(b.departure));
@@ -37,11 +36,12 @@ export const tripsOf = (routeId: string) =>
 export const minPrice = (routeId: string) => Math.min(...tripsOf(routeId).map((t) => t.price));
 
 export { formatPrice, formatDuration } from '../shared/render.js';
+import { localName } from '../i18n/ui.js';
 
 // Thêm tên nhà xe, tên loại xe để dựng thẻ chuyến (giống dữ liệu Worker đọc từ D1)
-export const tripView = (t: Trip) => ({
+export const tripView = (t: Trip, lang = 'vi') => ({
   ...t,
   operatorName: operator(t.operatorId).name,
   rating: operator(t.operatorId).rating,
-  busTypeName: busType(t.busType).name,
+  busTypeName: localName(busType(t.busType).name, busType(t.busType).names, lang),
 });

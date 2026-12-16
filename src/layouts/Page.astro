@@ -1,15 +1,18 @@
 ---
 // Khung cho các trang thông tin: dải tiêu đề màu, rồi nội dung.
 import Base from './Base.astro';
-interface Props { title: string; description: string; lead?: string; crumb?: string; jsonLd?: object | object[]; prose?: boolean }
-const { title, description, lead, crumb = title, jsonLd, prose = true } = Astro.props;
+import { pageUrl } from '../i18n/langs.js';
+import { t } from '../i18n/t';
+interface Props { lang: string; pageKey: string; title: string; description: string; lead?: string; crumb?: string; jsonLd?: object | object[]; prose?: boolean; alternates?: boolean }
+const { lang, pageKey, title, description, lead, crumb = title, jsonLd, prose = true, alternates = true } = Astro.props;
+const c = t(lang);
 ---
-<Base title={title} description={description} jsonLd={jsonLd}>
+<Base lang={lang} pageKey={pageKey} title={title} description={description} jsonLd={jsonLd} alternates={alternates}>
   <section class="page-head">
     <div class="wrap">
-      <nav class="crumbs"><a href="/">Trang chủ</a> › {crumb}</nav>
+      <nav class="crumbs"><a href={pageUrl('home', lang)}>{c.nav.home}</a> › {crumb}</nav>
       <h1>{title}</h1>
-      {lead && <p>{lead}</p>}
+      {lead && <p set:html={lead} />}
     </div>
   </section>
   <div class="wrap">

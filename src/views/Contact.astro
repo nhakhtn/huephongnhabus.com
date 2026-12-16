@@ -1,0 +1,67 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { t, fill, fillText, chLink, contacts } from '../i18n/t';
+import { jsonForScript } from '../shared/render.js';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const c = t(lang);
+const p = c.pages.contact;
+const vi = lang === 'vi';
+const strings = { ok: p.ok, err: p.err, badPhone: p.badPhone, missing: p.missing, tooMany: p.tooMany };
+const hidden = (k: string) => !contacts[k];
+---
+<Page lang={lang} pageKey="contact" title={p.title} description={fillText(p.desc, lang)} lead={p.lead} prose={false}>
+  <div class="contact-grid">
+    <div class="card">
+      <h2>{p.info}</h2>
+      <ul class="contact-list">
+        {!vi && <li><span class="ico ico-wa"><Icon name="chat" /></span><span>WhatsApp<br /><strong set:html={chLink('whatsapp')} /></span></li>}
+        {!vi && <li data-cs="telegram" hidden={hidden('telegram')}><span class="ico ico-tg"><Icon name="chat" /></span><span>Telegram<br /><strong set:html={chLink('telegram')} /></span></li>}
+        <li><span class="ico"><Icon name="phone" /></span><span>{c.footer.hotline}<br /><strong set:html={chLink('hotline')} /></span></li>
+        {vi && <li><span class="ico"><Icon name="chat" /></span><span>Zalo<br /><strong set:html={chLink('zalo')} /></span></li>}
+        <li data-cs="email" hidden={hidden('email')}><span class="ico"><Icon name="mail" /></span><span>{c.footer.email}<br /><Fragment set:html={chLink('email')} /></span></li>
+        <li data-cs="hours" hidden={hidden('hours')}><span class="ico"><Icon name="clock" /></span><span>{c.footer.hours}<br /><span data-ct="hours">{contacts.hours}</span></span></li>
+        <li data-cs="address" hidden={hidden('address')}><span class="ico"><Icon name="pin" /></span><span>{c.footer.address}<br /><span data-ct="address">{contacts.address}</span></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>{p.formTitle}</h2>
+      <form class="form" id="contact-form" method="post" action="/api/contact">
+        <input type="hidden" name="lang" value={lang} />
+        <label>{p.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
+        <label>{p.phone}<input name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" /></label>
+        <label>{p.email}<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>{p.message}<textarea name="message" required maxlength="2000" placeholder={p.placeholder}></textarea></label>
+        <label class="hp" aria-hidden="true">{p.honeypot}<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <p class="small muted" set:html={fill(p.privacy, lang)} />
+        <button class="btn btn-primary" type="submit">{p.send}</button>
+        <p class="form-msg" hidden></p>
+      </form>
+    </div>
+  </div>
+  <script type="application/json" id="contact-i18n" set:html={jsonForScript(strings)} />
+</Page>
+
+<script>
+  const S = JSON.parse(document.getElementById('contact-i18n')!.textContent || '{}');
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const msg = form.querySelector('.form-msg') as HTMLElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    btn.disabled = true;
+    msg.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      msg.hidden = false;
+      msg.className = 'form-msg ' + (res.ok ? 'ok' : 'err');
+      msg.textContent = res.ok ? S.ok : (S[data.error] || S.err);
+      if (res.ok) form.reset();
+    } catch {
+      msg.hidden = false; msg.className = 'form-msg err';
+      msg.textContent = S.err;
+    } finally { btn.disabled = false; }
+  });
+</script>

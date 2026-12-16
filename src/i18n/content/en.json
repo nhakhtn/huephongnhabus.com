@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "tagline": "Hue – Phong Nha bus tickets",
+    "homeDesc": "Book bus tickets from Hue to Phong Nha and Phong Nha to Hue. Compare departure times and fares of several bus companies and reserve a seat by phone, WhatsApp or our contact form."
+  },
+  "nav": {
+    "guide": "How to book",
+    "about": "About us",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "main": "Main menu",
+    "language": "Language",
+    "home": "Home",
+    "routes": "Routes",
+    "lookup": "My booking"
+  },
+  "logoSub": "Hue ⇄ Phong Nha buses",
+  "footer": {
+    "blurb": "Bus ticket agency for the Hue – Phong Nha route. Compare timetables and prices of several bus companies and reserve by phone or WhatsApp.",
+    "hotline": "Hotline",
+    "zalo": "Zalo",
+    "email": "Email",
+    "hours": "Opening hours",
+    "routes": "Routes",
+    "routeItem": "Bus {from} to {to}",
+    "support": "Customer support",
+    "aboutUs": "About us",
+    "taxCode": "Tax code",
+    "address": "Address",
+    "rights": "Timetables and fares are provided by the bus companies and may change."
+  },
+  "links": {
+    "guide": "How to book",
+    "payment": "Payment",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "about": "About us",
+    "terms": "Terms of use",
+    "cancel": "Changes and cancellations",
+    "privacy": "Privacy policy",
+    "lookup": "Check my booking"
+  },
+  "float": {
+    "zalo": "Chat on Zalo",
+    "call": "Call hotline"
+  },
+  "home": {
+    "eyebrow": "Hue ⇄ Phong Nha – Ke Bang",
+    "h1": "From Hue to Phong Nha: pick your bus in a minute",
+    "lead": "See departure times and fares of several bus companies, choose the one that fits your plans, then reserve a seat by phone, WhatsApp or our contact form.",
+    "badges": [
+      "Several bus companies",
+      "Sleeper buses and limousines",
+      "Reserve via WhatsApp"
+    ],
+    "featuresEyebrow": "Why book with us",
+    "featuresTitle": "An easier way to travel Hue – Phong Nha",
+    "features": [
+      [
+        "All bus companies in one place",
+        "Departure times, bus types and fares for the Hue – Phong Nha route on a single page."
+      ],
+      [
+        "Quick reservation",
+        "Call or message us; our staff check availability with the bus company and confirm with you."
+      ],
+      [
+        "See prices before booking",
+        "Each departure shows its fare right away, no need to call and ask."
+      ],
+      [
+        "Clear pick-up and drop-off",
+        "Every departure lists where it picks up and drops off, so you can choose the most convenient one."
+      ]
+    ],
+    "stepsEyebrow": "Booking",
+    "stepsTitle": "Three steps to your seat",
+    "steps": [
+      [
+        "Choose direction and time",
+        "Tap Hue → Phong Nha or Phong Nha → Hue, browse the departures and pick a time."
+      ],
+      [
+        "Reserve",
+        "Tap Book, then call, message us on WhatsApp or use the contact form with your date and number of passengers."
+      ],
+      [
+        "Get confirmation",
+        "We check with the bus company, tell you the pick-up point and how to pay."
+      ]
+    ],
+    "stepsMore": "Read the full booking guide →",
+    "placesEyebrow": "Destinations",
+    "placesTitle": "Both ends of the journey",
+    "hue": "The former imperial capital, home to the Complex of Hue Monuments, the Perfume River and its own cuisine. A convenient starting point for a trip to Phong Nha.",
+    "phongNha": "A national park listed by UNESCO as a World Natural Heritage site, famous for Phong Nha Cave, Paradise Cave and the Son River.",
+    "phongNhaName": "Phong Nha – Ke Bang",
+    "faqEyebrow": "Questions",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Need help planning your trip?",
+    "ctaText": "Call or message us on WhatsApp and we will suggest a departure and pick-up point that suit you.",
+    "ctaCall": "Call {phone}",
+    "ctaZalo": "Message on Zalo"
+  },
+  "dir": {
+    "perDay": "departures a day",
+    "operators": "bus companies",
+    "earliest": "First at",
+    "about": "About {d}",
+    "priceFrom": "From",
+    "view": "See departures →"
+  },
+  "routes": {
+    "title": "Hue ⇄ Phong Nha bus routes",
+    "crumb": "Routes",
+    "desc": "Buses from Hue to Phong Nha and Phong Nha to Hue: timetables and fares of all bus companies.",
+    "lead": "Choose your direction to see today's departures."
+  },
+  "route": {
+    "title": "Bus from {from} to {to}: timetable and fares",
+    "crumb": "Bus {from} to {to}",
+    "h1": "Bus from {from} to {to}",
+    "lead": "Daily departures. Choose a bus and tap Book to reserve your seat by phone or WhatsApp.",
+    "tabs": "Choose direction",
+    "distance": "Distance",
+    "time": "Travel time",
+    "timeVal": "about {d}",
+    "priceFrom": "From",
+    "trips": "Departures",
+    "tripsVal": "a day",
+    "operator": "Bus company",
+    "busType": "Bus type",
+    "sort": "Sort by",
+    "sortDep": "Earliest departure",
+    "sortPrice": "Lowest price",
+    "aboutTitle": "About the {from} – {to} route",
+    "aboutText": "Buses from {from} to {to} cover about {km} km and take about {d}.",
+    "note": "Timetables and fares are provided by the bus companies and may change. Call {hotline} to check availability before you travel.",
+    "dialogTitle": "Reserve this bus",
+    "dialogBody": "Call or message us on WhatsApp with the <strong>departure time, travel date and number of passengers</strong>. We check availability with the bus company and confirm with you.",
+    "tripCode": "Trip code",
+    "call": "Call {phone}",
+    "zalo": "Message on Zalo",
+    "close": "Close"
+  },
+  "faq": [
+    [
+      "What time do buses from Hue to Phong Nha leave?",
+      "Tap the direction you need in the top menu to see all departure times, bus companies and fares. Timetables are set by the bus companies and may change with the season."
+    ],
+    [
+      "How do I book?",
+      "Choose a departure, then call or message us on WhatsApp with the time, date and number of passengers. You can also use the contact form. We check availability with the bus company and confirm with you."
+    ],
+    [
+      "Where does the bus pick up and drop off?",
+      "Each departure shows its pick-up and drop-off points. Some companies pick up from hotels in the city centre; ask us when you reserve."
+    ],
+    [
+      "Can I change or cancel my ticket?",
+      "Changes and cancellations follow each bus company's rules. See our Changes and cancellations page or ask us before you pay."
+    ],
+    [
+      "How do I pay?",
+      "See our Payment page. We will also send you payment instructions when we confirm your seat."
+    ]
+  ],
+  "pages": {
+    "faq": {
+      "title": "Frequently asked questions",
+      "desc": "Answers about timetables, booking, pick-up points, changes and payment for Hue – Phong Nha buses.",
+      "lead": "What travellers often ask before going between Hue and Phong Nha."
+    },
+    "about": {
+      "title": "About us",
+      "desc": "{site}: bus ticket agency for the Hue – Phong Nha route.",
+      "lead": "We help you find and reserve buses between Hue and Phong Nha quickly and clearly.",
+      "body": "<h2>Who we are</h2><p>{site} is a bus ticket agency specialising in the Hue – Phong Nha route. Instead of calling each bus company, you can compare departure times, bus types and fares of several companies on one page, then reserve by phone or WhatsApp.</p><h2>What we do</h2><ul><li>Collect timetables and fares of the bus companies on the Hue ⇄ Phong Nha route.</li><li>Check seat availability with the bus company and reserve for you.</li><li>Help you choose the departure, bus type and pick-up point that suit your plans.</li></ul><h2>Our promise</h2><ul><li>The fare shown is the fare of that departure; if the bus company changes it, we tell you before you pay.</li><li>Your personal details are only used to reserve your seat and contact you about your trip. See our <a href=\"{url:privacy}\">Privacy policy</a>.</li></ul><p class=\"note\">Need help? Call {hotline} or visit our <a href=\"{url:contact}\">Contact</a> page.</p>"
+    },
+    "guide": {
+      "title": "How to book",
+      "desc": "How to book a Hue – Phong Nha bus with {site}.",
+      "lead": "Four steps to a seat on the Hue ⇄ Phong Nha bus.",
+      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want, then call {hotline} or message us on {whatsapp} with:</p><ul><li>Departure time and bus company (or the trip code shown in the Book box)</li><li>Travel date and number of passengers</li><li>Passenger name and phone number</li><li>Preferred pick-up point, if the company picks up from hotels</li></ul><p>You can also send these details through our <a href=\"{url:contact}\">contact form</a>.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
+    },
+    "payment": {
+      "title": "Payment",
+      "desc": "How to pay for your bus ticket with {site}.",
+      "lead": "You pay only after we have confirmed a seat on the bus you chose.",
+      "when": "<h2>When to pay</h2><p>After you reserve by phone or WhatsApp, we check with the bus company and confirm the departure, date, number of seats and total price. You pay only after this confirmation.</p>",
+      "methodsTitle": "Payment methods",
+      "methodsNone": "We will send you detailed payment instructions when we confirm your seat.",
+      "safety": "<h2>Stay safe</h2><ul><li>Only pay following instructions from our official hotline or WhatsApp <strong>{phone}</strong>.</li><li>Check the departure, date and amount before you transfer.</li><li>Keep your receipt or a screenshot of the payment until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline}.</p>"
+    },
+    "contact": {
+      "title": "Contact",
+      "desc": "Contact {site}: hotline, WhatsApp, email and contact form.",
+      "lead": "Call, message us on WhatsApp or leave a message and we will reply as soon as we can.",
+      "info": "Contact details",
+      "formTitle": "Send us a message",
+      "name": "Full name",
+      "phone": "Phone number (with country code)",
+      "email": "Email (optional)",
+      "message": "Message",
+      "placeholder": "Example: I need 2 seats from Hue to Phong Nha on the morning of 20 December",
+      "honeypot": "Leave this field empty",
+      "privacy": "Your details are only used to reply to this message. See our <a href=\"{url:privacy}\">Privacy policy</a>.",
+      "send": "Send message",
+      "ok": "Message sent. We will get back to you soon.",
+      "err": "Could not send. Please try again or call our hotline.",
+      "badPhone": "Please check your phone number.",
+      "missing": "Please enter your name and a message.",
+      "tooMany": "You have sent several messages. Please call our hotline for immediate help."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "desc": "Terms of use of {site}.",
+      "body": "<h2>1. Scope</h2><p>These terms apply when you use {domain} and reserve bus tickets through {site}.</p><h2>2. Our role</h2><p>{site} is a ticket agency. Transport is provided by the bus companies, which are responsible for the vehicles, drivers, timetables and rules on board.</p><h2>3. Information on this site</h2><p>Timetables, fares, pick-up and drop-off points are provided by the bus companies and may change. The binding details of your trip are those our staff confirm when you reserve.</p><h2>4. Reservation and payment</h2><p>A seat is only reserved after our staff confirm it. See <a href=\"{url:payment}\">Payment</a> for how to pay and <a href=\"{url:cancel}\">Changes and cancellations</a> for changes.</p><h2>5. Your responsibilities</h2><ul><li>Give the correct name, phone number and number of passengers.</li><li>Be at the pick-up point on time as told by us or the bus company.</li><li>Follow the bus company's rules on luggage and safety.</li></ul><h2>6. Contact</h2><p>For any questions about these terms, please use our <a href=\"{url:contact}\">Contact</a> page.</p>"
+    },
+    "cancel": {
+      "title": "Changes and cancellations",
+      "desc": "How changes and cancellations work when you book through {site}.",
+      "body": "<h2>1. General rule</h2><p>Each bus company has its own rules for changes and cancellations (notice period, change fee, cancellation fee). When you reserve, we tell you the rules of the company you chose before you pay.</p><h2>2. How to request a change or cancellation</h2><ul><li>Call {hotline} or message us on WhatsApp with your trip code, travel date and the name of the person who booked.</li><li>Tell us as early as possible before departure to have more alternative buses to choose from.</li></ul><h2>3. Refunds</h2><p>Any refund follows the bus company's rules given to you when you reserved. We will tell you the amount and when you will receive it.</p><h2>4. If the bus company cancels or changes a departure</h2><p>If the bus company cancels or reschedules, we contact you to move you to another departure or refund you as agreed with the bus company.</p>"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "desc": "How {site} collects and uses personal data.",
+      "body": "<h2>1. What we collect</h2><ul><li>Name, phone number and email (if given) when you reserve or send a message.</li><li>Trip details: travel date, number of passengers, pick-up and drop-off points.</li></ul><h2>2. Why we use it</h2><ul><li>To reserve your seat with the bus company and contact you about your trip.</li><li>To answer your questions and handle changes or cancellations.</li></ul><h2>3. Sharing</h2><p>We only give the bus company the details needed to reserve your seat and pick you up (name, phone number, number of passengers, pick-up point). We do not sell your data.</p><h2>4. Storage and protection</h2><p>Your data is stored on a system with access control and can only be seen by the staff handling bookings.</p><h2>5. Your rights</h2><p>You can ask to see, correct or delete your personal data through our <a href=\"{url:contact}\">Contact</a> page.</p><p>This policy follows Vietnam's Decree 13/2023/ND-CP on personal data protection.</p>"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "desc": "The page you are looking for does not exist.",
+      "lead": "This page does not exist or has moved.",
+      "ask": "Which direction are you travelling?"
+    }
+  },
+  "updated": "Last updated",
+  "translatedNote": "This page is a translation. If anything differs, the Vietnamese version applies.",
+  "ch": {
+    "wa": "Chat on WhatsApp",
+    "tg": "Message on Telegram",
+    "zalo": "Chat on Zalo"
+  },
+  "book": {
+    "title": "Book this bus",
+    "intro": "Send your request and we'll check seats with the operator, then confirm.",
+    "date": "Travel date",
+    "seats": "Passengers",
+    "name": "Full name",
+    "phone": "Phone (with country code)",
+    "email": "Email (for your confirmation)",
+    "pickup": "Pickup address or hotel (optional)",
+    "note": "Note (optional)",
+    "submit": "Send booking request",
+    "sending": "Sending…",
+    "okTitle": "Request received",
+    "ok": "Your booking code is {code}. We'll confirm by WhatsApp or email soon. You can check its status any time on the booking lookup page.",
+    "lookupLink": "Check my booking",
+    "err": "We couldn't send it. Please try again or call our hotline.",
+    "missing": "Please fill in the date, your name and phone.",
+    "badDate": "Please choose a date from today on.",
+    "badPhone": "Please check your phone number.",
+    "badEmail": "Please check your email address.",
+    "tooMany": "You've sent several requests. For urgent help, please call our hotline.",
+    "orQuick": "Or contact us directly:"
+  },
+  "lookup": {
+    "title": "Check your booking",
+    "desc": "Check the status of a booking made with {site}.",
+    "lead": "Enter your booking code and the phone number or email you used.",
+    "code": "Booking code",
+    "contact": "Phone or email",
+    "submit": "Check",
+    "notFound": "We couldn't find a booking with those details.",
+    "tooMany": "Too many tries. Please wait a while and try again.",
+    "status": "Status",
+    "trip": "Trip",
+    "date": "Date",
+    "seats": "Passengers",
+    "pickup": "Pickup",
+    "total": "Estimated total",
+    "note": "Message from us",
+    "st": {
+      "pending": "Waiting for confirmation",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled",
+      "done": "Ticket issued"
+    }
+  },
+  "mail": {
+    "hello": "Hello {name},",
+    "receivedSubject": "Booking request {code} received",
+    "received": "We have received your booking request {code}. We will check seats with the bus company and confirm with you soon.",
+    "updateSubject": "Booking {code}: {status}",
+    "update": "Your booking {code} is now: {status}.",
+    "check": "Check your booking any time:",
+    "contact": "Need help? Call or message us:"
+  }
+}

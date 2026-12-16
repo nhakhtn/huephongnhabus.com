@@ -1,0 +1,185 @@
+---
+// Trang một chiều xe. Bản build dùng dữ liệu JSON làm dự phòng;
+// khi khách mở trang, Worker thay danh sách chuyến bằng dữ liệu D1 (xem worker/live.js).
+import Base from '../layouts/Base.astro';
+import { routes, city, tripsOf, tripView, type Route } from '../lib/data';
+import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, formatDuration, jsonForScript } from '../shared/render.js';
+import { pageUrl } from '../i18n/langs.js';
+import { cityName } from '../i18n/ui.js';
+import { t, fill, fillText, contacts } from '../i18n/t';
+import { contactHref } from '../shared/contact.js';
+import site from '../data/site.json';
+interface Props { lang: string; route: Route }
+const { lang, route } = Astro.props;
+const c = t(lang);
+const r = c.route;
+const vi = lang === 'vi';
+const cn = (id: string) => cityName(id, city(id).name, lang);
+const from = cn(route.from), to = cn(route.to);
+const vars = { from, to, km: route.distanceKm, d: formatDuration(route.durationMinutes, lang) };
+const list = tripsOf(route.id).map((x) => tripView(x, lang));
+const pageUrlAbs = site.url + pageUrl('route', lang, route.id);
+const title = fillText(r.title, lang, vars);
+const description = routeDescription({ fromName: from, toName: to, trips: list, distanceKm: route.distanceKm, durationMinutes: route.durationMinutes, lang });
+const jsonLd = routeJsonLd({
+  siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
+  currency: site.currency, pageUrl: pageUrlAbs, routeLabel: fillText(r.crumb, lang, vars), fromName: from, toName: to, trips: list,
+});
+const b = c.book;
+const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
+---
+<Base lang={lang} pageKey="route" routeId={route.id} title={title} description={description} jsonLd={jsonLd}>
+  <section class="page-head" style="padding-bottom:48px">
+    <div class="wrap">
+      <nav class="crumbs"><a href={pageUrl('home', lang)}>{c.nav.home}</a> › {fillText(r.crumb, lang, vars)}</nav>
+      <h1>{fillText(r.h1, lang, vars)}</h1>
+      <p>{r.lead}</p>
+      <nav class="tabs" aria-label={r.tabs}>
+        {routes.map((x) => <a href={pageUrl('route', lang, x.id)} aria-current={x.id === route.id ? 'page' : undefined}>{cn(x.from)} → {cn(x.to)}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap" data-route-page={route.id}>
+    <ul class="facts">
+      <li><span class="muted">{r.distance}</span><strong>{route.distanceKm} km</strong></li>
+      <li><span class="muted">{r.time}</span><strong>{fill(r.timeVal, lang, vars)}</strong></li>
+      <li><span class="muted">{r.priceFrom}</span><strong data-live="min-price" data-route={route.id}>{priceOrContact(list, lang)}</strong></li>
+      <li><span class="muted">{r.trips}</span><strong><span data-live="trip-count" data-route={route.id}>{list.length}</span> {r.tripsVal}</strong></li>
+    </ul>
+
+    <div class="filters" id="filters">
+      <label>{r.operator}<select name="op" data-live="op-options" set:html={filterOptions(list, 'operatorId', 'operatorName', lang)} /></label>
+      <label>{r.busType}<select name="type" data-live="type-options" set:html={filterOptions(list, 'busType', 'busTypeName', lang)} /></label>
+      <label>{r.sort}
+        <select name="sort"><option value="dep">{r.sortDep}</option><option value="price">{r.sortPrice}</option></select>
+      </label>
+    </div>
+
+    <section class="trips" id="trips" data-live="trips" set:html={tripList(list, lang)} />
+
+    <section class="prose route-about">
+      <h2>{fillText(r.aboutTitle, lang, vars)}</h2>
+      <p>{fillText(r.aboutText, lang, vars)}</p>
+      <p set:html={fill(r.note, lang)} />
+    </section>
+  </div>
+
+  <dialog id="book-dialog" class="book-dialog">
+    <div class="book-step" data-step="form">
+      <h3>{b.title}</h3>
+      <p class="book-trip-label" id="book-trip-label"></p>
+      <p class="small muted">{b.intro}</p>
+      <form class="form" id="book-form" method="post" action="/api/booking" novalidate>
+        <input type="hidden" name="trip" />
+        <input type="hidden" name="lang" value={lang} />
+        <div class="form-row">
+          <label>{b.date}<input type="date" name="date" required /></label>
+          <label>{b.seats}<input type="number" name="seats" min="1" max="20" value="1" required inputmode="numeric" /></label>
+        </div>
+        <label>{b.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
+        <label>{b.phone}<input name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder={vi ? '0912 345 678' : '+44 7700 900123'} /></label>
+        <label>{b.email}<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>{b.pickup}<input name="pickup" maxlength="200" /></label>
+        <label>{b.note}<textarea name="note" maxlength="1000" rows="2"></textarea></label>
+        <label class="hp" aria-hidden="true">-<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <p class="small muted" set:html={fill(c.pages.contact.privacy, lang)} />
+        <p class="form-msg" hidden></p>
+        <div class="dialog-actions">
+          <button class="btn btn-primary" type="submit">{b.submit}</button>
+          <button class="btn" type="button" data-close>{r.close}</button>
+        </div>
+      </form>
+      <div class="book-quick">
+        <span class="small muted">{b.orQuick}</span>
+        {vi
+          ? <a class="btn btn-sm" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">Zalo</a>
+          : <a class="btn btn-sm" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">WhatsApp</a>}
+        {!vi && <a class="btn btn-sm" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">Telegram</a>}
+        <a class="btn btn-sm" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(r.call, lang)} />
+      </div>
+    </div>
+    <div class="book-step" data-step="done" hidden>
+      <h3>{b.okTitle}</h3>
+      <p class="book-ok"></p>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" id="book-lookup" href={pageUrl('lookup', lang)}>{b.lookupLink}</a>
+        <button class="btn" type="button" data-close>{r.close}</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="book-i18n" set:html={jsonForScript(strings)} />
+</Base>
+
+<script>
+  const box = document.getElementById('trips')!;
+  const filters = document.getElementById('filters')!;
+  const cards = [...box.querySelectorAll<HTMLElement>('.trip')];
+  const empty = box.querySelector<HTMLElement>('.empty')!;
+  const get = (n: string) => (filters.querySelector(`[name=${n}]`) as HTMLSelectElement).value;
+  function apply() {
+    const op = get('op'), type = get('type'), sort = get('sort');
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!op || c.dataset.op === op) && (!type || c.dataset.type === type);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    cards.sort((a, b) => sort === 'price'
+      ? Number(a.dataset.price) - Number(b.dataset.price)
+      : a.dataset.dep!.localeCompare(b.dataset.dep!));
+    cards.forEach((c) => box.insertBefore(c, empty));
+    if (cards.length) {
+      empty.hidden = shown > 0;
+      empty.textContent = empty.dataset.nomatch || '';
+    }
+  }
+  filters.addEventListener('change', apply);
+
+  // Hộp đặt vé
+  const S = JSON.parse(document.getElementById('book-i18n')!.textContent || '{}');
+  const dialog = document.getElementById('book-dialog') as HTMLDialogElement;
+  const form = document.getElementById('book-form') as HTMLFormElement;
+  const msg = form.querySelector('.form-msg') as HTMLElement;
+  const steps = dialog.querySelectorAll<HTMLElement>('.book-step');
+  const show = (name: string) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  const dateInput = form.elements.namedItem('date') as HTMLInputElement;
+  dateInput.min = today;
+  const max = new Date(Date.now() + 180 * 864e5);
+  dateInput.max = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(max);
+
+  box.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
+    if (!btn) return;
+    const card = btn.closest<HTMLElement>('.trip')!;
+    (form.elements.namedItem('trip') as HTMLInputElement).value = btn.dataset.trip || '';
+    const label = [card.dataset.dep, card.querySelector('.op')?.firstChild?.textContent, card.querySelector('.price')?.textContent].filter(Boolean).join(' · ');
+    document.getElementById('book-trip-label')!.textContent = label;
+    if (!dateInput.value) dateInput.value = today;
+    msg.hidden = true;
+    show('form');
+    dialog.showModal();
+  });
+  dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+
+  const say = (text: string) => { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = text; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    if (!fd.get('date') || !String(fd.get('name')).trim() || !String(fd.get('phone')).trim()) return say(S.missing);
+    if (String(fd.get('date')) < today) return say(S.badDate);
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    btn.disabled = true; const old = btn.textContent; btn.textContent = S.sending;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: fd, headers: { accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.code) {
+        dialog.querySelector('.book-ok')!.textContent = String(S.ok).replace('{code}', data.code);
+        (document.getElementById('book-lookup') as HTMLAnchorElement).href = S.lookupUrl + '?code=' + encodeURIComponent(data.code);
+        form.reset();
+        show('done');
+      } else say(S[data.error] || S.err);
+    } catch { say(S.err); }
+    finally { btn.disabled = false; btn.textContent = old; }
+  });
+</script>

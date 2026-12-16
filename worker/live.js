@@ -1,63 +1,130 @@
 // Điền số liệu thật từ D1 vào trang tĩnh ngay lúc khách mở trang (dùng HTMLRewriter của Cloudflare).
-// Trang tĩnh đánh dấu các chỗ cần điền bằng data-live="...". Nếu D1 lỗi, khách vẫn thấy bản tĩnh.
+// Trang tĩnh đánh dấu các chỗ cần điền bằng data-live="...", data-ch/ct/cs (liên hệ). Nếu D1 lỗi, khách vẫn thấy bản tĩnh.
 import site from '../src/data/site.json';
-import { tripList, filterOptions, minPrice, formatPrice, routeJsonLd, routeDescription, jsonForScript } from '../src/shared/render.js';
+import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
+import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
+import { cityName, localName } from '../src/i18n/ui.js';
+import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
+import en from '../src/i18n/content/en.json';
+import vi from '../src/i18n/content/vi.json';
+import fr from '../src/i18n/content/fr.json';
+import de from '../src/i18n/content/de.json';
+import es from '../src/i18n/content/es.json';
+import pt from '../src/i18n/content/pt.json';
+import zh from '../src/i18n/content/zh.json';
+import ja from '../src/i18n/content/ja.json';
+import ko from '../src/i18n/content/ko.json';
+import th from '../src/i18n/content/th.json';
+import ru from '../src/i18n/content/ru.json';
+
+export const CONTENT = { vi, en, fr, de, es, pt, zh, ja, ko, th, ru };
 
 export async function loadLive(db) {
   const [settings, trips, routes] = await db.batch([
     db.prepare('SELECT key, value FROM settings'),
-    db.prepare(`SELECT t.id, t.route_id, t.operator_id, o.name AS op_name, o.rating, t.bus_type, b.name AS bt_name,
+    db.prepare(`SELECT t.id, t.route_id, t.operator_id, o.name AS op_name, o.rating, t.bus_type, b.name AS bt_name, b.names AS bt_names,
                        t.departure, t.arrival, t.arrives_next_day, t.duration_minutes, t.price, t.pickup, t.dropoff
                 FROM trips t JOIN operators o ON o.id = t.operator_id JOIN bus_types b ON b.id = t.bus_type
                 WHERE t.active = 1 AND o.active = 1 ORDER BY t.departure`),
-    db.prepare(`SELECT r.id, r.distance_km, r.duration_minutes, f.name AS from_name, d.name AS to_name
+    db.prepare(`SELECT r.id, r.distance_km, r.duration_minutes, r.from_city, r.to_city, f.name AS from_name, d.name AS to_name
                 FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city`),
   ]);
+  let faqs = null;
+  try {
+    faqs = (await db.prepare('SELECT content FROM faqs WHERE active = 1 ORDER BY sort, id').all()).results;
+  } catch { /* bảng chưa có thì dùng câu hỏi trong bản tĩnh */ }
   const byRoute = new Map();
   for (const r of trips.results) {
-    const t = {
-      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, busType: r.bus_type, busTypeName: r.bt_name,
+    if (!byRoute.has(r.route_id)) byRoute.set(r.route_id, []);
+    byRoute.get(r.route_id).push(r);
+  }
+  const set = Object.fromEntries(settings.results.map((s) => [s.key, s.value]));
+  let saved = {};
+  try { saved = JSON.parse(set.contact || '{}'); } catch { saved = {}; }
+  return {
+    settings: set,
+    contacts: effective({ ...contactDefaults(site), ...saved }),
+    faqs,
+    routes: new Map(routes.results.map((r) => [r.id, r])),
+    tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
+      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, busType: r.bus_type,
+      busTypeName: localName(r.bt_name, r.bt_names, lang),
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
       price: r.price, pickup: r.pickup, dropoff: r.dropoff,
-    };
-    if (!byRoute.has(r.route_id)) byRoute.set(r.route_id, []);
-    byRoute.get(r.route_id).push(t);
-  }
-  return {
-    settings: Object.fromEntries(settings.results.map((s) => [s.key, s.value])),
-    routes: new Map(routes.results.map((r) => [r.id, r])),
-    tripsOf: (id) => byRoute.get(id) || [],
+    })),
   };
 }
 
+// Câu hỏi thường gặp theo ngôn ngữ: thiếu bản dịch thì dùng tiếng Anh, rồi tiếng Việt
+export function faqFor(faqs, lang) {
+  const out = [];
+  for (const row of faqs || []) {
+    let c;
+    try { c = JSON.parse(row.content); } catch { continue; }
+    const item = (c[lang]?.q && c[lang]) || (c.en?.q && c.en) || c.vi;
+    if (item?.q) out.push({ q: item.q, a: item.a || '' });
+  }
+  return out;
+}
+
+const faqHtml = (items, openFirst) =>
+  items.map((f, i) => `<details${openFirst && i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a).replace(/\n/g, '<br>')}</p></details>`).join('');
+
+export function langOfPath(pathname) {
+  const info = parsePath(pathname);
+  if (info) return info;
+  const m = pathname.match(/^\/([a-z]{2})\//);
+  return { lang: m && CODES.includes(m[1]) ? m[1] : 'en', key: null, routeId: '' };
+}
+
 export function rewrite(response, live, pathname) {
-  const m = pathname.match(/^\/tuyen\/([a-z0-9-]+)\/$/);
-  const routeId = m && live.routes.has(m[1]) ? m[1] : null;
-  const trips = routeId ? live.tripsOf(routeId) : [];
+  const { lang, key, routeId: rid } = langOfPath(pathname);
+  const c = CONTENT[lang] || CONTENT.vi;
+  const routeId = key === 'route' && live.routes.has(rid) ? rid : null;
+  const trips = routeId ? live.tripsOf(routeId, lang) : [];
   const route = routeId ? live.routes.get(routeId) : null;
+  const cts = live.contacts;
 
   const perRoute = (fn) => ({
     element(el) {
       const id = el.getAttribute('data-route');
-      if (id && live.routes.has(id)) el.setInnerContent(fn(live.tripsOf(id)));
+      if (id && live.routes.has(id)) el.setInnerContent(fn(live.tripsOf(id, lang)));
     },
   });
+  const noticeKey = lang === 'vi' ? 'notice' : 'notice_en';
 
   let rw = new HTMLRewriter()
-    .on('[data-live="notice"]', { element(el) { if ('notice' in live.settings) el.setInnerContent(live.settings.notice || ''); } })
-    .on('[data-live="min-price"]', perRoute((l) => { const p = minPrice(l); return p ? formatPrice(p) : 'liên hệ'; }))
+    .on('[data-live="notice"]', { element(el) { if (noticeKey in live.settings) el.setInnerContent(live.settings[noticeKey] || ''); } })
+    .on('[data-live="min-price"]', perRoute((l) => priceOrContact(l, lang)))
     .on('[data-live="trip-count"]', perRoute((l) => String(l.length)))
     .on('[data-live="op-count"]', perRoute((l) => String(new Set(l.map((t) => t.operatorId)).size)))
-    .on('[data-live="first-dep"]', perRoute((l) => l[0]?.departure || '--:--'));
+    .on('[data-live="first-dep"]', perRoute((l) => l[0]?.departure || '--:--'))
+    .on('[data-ch]', { element(el) { const k = el.getAttribute('data-ch'); if (cts[k]) el.setAttribute('href', contactHref(k, cts[k])); } })
+    .on('[data-ct]', { element(el) { const k = el.getAttribute('data-ct'); el.setInnerContent(contactText(k, cts[k])); } })
+    .on('[data-cs]', { element(el) { if (cts[el.getAttribute('data-cs')]) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } });
+
+  const faqs = live.faqs ? faqFor(live.faqs, lang) : null;
+  if (faqs && faqs.length) {
+    rw = rw.on('[data-live="faq"]', { element(el) { el.setInnerContent(faqHtml(faqs, key === 'home'), { html: true }); } });
+    if (key === 'faq') {
+      const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+      rw = rw.on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(ld), { html: true }); } });
+    }
+  }
 
   if (route) {
-    const pageUrl = `${site.url}/tuyen/${routeId}/`;
-    const description = routeDescription({ fromName: route.from_name, toName: route.to_name, trips, distanceKm: route.distance_km, durationMinutes: route.duration_minutes });
-    const jsonLd = routeJsonLd({ siteUrl: site.url, currency: site.currency, pageUrl, routeLabel: `${route.from_name} đi ${route.to_name}`, fromName: route.from_name, toName: route.to_name, trips });
+    const from = cityName(route.from_city, route.from_name, lang), to = cityName(route.to_city, route.to_name, lang);
+    const page = site.url + pageUrl('route', lang, routeId);
+    const description = routeDescription({ fromName: from, toName: to, trips, distanceKm: route.distance_km, durationMinutes: route.duration_minutes, lang });
+    const label = c.route.crumb.replace('{from}', from).replace('{to}', to);
+    const jsonLd = routeJsonLd({
+      siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
+      currency: site.currency, pageUrl: page, routeLabel: label, fromName: from, toName: to, trips,
+    });
     rw = rw
-      .on('[data-live="trips"]', { element(el) { el.setInnerContent(tripList(trips), { html: true }); } })
-      .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'operatorId', 'operatorName'), { html: true }); } })
-      .on('[data-live="type-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'busType', 'busTypeName'), { html: true }); } })
+      .on('[data-live="trips"]', { element(el) { el.setInnerContent(tripList(trips, lang), { html: true }); } })
+      .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'operatorId', 'operatorName', lang), { html: true }); } })
+      .on('[data-live="type-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'busType', 'busTypeName', lang), { html: true }); } })
       .on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(jsonLd), { html: true }); } })
       .on('meta[name="description"], meta[property="og:description"]', { element(el) { el.setAttribute('content', description); } });
   }

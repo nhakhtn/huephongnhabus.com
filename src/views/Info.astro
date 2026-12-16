@@ -1,0 +1,16 @@
+---
+// Trang chỉ có chữ: giới thiệu, hướng dẫn, điều khoản, đổi hủy, bảo mật
+import Page from '../layouts/Page.astro';
+import { t, fill, fillText } from '../i18n/t';
+import site from '../data/site.json';
+interface Props { lang: string; pageKey: string }
+const { lang, pageKey } = Astro.props;
+const c = t(lang);
+const p = c.pages[pageKey];
+const policy = ['terms', 'cancel', 'privacy'].includes(pageKey);
+---
+<Page lang={lang} pageKey={pageKey} title={p.title} description={fillText(p.desc, lang)} lead={p.lead ? fill(p.lead, lang) : undefined}>
+  {policy && <p class="updated">{c.updated}: {site.policyUpdated}</p>}
+  <Fragment set:html={fill(p.body, lang)} />
+  {policy && lang !== 'vi' && <p class="note small">{c.translatedNote}</p>}
+</Page>

@@ -1,0 +1,68 @@
+// Chữ ngắn dùng trong thẻ chuyến xe và mô tả trang tuyến (Worker và Astro cùng dùng).
+import { langInfo } from './langs.js';
+
+const D = (h, m, hu, mu, sep = ' ') => (m ? `${h}${hu}${sep}${m}${mu}` : `${h}${hu}`);
+
+export const UI = {
+  vi: { book: 'Đặt chỗ', nextDay: '+1 ngày', all: 'Tất cả', noMatch: 'Không có chuyến khớp bộ lọc.', noTrips: 'Tuyến này đang cập nhật lịch chạy. Bạn gọi hotline để được tư vấn.', contact: 'liên hệ',
+    dur: (h, m) => D(h, m, ' giờ', ' phút'),
+    desc: (f, t, p, n, o, km, d) => `Vé xe ${f} đi ${t}${p ? ` từ ${p}` : ''}. ${n} chuyến mỗi ngày của ${o} nhà xe, quãng đường ${km} km, đi khoảng ${d}.` },
+  en: { book: 'Book', nextDay: '+1 day', all: 'All', noMatch: 'No trips match your filters.', noTrips: 'The timetable for this route is being updated. Please call our hotline.', contact: 'on request',
+    dur: (h, m) => D(h, m, 'h', 'm'),
+    desc: (f, t, p, n, o, km, d) => `Bus tickets from ${f} to ${t}${p ? ` from ${p}` : ''}. ${n} departures a day by ${o} bus companies, ${km} km, about ${d}.` },
+  fr: { book: 'Réserver', nextDay: '+1 jour', all: 'Tous', noMatch: 'Aucun trajet ne correspond à vos filtres.', noTrips: 'Les horaires de cette ligne sont en cours de mise à jour. Appelez notre hotline.', contact: 'sur demande',
+    dur: (h, m) => D(h, m, ' h', ' min'),
+    desc: (f, t, p, n, o, km, d) => `Billets de bus ${f} – ${t}${p ? ` à partir de ${p}` : ''}. ${n} départs par jour avec ${o} compagnies, ${km} km, environ ${d}.` },
+  de: { book: 'Buchen', nextDay: '+1 Tag', all: 'Alle', noMatch: 'Keine Fahrten entsprechen Ihren Filtern.', noTrips: 'Der Fahrplan für diese Strecke wird gerade aktualisiert. Bitte rufen Sie unsere Hotline an.', contact: 'auf Anfrage',
+    dur: (h, m) => D(h, m, ' Std.', ' Min.'),
+    desc: (f, t, p, n, o, km, d) => `Bustickets ${f} – ${t}${p ? ` ab ${p}` : ''}. ${n} Abfahrten täglich von ${o} Busunternehmen, ${km} km, etwa ${d}.` },
+  es: { book: 'Reservar', nextDay: '+1 día', all: 'Todos', noMatch: 'Ningún viaje coincide con los filtros.', noTrips: 'Estamos actualizando los horarios de esta ruta. Llame a nuestra línea de atención.', contact: 'consultar',
+    dur: (h, m) => D(h, m, ' h', ' min'),
+    desc: (f, t, p, n, o, km, d) => `Billetes de autobús de ${f} a ${t}${p ? ` desde ${p}` : ''}. ${n} salidas diarias de ${o} empresas, ${km} km, unas ${d}.` },
+  pt: { book: 'Reservar', nextDay: '+1 dia', all: 'Todos', noMatch: 'Nenhuma viagem corresponde aos filtros.', noTrips: 'Os horários desta rota estão sendo atualizados. Ligue para a nossa central.', contact: 'sob consulta',
+    dur: (h, m) => D(h, m, ' h', ' min'),
+    desc: (f, t, p, n, o, km, d) => `Passagens de ônibus de ${f} para ${t}${p ? ` a partir de ${p}` : ''}. ${n} partidas por dia de ${o} empresas, ${km} km, cerca de ${d}.` },
+  zh: { book: '预订', nextDay: '+1天', all: '全部', noMatch: '没有符合筛选条件的班次。', noTrips: '本线路班次正在更新，请致电热线咨询。', contact: '请咨询',
+    dur: (h, m) => D(h, m, '小时', '分钟', ''),
+    desc: (f, t, p, n, o, km, d) => `${f}至${t}巴士票${p ? `，${p}起` : ''}。每天${n}班，${o}家巴士公司，全程${km}公里，约${d}。` },
+  ja: { book: '予約', nextDay: '翌日着', all: 'すべて', noMatch: '条件に合う便はありません。', noTrips: 'この路線の時刻表は更新中です。ホットラインにお問い合わせください。', contact: 'お問い合わせ',
+    dur: (h, m) => D(h, m, '時間', '分', ''),
+    desc: (f, t, p, n, o, km, d) => `${f}発${t}行きバスチケット${p ? `（${p}から）` : ''}。1日${n}便、バス会社${o}社、距離${km}km、所要約${d}。` },
+  ko: { book: '예약', nextDay: '+1일', all: '전체', noMatch: '조건에 맞는 버스가 없습니다.', noTrips: '이 노선의 시간표를 업데이트하고 있습니다. 핫라인으로 문의해 주세요.', contact: '문의',
+    dur: (h, m) => D(h, m, '시간', '분'),
+    desc: (f, t, p, n, o, km, d) => `${f}에서 ${t}까지 버스 티켓${p ? ` ${p}부터` : ''}. 하루 ${n}편, 버스 회사 ${o}곳, ${km}km, 약 ${d} 소요.` },
+  th: { book: 'จอง', nextDay: '+1 วัน', all: 'ทั้งหมด', noMatch: 'ไม่มีเที่ยวรถที่ตรงกับตัวกรอง', noTrips: 'กำลังอัปเดตตารางเดินรถของเส้นทางนี้ กรุณาโทรสายด่วน', contact: 'สอบถาม',
+    dur: (h, m) => D(h, m, ' ชม.', ' นาที'),
+    desc: (f, t, p, n, o, km, d) => `ตั๋วรถโดยสาร ${f} ไป ${t}${p ? ` เริ่มต้น ${p}` : ''} วันละ ${n} เที่ยว จาก ${o} บริษัท ระยะทาง ${km} กม. ใช้เวลาประมาณ ${d}` },
+  ru: { book: 'Забронировать', nextDay: '+1 день', all: 'Все', noMatch: 'Нет рейсов по выбранным фильтрам.', noTrips: 'Расписание этого маршрута обновляется. Позвоните на горячую линию.', contact: 'по запросу',
+    dur: (h, m) => D(h, m, ' ч', ' мин'),
+    desc: (f, t, p, n, o, km, d) => `Билеты на автобус ${f} – ${t}${p ? ` от ${p}` : ''}. ${n} рейсов в день, ${o} перевозчиков, ${km} км, около ${d}.` },
+};
+
+// Tên điểm đi, điểm đến theo ngôn ngữ (không có thì dùng tên tiếng Việt từ D1)
+export const CITY_NAMES = {
+  hue: { en: 'Hue', fr: 'Hué', de: 'Hue', es: 'Hue', pt: 'Hue', zh: '顺化', ja: 'フエ', ko: '후에', th: 'เว้', ru: 'Хюэ' },
+  'phong-nha': { zh: '峰牙', ja: 'フォンニャ', ko: '퐁냐', th: 'ฟองญา', ru: 'Фонгня', en: 'Phong Nha' },
+};
+export const cityName = (id, viName, lang) => CITY_NAMES[id]?.[lang] || viName;
+
+export const ui = (lang) => UI[lang] || UI.vi;
+
+export const formatPrice = (n, lang = 'vi') =>
+  lang === 'vi'
+    ? new Intl.NumberFormat('vi-VN').format(n) + 'đ'
+    : new Intl.NumberFormat(langInfo(lang).locale, { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(n);
+
+export const formatDuration = (m, lang = 'vi') => {
+  if (!m && m !== 0) return '';
+  return ui(lang).dur(Math.floor(m / 60), m % 60);
+};
+
+// Tên loại xe theo ngôn ngữ: names là JSON {"en": "...", ...} lưu trong D1
+export function localName(name, names, lang) {
+  if (lang === 'vi' || !names) return name;
+  try {
+    const o = typeof names === 'string' ? JSON.parse(names) : names;
+    return o[lang] || o.en || name;
+  } catch { return name; }
+}

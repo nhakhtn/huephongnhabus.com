@@ -1,0 +1,180 @@
+// Đặt vé qua form (lưu D1, chờ quản trị duyệt), tra cứu vé, và thư báo.
+import site from '../src/data/site.json';
+import { CONTENT } from './live.js';
+import { clientIp } from './auth.js';
+import { pageUrl, langInfo, CODES } from '../src/i18n/langs.js';
+import { cityName, localName, formatPrice } from '../src/i18n/ui.js';
+import { contactDefaults, effective } from '../src/shared/contact.js';
+import { mailConfig, mailReady, sendMail, EMAIL_RE } from './mail.js';
+
+const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
+export const STATUS = { moi: 'pending', da_xac_nhan: 'confirmed', da_lay_ve: 'done', da_huy: 'cancelled' };
+export const STATUS_VI = { moi: 'Chờ duyệt', da_xac_nhan: 'Đã xác nhận', da_lay_ve: 'Đã có vé', da_huy: 'Đã hủy' };
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+export const phoneNorm = (p) => String(p || '').replace(/\D/g, '').slice(-9);
+export const vnToday = (offsetDays = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(Date.now() + offsetDays * 864e5));
+const okPhone = (p) => /^[+\d(][\d\s().-]{6,24}$/.test(p) && p.replace(/\D/g, '').length >= 8;
+const pickLangCode = (l) => (CODES.includes(l) ? l : 'en');
+
+function sameOriginPost(request) {
+  if (request.method !== 'POST') return json({ error: 'err' }, 405);
+  const origin = request.headers.get('origin');
+  if (origin && origin !== new URL(request.url).origin) return json({ error: 'err' }, 403);
+  return null;
+}
+
+function newCode() {
+  const b = crypto.getRandomValues(new Uint8Array(6));
+  return 'HP' + [...b].map((x) => CODE_CHARS[x % CODE_CHARS.length]).join('');
+}
+
+async function hits(env, kind, ip, minutes) {
+  await env.DB.prepare('INSERT INTO rate_hits (kind, ip) VALUES (?, ?)').bind(kind, ip).run();
+  if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM rate_hits WHERE created_at < datetime('now', '-1 day')").run();
+  const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM rate_hits WHERE kind = ? AND ip = ? AND created_at > datetime('now', ?)`)
+    .bind(kind, ip, `-${minutes} minutes`).first();
+  return r?.n || 0;
+}
+
+// Thông tin chuyến theo ngôn ngữ, đọc từ D1 (chuyến đã xóa thì dùng bản ghi lúc đặt)
+const TRIP_SQL = `SELECT t.id, t.departure, t.price, o.name AS op_name, b.name AS bt_name, b.names AS bt_names,
+  r.from_city, r.to_city, f.name AS from_name, d.name AS to_name
+  FROM trips t JOIN operators o ON o.id = t.operator_id JOIN bus_types b ON b.id = t.bus_type
+  JOIN routes r ON r.id = t.route_id JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE t.id = ?`;
+export const tripLabel = (t, lang) =>
+  `${cityName(t.from_city, t.from_name, lang)} → ${cityName(t.to_city, t.to_name, lang)} · ${t.departure} · ${t.op_name} · ${localName(t.bt_name, t.bt_names, lang)}`;
+
+export const formatDate = (iso, lang) => {
+  try {
+    return new Intl.DateTimeFormat(langInfo(lang).locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
+  } catch { return iso; }
+};
+
+// ---- Thư ----
+async function contactsOf(env) {
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'contact'").first().catch(() => null);
+  let saved = {};
+  try { saved = JSON.parse(row?.value || '{}'); } catch { saved = {}; }
+  return effective({ ...contactDefaults(site), ...saved });
+}
+
+export async function customerMailText(env, b, kind) {
+  const lang = pickLangCode(b.lang || 'en');
+  const c = CONTENT[lang];
+  const m = c.mail, L = c.lookup;
+  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  const status = L.st[STATUS[b.status]] || b.status;
+  const sub = (s) => s.replace('{code}', b.code).replace('{status}', status).replace('{name}', b.customer_name);
+  const lines = [
+    `${L.code}: ${b.code}`,
+    `${L.status}: ${status}`,
+    `${L.trip}: ${trip ? tripLabel(trip, lang) : b.trip_info || ''}`,
+    `${L.date}: ${formatDate(b.travel_date, lang)}`,
+    `${L.seats}: ${b.seats}`,
+  ];
+  if (b.pickup) lines.push(`${L.pickup}: ${b.pickup}`);
+  if (b.total_price) lines.push(`${L.total}: ${formatPrice(b.total_price, lang)}`);
+  if (b.admin_note) lines.push(`${L.note}: ${b.admin_note}`);
+  const cts = await contactsOf(env);
+  const link = site.url + pageUrl('lookup', lang) + '?code=' + encodeURIComponent(b.code);
+  const reach = [lang === 'vi' ? `Hotline/Zalo: ${cts.hotline}` : `WhatsApp: ${cts.whatsapp}`, cts.telegram && lang !== 'vi' ? `Telegram: ${cts.telegram}` : '', cts.email ? `Email: ${cts.email}` : ''].filter(Boolean);
+  const name = lang === 'vi' ? site.nameVi : site.name;
+  const text = [sub(m.hello), '', sub(kind === 'received' ? m.received : m.update), '', ...lines, '', m.check, link, '', m.contact, ...reach, '', name, site.url].join('\n');
+  return { subject: sub(kind === 'received' ? m.receivedSubject : m.updateSubject), text };
+}
+
+async function notifyNewBooking(env, b) {
+  const cfg = await mailConfig(env);
+  if (!mailReady(cfg)) return;
+  if (cfg.notifyAdmin && cfg.to) {
+    const text = [
+      `Có yêu cầu đặt vé mới ${b.code} (chờ duyệt).`, '',
+      `Chuyến: ${b.trip_info}`, `Ngày đi: ${b.travel_date}`, `Số khách: ${b.seats}`,
+      `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email: ${b.customer_email || '(không có)'}`,
+      `Điểm đón: ${b.pickup || '(không có)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`,
+      `Tạm tính: ${b.total_price ? formatPrice(b.total_price, 'vi') : 'chưa có'}`, '',
+      `Duyệt tại: ${site.url}/admin/dat-ve/${encodeURIComponent(b.code)}/`,
+    ].join('\n');
+    await sendMail(env, cfg, { to: cfg.to, subject: `[Đặt vé] ${b.code} · ${b.travel_date} · ${b.seats} khách`, text, replyTo: b.customer_email });
+  }
+  if (cfg.notifyCustomer && b.customer_email) {
+    const m = await customerMailText(env, b, 'received');
+    await sendMail(env, cfg, { to: b.customer_email, ...m, replyTo: cfg.to });
+  }
+}
+
+export async function notifyNewMessage(env, msg) {
+  const cfg = await mailConfig(env);
+  if (!mailReady(cfg) || !cfg.notifyAdmin || !cfg.to) return;
+  const text = [`Lời nhắn mới từ trang web.`, '', `Họ tên: ${msg.name}`, `Điện thoại: ${msg.phone}`, `Email: ${msg.email || '(không có)'}`, `Ngôn ngữ: ${msg.lang}`, '', msg.message, '', `Xem tại: ${site.url}/admin/tin-nhan/`].join('\n');
+  await sendMail(env, cfg, { to: cfg.to, subject: `[Lời nhắn] ${msg.name}`, text, replyTo: msg.email });
+}
+
+// ---- POST /api/booking ----
+export async function createBooking(request, env, ctx) {
+  const bad = sameOriginPost(request);
+  if (bad) return bad;
+  let form;
+  try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
+  if (form.get('website')) return json({ code: newCode() }); // ô bẫy máy gửi rác: giả vờ thành công, không lưu
+  const s = (k, n) => String(form.get(k) ?? '').trim().slice(0, n);
+  const lang = pickLangCode(s('lang', 5));
+  const tripId = s('trip', 80), date = s('date', 10), name = s('name', 100), phone = s('phone', 25);
+  const email = s('email', 120), pickup = s('pickup', 200), note = s('note', 1000);
+  const seats = Number.parseInt(s('seats', 3), 10);
+  if (!tripId || !date || !name || !phone) return json({ error: 'missing' }, 400);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < vnToday() || date > vnToday(180)) return json({ error: 'badDate' }, 400);
+  if (!okPhone(phone)) return json({ error: 'badPhone' }, 400);
+  if (email && !EMAIL_RE.test(email)) return json({ error: 'badEmail' }, 400);
+  if (!Number.isInteger(seats) || seats < 1 || seats > 20) return json({ error: 'missing' }, 400);
+  const ip = clientIp(request);
+  const recent = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE ip = ? AND created_at > datetime('now', '-1 hour')`).bind(ip).first();
+  if ((recent?.n || 0) >= 5) return json({ error: 'tooMany' }, 429);
+  const trip = await env.DB.prepare(TRIP_SQL + ' AND t.active = 1').bind(tripId).first();
+  if (!trip) return json({ error: 'err' }, 400);
+  const b = {
+    trip_id: trip.id, travel_date: date, seats, customer_name: name, customer_phone: phone, customer_email: email || null,
+    note: note || null, total_price: trip.price ? trip.price * seats : null, status: 'moi', lang, pickup: pickup || null,
+    phone_norm: phoneNorm(phone), email_norm: email ? email.toLowerCase() : null, trip_info: tripLabel(trip, 'vi'), ip,
+  };
+  for (let i = 0; i < 5; i++) {
+    b.code = newCode();
+    try {
+      await env.DB.prepare(`INSERT INTO bookings (code, trip_id, travel_date, seats, customer_name, customer_phone, customer_email, note, total_price, status, lang, pickup, phone_norm, email_norm, trip_info, ip)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(b.code, b.trip_id, b.travel_date, b.seats, b.customer_name, b.customer_phone, b.customer_email, b.note, b.total_price, b.status, b.lang, b.pickup, b.phone_norm, b.email_norm, b.trip_info, b.ip).run();
+      break;
+    } catch (e) {
+      if (!String(e.message || e).includes('UNIQUE') || i === 4) throw e;
+    }
+  }
+  ctx?.waitUntil(notifyNewBooking(env, b).catch((e) => console.error('Thư báo đặt vé lỗi', e)));
+  return json({ code: b.code });
+}
+
+// ---- POST /api/booking/lookup ----
+export async function lookupBooking(request, env) {
+  const bad = sameOriginPost(request);
+  if (bad) return bad;
+  let form;
+  try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
+  const lang = pickLangCode(String(form.get('lang') || 'en'));
+  const code = String(form.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  const contact = String(form.get('contact') || '').trim().slice(0, 120);
+  if (!code || !contact) return json({ error: 'notFound' }, 404);
+  if ((await hits(env, 'lookup', clientIp(request), 15)) > 20) return json({ error: 'tooMany' }, 429);
+  const b = await env.DB.prepare('SELECT * FROM bookings WHERE code = ?').bind(code).first();
+  const match = b && (contact.includes('@')
+    ? b.email_norm && b.email_norm === contact.toLowerCase()
+    : phoneNorm(contact).length >= 8 && b.phone_norm === phoneNorm(contact));
+  if (!match) return json({ error: 'notFound' }, 404);
+  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  return json({
+    booking: {
+      code: b.code, status: STATUS[b.status] || 'pending',
+      trip: trip ? tripLabel(trip, lang) : b.trip_info, date: formatDate(b.travel_date, lang), seats: b.seats,
+      pickup: b.pickup || '', total: b.total_price ? formatPrice(b.total_price, lang) : '', admin_note: b.admin_note || '',
+    },
+  });
+}

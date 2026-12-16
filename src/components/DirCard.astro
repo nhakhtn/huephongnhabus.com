@@ -1,25 +1,29 @@
 ---
 // Thẻ một chiều xe. Các ô có data-live được Worker điền lại bằng số liệu D1 khi khách mở trang.
-import { city, tripsOf, formatPrice, formatDuration, type Route } from '../lib/data';
-import { minPrice } from '../shared/render.js';
-interface Props { route: Route }
-const { route } = Astro.props;
+import { city, tripsOf, type Route } from '../lib/data';
+import { priceOrContact, formatDuration } from '../shared/render.js';
+import { cityName } from '../i18n/ui.js';
+import { pageUrl } from '../i18n/langs.js';
+import { t, fill } from '../i18n/t';
+interface Props { route: Route; lang: string }
+const { route, lang } = Astro.props;
+const c = t(lang).dir;
 const list = tripsOf(route.id);
-const min = minPrice(list);
-const ops = new Set(list.map((t) => t.operatorId)).size;
+const ops = new Set(list.map((x) => x.operatorId)).size;
+const cn = (id: string) => cityName(id, city(id).name, lang);
 ---
-<a class="dir-card" href={`/tuyen/${route.id}/`}>
+<a class="dir-card" href={pageUrl('route', lang, route.id)}>
   <div class="dir-top">
-    <div class="dir-name">{city(route.from).name}<span aria-hidden="true">→</span>{city(route.to).name}</div>
+    <div class="dir-name">{cn(route.from)}<span aria-hidden="true">→</span>{cn(route.to)}</div>
   </div>
   <div class="dir-meta">
-    <span><b data-live="trip-count" data-route={route.id}>{list.length}</b> chuyến mỗi ngày</span>
-    <span><b data-live="op-count" data-route={route.id}>{ops}</b> nhà xe</span>
-    <span>Sớm nhất <b data-live="first-dep" data-route={route.id}>{list[0]?.departure ?? '--:--'}</b></span>
-    <span>Khoảng {formatDuration(route.durationMinutes)}</span>
+    <span><b data-live="trip-count" data-route={route.id}>{list.length}</b> {c.perDay}</span>
+    <span><b data-live="op-count" data-route={route.id}>{ops}</b> {c.operators}</span>
+    <span>{c.earliest} <b data-live="first-dep" data-route={route.id}>{list[0]?.departure ?? '--:--'}</b></span>
+    <span>{fill(c.about, lang, { d: formatDuration(route.durationMinutes, lang) })}</span>
   </div>
   <div class="dir-foot">
-    <div class="dir-price">Giá từ <strong data-live="min-price" data-route={route.id}>{min ? formatPrice(min) : 'liên hệ'}</strong></div>
-    <span class="dir-go">Xem chuyến →</span>
+    <div class="dir-price">{c.priceFrom} <strong data-live="min-price" data-route={route.id}>{priceOrContact(list, lang)}</strong></div>
+    <span class="dir-go">{c.view}</span>
   </div>
 </a>

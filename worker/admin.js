@@ -1,7 +1,10 @@
 // Trang quản trị: /admin/
 // Nhập, sửa, bật/tắt chuyến xe, nhà xe, loại xe; sửa dòng thông báo đầu trang; đọc tin nhắn từ form liên hệ.
+// Đơn đặt vé, thông tin liên hệ, Gmail và câu hỏi thường gặp nằm ở worker/admin-extra.js.
 // Trang khách đọc thẳng từ D1 nên sửa xong là trang khách đổi ngay.
 import { esc, formatPrice, formatDuration } from '../src/shared/render.js';
+import { LANGS } from '../src/i18n/langs.js';
+import * as X from './admin-extra.js';
 import { isLoggedIn, sessionCookie, clearCookie, clientIp, tooManyFails, checkPassword, recordFail, clearFails, sameOrigin } from './auth.js';
 
 const MESSAGES = {
@@ -10,8 +13,8 @@ const MESSAGES = {
   logged_out: 'Đã đăng xuất.',
 };
 
-const html = (body, init = {}) => new Response(body, { ...init, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', ...(init.headers || {}) } });
-const redirect = (to, headers = {}) => new Response(null, { status: 303, headers: { location: to, 'cache-control': 'no-store', ...headers } });
+export const html = (body, init = {}) => new Response(body, { ...init, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', ...(init.headers || {}) } });
+export const redirect = (to, headers = {}) => new Response(null, { status: 303, headers: { location: to, 'cache-control': 'no-store', ...headers } });
 
 const CSS = `
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f7f6;color:#1f2937;line-height:1.5}
@@ -38,8 +41,9 @@ textarea{min-height:80px}.hint{font-weight:400;color:#6b7280;font-size:.82rem}
 .login{max-width:380px;margin:10vh auto}.muted{color:#6b7280}
 @media(max-width:640px){.f .two{grid-template-columns:1fr}}`;
 
-function layout(title, body, { active = '', flash = '', error = '' } = {}) {
-  const nav = [['/admin/', 'Tổng quan', 'home'], ['/admin/chuyen/', 'Chuyến xe', 'trips'], ['/admin/nha-xe/', 'Nhà xe', 'ops'], ['/admin/loai-xe/', 'Loại xe', 'types'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs']];
+export function layout(title, body, { active = '', flash = '', error = '' } = {}) {
+  const nav = [['/admin/', 'Tổng quan', 'home'], ['/admin/dat-ve/', 'Đặt vé', 'book'], ['/admin/chuyen/', 'Chuyến xe', 'trips'], ['/admin/nha-xe/', 'Nhà xe', 'ops'], ['/admin/loai-xe/', 'Loại xe', 'types'],
+    ['/admin/cau-hoi/', 'Câu hỏi', 'faq'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs'], ['/admin/thong-tin/', 'Liên hệ', 'info'], ['/admin/email/', 'Gmail', 'mail']];
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · Quản trị</title><link rel="icon" href="/favicon.svg"><style>${CSS}</style></head><body>
 <header><div class="w"><a class="brand" href="/admin/">Quản trị Huế Phong Nha Bus</a>
@@ -49,7 +53,7 @@ ${nav.map(([h, l, k]) => `<a href="${h}"${active === k ? ' class="on"' : ''}>${l
 <main><div class="w">${flash ? `<div class="flash">${esc(flash)}</div>` : ''}${error ? `<div class="flash err">${esc(error)}</div>` : ''}${body}</div></main></body></html>`;
 }
 
-const flashOf = (url) => MESSAGES[url.searchParams.get('msg')] || '';
+export const flashOf = (url) => MESSAGES[url.searchParams.get('msg')] || '';
 
 function loginPage(error = '', noPassword = false) {
   const body = noPassword
@@ -65,7 +69,7 @@ const slugify = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'muc';
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
-const str = (v, max = 200) => String(v ?? '').trim().slice(0, max);
+export const str = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 const opt = (list, value, label = (x) => x.name) => list.map((x) => `<option value="${esc(x.id)}"${x.id === value ? ' selected' : ''}>${esc(label(x))}</option>`).join('');
 
 async function uniqueId(db, table, base) {
@@ -74,35 +78,40 @@ async function uniqueId(db, table, base) {
   return id;
 }
 
-const toggleBtn = (action, on) => `<form class="inline" method="post" action="${action}"><button class="btn">${on ? 'Tắt' : 'Bật'}</button></form>`;
-const deleteBtn = (action, what) => `<form class="inline" method="post" action="${action}" onsubmit="return confirm('Xóa ${esc(what)}?')"><button class="btn btn-d">Xóa</button></form>`;
+export const toggleBtn = (action, on) => `<form class="inline" method="post" action="${action}"><button class="btn">${on ? 'Tắt' : 'Bật'}</button></form>`;
+export const deleteBtn = (action, what) => `<form class="inline" method="post" action="${action}" onsubmit="return confirm('Xóa ${esc(what)}?')"><button class="btn btn-d">Xóa</button></form>`;
 
 // ---- Tổng quan ----
 async function dashboard(env, url) {
   const db = env.DB;
-  const [routes, counts, notice] = await db.batch([
+  const [routes, counts, notice, noticeEn] = await db.batch([
     db.prepare(`SELECT r.id, f.name AS f, d.name AS t, (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND active = 1) AS on_n,
                 (SELECT COUNT(*) FROM trips WHERE route_id = r.id) AS all_n, (SELECT MIN(price) FROM trips WHERE route_id = r.id AND active = 1) AS min_p
                 FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
-    db.prepare(`SELECT (SELECT COUNT(*) FROM operators WHERE active = 1) AS ops, (SELECT COUNT(*) FROM contact_messages WHERE is_read = 0) AS unread`),
+    db.prepare(`SELECT (SELECT COUNT(*) FROM operators WHERE active = 1) AS ops, (SELECT COUNT(*) FROM contact_messages WHERE is_read = 0) AS unread,
+                (SELECT COUNT(*) FROM bookings WHERE status = 'moi') AS pending`),
     db.prepare(`SELECT value FROM settings WHERE key = 'notice'`),
+    db.prepare(`SELECT value FROM settings WHERE key = 'notice_en'`),
   ]);
   const c = counts.results[0];
   const body = `<h1>Tổng quan</h1>
 <div class="stats">
+<a class="card stat" style="text-decoration:none;color:inherit${c.pending ? ';border-color:#f59e0b' : ''}" href="/admin/dat-ve/"><span class="muted">Đơn đặt vé chờ duyệt</span><b>${c.pending}</b></a>
 ${routes.results.map((r) => `<a class="card stat" style="text-decoration:none;color:inherit" href="/admin/chuyen/?route=${esc(r.id)}"><span class="muted">${esc(r.f)} → ${esc(r.t)}</span><b>${r.on_n} chuyến</b><span class="muted">${r.all_n - r.on_n} đang tắt · giá từ ${r.min_p ? esc(formatPrice(r.min_p)) : '–'}</span></a>`).join('')}
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/nha-xe/"><span class="muted">Nhà xe đang bật</span><b>${c.ops}</b></a>
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/tin-nhan/"><span class="muted">Tin nhắn chưa đọc</span><b>${c.unread}</b></a>
 </div>
 <h2>Dòng thông báo đầu trang</h2>
 <div class="card"><form class="f" method="post" action="/admin/cai-dat">
-<label>Nội dung <span class="hint">Để trống thì trang khách không hiện dòng thông báo.</span><textarea name="notice" maxlength="300">${esc(notice.results[0]?.value || '')}</textarea></label>
+<label>Tiếng Việt <span class="hint">Để trống thì trang khách không hiện dòng thông báo.</span><textarea name="notice" maxlength="300">${esc(notice.results[0]?.value || '')}</textarea></label>
+<label>Tiếng Anh <span class="hint">Hiện cho khách ở mọi ngôn ngữ khác tiếng Việt. Để trống thì không hiện.</span><textarea name="notice_en" maxlength="300" lang="en">${esc(noticeEn.results[0]?.value || '')}</textarea></label>
 <div><button class="btn btn-p">Lưu thông báo</button></div></form></div>`;
   return html(layout('Tổng quan', body, { active: 'home', flash: flashOf(url) }));
 }
 
 async function saveSettings(env, form) {
-  await env.DB.prepare(`INSERT INTO settings (key, value) VALUES ('notice', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).bind(str(form.get('notice'), 300)).run();
+  const q = `INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`;
+  await env.DB.batch([env.DB.prepare(q).bind('notice', str(form.get('notice'), 300)), env.DB.prepare(q).bind('notice_en', str(form.get('notice_en'), 300))]);
   return redirect('/admin/?msg=saved');
 }
 
@@ -237,6 +246,7 @@ const KINDS = {
   'loai-xe': {
     table: 'bus_types', ref: 'bus_type', title: 'Loại xe', one: 'loại xe', active: 'types', hasActive: false,
     fields: [{ name: 'name', label: 'Tên loại xe', required: true, hint: 'ví dụ: Giường nằm 40 chỗ, Limousine 9 chỗ' }],
+    names: true, // tên theo từng ngôn ngữ, lưu JSON trong cột names
   },
 };
 
@@ -265,9 +275,18 @@ async function kindForm(env, kind, id, values = null, error = '') {
     : `<input name="${f.name}"${f.type === 'number' ? ' type="number" min="1" max="5" step="0.1"' : ' maxlength="120"'}${f.required ? ' required' : ''} value="${esc(x[f.name] ?? '')}">`}</label>`;
   const body = `<h1>${id ? 'Sửa' : 'Thêm'} ${k.one}</h1><div class="card"><form class="f" method="post" action="/admin/${kind}/luu">
 <input type="hidden" name="id" value="${esc(id || '')}">${k.fields.map(field).join('')}
+${k.names ? namesFields(x.names) : ''}
 ${k.hasActive ? `<label class="chk"><input type="checkbox" name="active" value="1"${x.active ? ' checked' : ''}> Đang bật</label>` : ''}
 <div class="row"><button class="btn btn-p">Lưu</button><a class="btn" href="/admin/${kind}/">Hủy</a></div></form></div>`;
   return html(layout(k.title, body, { active: k.active, error }), { status: error ? 400 : 200 });
+}
+
+// Ô nhập tên loại xe theo ngôn ngữ (thiếu thì khách thấy tên tiếng Anh, rồi tên tiếng Việt)
+function namesFields(raw) {
+  let o = {};
+  try { o = typeof raw === 'string' ? JSON.parse(raw) : raw || {}; } catch { o = {}; }
+  return `<details class="card" style="margin:0"${Object.keys(o).length ? '' : ' open'}><summary><b>Tên theo ngôn ngữ khác</b> <span class="hint">nên có ít nhất tiếng Anh</span></summary>
+<div class="f" style="margin-top:10px">${LANGS.filter((l) => l.code !== 'vi').map((l) => `<label>${esc(l.name)}<input name="name_${l.code}" maxlength="120" lang="${l.code}" value="${esc(o[l.code] || '')}"></label>`).join('')}</div></details>`;
 }
 
 async function saveKind(env, kind, form) {
@@ -276,6 +295,11 @@ async function saveKind(env, kind, form) {
   const v = {};
   for (const f of k.fields) v[f.name] = str(form.get(f.name), f.type === 'textarea' ? 500 : 120);
   if (k.hasActive) v.active = form.get('active') ? 1 : 0;
+  if (k.names) {
+    const names = {};
+    for (const l of LANGS) if (l.code !== 'vi') { const n = str(form.get(`name_${l.code}`), 120); if (n) names[l.code] = n; }
+    v.names = Object.keys(names).length ? JSON.stringify(names) : null;
+  }
   if ('rating' in v) {
     v.rating = v.rating === '' ? null : Number(v.rating);
     if (v.rating !== null && !(v.rating >= 1 && v.rating <= 5)) return kindForm(env, kind, id || null, v, 'Điểm đánh giá phải từ 1 đến 5.');
@@ -372,6 +396,28 @@ export async function handleAdmin(request, env) {
     const id = decodeURIComponent(rawId);
     if (action && form) return kindAction(env, kind, id, action);
     if (!action) return kindForm(env, kind, id);
+  }
+
+  if (path === '/admin/thong-tin') return form ? X.saveContact(env, url, form) : X.contactPage(env, url);
+  if (path === '/admin/email') return form ? X.saveEmail(env, url, form) : X.emailPage(env, url);
+  if (path === '/admin/email/thu' && form) return X.testEmail(env, url);
+  if (path === '/admin/email/xoa-mat-khau' && form) return X.clearEmailPass(env);
+
+  if (path === '/admin/cau-hoi') return X.faqList(env, url);
+  if (path === '/admin/cau-hoi/moi') return X.faqForm(env, null);
+  if (path === '/admin/cau-hoi/luu' && form) return X.saveFaq(env, form);
+  m = path.match(/^\/admin\/cau-hoi\/(\d+)(?:\/(bat-tat|xoa))?$/);
+  if (m) {
+    if (m[2] && form) return X.faqAction(env, Number(m[1]), m[2]);
+    if (!m[2]) return X.faqForm(env, Number(m[1]));
+  }
+
+  if (path === '/admin/dat-ve') return X.bookingList(env, url);
+  m = path.match(/^\/admin\/dat-ve\/([A-Z0-9]{4,12})(?:\/(luu|xoa))?$/);
+  if (m) {
+    if (m[2] === 'luu' && form) return X.saveBooking(env, url, m[1], form);
+    if (m[2] === 'xoa' && form) return X.deleteBooking(env, m[1]);
+    if (!m[2]) return X.bookingDetail(env, url, m[1]);
   }
 
   if (path === '/admin/tin-nhan') return messages(env, url);

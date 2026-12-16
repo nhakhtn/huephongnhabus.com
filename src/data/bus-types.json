@@ -1,18 +1,66 @@
 [
   {
     "id": "giuong-40",
-    "name": "Giường nằm 40 chỗ"
+    "name": "Giường nằm 40 chỗ",
+    "names": {
+      "en": "Sleeper bus, 40 berths",
+      "fr": "Bus couchettes, 40 places",
+      "de": "Schlafbus, 40 Liegeplätze",
+      "es": "Autobús cama, 40 plazas",
+      "pt": "Ônibus leito, 40 lugares",
+      "zh": "卧铺大巴（40铺）",
+      "ja": "寝台バス（40席）",
+      "ko": "침대 버스 (40석)",
+      "th": "รถนอน 40 ที่",
+      "ru": "Спальный автобус, 40 мест"
+    }
   },
   {
     "id": "cabin-22",
-    "name": "Cabin phòng đôi 22 chỗ"
+    "name": "Cabin phòng đôi 22 chỗ",
+    "names": {
+      "en": "Double cabin bus, 22 berths",
+      "fr": "Bus cabines doubles, 22 places",
+      "de": "Doppelkabinenbus, 22 Plätze",
+      "es": "Autobús de cabinas dobles, 22 plazas",
+      "pt": "Ônibus de cabines duplas, 22 lugares",
+      "zh": "双人包厢大巴（22座）",
+      "ja": "ダブルキャビンバス（22席）",
+      "ko": "2인 캐빈 버스 (22석)",
+      "th": "รถห้องโดยสารคู่ 22 ที่",
+      "ru": "Автобус с двойными капсулами, 22 места"
+    }
   },
   {
     "id": "limo-9",
-    "name": "Limousine 9 chỗ"
+    "name": "Limousine 9 chỗ",
+    "names": {
+      "en": "Limousine van, 9 seats",
+      "fr": "Limousine, 9 places",
+      "de": "Limousinen-Van, 9 Sitze",
+      "es": "Limusina, 9 plazas",
+      "pt": "Van limusine, 9 lugares",
+      "zh": "豪华商务车（9座）",
+      "ja": "リムジンバン（9席）",
+      "ko": "리무진 밴 (9석)",
+      "th": "รถตู้ลีมูซีน 9 ที่นั่ง",
+      "ru": "Лимузин, 9 мест"
+    }
   },
   {
     "id": "ghe-29",
-    "name": "Ghế ngồi 29 chỗ"
+    "name": "Ghế ngồi 29 chỗ",
+    "names": {
+      "en": "Seated coach, 29 seats",
+      "fr": "Car à sièges, 29 places",
+      "de": "Reisebus mit Sitzen, 29 Plätze",
+      "es": "Autobús de asientos, 29 plazas",
+      "pt": "Ônibus convencional, 29 lugares",
+      "zh": "座位大巴（29座）",
+      "ja": "座席バス（29席）",
+      "ko": "좌석 버스 (29석)",
+      "th": "รถนั่ง 29 ที่นั่ง",
+      "ru": "Автобус с сиденьями, 29 мест"
+    }
   }
 ]

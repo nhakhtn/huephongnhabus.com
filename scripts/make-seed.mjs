@@ -23,7 +23,7 @@ const sql = [
   'DELETE FROM cities WHERE id NOT IN (SELECT from_city FROM routes UNION SELECT to_city FROM routes);\n',
   insert('cities', ['id', 'name', 'region'], read('cities.json').map((c) => [c.id, c.name, c.region])),
   insert('operators', ['id', 'name', 'rating', 'phone', 'description'], read('operators.json').map((o) => [o.id, o.name, o.rating, o.phone, o.description])),
-  insert('bus_types', ['id', 'name'], read('bus-types.json').map((b) => [b.id, b.name])),
+  insert('bus_types', ['id', 'name', 'names'], read('bus-types.json').map((b) => [b.id, b.name, b.names ? JSON.stringify(b.names) : null])),
   insert('routes', ['id', 'from_city', 'to_city', 'distance_km', 'duration_minutes', 'description'],
     read('routes.json').map((r) => [r.id, r.from, r.to, r.distanceKm, r.durationMinutes, r.description])),
   insert('trips', ['id', 'route_id', 'operator_id', 'bus_type', 'departure', 'arrival', 'arrives_next_day', 'duration_minutes', 'price', 'pickup', 'dropoff'],

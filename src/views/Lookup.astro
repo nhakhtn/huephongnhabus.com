@@ -1,0 +1,70 @@
+---
+// Khách tra cứu vé bằng mã vé kèm số điện thoại hoặc email đã dùng khi đặt
+import Page from '../layouts/Page.astro';
+import { t, fillText } from '../i18n/t';
+import { jsonForScript } from '../shared/render.js';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const c = t(lang);
+const L = c.lookup;
+---
+<Page lang={lang} pageKey="lookup" title={L.title} description={fillText(L.desc, lang)} lead={L.lead} prose={false}>
+  <div class="lookup-wrap">
+    <form class="form card" id="lookup-form" method="post" action="/api/booking/lookup">
+      <input type="hidden" name="lang" value={lang} />
+      <label>{L.code}<input name="code" required maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="HP7K2MQX" /></label>
+      <label>{L.contact}<input name="contact" required maxlength="120" autocomplete="tel" /></label>
+      <button class="btn btn-primary" type="submit">{L.submit}</button>
+      <p class="form-msg" hidden></p>
+    </form>
+    <div class="card lookup-result" id="lookup-result" hidden>
+      <div class="lookup-status"><span class="muted small">{L.status}</span><strong id="lk-status"></strong></div>
+      <dl id="lk-list"></dl>
+    </div>
+  </div>
+  <script type="application/json" id="lookup-i18n" set:html={jsonForScript({ ...L, err: c.book.err, locale: lang })} />
+</Page>
+
+<script>
+  const S = JSON.parse(document.getElementById('lookup-i18n')!.textContent || '{}');
+  const form = document.getElementById('lookup-form') as HTMLFormElement;
+  const msg = form.querySelector('.form-msg') as HTMLElement;
+  const box = document.getElementById('lookup-result')!;
+  const code = form.elements.namedItem('code') as HTMLInputElement;
+  const q = new URLSearchParams(location.search).get('code');
+  if (q) code.value = q.toUpperCase().slice(0, 12);
+  const row = (k: string, v: unknown) => {
+    if (v === null || v === undefined || v === '') return null;
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = String(v);
+    return [dt, dd];
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; msg.hidden = true; box.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.booking) {
+        msg.hidden = false; msg.className = 'form-msg err';
+        msg.textContent = S[data.error] || S.err;
+        return;
+      }
+      const b = data.booking;
+      const st = document.getElementById('lk-status')!;
+      st.textContent = S.st[b.status] || b.status;
+      st.className = 'st-' + b.status;
+      const list = document.getElementById('lk-list')!;
+      list.replaceChildren();
+      const items = [
+        row(S.code, b.code), row(S.trip, b.trip), row(S.date, b.date), row(S.seats, b.seats),
+        row(S.pickup, b.pickup), row(S.total, b.total), row(S.note, b.admin_note),
+      ];
+      items.forEach((it) => it && list.append(...it));
+      box.hidden = false;
+    } catch {
+      msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = S.err;
+    } finally { btn.disabled = false; }
+  });
+</script>

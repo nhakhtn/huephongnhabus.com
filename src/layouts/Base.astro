@@ -2,51 +2,79 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { site, telHref, zaloHref, mainNav } from '../lib/site';
-import { routes, routeName } from '../lib/data';
+import { LANGS, langInfo, pageUrl } from '../i18n/langs.js';
+import { cityName } from '../i18n/ui.js';
+import { t, fill, chLink, contacts, siteName } from '../i18n/t';
+import { contactHref } from '../shared/contact.js';
+import { routes, city } from '../lib/data';
+import site from '../data/site.json';
 
-interface Props { title: string; description: string; jsonLd?: object | object[] }
-const { title, description, jsonLd } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
-const path = Astro.url.pathname;
-const c = site.company;
-const hasCompany = c.legalName || c.taxCode || c.address || c.license;
+interface Props { lang: string; pageKey: string; routeId?: string; title: string; description: string; jsonLd?: object | object[]; alternates?: boolean }
+const { lang, pageKey, routeId = '', title, description, jsonLd, alternates = true } = Astro.props;
+const c = t(lang);
+const info = langInfo(lang);
+const name = siteName(lang);
+const here = pageUrl(pageKey, lang, routeId);
+const canonical = new URL(here, Astro.site).href;
+const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : `${title} | ${name}`;
+const vi = lang === 'vi';
+const cn = (id: string) => cityName(id, city(id).name, lang);
+const nav = [
+  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, dir: true })),
+  { href: pageUrl('guide', lang), label: c.nav.guide },
+  { href: pageUrl('lookup', lang), label: c.nav.lookup },
+  { href: pageUrl('contact', lang), label: c.nav.contact },
+];
+const hidden = (k: string) => !contacts[k];
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={info.html || lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && LANGS.map((l) => <link rel="alternate" hreflang={l.html || l.code} href={new URL(pageUrl(pageKey, l.code, routeId), Astro.site).href} />)}
+    {alternates && <link rel="alternate" hreflang="x-default" href={new URL(pageUrl(pageKey, 'en', routeId), Astro.site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale" content={info.og} />
     <meta name="theme-color" content="#0f766e" />
     {jsonLd && <script type="application/ld+json" id="page-jsonld" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
-  <body>
-    <div class="notice" data-live="notice">{site.sampleDataNotice}</div>
+  <body data-lang={lang}>
+    <div class="notice" data-live="notice">{vi ? site.sampleDataNotice : site.sampleDataNoticeEn}</div>
     <header class="site-header">
       <div class="wrap header-row">
-        <Logo />
+        <Logo lang={lang} />
         <input type="checkbox" id="menu-toggle" class="menu-toggle" />
-        <label for="menu-toggle" class="menu-btn" aria-label="Mở menu">☰</label>
-        <nav class="main-nav" aria-label="Menu chính">
-          {mainNav.map((n) => (
-            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
+        <label for="menu-toggle" class="menu-btn" aria-label={c.nav.menu}>☰</label>
+        <nav class="main-nav" aria-label={c.nav.main}>
+          {nav.map((n) => (
+            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
         </nav>
-        <a href={telHref(site.hotline)} class="btn-hotline header-hotline"><Icon name="phone" /> {site.hotline}</a>
+        <div class="header-tools">
+          <details class="lang-switch">
+            <summary aria-label={c.nav.language}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>{lang.toUpperCase()}</span></summary>
+            <ul>
+              {LANGS.map((l) => (
+                <li><a href={alternates ? pageUrl(pageKey, l.code, routeId) : pageUrl('home', l.code)} hreflang={l.html || l.code} lang={l.html || l.code} data-setlang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.name}</a></li>
+              ))}
+            </ul>
+          </details>
+          {vi
+            ? <a href={contactHref('hotline', contacts.hotline)} data-ch="hotline" class="btn-hotline header-hotline"><Icon name="phone" /> <span data-ct="hotline">{contacts.hotline}</span></a>
+            : <a href={contactHref('whatsapp', contacts.whatsapp)} data-ch="whatsapp" class="btn-hotline btn-wa header-hotline" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp</a>}
+        </div>
       </div>
     </header>
 
@@ -57,57 +85,72 @@ const hasCompany = c.legalName || c.taxCode || c.address || c.license;
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div>
-          <Logo />
-          <p>Đại lý vé xe khách tuyến Huế – Phong Nha. Xem giờ chạy, giá vé của các nhà xe và giữ chỗ qua hotline, Zalo.</p>
-          <ul>
-            <li>Hotline: <a href={telHref(site.hotline)}>{site.hotline}</a></li>
-            <li>Zalo: <a href={zaloHref(site.zalo)} rel="noopener">{site.zalo}</a></li>
-            <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
-            {site.workingHours && <li>Giờ làm việc: {site.workingHours}</li>}
-            {site.facebook && <li><a href={site.facebook} rel="noopener">Facebook</a></li>}
+          <Logo lang={lang} dark />
+          <p>{c.footer.blurb}</p>
+          <ul class="footer-contact">
+            <li>{c.footer.hotline}: <Fragment set:html={chLink('hotline')} /></li>
+            {vi
+              ? <li>{c.footer.zalo}: <Fragment set:html={chLink('zalo')} /></li>
+              : <li>WhatsApp: <Fragment set:html={chLink('whatsapp')} /></li>}
+            <li data-cs="telegram" hidden={hidden('telegram')}>Telegram: <Fragment set:html={chLink('telegram')} /></li>
+            <li data-cs="email" hidden={hidden('email')}>{c.footer.email}: <Fragment set:html={chLink('email')} /></li>
+            <li data-cs="hours" hidden={hidden('hours')}>{c.footer.hours}: <span data-ct="hours">{contacts.hours}</span></li>
+            <li data-cs="facebook" hidden={hidden('facebook')}><Fragment set:html={chLink('facebook', 'Facebook')} /></li>
           </ul>
         </div>
         <div>
-          <h4>Tuyến xe</h4>
-          <ul>{routes.map((r) => <li><a href={`/tuyen/${r.id}/`}>Xe {routeName(r)}</a></li>)}</ul>
+          <h4>{c.footer.routes}</h4>
+          <ul>{routes.map((r) => <li><a href={pageUrl('route', lang, r.id)}>{fill(c.footer.routeItem, lang, { from: cn(r.from), to: cn(r.to) })}</a></li>)}</ul>
         </div>
         <div>
-          <h4>Hỗ trợ khách hàng</h4>
+          <h4>{c.footer.support}</h4>
           <ul>
-            <li><a href="/huong-dan-dat-ve/">Hướng dẫn đặt vé</a></li>
-            <li><a href="/thanh-toan/">Hướng dẫn thanh toán</a></li>
-            <li><a href="/cau-hoi-thuong-gap/">Câu hỏi thường gặp</a></li>
-            <li><a href="/lien-he/">Liên hệ</a></li>
+            <li><a href={pageUrl('guide', lang)}>{c.links.guide}</a></li>
+            <li><a href={pageUrl('lookup', lang)}>{c.links.lookup}</a></li>
+            <li><a href={pageUrl('payment', lang)}>{c.links.payment}</a></li>
+            <li><a href={pageUrl('faq', lang)}>{c.links.faq}</a></li>
+            <li><a href={pageUrl('contact', lang)}>{c.links.contact}</a></li>
           </ul>
         </div>
         <div>
-          <h4>Về chúng tôi</h4>
+          <h4>{c.footer.aboutUs}</h4>
           <ul>
-            <li><a href="/gioi-thieu/">Giới thiệu</a></li>
-            <li><a href="/chinh-sach/dieu-khoan/">Điều khoản sử dụng</a></li>
-            <li><a href="/chinh-sach/doi-huy-ve/">Chính sách đổi, hủy vé</a></li>
-            <li><a href="/chinh-sach/bao-mat/">Chính sách bảo mật</a></li>
+            <li><a href={pageUrl('about', lang)}>{c.links.about}</a></li>
+            <li><a href={pageUrl('terms', lang)}>{c.links.terms}</a></li>
+            <li><a href={pageUrl('cancel', lang)}>{c.links.cancel}</a></li>
+            <li><a href={pageUrl('privacy', lang)}>{c.links.privacy}</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-company">
         <div class="wrap">
-          {hasCompany && (
-            <>
-              {c.legalName && <p><strong>{c.legalName}</strong></p>}
-              {c.taxCode && <p>Mã số thuế: {c.taxCode}</p>}
-              {c.license && <p>{c.license}</p>}
-              {c.address && <p>Địa chỉ: {c.address}</p>}
-            </>
-          )}
-          <p>© {new Date().getFullYear()} {site.name}. Giờ chạy và giá vé do các nhà xe cung cấp, có thể thay đổi.</p>
+          <p data-cs="company_name" hidden={hidden('company_name')}><strong data-ct="company_name">{contacts.company_name}</strong></p>
+          <p data-cs="tax_code" hidden={hidden('tax_code')}>{c.footer.taxCode}: <span data-ct="tax_code">{contacts.tax_code}</span></p>
+          <p data-cs="license" hidden={hidden('license')}><span data-ct="license">{contacts.license}</span></p>
+          <p data-cs="address" hidden={hidden('address')}>{c.footer.address}: <span data-ct="address">{contacts.address}</span></p>
+          <p>© {new Date().getFullYear()} {name}. {c.footer.rights}</p>
         </div>
       </div>
     </footer>
 
     <div class="float-contact">
-      <a href={zaloHref(site.zalo)} class="fc-zalo" aria-label="Nhắn Zalo" rel="noopener">Zalo</a>
-      <a href={telHref(site.hotline)} class="fc-call" aria-label="Gọi hotline"><Icon name="phone" /></a>
+      {vi ? (
+        <a href={contactHref('zalo', contacts.zalo)} data-ch="zalo" class="fc-zalo" aria-label={c.float.zalo} rel="noopener" target="_blank">Zalo</a>
+      ) : (
+        <>
+          <a href={contactHref('whatsapp', contacts.whatsapp)} data-ch="whatsapp" class="fc-wa" aria-label={c.ch.wa} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z"/></svg></a>
+          <a href={contactHref('telegram', contacts.telegram)} data-ch="telegram" data-cs="telegram" hidden={hidden('telegram')} class="fc-tg" aria-label={c.ch.tg} rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.2 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM9.6 14.2l8.5-5.4c.4-.2.7-.1.4.2l-7 6.4-.3 3-1.6-4.2z"/></svg></a>
+        </>
+      )}
+      <a href={contactHref('hotline', contacts.hotline)} data-ch="hotline" class="fc-call" aria-label={c.float.call}><Icon name="phone" /></a>
     </div>
+
+    <script>
+      // Nhớ ngôn ngữ khách chọn, để lần sau không tự chuyển theo trình duyệt nữa
+      document.querySelectorAll<HTMLAnchorElement>('[data-setlang]').forEach((a) =>
+        a.addEventListener('click', () => {
+          document.cookie = `lang=${a.dataset.setlang}; path=/; max-age=31536000; SameSite=Lax`;
+        }));
+    </script>
   </body>
 </html>

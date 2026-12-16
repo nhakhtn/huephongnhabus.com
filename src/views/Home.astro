@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import DirCard from '../components/DirCard.astro';
+import Icon from '../components/Icon.astro';
+import { routes } from '../lib/data';
+import { pageUrl } from '../i18n/langs.js';
+import { cityName } from '../i18n/ui.js';
+import { t, fill, fillText, contacts, siteName } from '../i18n/t';
+import { contactHref } from '../shared/contact.js';
+import site from '../data/site.json';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const c = t(lang);
+const h = c.home;
+const vi = lang === 'vi';
+const featured = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: siteName(lang), url: site.url + pageUrl('home', lang), inLanguage: lang }];
+const icons = ['compare', 'chat', 'tag', 'pin'];
+---
+<Base lang={lang} pageKey="home" title={siteName(lang)} description={fillText(c.meta.homeDesc, lang)} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#fcd34d">{h.eyebrow}</span>
+      <h1>{h.h1}</h1>
+      <p class="hero-lead">{h.lead}</p>
+      <ul class="hero-badges">{h.badges.map((b: string) => <li>{b}</li>)}</ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="directions">{featured.map((r) => <DirCard route={r} lang={lang} />)}</div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{h.featuresEyebrow}</span>
+        <h2>{h.featuresTitle}</h2>
+      </div>
+      <div class="features">
+        {h.features.map((f: string[], i: number) => (
+          <div class="feature"><div class="ico"><Icon name={icons[i] || 'info'} /></div><h3>{f[0]}</h3><p set:html={fill(f[1], lang)} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{h.stepsEyebrow}</span>
+        <h2>{h.stepsTitle}</h2>
+      </div>
+      <ol class="steps">{h.steps.map((s: string[]) => <li><strong>{s[0]}</strong><span set:html={fill(s[1], lang)} /></li>)}</ol>
+      <p style="text-align:center;margin-top:20px"><a href={pageUrl('guide', lang)}>{h.stepsMore}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{h.placesEyebrow}</span>
+        <h2>{h.placesTitle}</h2>
+      </div>
+      <div class="places">
+        <article class="place">
+          <svg class="place-art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" width="100%" aria-hidden="true">
+            <rect width="400" height="150" fill="#fde7c2"/><circle cx="320" cy="50" r="26" fill="#fbbf24"/>
+            <rect x="110" y="70" width="180" height="50" fill="#9a3412"/><rect x="100" y="62" width="200" height="10" fill="#7c2d12"/>
+            <path d="M120 62 L200 30 L280 62 Z" fill="#b45309"/><rect x="185" y="90" width="30" height="30" rx="15" fill="#fde7c2"/>
+            <rect x="0" y="120" width="400" height="30" fill="#5eead4"/>
+          </svg>
+          <div class="place-body"><h3>{cityName('hue', 'Huế', lang)}</h3><p>{h.hue}</p></div>
+        </article>
+        <article class="place">
+          <svg class="place-art" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" width="100%" aria-hidden="true">
+            <rect width="400" height="150" fill="#cdeee9"/>
+            <path d="M0 120 C30 40 60 20 100 90 C130 20 180 10 220 80 C260 30 300 20 340 90 C360 60 380 55 400 70 V150 H0 Z" fill="#1d6f66"/>
+            <path d="M150 120 Q200 60 250 120 Z" fill="#0b2422"/>
+            <rect x="0" y="118" width="400" height="32" fill="#2a9d8f"/><path d="M180 128 h40 l-6 8 h-28 z" fill="#f59e0b"/>
+          </svg>
+          <div class="place-body"><h3>{h.phongNhaName}</h3><p>{h.phongNha}</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">{h.faqEyebrow}</span>
+        <h2>{h.faqTitle}</h2>
+      </div>
+      <div class="faq" data-live="faq">
+        {c.faq.map((f: string[], i: number) => <details open={i === 0}><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>{h.ctaTitle}</h2>
+          <p>{h.ctaText}</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-accent" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(h.ctaCall, lang)} />
+          {vi
+            ? <a class="btn btn-ghost" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">{h.ctaZalo}</a>
+            : <a class="btn btn-ghost" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">{c.ch.wa}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

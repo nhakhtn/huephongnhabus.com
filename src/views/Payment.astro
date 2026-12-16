@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import { t, fill, fillText } from '../i18n/t';
+import site from '../data/site.json';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const p = t(lang).pages.payment;
+const methods = (site.paymentMethods || []) as string[];
+---
+<Page lang={lang} pageKey="payment" title={p.title} description={fillText(p.desc, lang)} lead={p.lead}>
+  <Fragment set:html={fill(p.when, lang)} />
+  <h2>{p.methodsTitle}</h2>
+  {methods.length > 0 ? <ul>{methods.map((m) => <li>{m}</li>)}</ul> : <p>{p.methodsNone}</p>}
+  <Fragment set:html={fill(p.safety, lang)} />
+</Page>

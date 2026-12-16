@@ -1,14 +1,19 @@
 import type { APIRoute } from 'astro';
 import { routes } from '../lib/data';
+import { LANGS, PAGES, pageUrl } from '../i18n/langs.js';
 
-const pages = ['/', '/tuyen/', '/huong-dan-dat-ve/', '/thanh-toan/', '/cau-hoi-thuong-gap/', '/gioi-thieu/', '/lien-he/',
-  '/chinh-sach/dieu-khoan/', '/chinh-sach/doi-huy-ve/', '/chinh-sach/bao-mat/'];
-
+// Mỗi trang kèm các bản ngôn ngữ khác (hreflang) để công cụ tìm kiếm hiểu đó là bản dịch của nhau
 export const GET: APIRoute = ({ site }) => {
-  const urls = [...pages, ...routes.map((r) => `/tuyen/${r.id}/`)];
+  const abs = (u: string) => new URL(u, site).href;
+  const items: [string, string][] = [...Object.keys(PAGES).map((k) => [k, ''] as [string, string]), ...routes.map((r) => ['route', r.id] as [string, string])];
+  const urls: string[] = [];
+  for (const [key, id] of items) {
+    const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.html || l.code}" href="${abs(pageUrl(key, l.code, id))}"/>`).join('\n');
+    for (const l of LANGS) urls.push(`  <url><loc>${abs(pageUrl(key, l.code, id))}</loc>\n${alts}\n  </url>`);
+  }
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${new URL(u, site).href}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
 </urlset>
 `;
   return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

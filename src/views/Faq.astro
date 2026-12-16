@@ -1,0 +1,15 @@
+---
+import Page from '../layouts/Page.astro';
+import { t, fill } from '../i18n/t';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const c = t(lang);
+const p = c.pages.faq;
+const strip = (s: string) => fill(s, lang).replace(/<[^>]+>/g, '');
+const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: c.faq.map((f: string[]) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: strip(f[1]) } })) };
+---
+<Page lang={lang} pageKey="faq" title={p.title} description={p.desc} lead={p.lead} jsonLd={jsonLd} prose={false}>
+  <div class="faq" style="margin:32px auto" data-live="faq">
+    {c.faq.map((f: string[]) => <details><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}
+  </div>
+</Page>

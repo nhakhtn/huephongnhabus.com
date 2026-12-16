@@ -1,41 +1,65 @@
 // Worker đứng trước trang tĩnh (dist/).
 // - Trang HTML: lấy bản tĩnh rồi điền giờ chạy, giá vé, thông báo từ D1 (worker/live.js)
 // - /admin/...    : trang quản trị (worker/admin.js), cần mật khẩu ADMIN_PASSWORD
-// - /api/contact  : nhận form liên hệ, lưu vào D1
+// - /api/contact  : nhận form liên hệ, lưu vào D1, gửi thư báo
+// - /api/booking  : nhận yêu cầu đặt vé (chờ quản trị duyệt); /api/booking/lookup: khách tra vé
+// - Trang tiếng Việt: khách chưa chọn ngôn ngữ thì chuyển sang ngôn ngữ của trình duyệt
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
 import { loadLive, rewrite } from './live.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
+import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
+import { parsePath, pickLang, pageUrl } from '../src/i18n/langs.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
-async function contact(request, env) {
-  if (request.method !== 'POST') return json({ message: 'Chỉ nhận POST' }, 405);
+async function contact(request, env, ctx) {
+  if (request.method !== 'POST') return json({ error: 'err' }, 405);
   const url = new URL(request.url);
   const origin = request.headers.get('origin');
-  if (origin && origin !== url.origin) return json({ message: 'Yêu cầu không hợp lệ' }, 403);
+  if (origin && origin !== url.origin) return json({ error: 'err' }, 403);
   let form;
-  try { form = await request.formData(); } catch { return json({ message: 'Dữ liệu không hợp lệ' }, 400); }
-  if (form.get('website')) return json({ message: 'Đã gửi. Cảm ơn bạn!' }); // ô bẫy máy gửi rác
+  try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
+  if (form.get('website')) return json({ ok: true }); // ô bẫy máy gửi rác
   const s = (k, n) => String(form.get(k) ?? '').trim().slice(0, n);
-  const name = s('name', 100), phone = s('phone', 20), email = s('email', 120), message = s('message', 2000);
-  if (!name || !message) return json({ message: 'Bạn nhập họ tên và nội dung giúp mình nhé.' }, 400);
-  if (!/^[+\d][\d\s.-]{7,19}$/.test(phone)) return json({ message: 'Số điện thoại chưa đúng.' }, 400);
+  const name = s('name', 100), phone = s('phone', 25), email = s('email', 120), message = s('message', 2000), lang = s('lang', 5) || 'vi';
+  if (!name || !message) return json({ error: 'missing' }, 400);
+  if (!/^[+\d(][\d\s().-]{6,24}$/.test(phone) || phone.replace(/\D/g, '').length < 8) return json({ error: 'badPhone' }, 400);
   const ip = clientIp(request);
   const recent = await env.DB.prepare(`SELECT COUNT(*) AS n FROM contact_messages WHERE ip = ? AND created_at > datetime('now', '-1 hour')`).bind(ip).first();
-  if ((recent?.n || 0) >= 5) return json({ message: 'Bạn đã gửi nhiều lời nhắn. Vui lòng gọi hotline để được hỗ trợ ngay.' }, 429);
+  if ((recent?.n || 0) >= 5) return json({ error: 'tooMany' }, 429);
   await env.DB.prepare('INSERT INTO contact_messages (name, phone, email, message, ip) VALUES (?, ?, ?, ?, ?)').bind(name, phone, email || null, message, ip).run();
-  return json({ message: 'Đã gửi lời nhắn. Chúng tôi sẽ liên hệ lại sớm.' });
+  ctx?.waitUntil(notifyNewMessage(env, { name, phone, email, message, lang }).catch((e) => console.error('Thư báo lời nhắn lỗi', e)));
+  return json({ ok: true });
+}
+
+// Khách mở trang tiếng Việt mà trình duyệt dùng ngôn ngữ khác, và chưa từng tự chọn ngôn ngữ: chuyển sang bản dịch
+function langRedirect(request, url) {
+  if (request.method !== 'GET') return null;
+  const info = parsePath(url.pathname);
+  if (!info || info.lang !== 'vi') return null;
+  if (/(?:^|;\s*)lang=/.test(request.headers.get('cookie') || '')) return null;
+  const want = pickLang(request.headers.get('accept-language'));
+  if (!want || want === 'vi') return null;
+  return new Response(null, {
+    status: 302,
+    headers: { location: pageUrl(info.key, want, info.routeId) + url.search, vary: 'Accept-Language, Cookie', 'cache-control': 'private, no-cache' },
+  });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     if (path === '/admin' || path.startsWith('/admin/')) return handleAdmin(request, env);
-    if (path === '/api/contact') return contact(request, env);
+    if (path === '/api/contact') return contact(request, env, ctx);
+    if (path === '/api/booking') return createBooking(request, env, ctx);
+    if (path === '/api/booking/lookup') return lookupBooking(request, env);
+
+    const redirect = langRedirect(request, url);
+    if (redirect) return redirect;
 
     if (path === '/api/health') {
       try {
@@ -67,6 +91,7 @@ export default {
       const headers = new Headers(out.headers);
       headers.delete('etag');
       headers.set('cache-control', 'no-cache');
+      if (parsePath(path)?.lang === 'vi') headers.set('vary', 'Accept-Language, Cookie');
       return new Response(out.body, { status: res.status, headers });
     } catch (e) {
       console.error('Không đọc được D1, trả bản tĩnh', e);
