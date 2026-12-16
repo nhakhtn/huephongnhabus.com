@@ -1,11 +1,34 @@
 {
-  // Cloudflare Workers: phục vụ trang tĩnh đã build trong thư mục dist
-  // "name" phải trùng tên Worker trong bảng điều khiển Cloudflare.
+  // Cấu hình Cloudflare Workers cho huephongnhabus.com
+  // "name" là tên Worker trên Cloudflare.
   "name": "huephongnhabus",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-08",
+
+  // Trang tĩnh Astro build ra thư mục dist
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+
+  // Cơ sở dữ liệu D1. database_id được GitHub Action tự điền lúc deploy
+  // (tìm theo database_name, chưa có thì tạo mới), nên ở đây để chỗ trống.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "huephongnhabus-db",
+      "database_id": "__D1_DATABASE_ID__",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Kho ảnh R2
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "huephongnhabus-media"
+    }
+  ]
 }

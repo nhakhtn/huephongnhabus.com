@@ -38,11 +38,23 @@ Code đọc dữ liệu nằm ở `src/lib/data.ts`. Khi có nguồn dữ liệu
 - `/tuyen/<id>/` một tuyến: các chuyến, lọc theo nhà xe, loại xe, sắp xếp theo giờ hoặc giá
 - `/sitemap.xml`, `/robots.txt`
 
-## Đưa lên Cloudflare (Workers)
+## Cơ sở dữ liệu D1 và kho ảnh R2
 
-File `wrangler.jsonc` báo Cloudflare phục vụ thư mục `dist`. Trong Worker → Settings → Build:
+- `migrations/0001_tao_bang.sql`: các bảng `cities`, `operators`, `bus_types`, `routes`, `trips`, `bookings`. Cột `*_key` giữ đường dẫn ảnh trong R2.
+- `migrations/0002_du_lieu_mau.sql`: dữ liệu mẫu, sinh từ JSON bằng `npm run db:seed:make`.
+- Migration chỉ chạy một lần mỗi file. Muốn đổi bảng thì thêm file mới (`0003_...sql`), đừng sửa file cũ.
+- Trang công khai hiện vẫn đọc từ JSON. D1 sẽ dùng khi có đặt chỗ và trang quản trị.
+- `worker/index.js`: `/media/<key>` trả ảnh từ R2, `/api/health` báo số tuyến, số chuyến trong D1.
 
-- Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-- Tên Worker phải trùng `name` trong `wrangler.jsonc` (đang là `huephongnhabus`)
-- Biến môi trường (nếu build báo Node cũ): `NODE_VERSION` = `22.23.5`
+Chạy thử cả Worker trên máy: `npm run db:migrate:local` rồi `npm run dev:worker`.
+
+## Đưa lên Cloudflare (GitHub Actions)
+
+File `.github/workflows/deploy.yml` chạy mỗi lần đẩy code lên `main`: build, tạo D1 `huephongnhabus-db` và R2 `huephongnhabus-media` nếu chưa có, chạy migration, rồi deploy Worker `huephongnhabus`.
+
+Cần 2 secret trong repo (Settings → Secrets and variables → Actions → New repository secret):
+
+- `CLOUDFLARE_API_TOKEN`: token có quyền Account → Workers Scripts: Edit, D1: Edit, Workers R2 Storage: Edit
+- `CLOUDFLARE_ACCOUNT_ID`: mã tài khoản Cloudflare
+
+Tắt Workers Builds (kết nối Git trong Worker trên Cloudflare) để không có hai nơi cùng deploy.
