@@ -10,7 +10,7 @@
     "durationMinutes": 240,
     "price": 300000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "hue-phong-nha-hm-happycar-0130",
@@ -62,7 +62,7 @@
     "durationMinutes": 225,
     "price": 350000,
     "pickup": "Vincom Plaza Huế, đón tận nơi",
-    "dropoff": "Central Backpacker…, trả tận nơi"
+    "dropoff": "Central Backpackers Hostel - Phong Nha, trả tận nơi"
   },
   {
     "id": "hue-phong-nha-hk-buslines-0830",
@@ -75,7 +75,7 @@
     "durationMinutes": 240,
     "price": 350000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "hue-phong-nha-thanh-thuy-0900",
@@ -88,7 +88,7 @@
     "durationMinutes": 225,
     "price": 350000,
     "pickup": "Vincom Plaza Huế, đón tận nơi",
-    "dropoff": "Central Backpacker…, trả tận nơi"
+    "dropoff": "Central Backpackers Hostel - Phong Nha, trả tận nơi"
   },
   {
     "id": "hue-phong-nha-thanh-thuy-1000",
@@ -101,7 +101,7 @@
     "durationMinutes": 225,
     "price": 350000,
     "pickup": "Vincom Plaza Huế, đón tận nơi",
-    "dropoff": "Central Backpacker…, trả tận nơi"
+    "dropoff": "Central Backpackers Hostel - Phong Nha, trả tận nơi"
   },
   {
     "id": "hue-phong-nha-g8-sapa-open-tour-1030",
@@ -179,7 +179,7 @@
     "durationMinutes": 240,
     "price": 370000,
     "pickup": "38 Trần Cao Vân",
-    "dropoff": "TNT Travel - Phong…"
+    "dropoff": "TNT Travel - Phong Nha"
   },
   {
     "id": "hue-phong-nha-hm-happycar-1430",
@@ -205,7 +205,7 @@
     "durationMinutes": 240,
     "price": 370000,
     "pickup": "38 Trần Cao Vân",
-    "dropoff": "TNT Travel - Phong…"
+    "dropoff": "TNT Travel - Phong Nha"
   },
   {
     "id": "hue-phong-nha-tnt-travel-bus-1900",
@@ -218,7 +218,7 @@
     "durationMinutes": 240,
     "price": 370000,
     "pickup": "38 Trần Cao Vân",
-    "dropoff": "TNT Travel - Phong…"
+    "dropoff": "TNT Travel - Phong Nha"
   },
   {
     "id": "hue-phong-nha-hk-buslines-2000",
@@ -231,7 +231,7 @@
     "durationMinutes": 240,
     "price": 300000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "hue-phong-nha-tan-quang-dung-2000",
@@ -270,7 +270,7 @@
     "durationMinutes": 240,
     "price": 300000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "hue-phong-nha-tnt-travel-bus-2200",
@@ -283,7 +283,7 @@
     "durationMinutes": 240,
     "price": 370000,
     "pickup": "38 Trần Cao Vân",
-    "dropoff": "TNT Travel - Phong…"
+    "dropoff": "TNT Travel - Phong Nha"
   },
   {
     "id": "hue-phong-nha-hk-buslines-2230",
@@ -296,7 +296,7 @@
     "durationMinutes": 240,
     "price": 300000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "hue-phong-nha-hk-buslines-2330",
@@ -309,7 +309,7 @@
     "durationMinutes": 240,
     "price": 300000,
     "pickup": "Văn phòng Huế",
-    "dropoff": "Khách sạn Thượng…"
+    "dropoff": "Khách sạn Thượng Hải"
   },
   {
     "id": "phong-nha-hue-1",
