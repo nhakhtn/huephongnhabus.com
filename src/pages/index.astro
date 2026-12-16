@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import SearchBox from '../components/SearchBox.astro';
+import RouteCard from '../components/RouteCard.astro';
+import site from '../data/site.json';
+import { routes, cities, operators } from '../lib/data';
+
+const featured = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
+const byFrom = cities
+  .map((c) => ({ city: c, list: routes.filter((r) => r.from === c.id) }))
+  .filter((g) => g.list.length);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
+---
+<Base title={site.name} description={`${site.tagline}. Xem giờ chạy, giá vé ${routes.length} tuyến của ${operators.length} nhà xe, đặt chỗ nhanh qua hotline và Zalo.`} jsonLd={jsonLd}>
+  <section class="hero">
+    <h1>Đặt vé xe khách Huế, Phong Nha và cả nước</h1>
+    <p class="muted">So sánh giờ chạy và giá vé của nhiều nhà xe trên cùng một trang.</p>
+    <SearchBox />
+  </section>
+
+  <section>
+    <h2>Tuyến được đặt nhiều</h2>
+    <div class="grid">{featured.map((r) => <RouteCard route={r} />)}</div>
+  </section>
+
+  <section>
+    <h2>Tất cả các tuyến</h2>
+    {byFrom.map((g) => (
+      <div class="group">
+        <h3>Đi từ {g.city.name}</h3>
+        <div class="grid">{g.list.map((r) => <RouteCard route={r} />)}</div>
+      </div>
+    ))}
+  </section>
+</Base>

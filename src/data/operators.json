@@ -1,0 +1,44 @@
+[
+  {
+    "id": "an-phu",
+    "name": "Nhà xe An Phú (mẫu)",
+    "rating": 4.6,
+    "phone": "0900 000 001",
+    "description": "Dữ liệu mẫu. Chuyên tuyến miền Trung, xe giường nằm đời mới."
+  },
+  {
+    "id": "binh-minh",
+    "name": "Nhà xe Bình Minh (mẫu)",
+    "rating": 4.4,
+    "phone": "0900 000 002",
+    "description": "Dữ liệu mẫu. Chạy tuyến Bắc – Trung, có xe cabin phòng đôi."
+  },
+  {
+    "id": "cat-tuong",
+    "name": "Cát Tường Limousine (mẫu)",
+    "rating": 4.8,
+    "phone": "0900 000 003",
+    "description": "Dữ liệu mẫu. Limousine 9 chỗ đón trả tận nơi trong nội thành."
+  },
+  {
+    "id": "dong-xanh",
+    "name": "Nhà xe Đồng Xanh (mẫu)",
+    "rating": 4.2,
+    "phone": "0900 000 004",
+    "description": "Dữ liệu mẫu. Giá mềm, nhiều chuyến trong ngày."
+  },
+  {
+    "id": "gio-lao",
+    "name": "Gió Lào Express (mẫu)",
+    "rating": 4.5,
+    "phone": "0900 000 005",
+    "description": "Dữ liệu mẫu. Tuyến Quảng Bình đi các tỉnh, đón khách tại Phong Nha."
+  },
+  {
+    "id": "hoang-son",
+    "name": "Nhà xe Hoàng Sơn (mẫu)",
+    "rating": 4.3,
+    "phone": "0900 000 006",
+    "description": "Dữ liệu mẫu. Tuyến Hà Nội đi Ninh Bình, Sa Pa."
+  }
+]

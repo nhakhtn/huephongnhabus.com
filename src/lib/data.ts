@@ -1,0 +1,43 @@
+// Đọc dữ liệu từ các file JSON trong src/data. Muốn đổi nguồn dữ liệu thật sau này, chỉ cần sửa file này.
+import citiesJson from '../data/cities.json';
+import operatorsJson from '../data/operators.json';
+import busTypesJson from '../data/bus-types.json';
+import routesJson from '../data/routes.json';
+import tripsJson from '../data/trips.json';
+
+export interface City { id: string; name: string; region: string }
+export interface Operator { id: string; name: string; rating: number; phone: string; description: string }
+export interface BusType { id: string; name: string }
+export interface Route { id: string; from: string; to: string; distanceKm: number; durationMinutes: number; description: string }
+export interface Trip {
+  id: string; routeId: string; operatorId: string; busType: string;
+  departure: string; arrival: string; arrivesNextDay: boolean; durationMinutes: number;
+  price: number; seatsLeft: number; pickup: string; dropoff: string;
+}
+
+export const cities = citiesJson as City[];
+export const operators = operatorsJson as Operator[];
+export const busTypes = busTypesJson as BusType[];
+export const routes = routesJson as Route[];
+export const trips = tripsJson as Trip[];
+
+const byId = <T extends { id: string }>(list: T[]) => new Map(list.map((x) => [x.id, x]));
+const cityMap = byId(cities);
+const opMap = byId(operators);
+const typeMap = byId(busTypes);
+
+export const city = (id: string) => cityMap.get(id)!;
+export const operator = (id: string) => opMap.get(id)!;
+export const busType = (id: string) => typeMap.get(id)!;
+export const routeName = (r: Route) => `${city(r.from).name} đi ${city(r.to).name}`;
+
+export const tripsOf = (routeId: string) =>
+  trips.filter((t) => t.routeId === routeId).sort((a, b) => a.departure.localeCompare(b.departure));
+
+export const minPrice = (routeId: string) => Math.min(...tripsOf(routeId).map((t) => t.price));
+
+export const formatPrice = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
+export const formatDuration = (m: number) => {
+  const h = Math.floor(m / 60), mm = m % 60;
+  return mm ? `${h} giờ ${mm} phút` : `${h} giờ`;
+};

@@ -1,0 +1,49 @@
+---
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props { title: string; description: string; jsonLd?: object | object[] }
+const { title, description, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="theme-color" content="#0f766e" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <div class="notice">{site.sampleDataNotice}</div>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a href="/" class="logo">🚌 {site.name}</a>
+        <nav>
+          <a href="/tuyen/">Các tuyến</a>
+          <a href={`tel:${site.hotline.replace(/\s/g, '')}`} class="hotline">☎ {site.hotline}</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>{site.name}</strong>: {site.tagline}.</p>
+        <p>Hotline/Zalo: {site.hotline} · Email: {site.email}</p>
+        <p class="muted">© {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

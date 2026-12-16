@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import RouteCard from '../../components/RouteCard.astro';
+import { routes, cities } from '../../lib/data';
+const byFrom = cities.map((c) => ({ city: c, list: routes.filter((r) => r.from === c.id) })).filter((g) => g.list.length);
+---
+<Base title="Các tuyến xe khách" description={`Danh sách ${routes.length} tuyến xe khách: Huế, Phong Nha, Đồng Hới, Đà Nẵng, Hội An, Hà Nội, Ninh Bình, Sa Pa.`}>
+  <nav class="crumbs"><a href="/">Trang chủ</a> › Các tuyến</nav>
+  <h1>Các tuyến xe khách</h1>
+  {byFrom.map((g) => (
+    <section class="group">
+      <h2>Đi từ {g.city.name}</h2>
+      <div class="grid">{g.list.map((r) => <RouteCard route={r} />)}</div>
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "hue-phong-nha",
+    "from": "hue",
+    "to": "phong-nha",
+    "distanceKm": 210,
+    "durationMinutes": 270,
+    "description": "Xe khách tuyến Huế đi Phong Nha, quãng đường khoảng 210 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "phong-nha-hue",
+    "from": "phong-nha",
+    "to": "hue",
+    "distanceKm": 210,
+    "durationMinutes": 270,
+    "description": "Xe khách tuyến Phong Nha đi Huế, quãng đường khoảng 210 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hue-dong-hoi",
+    "from": "hue",
+    "to": "dong-hoi",
+    "distanceKm": 170,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Huế đi Đồng Hới, quãng đường khoảng 170 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "dong-hoi-hue",
+    "from": "dong-hoi",
+    "to": "hue",
+    "distanceKm": 170,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Đồng Hới đi Huế, quãng đường khoảng 170 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hue-da-nang",
+    "from": "hue",
+    "to": "da-nang",
+    "distanceKm": 100,
+    "durationMinutes": 150,
+    "description": "Xe khách tuyến Huế đi Đà Nẵng, quãng đường khoảng 100 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "da-nang-hue",
+    "from": "da-nang",
+    "to": "hue",
+    "distanceKm": 100,
+    "durationMinutes": 150,
+    "description": "Xe khách tuyến Đà Nẵng đi Huế, quãng đường khoảng 100 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hue-hoi-an",
+    "from": "hue",
+    "to": "hoi-an",
+    "distanceKm": 130,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Huế đi Hội An, quãng đường khoảng 130 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hoi-an-hue",
+    "from": "hoi-an",
+    "to": "hue",
+    "distanceKm": 130,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Hội An đi Huế, quãng đường khoảng 130 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hue-ha-noi",
+    "from": "hue",
+    "to": "ha-noi",
+    "distanceKm": 660,
+    "durationMinutes": 780,
+    "description": "Xe khách tuyến Huế đi Hà Nội, quãng đường khoảng 660 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ha-noi-hue",
+    "from": "ha-noi",
+    "to": "hue",
+    "distanceKm": 660,
+    "durationMinutes": 780,
+    "description": "Xe khách tuyến Hà Nội đi Huế, quãng đường khoảng 660 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "phong-nha-da-nang",
+    "from": "phong-nha",
+    "to": "da-nang",
+    "distanceKm": 300,
+    "durationMinutes": 360,
+    "description": "Xe khách tuyến Phong Nha đi Đà Nẵng, quãng đường khoảng 300 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "da-nang-phong-nha",
+    "from": "da-nang",
+    "to": "phong-nha",
+    "distanceKm": 300,
+    "durationMinutes": 360,
+    "description": "Xe khách tuyến Đà Nẵng đi Phong Nha, quãng đường khoảng 300 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "phong-nha-ha-noi",
+    "from": "phong-nha",
+    "to": "ha-noi",
+    "distanceKm": 500,
+    "durationMinutes": 600,
+    "description": "Xe khách tuyến Phong Nha đi Hà Nội, quãng đường khoảng 500 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ha-noi-phong-nha",
+    "from": "ha-noi",
+    "to": "phong-nha",
+    "distanceKm": 500,
+    "durationMinutes": 600,
+    "description": "Xe khách tuyến Hà Nội đi Phong Nha, quãng đường khoảng 500 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "phong-nha-ninh-binh",
+    "from": "phong-nha",
+    "to": "ninh-binh",
+    "distanceKm": 410,
+    "durationMinutes": 480,
+    "description": "Xe khách tuyến Phong Nha đi Ninh Bình, quãng đường khoảng 410 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ninh-binh-phong-nha",
+    "from": "ninh-binh",
+    "to": "phong-nha",
+    "distanceKm": 410,
+    "durationMinutes": 480,
+    "description": "Xe khách tuyến Ninh Bình đi Phong Nha, quãng đường khoảng 410 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "da-nang-ha-noi",
+    "from": "da-nang",
+    "to": "ha-noi",
+    "distanceKm": 760,
+    "durationMinutes": 900,
+    "description": "Xe khách tuyến Đà Nẵng đi Hà Nội, quãng đường khoảng 760 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ha-noi-da-nang",
+    "from": "ha-noi",
+    "to": "da-nang",
+    "distanceKm": 760,
+    "durationMinutes": 900,
+    "description": "Xe khách tuyến Hà Nội đi Đà Nẵng, quãng đường khoảng 760 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "da-nang-hoi-an",
+    "from": "da-nang",
+    "to": "hoi-an",
+    "distanceKm": 30,
+    "durationMinutes": 50,
+    "description": "Xe khách tuyến Đà Nẵng đi Hội An, quãng đường khoảng 30 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "hoi-an-da-nang",
+    "from": "hoi-an",
+    "to": "da-nang",
+    "distanceKm": 30,
+    "durationMinutes": 50,
+    "description": "Xe khách tuyến Hội An đi Đà Nẵng, quãng đường khoảng 30 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ha-noi-ninh-binh",
+    "from": "ha-noi",
+    "to": "ninh-binh",
+    "distanceKm": 95,
+    "durationMinutes": 120,
+    "description": "Xe khách tuyến Hà Nội đi Ninh Bình, quãng đường khoảng 95 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ninh-binh-ha-noi",
+    "from": "ninh-binh",
+    "to": "ha-noi",
+    "distanceKm": 95,
+    "durationMinutes": 120,
+    "description": "Xe khách tuyến Ninh Bình đi Hà Nội, quãng đường khoảng 95 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "ha-noi-sa-pa",
+    "from": "ha-noi",
+    "to": "sa-pa",
+    "distanceKm": 320,
+    "durationMinutes": 330,
+    "description": "Xe khách tuyến Hà Nội đi Sa Pa, quãng đường khoảng 320 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  },
+  {
+    "id": "sa-pa-ha-noi",
+    "from": "sa-pa",
+    "to": "ha-noi",
+    "distanceKm": 320,
+    "durationMinutes": 330,
+    "description": "Xe khách tuyến Sa Pa đi Hà Nội, quãng đường khoảng 320 km. Dữ liệu chuyến dưới đây là dữ liệu mẫu."
+  }
+]

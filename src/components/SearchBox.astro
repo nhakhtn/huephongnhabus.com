@@ -1,0 +1,47 @@
+---
+import { cities, routes } from '../lib/data';
+const routeIds = routes.map((r) => r.id);
+const fromIds = new Set(routes.map((r) => r.from));
+---
+<form class="search" id="search" data-routes={JSON.stringify(routeIds)}>
+  <label>
+    <span>Điểm đi</span>
+    <select name="from" required>
+      {cities.filter((c) => fromIds.has(c.id)).map((c) => <option value={c.id} selected={c.id === 'hue'}>{c.name}</option>)}
+    </select>
+  </label>
+  <button type="button" class="swap" aria-label="Đổi chiều">⇄</button>
+  <label>
+    <span>Điểm đến</span>
+    <select name="to" required>
+      {cities.map((c) => <option value={c.id} selected={c.id === 'phong-nha'}>{c.name}</option>)}
+    </select>
+  </label>
+  <button type="submit" class="btn btn-primary">Tìm chuyến</button>
+  <p class="search-msg" hidden></p>
+</form>
+
+<script>
+  const form = document.getElementById('search') as HTMLFormElement;
+  const routes: string[] = JSON.parse(form.dataset.routes || '[]');
+  const from = form.elements.namedItem('from') as HTMLSelectElement;
+  const to = form.elements.namedItem('to') as HTMLSelectElement;
+  const msg = form.querySelector('.search-msg') as HTMLElement;
+  form.querySelector('.swap')!.addEventListener('click', () => {
+    const f = from.value;
+    if ([...from.options].some((o) => o.value === to.value)) from.value = to.value;
+    to.value = f;
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = `${from.value}-${to.value}`;
+    if (routes.includes(id)) {
+      location.href = `/tuyen/${id}/`;
+    } else {
+      msg.hidden = false;
+      msg.textContent = from.value === to.value
+        ? 'Điểm đi và điểm đến đang trùng nhau.'
+        : 'Chưa có tuyến này. Bạn xem danh sách các tuyến bên dưới hoặc gọi hotline để được hỗ trợ.';
+    }
+  });
+</script>
