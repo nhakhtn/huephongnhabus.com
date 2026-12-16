@@ -20,7 +20,7 @@ const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : `${title}
 const vi = lang === 'vi';
 const cn = (id: string) => cityName(id, city(id).name, lang);
 const nav = [
-  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, dir: true })),
+  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, from: `${cn(r.from)} →`, to: cn(r.to), dir: true })),
   { href: pageUrl('guide', lang), label: c.nav.guide },
   { href: pageUrl('lookup', lang), label: c.nav.lookup },
   { href: pageUrl('contact', lang), label: c.nav.contact },
@@ -59,7 +59,7 @@ const hidden = (k: string) => !contacts[k];
         <label for="menu-toggle" class="menu-btn" aria-label={c.nav.menu}>☰</label>
         <nav class="main-nav" aria-label={c.nav.main}>
           {nav.map((n) => (
-            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={here === n.href ? 'page' : undefined} aria-label={n.dir ? n.label : undefined}>{n.dir ? <><span>{n.from}</span> <span>{n.to}</span></> : n.label}</a>
           ))}
         </nav>
         <div class="header-tools">
