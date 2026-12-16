@@ -202,6 +202,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid rgba(15,118,110,.
 .big { font-size: 1.4rem; color: var(--ink); }
 .next-day { color: #b45309; font-size: .7rem; }
 .op { font-weight: 700; color: var(--ink); }
+.trip-info { display: flex; align-items: center; gap: 12px; }
+.trip-photo { flex: none; display: block; line-height: 0; }
+.trip-photo img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 .rating { color: var(--accent-dark); font-weight: 600; font-size: .9rem; }
 .trip-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .price { font-size: 1.3rem; font-weight: 800; color: var(--brand); }

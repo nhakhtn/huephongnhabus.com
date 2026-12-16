@@ -6,7 +6,7 @@ import routesJson from '../data/routes.json';
 import tripsJson from '../data/trips.json';
 
 export interface City { id: string; name: string; region: string }
-export interface Operator { id: string; name: string; rating: number; phone: string; description: string }
+export interface Operator { id: string; name: string; rating: number | null; phone: string; description: string }
 export interface BusType { id: string; name: string; names?: Record<string, string> }
 export interface Route { id: string; from: string; to: string; distanceKm: number; durationMinutes: number; description: string }
 export interface Trip {

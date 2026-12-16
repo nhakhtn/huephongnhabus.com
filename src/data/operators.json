@@ -1,30 +1,51 @@
 [
   {
-    "id": "an-phu",
-    "name": "Nhà xe An Phú (mẫu)",
-    "rating": 4.6,
-    "phone": "0900 000 001",
-    "description": "Dữ liệu mẫu. Xe giường nằm đời mới tuyến Huế – Phong Nha."
+    "id": "viet-lao",
+    "name": "Việt Lào",
+    "rating": null,
+    "phone": "",
+    "description": ""
   },
   {
-    "id": "cat-tuong",
-    "name": "Cát Tường Limousine (mẫu)",
-    "rating": 4.8,
-    "phone": "0900 000 003",
-    "description": "Dữ liệu mẫu. Limousine 9 chỗ đón trả tận nơi trong nội thành."
+    "id": "hm-happycar",
+    "name": "HM Happycar",
+    "rating": null,
+    "phone": "",
+    "description": ""
   },
   {
-    "id": "dong-xanh",
-    "name": "Nhà xe Đồng Xanh (mẫu)",
-    "rating": 4.2,
-    "phone": "0900 000 004",
-    "description": "Dữ liệu mẫu. Giá mềm, nhiều chuyến trong ngày."
+    "id": "thanh-thuy",
+    "name": "Thành Thủy",
+    "rating": null,
+    "phone": "",
+    "description": ""
   },
   {
-    "id": "gio-lao",
-    "name": "Gió Lào Express (mẫu)",
-    "rating": 4.5,
-    "phone": "0900 000 005",
-    "description": "Dữ liệu mẫu. Tuyến Quảng Bình đi các tỉnh, đón khách tại Phong Nha."
+    "id": "tan-quang-dung",
+    "name": "Tân Quang Dũng",
+    "rating": null,
+    "phone": "",
+    "description": ""
+  },
+  {
+    "id": "hk-buslines",
+    "name": "HK Buslines",
+    "rating": null,
+    "phone": "",
+    "description": ""
+  },
+  {
+    "id": "tnt-travel-bus",
+    "name": "TNT Travel Bus",
+    "rating": null,
+    "phone": "",
+    "description": ""
+  },
+  {
+    "id": "g8-sapa-open-tour",
+    "name": "G8 Sapa Open Tour",
+    "rating": null,
+    "phone": "",
+    "description": ""
   }
 ]

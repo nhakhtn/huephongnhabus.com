@@ -20,8 +20,9 @@ export function tripCard(t, lang = 'vi') {
     <div><strong class="big">${esc(t.arrival)}</strong>${t.arrivesNextDay ? `<sup class="next-day"> ${esc(u.nextDay)}</sup>` : ''}<div class="muted small">${esc(t.dropoff)}</div></div>
   </div>
   <div class="trip-info">
-    <div class="op">${esc(t.operatorName)}${rating}</div>
-    <div class="muted small">${esc(t.busTypeName)}</div>
+    ${t.photo ? `<a class="trip-photo" href="${esc(t.photo)}" target="_blank" rel="noopener"><img src="${esc(t.photo)}" alt="${esc(t.operatorName)}" loading="lazy" width="96" height="64"></a>` : ''}
+    <div><div class="op">${esc(t.operatorName)}${rating}</div>
+    <div class="muted small">${esc(t.busTypeName)}</div></div>
   </div>
   <div class="trip-buy">
     <div class="price">${esc(formatPrice(t.price, lang))}</div>

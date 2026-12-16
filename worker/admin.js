@@ -242,6 +242,7 @@ const KINDS = {
       { name: 'rating', label: 'Điểm đánh giá', hint: 'không bắt buộc, từ 1 đến 5; để trống thì không hiện', type: 'number' },
       { name: 'description', label: 'Ghi chú', type: 'textarea' },
     ],
+    photo: true, // ảnh xe, lưu trong R2, cột cover_key
   },
   'loai-xe': {
     table: 'bus_types', ref: 'bus_type', title: 'Loại xe', one: 'loại xe', active: 'types', hasActive: false,
@@ -253,7 +254,7 @@ const KINDS = {
 async function kindList(env, url, kind) {
   const k = KINDS[kind];
   const list = (await env.DB.prepare(`SELECT x.*, (SELECT COUNT(*) FROM trips WHERE ${k.ref} = x.id) AS n FROM ${k.table} x ORDER BY x.name`).all()).results;
-  const rows = list.map((x) => `<tr class="${k.hasActive && !x.active ? 'off' : ''}"><td><b>${esc(x.name)}</b>${x.phone ? `<div class="hint">${esc(x.phone)}</div>` : ''}</td>
+  const rows = list.map((x) => `<tr class="${k.hasActive && !x.active ? 'off' : ''}"><td>${x.cover_key ? `<img src="${esc(mediaUrl(x.cover_key))}" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:6px;float:left;margin-right:10px">` : ''}<b>${esc(x.name)}</b>${x.phone ? `<div class="hint">${esc(x.phone)}</div>` : ''}</td>
 <td>${x.n} chuyến</td>${k.hasActive ? `<td>${x.active ? '<span class="badge">Đang bật</span>' : '<span class="badge off">Đang tắt</span>'}</td>` : ''}
 <td><div class="row"><a class="btn" href="/admin/${kind}/${encodeURIComponent(x.id)}">Sửa</a>
 ${k.hasActive ? toggleBtn(`/admin/${kind}/${encodeURIComponent(x.id)}/bat-tat`, x.active) : ''}${x.n ? '' : deleteBtn(`/admin/${kind}/${encodeURIComponent(x.id)}/xoa`, x.name)}</div></td></tr>`).join('');
@@ -273,12 +274,38 @@ async function kindForm(env, kind, id, values = null, error = '') {
   const field = (f) => `<label>${esc(f.label)}${f.hint ? ` <span class="hint">${esc(f.hint)}</span>` : ''}${f.type === 'textarea'
     ? `<textarea name="${f.name}" maxlength="500">${esc(x[f.name] || '')}</textarea>`
     : `<input name="${f.name}"${f.type === 'number' ? ' type="number" min="1" max="5" step="0.1"' : ' maxlength="120"'}${f.required ? ' required' : ''} value="${esc(x[f.name] ?? '')}">`}</label>`;
-  const body = `<h1>${id ? 'Sửa' : 'Thêm'} ${k.one}</h1><div class="card"><form class="f" method="post" action="/admin/${kind}/luu">
+  const body = `<h1>${id ? 'Sửa' : 'Thêm'} ${k.one}</h1><div class="card"><form class="f" method="post" action="/admin/${kind}/luu"${k.photo ? ' enctype="multipart/form-data"' : ''}>
 <input type="hidden" name="id" value="${esc(id || '')}">${k.fields.map(field).join('')}
 ${k.names ? namesFields(x.names) : ''}
+${k.photo ? photoField(x.cover_key) : ''}
 ${k.hasActive ? `<label class="chk"><input type="checkbox" name="active" value="1"${x.active ? ' checked' : ''}> Đang bật</label>` : ''}
 <div class="row"><button class="btn btn-p">Lưu</button><a class="btn" href="/admin/${kind}/">Hủy</a></div></form></div>`;
   return html(layout(k.title, body, { active: k.active, error }), { status: error ? 400 : 200 });
+}
+
+// Ảnh xe của nhà xe: hiện nhỏ cạnh tên nhà xe trên trang khách
+const PHOTO_MAX = 3 * 1024 * 1024;
+const PHOTO_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+const mediaUrl = (key) => `/media/${key.split('/').map(encodeURIComponent).join('/')}`;
+function photoField(key) {
+  return `<label>Ảnh xe <span class="hint">JPG, PNG hoặc WebP, tối đa 3 MB. Nên dùng ảnh ngang, ảnh do nhà xe gửi hoặc bạn tự chụp.</span>
+${key ? `<a href="${esc(mediaUrl(key))}" target="_blank" rel="noopener"><img src="${esc(mediaUrl(key))}" alt="" style="display:block;max-width:240px;max-height:160px;border-radius:8px;margin:6px 0"></a>` : ''}
+<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label>
+${key ? '<label class="chk"><input type="checkbox" name="cover_remove" value="1"> Xóa ảnh hiện tại</label>' : ''}`;
+}
+
+// Kiểm tra file ảnh bằng vài byte đầu, không tin phần mở rộng hay loại file trình duyệt gửi
+async function readPhoto(file) {
+  if (!file || typeof file === 'string' || !file.size) return { none: true };
+  if (file.size > PHOTO_MAX) return { error: 'Ảnh lớn hơn 3 MB, bạn thu nhỏ ảnh rồi tải lại nha.' };
+  const buf = await file.arrayBuffer();
+  const b = new Uint8Array(buf.slice(0, 12));
+  let type = null;
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) type = 'image/jpeg';
+  else if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) type = 'image/png';
+  else if (String.fromCharCode(...b.slice(0, 4)) === 'RIFF' && String.fromCharCode(...b.slice(8, 12)) === 'WEBP') type = 'image/webp';
+  if (!type) return { error: 'Chỉ nhận ảnh JPG, PNG hoặc WebP.' };
+  return { buf, type };
 }
 
 // Ô nhập tên loại xe theo ngôn ngữ (thiếu thì khách thấy tên tiếng Anh, rồi tên tiếng Việt)
@@ -305,12 +332,23 @@ async function saveKind(env, kind, form) {
     if (v.rating !== null && !(v.rating >= 1 && v.rating <= 5)) return kindForm(env, kind, id || null, v, 'Điểm đánh giá phải từ 1 đến 5.');
   }
   if (!v.name) return kindForm(env, kind, id || null, v, 'Cần nhập tên.');
+  const rowId = id || await uniqueId(env.DB, k.table, slugify(v.name));
+  let oldKey = null;
+  if (k.photo) {
+    const photo = await readPhoto(form.get('cover'));
+    if (photo.error) return kindForm(env, kind, id || null, v, photo.error);
+    oldKey = id ? (await env.DB.prepare(`SELECT cover_key FROM ${k.table} WHERE id = ?`).bind(id).first())?.cover_key || null : null;
+    if (!photo.none) {
+      const key = `${kind}/${rowId}/${Date.now()}.${PHOTO_TYPES[photo.type]}`;
+      await env.MEDIA.put(key, photo.buf, { httpMetadata: { contentType: photo.type } });
+      v.cover_key = key;
+    } else if (form.get('cover_remove')) v.cover_key = null;
+    else oldKey = null; // giữ ảnh cũ
+  }
   const cols = Object.keys(v);
   if (id) await env.DB.prepare(`UPDATE ${k.table} SET ${cols.map((c) => `${c} = ?`).join(', ')} WHERE id = ?`).bind(...cols.map((c) => v[c]), id).run();
-  else {
-    const newId = await uniqueId(env.DB, k.table, slugify(v.name));
-    await env.DB.prepare(`INSERT INTO ${k.table} (id, ${cols.join(', ')}) VALUES (?, ${cols.map(() => '?').join(', ')})`).bind(newId, ...cols.map((c) => v[c])).run();
-  }
+  else await env.DB.prepare(`INSERT INTO ${k.table} (id, ${cols.join(', ')}) VALUES (?, ${cols.map(() => '?').join(', ')})`).bind(rowId, ...cols.map((c) => v[c])).run();
+  if (oldKey && oldKey !== v.cover_key) await env.MEDIA.delete(oldKey).catch(() => {});
   return redirect(`/admin/${kind}/?msg=saved`);
 }
 
@@ -320,7 +358,9 @@ async function kindAction(env, kind, id, action) {
   if (action === 'xoa') {
     const used = await env.DB.prepare(`SELECT 1 FROM trips WHERE ${k.ref} = ? LIMIT 1`).bind(id).first();
     if (used) return redirect(`/admin/${kind}/?msg=in_use`);
+    const row = k.photo ? await env.DB.prepare(`SELECT cover_key FROM ${k.table} WHERE id = ?`).bind(id).first() : null;
     await env.DB.prepare(`DELETE FROM ${k.table} WHERE id = ?`).bind(id).run();
+    if (row?.cover_key) await env.MEDIA.delete(row.cover_key).catch(() => {});
     return redirect(`/admin/${kind}/?msg=deleted`);
   }
   return redirect(`/admin/${kind}/`);

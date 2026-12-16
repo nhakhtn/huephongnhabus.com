@@ -22,7 +22,7 @@ export const CONTENT = { vi, en, fr, de, es, pt, zh, ja, ko, th, ru };
 export async function loadLive(db) {
   const [settings, trips, routes] = await db.batch([
     db.prepare('SELECT key, value FROM settings'),
-    db.prepare(`SELECT t.id, t.route_id, t.operator_id, o.name AS op_name, o.rating, t.bus_type, b.name AS bt_name, b.names AS bt_names,
+    db.prepare(`SELECT t.id, t.route_id, t.operator_id, o.name AS op_name, o.rating, o.cover_key, t.bus_type, b.name AS bt_name, b.names AS bt_names,
                        t.departure, t.arrival, t.arrives_next_day, t.duration_minutes, t.price, t.pickup, t.dropoff
                 FROM trips t JOIN operators o ON o.id = t.operator_id JOIN bus_types b ON b.id = t.bus_type
                 WHERE t.active = 1 AND o.active = 1 ORDER BY t.departure`),
@@ -47,7 +47,7 @@ export async function loadLive(db) {
     faqs,
     routes: new Map(routes.results.map((r) => [r.id, r])),
     tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
-      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, busType: r.bus_type,
+      id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang),
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
       price: r.price, pickup: r.pickup, dropoff: r.dropoff,
