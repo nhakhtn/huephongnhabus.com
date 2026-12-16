@@ -85,8 +85,8 @@
         "Toque em Reservar, informe a data, o número de passageiros, seu nome e telefone e envie. Você também pode ligar ou falar no WhatsApp, Telegram ou Zalo."
       ],
       [
-        "Receba a confirmação",
-        "Verificamos com a empresa e informamos o local de embarque e a forma de pagamento."
+        "Confirme e pague",
+        "Verificamos com a empresa, informamos o local de embarque e enviamos uma fatura do PayPal por e-mail."
       ]
     ],
     "stepsMore": "Ler o guia completo →",
@@ -150,7 +150,7 @@
     ],
     [
       "Como reservo?",
-      "Escolha uma saída, toque em Reservar e informe a data, o número de passageiros, seu nome e telefone. Você recebe um código de reserva para acompanhá-la. Verificamos com a empresa e confirmamos para você. Você também pode ligar ou falar no WhatsApp, Telegram ou Zalo."
+      "Escolha uma saída, toque em Reservar e informe a data, o número de passageiros, seu nome, telefone, e-mail e como prefere ser contatado. Você recebe um código de reserva para acompanhá-la. Verificamos os lugares com a empresa, confirmamos com você e enviamos uma fatura do PayPal por e-mail. Você também pode ligar ou falar no WhatsApp, Telegram ou Zalo."
     ],
     [
       "Onde o ônibus embarca e desembarca?",
@@ -162,7 +162,7 @@
     ],
     [
       "Como pago?",
-      "Veja a página Pagamento. Também enviamos as instruções de pagamento ao confirmar seu lugar."
+      "Por fatura do PayPal. Depois de confirmarmos seu lugar, enviamos por e-mail uma fatura que você paga com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Detalhes na página Pagamento."
     ]
   ],
   "pages": {
@@ -181,16 +181,16 @@
       "title": "Como reservar",
       "desc": "Como reservar um ônibus Hue – Phong Nha com {site}.",
       "lead": "Quatro passos para garantir um lugar no ônibus Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Escolha o sentido</h2><p>No menu, toque em <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. A página mostra todas as saídas nesse sentido.</p><h2>2. Escolha uma saída</h2><p>Filtre por empresa ou tipo de ônibus, ou ordene por horário ou preço. Cada saída mostra o horário de saída, a chegada prevista, os locais de embarque e desembarque e o preço.</p><h2>3. Reserve</h2><p>Toque em <strong>Reservar</strong> no ônibus desejado e preencha o formulário:</p><ul><li>Data da viagem e número de passageiros</li><li>Nome completo e telefone do viajante</li><li>E-mail, se quiser receber a confirmação por e-mail</li><li>Local de embarque ou hotel, se a empresa buscar no hotel</li></ul><p>Depois de enviar, você recebe um código de reserva para acompanhar o status na página <a href=\"{url:lookup}\">Consultar minha reserva</a>. Você também pode ligar para {hotline} ou falar conosco no {whatsapp}, {telegram} ou {zalo}.</p><h2>4. Confirmação e pagamento</h2><p>Verificamos com a empresa, confirmamos e enviamos as instruções de pagamento. Veja também <a href=\"{url:payment}\">Pagamento</a> e <a href=\"{url:cancel}\">Alterações e cancelamentos</a>.</p>"
+      "body": "<h2>1. Escolha o sentido</h2><p>No menu, toque em <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> ou <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. A página mostra todas as saídas nesse sentido.</p><h2>2. Escolha uma saída</h2><p>Filtre por empresa ou tipo de ônibus, ou ordene por horário ou preço. Cada saída mostra o horário de saída, a chegada prevista, os locais de embarque e desembarque e o preço.</p><h2>3. Reserve</h2><p>Toque em <strong>Reservar</strong> no ônibus desejado e preencha o formulário:</p><ul><li>Data da viagem e número de passageiros</li><li>Nome completo e telefone do viajante</li><li>E-mail, para onde enviamos a fatura do PayPal</li><li>Como prefere ser contatado: WhatsApp, Telegram, Zalo, telefone ou e-mail</li><li>Local de embarque ou hotel, se a empresa buscar no hotel</li></ul><p>Depois de enviar, você recebe um código de reserva para acompanhar o status na página <a href=\"{url:lookup}\">Consultar minha reserva</a>. Você também pode ligar para {hotline} ou falar conosco no {whatsapp}, {telegram} ou {zalo}.</p><h2>4. Confirmação e pagamento</h2><p>Verificamos os lugares com a empresa e confirmamos com você pelo canal escolhido. Depois enviamos por e-mail uma fatura do PayPal, que você paga com PayPal ou com cartão de crédito ou débito. Veja também <a href=\"{url:payment}\">Pagamento</a> e <a href=\"{url:cancel}\">Alterações e cancelamentos</a>.</p>"
     },
     "payment": {
       "title": "Pagamento",
       "desc": "Como pagar sua passagem de ônibus com {site}.",
-      "lead": "Você só paga quando seu lugar no ônibus escolhido estiver confirmado.",
-      "when": "<h2>Quando pagar</h2><p>Depois da sua reserva por telefone, WhatsApp, Telegram ou Zalo, verificamos com a empresa e confirmamos a saída, a data, o número de lugares e o preço total. Você só paga depois dessa confirmação.</p>",
+      "lead": "Você paga por fatura do PayPal, somente depois de confirmarmos seu lugar.",
+      "when": "<h2>Como funciona</h2><ol><li>Você envia um pedido na página do ônibus, ou fala conosco por telefone, WhatsApp, Telegram ou Zalo.</li><li>Verificamos os lugares com a empresa e confirmamos a saída, a data, o número de lugares e o preço total pelo canal que você escolheu.</li><li>Enviamos por e-mail uma fatura do PayPal com seu código de reserva.</li><li>Você paga a fatura com PayPal ou com cartão de crédito ou débito. Não precisa ter conta PayPal.</li><li>Depois do pagamento, confirmamos sua passagem.</li></ol>",
       "methodsTitle": "Formas de pagamento",
-      "methodsNone": "Enviaremos as instruções de pagamento detalhadas ao confirmar seu lugar.",
-      "safety": "<h2>Dicas de segurança</h2><ul><li>Pague apenas seguindo as instruções do nosso telefone, WhatsApp, Telegram ou Zalo oficiais <strong>{phone}</strong>.</li><li>Confira a saída, a data e o valor antes de pagar.</li><li>Guarde o comprovante ou uma captura do pagamento até o fim da viagem.</li></ul><p class=\"note\">Dúvidas sobre pagamento? Ligue para {hotline}.</p>"
+      "methodsNone": "Fatura do PayPal, paga com sua conta PayPal ou com cartão de crédito ou débito.",
+      "safety": "<h2>Pague com segurança</h2><ul><li>Pague apenas uma fatura do PayPal que mostre seu código de reserva e o valor que confirmamos com você.</li><li>Nunca pedimos o número do seu cartão por mensagem ou telefone.</li><li>Guarde o recibo do PayPal até o fim da viagem.</li></ul><p class=\"note\">Dúvidas sobre o pagamento? Ligue para {hotline} ou fale conosco no WhatsApp, Telegram ou Zalo.</p>"
     },
     "contact": {
       "title": "Contato",
@@ -243,26 +243,34 @@
   },
   "book": {
     "title": "Reservar este ônibus",
-    "intro": "Envie seu pedido: verificamos os lugares com a empresa e confirmamos.",
+    "intro": "Envie seu pedido. Verificamos os lugares com a empresa, entramos em contato para confirmar e depois enviamos uma fatura do PayPal por e-mail.",
     "date": "Data da viagem",
     "seats": "Passageiros",
     "name": "Nome completo",
     "phone": "Telefone (com código do país)",
-    "email": "E-mail (para a confirmação)",
+    "email": "E-mail (enviamos sua fatura do PayPal para cá)",
     "pickup": "Endereço ou hotel de embarque (opcional)",
     "note": "Observação (opcional)",
     "submit": "Enviar pedido de reserva",
     "sending": "Enviando…",
     "okTitle": "Pedido recebido",
-    "ok": "Seu código de reserva é {code}. Confirmaremos em breve por telefone, WhatsApp, Telegram, Zalo ou e-mail. Você pode ver o status a qualquer momento na página de consulta.",
+    "ok": "Seu código de reserva é {code}. Entraremos em contato pelo canal escolhido para confirmar seu lugar e depois enviaremos uma fatura do PayPal por e-mail. Você pode ver o status a qualquer momento na página de consulta de reservas.",
     "lookupLink": "Consultar minha reserva",
     "err": "Não foi possível enviar. Tente de novo ou ligue para nosso telefone.",
-    "missing": "Informe a data, seu nome e telefone.",
+    "missing": "Informe a data, seu nome, telefone e e-mail.",
     "badDate": "Escolha uma data a partir de hoje.",
     "badPhone": "Confira seu número de telefone.",
     "badEmail": "Confira seu e-mail.",
     "tooMany": "Você já enviou vários pedidos. Se for urgente, ligue para nosso telefone.",
-    "orQuick": "Ou fale conosco diretamente:"
+    "orQuick": "Ou fale conosco diretamente:",
+    "contact": "Como prefere ser contatado?",
+    "via": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "zalo": "Zalo",
+      "phone": "Ligação ou SMS",
+      "email": "E-mail"
+    }
   },
   "lookup": {
     "title": "Consultar minha reserva",
@@ -282,15 +290,25 @@
     "note": "Mensagem da nossa equipe",
     "st": {
       "pending": "Aguardando confirmação",
-      "confirmed": "Confirmada",
+      "confirmed": "Lugar confirmado",
       "cancelled": "Cancelada",
-      "done": "Passagem emitida"
+      "done": "Passagem emitida",
+      "invoiced": "Fatura enviada, aguardando pagamento",
+      "paid": "Pago"
+    },
+    "via": "Contato por",
+    "next": {
+      "pending": "Estamos verificando os lugares com a empresa e entraremos em contato pelo canal que você escolheu.",
+      "confirmed": "Seu lugar está confirmado. Enviaremos por e-mail uma fatura do PayPal com o valor total.",
+      "invoiced": "Enviamos uma fatura do PayPal para o seu e-mail. Você pode pagar com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Sua reserva fica completa depois do pagamento.",
+      "paid": "Obrigado, recebemos seu pagamento. Enviaremos os dados da sua passagem.",
+      "done": "Sua passagem foi emitida. Esteja no local de embarque antes do horário de saída."
     }
   },
   "mail": {
     "hello": "Olá, {name},",
     "receivedSubject": "Pedido de reserva {code} recebido",
-    "received": "Recebemos seu pedido de reserva {code}. Vamos verificar os lugares com a empresa de ônibus e confirmar com você em breve.",
+    "received": "Recebemos seu pedido de reserva {code}. Verificamos os lugares com a empresa e entraremos em contato pelo canal que você escolheu.",
     "updateSubject": "Reserva {code}: {status}",
     "update": "O status da sua reserva {code} agora é: {status}.",
     "check": "Consulte sua reserva a qualquer momento:",

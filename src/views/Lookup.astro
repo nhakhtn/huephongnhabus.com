@@ -19,6 +19,7 @@ const L = c.lookup;
     </form>
     <div class="card lookup-result" id="lookup-result" hidden>
       <div class="lookup-status"><span class="muted small">{L.status}</span><strong id="lk-status"></strong></div>
+      <p class="small" id="lk-next" hidden></p>
       <dl id="lk-list"></dl>
     </div>
   </div>
@@ -55,6 +56,9 @@ const L = c.lookup;
       const st = document.getElementById('lk-status')!;
       st.textContent = S.st[b.status] || b.status;
       st.className = 'st-' + b.status;
+      const nx = document.getElementById('lk-next')!;
+      nx.textContent = (S.next && S.next[b.status]) || '';
+      nx.hidden = !nx.textContent;
       const list = document.getElementById('lk-list')!;
       list.replaceChildren();
       const items = [

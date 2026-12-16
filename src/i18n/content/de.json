@@ -85,8 +85,8 @@
         "Tippen Sie auf Buchen, geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein und senden Sie ab. Sie können auch anrufen oder auf WhatsApp, Telegram oder Zalo schreiben."
       ],
       [
-        "Bestätigung erhalten",
-        "Wir prüfen beim Busunternehmen und nennen Ihnen Abholort und Zahlungsweise."
+        "Bestätigen und bezahlen",
+        "Wir prüfen beim Busunternehmen, nennen Ihnen den Abholort und senden Ihnen eine PayPal-Rechnung per E-Mail."
       ]
     ],
     "stepsMore": "Ganze Anleitung lesen →",
@@ -150,7 +150,7 @@
     ],
     [
       "Wie buche ich?",
-      "Wählen Sie eine Abfahrt, tippen Sie auf Buchen und geben Sie Datum, Anzahl der Fahrgäste, Name und Telefonnummer ein. Sie erhalten einen Buchungscode, mit dem Sie Ihre Buchung prüfen können. Wir prüfen beim Busunternehmen und bestätigen Ihnen die Buchung. Sie können auch anrufen oder auf WhatsApp, Telegram oder Zalo schreiben."
+      "Wählen Sie eine Abfahrt, tippen Sie auf Buchen und geben Sie Datum, Anzahl der Fahrgäste, Name, Telefonnummer, E-Mail und den gewünschten Kontaktweg ein. Sie erhalten einen Buchungscode, mit dem Sie Ihre Buchung prüfen können. Wir prüfen die Plätze beim Busunternehmen, bestätigen Ihnen die Buchung und senden Ihnen eine PayPal-Rechnung per E-Mail. Sie können auch anrufen oder auf WhatsApp, Telegram oder Zalo schreiben."
     ],
     [
       "Wo holt der Bus ab und wo setzt er ab?",
@@ -162,7 +162,7 @@
     ],
     [
       "Wie bezahle ich?",
-      "Siehe die Seite Bezahlung. Wir senden Ihnen die Zahlungshinweise auch zusammen mit der Bestätigung Ihres Platzes."
+      "Per PayPal-Rechnung. Nachdem wir Ihren Platz bestätigt haben, senden wir Ihnen eine Rechnung per E-Mail, die Sie mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen können, auch ohne PayPal-Konto. Details auf der Seite Bezahlung."
     ]
   ],
   "pages": {
@@ -181,16 +181,16 @@
       "title": "So buchen Sie",
       "desc": "So buchen Sie einen Bus Hue – Phong Nha bei {site}.",
       "lead": "Vier Schritte zu einem Platz im Bus Hue ⇄ Phong Nha.",
-      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und füllen Sie das Formular aus:</p><ul><li>Reisedatum und Anzahl der Fahrgäste</li><li>Vollständiger Name und Telefonnummer des Reisenden</li><li>E-Mail, wenn Sie die Bestätigung per E-Mail erhalten möchten</li><li>Abholort oder Hotel, falls das Busunternehmen am Hotel abholt</li></ul><p>Nach dem Absenden erhalten Sie einen Buchungscode, mit dem Sie den Status auf der Seite <a href=\"{url:lookup}\">Buchung prüfen</a> prüfen können. Sie können uns auch unter {hotline} anrufen oder auf {whatsapp}, {telegram} oder {zalo} schreiben.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen beim Busunternehmen, bestätigen Ihnen die Buchung und senden die Zahlungshinweise. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
+      "body": "<h2>1. Richtung wählen</h2><p>Tippen Sie im Menü auf <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> oder <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. Die Seite zeigt alle Abfahrten in dieser Richtung.</p><h2>2. Abfahrt wählen</h2><p>Filtern Sie nach Busunternehmen oder Bustyp oder sortieren Sie nach Uhrzeit oder Preis. Jede Abfahrt zeigt Abfahrtszeit, voraussichtliche Ankunft, Abhol- und Absetzorte und den Preis.</p><h2>3. Reservieren</h2><p>Tippen Sie beim gewünschten Bus auf <strong>Buchen</strong> und füllen Sie das Formular aus:</p><ul><li>Reisedatum und Anzahl der Fahrgäste</li><li>Vollständiger Name und Telefonnummer des Reisenden</li><li>E-Mail, an die wir Ihre PayPal-Rechnung senden</li><li>Wie wir Sie kontaktieren sollen: WhatsApp, Telegram, Zalo, Telefon oder E-Mail</li><li>Abholort oder Hotel, falls das Busunternehmen am Hotel abholt</li></ul><p>Nach dem Absenden erhalten Sie einen Buchungscode, mit dem Sie den Status auf der Seite <a href=\"{url:lookup}\">Buchung prüfen</a> prüfen können. Sie können uns auch unter {hotline} anrufen oder auf {whatsapp}, {telegram} oder {zalo} schreiben.</p><h2>4. Bestätigung und Bezahlung</h2><p>Wir prüfen die Plätze beim Busunternehmen und bestätigen Ihnen die Buchung über den gewählten Kanal. Danach senden wir Ihnen per E-Mail eine PayPal-Rechnung, die Sie mit PayPal oder mit Kredit- oder Debitkarte bezahlen können. Siehe auch <a href=\"{url:payment}\">Bezahlung</a> und <a href=\"{url:cancel}\">Umbuchung und Stornierung</a>.</p>"
     },
     "payment": {
       "title": "Bezahlung",
       "desc": "So bezahlen Sie Ihr Busticket bei {site}.",
-      "lead": "Sie zahlen erst, wenn ein Platz im gewählten Bus bestätigt ist.",
-      "when": "<h2>Wann zahlen</h2><p>Nach Ihrer Buchung per Telefon, WhatsApp, Telegram oder Zalo prüfen wir beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis. Sie zahlen erst nach dieser Bestätigung.</p>",
+      "lead": "Sie bezahlen per PayPal-Rechnung, erst nachdem wir Ihren Platz bestätigt haben.",
+      "when": "<h2>So funktioniert es</h2><ol><li>Sie senden eine Buchungsanfrage auf der Busseite oder kontaktieren uns per Telefon, WhatsApp, Telegram oder Zalo.</li><li>Wir prüfen die Plätze beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis über den von Ihnen gewählten Kanal.</li><li>Wir senden Ihnen per E-Mail eine PayPal-Rechnung mit Ihrem Buchungscode.</li><li>Sie bezahlen die Rechnung mit PayPal oder mit Kredit- oder Debitkarte. Ein PayPal-Konto ist nicht nötig.</li><li>Nach Ihrer Zahlung bestätigen wir Ihr Ticket.</li></ol>",
       "methodsTitle": "Zahlungsarten",
-      "methodsNone": "Die genauen Zahlungshinweise senden wir Ihnen mit der Bestätigung Ihres Platzes.",
-      "safety": "<h2>Sicherheitshinweise</h2><ul><li>Zahlen Sie nur nach den Hinweisen unserer offiziellen Hotline oder unserer Konten bei WhatsApp, Telegram oder Zalo <strong>{phone}</strong>.</li><li>Prüfen Sie Abfahrt, Datum und Betrag vor der Zahlung.</li><li>Bewahren Sie Beleg oder Screenshot der Zahlung bis zum Ende der Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an.</p>"
+      "methodsNone": "PayPal-Rechnung, bezahlbar mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte.",
+      "safety": "<h2>Sicher bezahlen</h2><ul><li>Bezahlen Sie nur eine PayPal-Rechnung, die Ihren Buchungscode und den mit Ihnen bestätigten Betrag zeigt.</li><li>Wir fragen nie per Nachricht oder Telefon nach Ihrer Kartennummer.</li><li>Bewahren Sie Ihren PayPal-Beleg bis zum Ende Ihrer Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an oder schreiben Sie uns auf WhatsApp, Telegram oder Zalo.</p>"
     },
     "contact": {
       "title": "Kontakt",
@@ -243,26 +243,34 @@
   },
   "book": {
     "title": "Diesen Bus buchen",
-    "intro": "Senden Sie Ihre Anfrage: Wir prüfen die Plätze beim Busunternehmen und bestätigen dann.",
+    "intro": "Senden Sie Ihre Anfrage. Wir prüfen die Plätze beim Busunternehmen, melden uns zur Bestätigung und senden Ihnen dann eine PayPal-Rechnung per E-Mail.",
     "date": "Reisedatum",
     "seats": "Fahrgäste",
     "name": "Vollständiger Name",
     "phone": "Telefon (mit Ländervorwahl)",
-    "email": "E-Mail (für die Bestätigung)",
+    "email": "E-Mail (hierhin senden wir Ihre PayPal-Rechnung)",
     "pickup": "Abholadresse oder Hotel (optional)",
     "note": "Anmerkung (optional)",
     "submit": "Buchungsanfrage senden",
     "sending": "Wird gesendet…",
     "okTitle": "Anfrage erhalten",
-    "ok": "Ihr Buchungscode lautet {code}. Wir bestätigen bald per Telefon, WhatsApp, Telegram, Zalo oder E-Mail. Den Status können Sie jederzeit auf der Seite Buchung prüfen sehen.",
+    "ok": "Ihr Buchungscode lautet {code}. Wir melden uns über den gewählten Kanal, um Ihren Platz zu bestätigen, und senden Ihnen dann eine PayPal-Rechnung per E-Mail. Den Status können Sie jederzeit auf der Seite Buchung prüfen ansehen.",
     "lookupLink": "Buchung prüfen",
     "err": "Senden nicht möglich. Bitte versuchen Sie es erneut oder rufen Sie unsere Hotline an.",
-    "missing": "Bitte geben Sie Datum, Namen und Telefon an.",
+    "missing": "Bitte geben Sie Datum, Name, Telefonnummer und E-Mail ein.",
     "badDate": "Bitte wählen Sie ein Datum ab heute.",
     "badPhone": "Bitte prüfen Sie Ihre Telefonnummer.",
     "badEmail": "Bitte prüfen Sie Ihre E-Mail-Adresse.",
     "tooMany": "Sie haben bereits mehrere Anfragen gesendet. In dringenden Fällen rufen Sie bitte unsere Hotline an.",
-    "orQuick": "Oder kontaktieren Sie uns direkt:"
+    "orQuick": "Oder kontaktieren Sie uns direkt:",
+    "contact": "Wie sollen wir Sie kontaktieren?",
+    "via": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "zalo": "Zalo",
+      "phone": "Anruf oder SMS",
+      "email": "E-Mail"
+    }
   },
   "lookup": {
     "title": "Buchung prüfen",
@@ -282,15 +290,25 @@
     "note": "Nachricht von uns",
     "st": {
       "pending": "Wartet auf Bestätigung",
-      "confirmed": "Bestätigt",
+      "confirmed": "Platz bestätigt",
       "cancelled": "Storniert",
-      "done": "Ticket ausgestellt"
+      "done": "Ticket ausgestellt",
+      "invoiced": "Rechnung gesendet, Zahlung ausstehend",
+      "paid": "Bezahlt"
+    },
+    "via": "Kontakt über",
+    "next": {
+      "pending": "Wir prüfen die Plätze beim Busunternehmen und melden uns über den von Ihnen gewählten Kanal.",
+      "confirmed": "Ihr Platz ist bestätigt. Wir senden Ihnen eine PayPal-Rechnung über den Gesamtbetrag per E-Mail.",
+      "invoiced": "Wir haben Ihnen eine PayPal-Rechnung per E-Mail gesendet. Sie können mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen, auch ohne PayPal-Konto. Nach der Zahlung ist Ihre Buchung abgeschlossen.",
+      "paid": "Danke, wir haben Ihre Zahlung erhalten. Wir senden Ihnen die Ticketdaten.",
+      "done": "Ihr Ticket ist ausgestellt. Bitte seien Sie vor der Abfahrtszeit am Abholort."
     }
   },
   "mail": {
     "hello": "Hallo {name},",
     "receivedSubject": "Buchungsanfrage {code} erhalten",
-    "received": "Wir haben Ihre Buchungsanfrage {code} erhalten. Wir prüfen die Plätze beim Busunternehmen und bestätigen Ihnen bald.",
+    "received": "Wir haben Ihre Buchungsanfrage {code} erhalten. Wir prüfen die Plätze beim Busunternehmen und melden uns über den von Ihnen gewählten Kanal.",
     "updateSubject": "Buchung {code}: {status}",
     "update": "Ihre Buchung {code} hat jetzt den Status: {status}.",
     "check": "Buchung jederzeit prüfen:",

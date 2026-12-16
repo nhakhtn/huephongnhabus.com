@@ -8,8 +8,12 @@ import { contactDefaults, effective } from '../src/shared/contact.js';
 import { mailConfig, mailReady, sendMail, EMAIL_RE } from './mail.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
-export const STATUS = { moi: 'pending', da_xac_nhan: 'confirmed', da_lay_ve: 'done', da_huy: 'cancelled' };
-export const STATUS_VI = { moi: 'Chờ duyệt', da_xac_nhan: 'Đã xác nhận', da_lay_ve: 'Đã có vé', da_huy: 'Đã hủy' };
+// Thứ tự = các bước: đặt → xác nhận chỗ → gửi hóa đơn PayPal → khách trả tiền → có vé
+export const STATUS = { moi: 'pending', da_xac_nhan: 'confirmed', da_gui_hoa_don: 'invoiced', da_thanh_toan: 'paid', da_lay_ve: 'done', da_huy: 'cancelled' };
+export const STATUS_VI = { moi: 'Chờ duyệt', da_xac_nhan: 'Đã xác nhận chỗ', da_gui_hoa_don: 'Đã gửi hóa đơn', da_thanh_toan: 'Đã thanh toán', da_lay_ve: 'Đã có vé', da_huy: 'Đã hủy' };
+// Kênh khách muốn được liên hệ
+export const CONTACT_PREFS = ['whatsapp', 'telegram', 'zalo', 'phone', 'email'];
+export const CONTACT_PREF_VI = { whatsapp: 'WhatsApp', telegram: 'Telegram', zalo: 'Zalo', phone: 'Gọi điện / tin nhắn SMS', email: 'Email' };
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export const phoneNorm = (p) => String(p || '').replace(/\D/g, '').slice(-9);
@@ -45,6 +49,12 @@ const TRIP_SQL = `SELECT t.id, t.departure, t.price, o.name AS op_name, b.name A
 export const tripLabel = (t, lang) =>
   `${cityName(t.from_city, t.from_name, lang)} → ${cityName(t.to_city, t.to_name, lang)} · ${t.departure} · ${t.op_name} · ${localName(t.bt_name, t.bt_names, lang)}`;
 
+// Nhãn chuyến theo ngôn ngữ khách (dùng cho nội dung hóa đơn PayPal)
+export async function tripLabelFor(env, b, lang) {
+  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  return trip ? tripLabel(trip, lang) : b.trip_info || '';
+}
+
 export const formatDate = (iso, lang) => {
   try {
     return new Intl.DateTimeFormat(langInfo(lang).locale, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'));
@@ -73,6 +83,7 @@ export async function customerMailText(env, b, kind) {
     `${L.date}: ${formatDate(b.travel_date, lang)}`,
     `${L.seats}: ${b.seats}`,
   ];
+  if (b.contact_pref && c.book.via?.[b.contact_pref]) lines.push(`${L.via}: ${c.book.via[b.contact_pref]}`);
   if (b.pickup) lines.push(`${L.pickup}: ${b.pickup}`);
   if (b.total_price) lines.push(`${L.total}: ${formatPrice(b.total_price, lang)}`);
   if (b.admin_note) lines.push(`${L.note}: ${b.admin_note}`);
@@ -80,7 +91,8 @@ export async function customerMailText(env, b, kind) {
   const link = site.url + pageUrl('lookup', lang) + '?code=' + encodeURIComponent(b.code);
   const reach = [cts.whatsapp ? `WhatsApp: ${cts.whatsapp}` : '', cts.telegram ? `Telegram: ${cts.telegram}` : '', cts.zalo ? `Zalo: ${cts.zalo}` : '', cts.hotline ? `Hotline: ${cts.hotline}` : '', cts.email ? `Email: ${cts.email}` : ''].filter(Boolean);
   const name = lang === 'vi' ? site.nameVi : site.name;
-  const text = [sub(m.hello), '', sub(kind === 'received' ? m.received : m.update), '', ...lines, '', m.check, link, '', m.contact, ...reach, '', name, site.url].join('\n');
+  const next = L.next?.[STATUS[b.status]];
+  const text = [sub(m.hello), '', sub(kind === 'received' ? m.received : m.update), ...(next ? ['', next] : []), '', ...lines, '', m.check, link, '', m.contact, ...reach, '', name, site.url].join('\n');
   return { subject: sub(kind === 'received' ? m.receivedSubject : m.updateSubject), text };
 }
 
@@ -91,12 +103,16 @@ async function notifyNewBooking(env, b) {
     const text = [
       `Có yêu cầu đặt vé mới ${b.code} (chờ duyệt).`, '',
       `Chuyến: ${b.trip_info}`, `Ngày đi: ${b.travel_date}`, `Số khách: ${b.seats}`,
-      `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email: ${b.customer_email || '(không có)'}`,
-      `Điểm đón: ${b.pickup || '(không có)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`,
+      `Giá mỗi vé: ${b.unit_price ? formatPrice(b.unit_price, 'vi') : 'chưa có'}`,
       `Tạm tính: ${b.total_price ? formatPrice(b.total_price, 'vi') : 'chưa có'}`, '',
-      `Duyệt tại: ${site.url}/admin/dat-ve/${encodeURIComponent(b.code)}/`,
+      `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email (gửi hóa đơn PayPal): ${b.customer_email || '(không có)'}`,
+      `Khách muốn liên hệ qua: ${CONTACT_PREF_VI[b.contact_pref] || '(không chọn)'}`,
+      `Điểm đón: ${b.pickup || '(không có)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`, '',
+      'Các bước: hỏi chỗ nhà xe → nhắn khách xác nhận chỗ → gửi hóa đơn PayPal tới email khách → khách trả xong thì đổi trạng thái đơn.',
+      `Xử lý đơn: ${site.url}/admin/dat-ve/${encodeURIComponent(b.code)}/`,
+      'Trả lời thư này là gửi thẳng cho khách.',
     ].join('\n');
-    await sendMail(env, cfg, { to: cfg.to, subject: `[Đặt vé] ${b.code} · ${b.travel_date} · ${b.seats} khách`, text, replyTo: b.customer_email });
+    await sendMail(env, cfg, { to: cfg.to, subject: `[Đặt vé] ${b.code} · ${b.travel_date} · ${b.seats} khách · ${CONTACT_PREF_VI[b.contact_pref] || ''}`, text, replyTo: b.customer_email });
   }
   if (cfg.notifyCustomer && b.customer_email) {
     const m = await customerMailText(env, b, 'received');
@@ -122,11 +138,12 @@ export async function createBooking(request, env, ctx) {
   const lang = pickLangCode(s('lang', 5));
   const tripId = s('trip', 80), date = s('date', 10), name = s('name', 100), phone = s('phone', 25);
   const email = s('email', 120), pickup = s('pickup', 200), note = s('note', 1000);
+  const contactPref = CONTACT_PREFS.includes(s('contact', 10)) ? s('contact', 10) : (lang === 'vi' ? 'zalo' : 'whatsapp');
   const seats = Number.parseInt(s('seats', 3), 10);
-  if (!tripId || !date || !name || !phone) return json({ error: 'missing' }, 400);
+  if (!tripId || !date || !name || !phone || !email) return json({ error: 'missing' }, 400);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < vnToday() || date > vnToday(180)) return json({ error: 'badDate' }, 400);
   if (!okPhone(phone)) return json({ error: 'badPhone' }, 400);
-  if (email && !EMAIL_RE.test(email)) return json({ error: 'badEmail' }, 400);
+  if (!EMAIL_RE.test(email)) return json({ error: 'badEmail' }, 400);
   if (!Number.isInteger(seats) || seats < 1 || seats > 20) return json({ error: 'missing' }, 400);
   const ip = clientIp(request);
   const recent = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE ip = ? AND created_at > datetime('now', '-1 hour')`).bind(ip).first();
@@ -137,13 +154,14 @@ export async function createBooking(request, env, ctx) {
     trip_id: trip.id, travel_date: date, seats, customer_name: name, customer_phone: phone, customer_email: email || null,
     note: note || null, total_price: trip.price ? trip.price * seats : null, status: 'moi', lang, pickup: pickup || null,
     phone_norm: phoneNorm(phone), email_norm: email ? email.toLowerCase() : null, trip_info: tripLabel(trip, 'vi'), ip,
+    contact_pref: contactPref, unit_price: trip.price || null,
   };
   for (let i = 0; i < 5; i++) {
     b.code = newCode();
     try {
-      await env.DB.prepare(`INSERT INTO bookings (code, trip_id, travel_date, seats, customer_name, customer_phone, customer_email, note, total_price, status, lang, pickup, phone_norm, email_norm, trip_info, ip)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .bind(b.code, b.trip_id, b.travel_date, b.seats, b.customer_name, b.customer_phone, b.customer_email, b.note, b.total_price, b.status, b.lang, b.pickup, b.phone_norm, b.email_norm, b.trip_info, b.ip).run();
+      await env.DB.prepare(`INSERT INTO bookings (code, trip_id, travel_date, seats, customer_name, customer_phone, customer_email, note, total_price, status, lang, pickup, phone_norm, email_norm, trip_info, ip, contact_pref)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .bind(b.code, b.trip_id, b.travel_date, b.seats, b.customer_name, b.customer_phone, b.customer_email, b.note, b.total_price, b.status, b.lang, b.pickup, b.phone_norm, b.email_norm, b.trip_info, b.ip, b.contact_pref).run();
       break;
     } catch (e) {
       if (!String(e.message || e).includes('UNIQUE') || i === 4) throw e;

@@ -85,8 +85,8 @@
         "Bấm Đặt chỗ, điền ngày đi, số khách, họ tên, số điện thoại rồi gửi. Bạn cũng có thể gọi hotline hoặc nhắn Zalo, WhatsApp, Telegram."
       ],
       [
-        "Nhận xác nhận",
-        "Nhân viên kiểm tra với nhà xe, báo điểm đón và hướng dẫn thanh toán."
+        "Xác nhận và thanh toán",
+        "Nhân viên kiểm tra với nhà xe, báo điểm đón và gửi hóa đơn PayPal qua email."
       ]
     ],
     "stepsMore": "Xem hướng dẫn chi tiết →",
@@ -150,7 +150,7 @@
     ],
     [
       "Đặt vé như thế nào?",
-      "Chọn chuyến phù hợp, bấm Đặt chỗ rồi điền ngày đi, số khách, họ tên và số điện thoại. Bạn sẽ nhận mã đặt vé để tra cứu. Nhân viên kiểm tra chỗ với nhà xe và xác nhận lại cho bạn. Bạn cũng có thể gọi hotline hoặc nhắn Zalo, WhatsApp, Telegram."
+      "Chọn chuyến phù hợp, bấm Đặt chỗ rồi điền ngày đi, số khách, họ tên, số điện thoại, email và kênh bạn muốn được liên hệ. Bạn sẽ nhận mã đặt vé để tra cứu. Nhân viên kiểm tra chỗ với nhà xe, xác nhận với bạn rồi gửi hóa đơn PayPal qua email. Bạn cũng có thể gọi hotline hoặc nhắn Zalo, WhatsApp, Telegram."
     ],
     [
       "Xe đón và trả khách ở đâu?",
@@ -162,7 +162,7 @@
     ],
     [
       "Thanh toán bằng cách nào?",
-      "Xem trang Hướng dẫn thanh toán. Nhân viên cũng sẽ hướng dẫn cụ thể khi xác nhận chỗ cho bạn."
+      "Bằng hóa đơn PayPal. Sau khi xác nhận chỗ, chúng tôi gửi hóa đơn qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Xem chi tiết ở trang Hướng dẫn thanh toán."
     ]
   ],
   "pages": {
@@ -181,16 +181,16 @@
       "title": "Hướng dẫn đặt vé",
       "desc": "Các bước đặt vé xe Huế – Phong Nha tại {site}.",
       "lead": "Bốn bước để có chỗ trên xe Huế ⇄ Phong Nha.",
-      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi rồi điền vào mẫu:</p><ul><li>Ngày đi và số khách</li><li>Họ tên và số điện thoại người đi</li><li>Email, nếu bạn muốn nhận xác nhận qua email</li><li>Điểm đón hoặc khách sạn, nếu nhà xe có đón tận nơi</li></ul><p>Gửi xong, bạn nhận được mã đặt vé để xem trạng thái ở trang <a href=\"{url:lookup}\">Tra cứu vé</a>. Bạn cũng có thể gọi {hotline} hoặc nhắn {zalo}, {whatsapp} hoặc {telegram} để giữ chỗ.</p><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe, xác nhận lại với bạn và gửi hướng dẫn thanh toán. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
+      "body": "<h2>1. Chọn chiều đi</h2><p>Trên menu, bấm <a href=\"{route:hue-phong-nha}\">Huế → Phong Nha</a> hoặc <a href=\"{route:phong-nha-hue}\">Phong Nha → Huế</a>. Trang sẽ hiện ngay các chuyến của chiều đó.</p><h2>2. Chọn chuyến</h2><p>Lọc theo nhà xe, loại xe hoặc sắp xếp theo giờ đi, giá vé. Mỗi chuyến ghi giờ đi, giờ đến dự kiến, điểm đón, điểm trả và giá.</p><h2>3. Giữ chỗ</h2><p>Bấm <strong>Đặt chỗ</strong> trên chuyến muốn đi rồi điền vào mẫu:</p><ul><li>Ngày đi và số khách</li><li>Họ tên và số điện thoại người đi</li><li>Email để nhận hóa đơn PayPal</li><li>Kênh bạn muốn được liên hệ: Zalo, WhatsApp, Telegram, điện thoại hoặc email</li><li>Điểm đón hoặc khách sạn, nếu nhà xe có đón tận nơi</li></ul><p>Gửi xong, bạn nhận được mã đặt vé để xem trạng thái ở trang <a href=\"{url:lookup}\">Tra cứu vé</a>. Bạn cũng có thể gọi {hotline} hoặc nhắn {zalo}, {whatsapp} hoặc {telegram} để giữ chỗ.</p><h2>4. Xác nhận và thanh toán</h2><p>Nhân viên kiểm tra chỗ với nhà xe và xác nhận với bạn qua kênh bạn chọn, rồi gửi hóa đơn PayPal qua email. Bạn trả bằng PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Xem thêm <a href=\"{url:payment}\">Hướng dẫn thanh toán</a> và <a href=\"{url:cancel}\">Chính sách đổi, hủy vé</a>.</p>"
     },
     "payment": {
       "title": "Hướng dẫn thanh toán",
       "desc": "Cách thanh toán vé xe tại {site}.",
-      "lead": "Bạn thanh toán sau khi nhân viên đã xác nhận còn chỗ trên chuyến bạn chọn.",
-      "when": "<h2>Khi nào thanh toán</h2><p>Sau khi bạn giữ chỗ qua hotline, Zalo, WhatsApp hoặc Telegram, nhân viên kiểm tra với nhà xe và xác nhận lại chuyến, ngày đi, số ghế và tổng tiền. Bạn chỉ thanh toán sau bước xác nhận này.</p>",
+      "lead": "Bạn thanh toán bằng hóa đơn PayPal, sau khi nhân viên đã xác nhận còn chỗ.",
+      "when": "<h2>Các bước</h2><ol><li>Bạn gửi yêu cầu đặt vé trên trang chuyến, hoặc liên hệ qua hotline, Zalo, WhatsApp, Telegram.</li><li>Nhân viên kiểm tra chỗ với nhà xe và xác nhận chuyến, ngày đi, số ghế, tổng tiền qua kênh bạn chọn.</li><li>Chúng tôi gửi hóa đơn PayPal có ghi mã đặt vé của bạn qua email.</li><li>Bạn trả hóa đơn bằng PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Không cần có tài khoản PayPal.</li><li>Thanh toán xong, chúng tôi xác nhận vé cho bạn.</li></ol>",
       "methodsTitle": "Hình thức thanh toán",
-      "methodsNone": "Nhân viên sẽ gửi hướng dẫn thanh toán cụ thể khi xác nhận chỗ cho bạn.",
-      "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ thanh toán theo hướng dẫn gửi từ hotline, Zalo, WhatsApp hoặc Telegram chính thức <strong>{phone}</strong>.</li><li>Kiểm tra lại tên chuyến, ngày đi và số tiền trước khi chuyển.</li><li>Giữ lại biên nhận hoặc ảnh chụp giao dịch cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline}.</p>"
+      "methodsNone": "Hóa đơn PayPal, trả bằng tài khoản PayPal hoặc thẻ tín dụng, thẻ ghi nợ.",
+      "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ trả hóa đơn PayPal có ghi mã đặt vé và số tiền nhân viên đã xác nhận với bạn.</li><li>Chúng tôi không bao giờ hỏi số thẻ qua tin nhắn hay điện thoại.</li><li>Giữ lại biên nhận PayPal cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram.</p>"
     },
     "contact": {
       "title": "Liên hệ",
@@ -243,26 +243,34 @@
   },
   "book": {
     "title": "Đặt chuyến này",
-    "intro": "Gửi yêu cầu, chúng tôi kiểm tra chỗ với nhà xe rồi xác nhận cho bạn.",
+    "intro": "Gửi yêu cầu, chúng tôi kiểm tra chỗ với nhà xe, liên hệ xác nhận với bạn rồi gửi hóa đơn PayPal qua email.",
     "date": "Ngày đi",
     "seats": "Số khách",
     "name": "Họ tên",
     "phone": "Số điện thoại",
-    "email": "Email (để nhận xác nhận)",
+    "email": "Email (để nhận hóa đơn PayPal)",
     "pickup": "Điểm đón hoặc khách sạn (không bắt buộc)",
     "note": "Ghi chú (không bắt buộc)",
     "submit": "Gửi yêu cầu đặt vé",
     "sending": "Đang gửi…",
     "okTitle": "Đã nhận yêu cầu",
-    "ok": "Mã đặt vé của bạn là {code}. Chúng tôi sẽ xác nhận qua điện thoại, Zalo, WhatsApp, Telegram hoặc email sớm. Bạn có thể xem trạng thái bất cứ lúc nào ở trang tra cứu vé.",
+    "ok": "Mã đặt vé của bạn là {code}. Chúng tôi sẽ liên hệ qua kênh bạn chọn để xác nhận chỗ, rồi gửi hóa đơn PayPal qua email. Bạn có thể xem trạng thái bất cứ lúc nào ở trang tra cứu vé.",
     "lookupLink": "Tra cứu vé",
     "err": "Chưa gửi được. Bạn thử lại hoặc gọi hotline nhé.",
-    "missing": "Bạn điền ngày đi, họ tên và số điện thoại nhé.",
+    "missing": "Bạn điền ngày đi, họ tên, số điện thoại và email nhé.",
     "badDate": "Bạn chọn ngày đi từ hôm nay trở đi nhé.",
     "badPhone": "Số điện thoại chưa đúng, bạn kiểm tra lại nhé.",
     "badEmail": "Email chưa đúng, bạn kiểm tra lại nhé.",
     "tooMany": "Bạn đã gửi nhiều yêu cầu. Cần gấp bạn gọi hotline nhé.",
-    "orQuick": "Hoặc liên hệ trực tiếp:"
+    "orQuick": "Hoặc liên hệ trực tiếp:",
+    "contact": "Bạn muốn được liên hệ qua",
+    "via": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "zalo": "Zalo",
+      "phone": "Gọi điện hoặc tin nhắn SMS",
+      "email": "Email"
+    }
   },
   "lookup": {
     "title": "Tra cứu vé",
@@ -282,15 +290,25 @@
     "note": "Lời nhắn từ chúng tôi",
     "st": {
       "pending": "Đang chờ xác nhận",
-      "confirmed": "Đã xác nhận",
+      "confirmed": "Đã xác nhận chỗ",
       "cancelled": "Đã hủy",
-      "done": "Đã có vé"
+      "done": "Đã có vé",
+      "invoiced": "Đã gửi hóa đơn, chờ thanh toán",
+      "paid": "Đã thanh toán"
+    },
+    "via": "Liên hệ qua",
+    "next": {
+      "pending": "Nhân viên đang kiểm tra chỗ với nhà xe và sẽ liên hệ với bạn qua kênh bạn chọn.",
+      "confirmed": "Chỗ của bạn đã được xác nhận. Chúng tôi sẽ gửi hóa đơn PayPal cho tổng tiền qua email.",
+      "invoiced": "Chúng tôi đã gửi hóa đơn PayPal qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Thanh toán xong là hoàn tất đặt vé.",
+      "paid": "Cảm ơn bạn, chúng tôi đã nhận được tiền. Chúng tôi sẽ gửi thông tin vé cho bạn.",
+      "done": "Vé của bạn đã có. Bạn có mặt ở điểm đón trước giờ xe chạy nhé."
     }
   },
   "mail": {
     "hello": "Chào {name},",
     "receivedSubject": "Đã nhận yêu cầu đặt vé {code}",
-    "received": "Chúng tôi đã nhận yêu cầu đặt vé {code}. Nhân viên sẽ kiểm tra chỗ với nhà xe và xác nhận lại với bạn sớm.",
+    "received": "Chúng tôi đã nhận yêu cầu đặt vé {code}. Nhân viên sẽ kiểm tra chỗ với nhà xe và liên hệ với bạn qua kênh bạn chọn.",
     "updateSubject": "Vé {code}: {status}",
     "update": "Trạng thái vé {code} của bạn: {status}.",
     "check": "Tra cứu vé bất cứ lúc nào:",

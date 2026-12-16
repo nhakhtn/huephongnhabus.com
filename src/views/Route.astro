@@ -79,7 +79,8 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
         </div>
         <label>{b.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
         <label>{b.phone}<input name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder={vi ? '0912 345 678' : '+44 7700 900123'} /></label>
-        <label>{b.email}<input name="email" type="email" maxlength="120" autocomplete="email" /></label>
+        <label>{b.email}<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
+        <label>{b.contact}<select name="contact">{['whatsapp', 'telegram', 'zalo', 'phone', 'email'].map((k) => <option value={k} selected={k === (vi ? 'zalo' : 'whatsapp')}>{b.via[k]}</option>)}</select></label>
         <label>{b.pickup}<input name="pickup" maxlength="200" /></label>
         <label>{b.note}<textarea name="note" maxlength="1000" rows="2"></textarea></label>
         <label class="hp" aria-hidden="true">-<input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -165,7 +166,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
-    if (!fd.get('date') || !String(fd.get('name')).trim() || !String(fd.get('phone')).trim()) return say(S.missing);
+    if (!fd.get('date') || !String(fd.get('name')).trim() || !String(fd.get('phone')).trim() || !String(fd.get('email')).trim()) return say(S.missing);
     if (String(fd.get('date')) < today) return say(S.badDate);
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     btn.disabled = true; const old = btn.textContent; btn.textContent = S.sending;

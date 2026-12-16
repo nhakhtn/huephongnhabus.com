@@ -85,8 +85,8 @@
         "Tap Book, fill in your date, number of passengers, name and phone number, and send. You can also call or message us on WhatsApp, Telegram or Zalo."
       ],
       [
-        "Get confirmation",
-        "We check with the bus company, tell you the pick-up point and how to pay."
+        "Confirm and pay",
+        "We check with the bus company, tell you the pick-up point and email you a PayPal invoice."
       ]
     ],
     "stepsMore": "Read the full booking guide →",
@@ -150,7 +150,7 @@
     ],
     [
       "How do I book?",
-      "Choose a departure, tap Book and fill in your date, number of passengers, name and phone number. You get a booking code to check your booking. We check availability with the bus company and confirm with you. You can also call or message us on WhatsApp, Telegram or Zalo."
+      "Choose a departure, tap Book and fill in your date, number of passengers, name, phone, email and how you want us to contact you. You get a booking code to check your booking. We check seats with the bus company, confirm with you and email you a PayPal invoice. You can also call or message us on WhatsApp, Telegram or Zalo."
     ],
     [
       "Where does the bus pick up and drop off?",
@@ -162,7 +162,7 @@
     ],
     [
       "How do I pay?",
-      "See our Payment page. We will also send you payment instructions when we confirm your seat."
+      "By PayPal invoice. After we confirm your seat, we email you an invoice that you can pay with your PayPal account or with a credit or debit card, without a PayPal account. See our Payment page for details."
     ]
   ],
   "pages": {
@@ -181,16 +181,16 @@
       "title": "How to book",
       "desc": "How to book a Hue – Phong Nha bus with {site}.",
       "lead": "Four steps to a seat on the Hue ⇄ Phong Nha bus.",
-      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want and fill in the form:</p><ul><li>Travel date and number of passengers</li><li>Full name and phone number of the traveller</li><li>Email, if you want the confirmation by email</li><li>Pick-up point or hotel, if the bus company offers hotel pick-up</li></ul><p>After you send it, you get a booking code to check its status on the <a href=\"{url:lookup}\">Check your booking</a> page. You can also call {hotline} or message us on {whatsapp}, {telegram} or {zalo}.</p><h2>4. Confirmation and payment</h2><p>We check availability with the bus company, confirm with you and send payment instructions. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
+      "body": "<h2>1. Choose your direction</h2><p>In the menu, tap <a href=\"{route:hue-phong-nha}\">Hue → Phong Nha</a> or <a href=\"{route:phong-nha-hue}\">Phong Nha → Hue</a>. The page shows all departures for that direction.</p><h2>2. Choose a departure</h2><p>Filter by bus company or bus type, or sort by departure time or price. Each departure shows the departure and estimated arrival times, pick-up and drop-off points and fare.</p><h2>3. Reserve</h2><p>Tap <strong>Book</strong> on the bus you want and fill in the form:</p><ul><li>Travel date and number of passengers</li><li>Full name and phone number of the traveller</li><li>Email, where we send your PayPal invoice</li><li>How you want us to contact you: WhatsApp, Telegram, Zalo, phone or email</li><li>Pick-up point or hotel, if the bus company offers hotel pick-up</li></ul><p>After you send it, you get a booking code to check its status on the <a href=\"{url:lookup}\">Check your booking</a> page. You can also call {hotline} or message us on {whatsapp}, {telegram} or {zalo}.</p><h2>4. Confirmation and payment</h2><p>We check seats with the bus company and confirm with you on the channel you chose. Then we email you a PayPal invoice, which you can pay with PayPal or with a credit or debit card. See also <a href=\"{url:payment}\">Payment</a> and <a href=\"{url:cancel}\">Changes and cancellations</a>.</p>"
     },
     "payment": {
       "title": "Payment",
       "desc": "How to pay for your bus ticket with {site}.",
-      "lead": "You pay only after we have confirmed a seat on the bus you chose.",
-      "when": "<h2>When to pay</h2><p>After you reserve by phone, WhatsApp, Telegram or Zalo, we check with the bus company and confirm the departure, date, number of seats and total price. You pay only after this confirmation.</p>",
+      "lead": "You pay by PayPal invoice, only after we have confirmed your seat.",
+      "when": "<h2>How it works</h2><ol><li>You send a booking request on the bus page, or contact us by phone, WhatsApp, Telegram or Zalo.</li><li>We check seats with the bus company and confirm the departure, date, number of seats and total price on the channel you chose.</li><li>We email you a PayPal invoice that shows your booking code.</li><li>You pay the invoice with PayPal or with a credit or debit card. You don't need a PayPal account.</li><li>Once you have paid, we confirm your ticket.</li></ol>",
       "methodsTitle": "Payment methods",
-      "methodsNone": "We will send you detailed payment instructions when we confirm your seat.",
-      "safety": "<h2>Stay safe</h2><ul><li>Only pay following instructions from our official hotline, WhatsApp, Telegram or Zalo <strong>{phone}</strong>.</li><li>Check the departure, date and amount before you transfer.</li><li>Keep your receipt or a screenshot of the payment until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline}.</p>"
+      "methodsNone": "PayPal invoice, paid with your PayPal account or with a credit or debit card.",
+      "safety": "<h2>Stay safe</h2><ul><li>Only pay a PayPal invoice that shows your booking code and the amount we confirmed with you.</li><li>We never ask for your card number by message or phone.</li><li>Keep your PayPal receipt until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline} or message us on WhatsApp, Telegram or Zalo.</p>"
     },
     "contact": {
       "title": "Contact",
@@ -243,26 +243,34 @@
   },
   "book": {
     "title": "Book this bus",
-    "intro": "Send your request and we'll check seats with the operator, then confirm.",
+    "intro": "Send your request. We check seats with the bus company, contact you to confirm, then email you a PayPal invoice.",
     "date": "Travel date",
     "seats": "Passengers",
     "name": "Full name",
     "phone": "Phone (with country code)",
-    "email": "Email (for your confirmation)",
+    "email": "Email (we send your PayPal invoice here)",
     "pickup": "Pickup address or hotel (optional)",
     "note": "Note (optional)",
     "submit": "Send booking request",
     "sending": "Sending…",
     "okTitle": "Request received",
-    "ok": "Your booking code is {code}. We'll confirm by phone, WhatsApp, Telegram, Zalo or email soon. You can check its status any time on the booking lookup page.",
+    "ok": "Your booking code is {code}. We'll contact you on the channel you chose to confirm your seat, then email you a PayPal invoice. You can check the status any time on the booking lookup page.",
     "lookupLink": "Check my booking",
     "err": "We couldn't send it. Please try again or call our hotline.",
-    "missing": "Please fill in the date, your name and phone.",
+    "missing": "Please fill in the date, your name, phone and email.",
     "badDate": "Please choose a date from today on.",
     "badPhone": "Please check your phone number.",
     "badEmail": "Please check your email address.",
     "tooMany": "You've sent several requests. For urgent help, please call our hotline.",
-    "orQuick": "Or contact us directly:"
+    "orQuick": "Or contact us directly:",
+    "contact": "How should we contact you?",
+    "via": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "zalo": "Zalo",
+      "phone": "Phone call or SMS",
+      "email": "Email"
+    }
   },
   "lookup": {
     "title": "Check your booking",
@@ -282,15 +290,25 @@
     "note": "Message from us",
     "st": {
       "pending": "Waiting for confirmation",
-      "confirmed": "Confirmed",
+      "confirmed": "Seat confirmed",
       "cancelled": "Cancelled",
-      "done": "Ticket issued"
+      "done": "Ticket issued",
+      "invoiced": "Invoice sent, waiting for payment",
+      "paid": "Paid"
+    },
+    "via": "Contact via",
+    "next": {
+      "pending": "We are checking seats with the bus company and will contact you on the channel you chose.",
+      "confirmed": "Your seat is confirmed. We will email you a PayPal invoice for the total.",
+      "invoiced": "We have emailed you a PayPal invoice. You can pay with your PayPal account or with a credit or debit card, no PayPal account needed. Your booking is complete once paid.",
+      "paid": "Thank you, we have received your payment. We will send you your ticket details.",
+      "done": "Your ticket is issued. Please be at the pick-up point before the departure time."
     }
   },
   "mail": {
     "hello": "Hello {name},",
     "receivedSubject": "Booking request {code} received",
-    "received": "We have received your booking request {code}. We will check seats with the bus company and confirm with you soon.",
+    "received": "We have received your booking request {code}. We will check seats with the bus company and contact you on the channel you chose.",
     "updateSubject": "Booking {code}: {status}",
     "update": "Your booking {code} is now: {status}.",
     "check": "Check your booking any time:",
