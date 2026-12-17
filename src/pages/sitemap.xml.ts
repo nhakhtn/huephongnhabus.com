@@ -8,7 +8,8 @@ export const GET: APIRoute = ({ site }) => {
   const items: [string, string][] = [...Object.keys(PAGES).map((k) => [k, ''] as [string, string]), ...routes.map((r) => ['route', r.id] as [string, string])];
   const urls: string[] = [];
   for (const [key, id] of items) {
-    const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.html || l.code}" href="${abs(pageUrl(key, l.code, id))}"/>`).join('\n');
+    const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.html || l.code}" href="${abs(pageUrl(key, l.code, id))}"/>`).join('\n')
+      + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(pageUrl(key, 'en', id))}"/>`;
     for (const l of LANGS) urls.push(`  <url><loc>${abs(pageUrl(key, l.code, id))}</loc>\n${alts}\n  </url>`);
   }
   const body = `<?xml version="1.0" encoding="UTF-8"?>

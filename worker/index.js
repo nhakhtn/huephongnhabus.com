@@ -35,12 +35,16 @@ async function contact(request, env, ctx) {
   return json({ ok: true });
 }
 
+const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview/i;
+
 // Khách mở trang tiếng Việt mà trình duyệt dùng ngôn ngữ khác, và chưa từng tự chọn ngôn ngữ: chuyển sang bản dịch
 function langRedirect(request, url) {
   if (request.method !== 'GET') return null;
   const info = parsePath(url.pathname);
   if (!info || info.lang !== 'vi') return null;
   if (/(?:^|;\s*)lang=/.test(request.headers.get('cookie') || '')) return null;
+  // Máy tìm kiếm (Google, Bing...) đọc đúng trang tiếng Việt, không chuyển, để trang nào cũng được lập chỉ mục
+  if (BOT.test(request.headers.get('user-agent') || '')) return null;
   const want = pickLang(request.headers.get('accept-language'));
   if (!want || want === 'vi') return null;
   return new Response(null, {
@@ -49,54 +53,63 @@ function langRedirect(request, url) {
   });
 }
 
+// Địa chỉ tạm *.workers.dev là bản trùng của huephongnhabus.com: báo máy tìm kiếm đừng đưa vào kết quả
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-
-    if (path === '/admin' || path.startsWith('/admin/')) return handleAdmin(request, env);
-    if (path === '/api/contact') return contact(request, env, ctx);
-    if (path === '/api/booking') return createBooking(request, env, ctx);
-    if (path === '/api/booking/lookup') return lookupBooking(request, env);
-
-    const redirect = langRedirect(request, url);
-    if (redirect) return redirect;
-
-    if (path === '/api/health') {
-      try {
-        const row = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM routes) AS routes, (SELECT COUNT(*) FROM trips WHERE active = 1) AS trips').first();
-        return json({ ok: true, ...row });
-      } catch {
-        return json({ ok: false, error: 'Không đọc được D1' }, 500);
-      }
-    }
-
-    if (path.startsWith('/media/')) {
-      const key = decodeURIComponent(path.slice('/media/'.length));
-      if (!key || key.includes('..')) return new Response('Không tìm thấy', { status: 404 });
-      const obj = await env.MEDIA.get(key);
-      if (!obj) return new Response('Không tìm thấy ảnh', { status: 404 });
-      const headers = new Headers();
-      obj.writeHttpMetadata(headers);
-      headers.set('etag', obj.httpEtag);
-      headers.set('cache-control', 'public, max-age=86400');
-      return new Response(obj.body, { headers });
-    }
-
-    const res = await env.ASSETS.fetch(request);
-    const type = res.headers.get('content-type') || '';
-    if (request.method !== 'GET' || !type.includes('text/html') || (res.status !== 200 && res.status !== 404)) return res;
-    try {
-      const live = await loadLive(env.DB);
-      const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude) });
-      const headers = new Headers(out.headers);
-      headers.delete('etag');
-      headers.set('cache-control', 'no-cache');
-      if (parsePath(path)?.lang === 'vi') headers.set('vary', 'Accept-Language, Cookie');
-      return new Response(out.body, { status: res.status, headers });
-    } catch (e) {
-      console.error('Không đọc được D1, trả bản tĩnh', e);
-      return env.ASSETS.fetch(request);
-    }
+    const res = await handle(request, env, ctx);
+    if (!new URL(request.url).hostname.endsWith('.workers.dev')) return res;
+    const out = new Response(res.body, res);
+    out.headers.set('x-robots-tag', 'noindex');
+    return out;
   },
 };
+
+async function handle(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === '/admin' || path.startsWith('/admin/')) return handleAdmin(request, env);
+  if (path === '/api/contact') return contact(request, env, ctx);
+  if (path === '/api/booking') return createBooking(request, env, ctx);
+  if (path === '/api/booking/lookup') return lookupBooking(request, env);
+
+  const redirect = langRedirect(request, url);
+  if (redirect) return redirect;
+
+  if (path === '/api/health') {
+    try {
+      const row = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM routes) AS routes, (SELECT COUNT(*) FROM trips WHERE active = 1) AS trips').first();
+      return json({ ok: true, ...row });
+    } catch {
+      return json({ ok: false, error: 'Không đọc được D1' }, 500);
+    }
+  }
+
+  if (path.startsWith('/media/')) {
+    const key = decodeURIComponent(path.slice('/media/'.length));
+    if (!key || key.includes('..')) return new Response('Không tìm thấy', { status: 404 });
+    const obj = await env.MEDIA.get(key);
+    if (!obj) return new Response('Không tìm thấy ảnh', { status: 404 });
+    const headers = new Headers();
+    obj.writeHttpMetadata(headers);
+    headers.set('etag', obj.httpEtag);
+    headers.set('cache-control', 'public, max-age=86400');
+    return new Response(obj.body, { headers });
+  }
+
+  const res = await env.ASSETS.fetch(request);
+  const type = res.headers.get('content-type') || '';
+  if (request.method !== 'GET' || !type.includes('text/html') || (res.status !== 200 && res.status !== 404)) return res;
+  try {
+    const live = await loadLive(env.DB);
+    const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude) });
+    const headers = new Headers(out.headers);
+    headers.delete('etag');
+    headers.set('cache-control', 'no-cache');
+    if (parsePath(path)?.lang === 'vi') headers.set('vary', 'Accept-Language, Cookie');
+    return new Response(out.body, { status: res.status, headers });
+  } catch (e) {
+    console.error('Không đọc được D1, trả bản tĩnh', e);
+    return env.ASSETS.fetch(request);
+  }
+}
