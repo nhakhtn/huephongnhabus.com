@@ -38,10 +38,12 @@ Các file JSON khác trong `src/data/` (tuyến, chuyến, nhà xe...) chỉ là
 
 ## Cấu trúc trang
 
-- `/` trang chủ: banner, 2 chiều xe, lý do chọn, 3 bước đặt vé, điểm đến, hỏi đáp
-- `/tuyen/hue-phong-nha/`, `/tuyen/phong-nha-hue/`: các chuyến, lọc theo nhà xe, loại xe, sắp xếp
-- `/huong-dan-dat-ve/`, `/thanh-toan/`, `/cau-hoi-thuong-gap/`, `/gioi-thieu/`, `/lien-he/`
-- `/chinh-sach/dieu-khoan/`, `/chinh-sach/doi-huy-ve/`, `/chinh-sach/bao-mat/`
+Tiếng Anh là ngôn ngữ mặc định, nằm ở địa chỉ gốc. Ngôn ngữ khác nằm dưới `/<mã>/`, tiếng Việt dùng địa chỉ tiếng Việt dưới `/vi/`. Địa chỉ cũ (`/en/...` và trang tiếng Việt không có `/vi/`) được chuyển hẳn (301) sang địa chỉ mới.
+
+- `/` trang chủ: banner, 2 chiều xe, lý do chọn, 3 bước đặt vé, điểm đến, hỏi đáp (tiếng Việt: `/vi/`)
+- `/routes/hue-phong-nha/`, `/routes/phong-nha-hue/`: các chuyến, lọc theo nhà xe, loại xe, sắp xếp (tiếng Việt: `/vi/tuyen/hue-phong-nha/`...)
+- `/booking-guide/`, `/payment/`, `/faq/`, `/about/`, `/contact/`, `/my-booking/`
+- `/policy/terms/`, `/policy/cancellation/`, `/policy/privacy/`
 - `/sitemap.xml`, `/robots.txt`
 
 Code chính:

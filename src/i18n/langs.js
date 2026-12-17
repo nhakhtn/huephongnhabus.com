@@ -15,11 +15,12 @@ export const LANGS = [
   { code: 'th', name: 'ไทย', locale: 'th-TH', og: 'th_TH', flag: '🇹🇭' },
   { code: 'ru', name: 'Русский', locale: 'ru-RU', og: 'ru_RU', flag: '🇷🇺' },
 ];
-export const DEFAULT_LANG = 'vi';
+// Ngôn ngữ mặc định của trang: tiếng Anh nằm ở gốc (/, /routes/...), vì khách phần lớn là người nước ngoài.
+// Các ngôn ngữ khác nằm dưới /<mã>/; tiếng Việt dùng địa chỉ tiếng Việt (/vi/tuyen/...).
+export const DEFAULT_LANG = 'en';
 export const CODES = LANGS.map((l) => l.code);
 export const langInfo = (code) => LANGS.find((l) => l.code === code) || LANGS[0];
 
-// Địa chỉ từng trang: tiếng Việt giữ địa chỉ cũ, các ngôn ngữ khác dùng địa chỉ tiếng Anh sau /<mã>/
 export const PAGES = {
   home: { vi: '', x: '' },
   routes: { vi: 'tuyen', x: 'routes' },
@@ -34,11 +35,19 @@ export const PAGES = {
   lookup: { vi: 'tra-cuu-ve', x: 'my-booking' },
 };
 
-const slugOf = (key, lang) => (lang === DEFAULT_LANG ? PAGES[key].vi : PAGES[key].x);
+const fieldOf = (lang) => (lang === 'vi' ? 'vi' : 'x');
+
+function matchSlug(slug, field) {
+  const r = slug.match(new RegExp(`^${PAGES.routes[field]}/([a-z0-9-]+)$`));
+  if (r) return { key: 'route', routeId: r[1] };
+  for (const [key, p] of Object.entries(PAGES)) if (p[field] === slug) return { key, routeId: '' };
+  return null;
+}
 
 // key: tên trang trong PAGES, hoặc 'route' kèm routeId
 export function pageUrl(key, lang = DEFAULT_LANG, routeId = '') {
-  const slug = key === 'route' ? `${slugOf('routes', lang)}/${routeId}` : slugOf(key, lang);
+  const f = fieldOf(lang);
+  const slug = key === 'route' ? `${PAGES.routes[f]}/${routeId}` : PAGES[key][f];
   const prefix = lang === DEFAULT_LANG ? '' : `/${lang}`;
   return slug ? `${prefix}/${slug}/` : `${prefix}/`;
 }
@@ -48,12 +57,23 @@ export function parsePath(pathname) {
   let lang = DEFAULT_LANG, rest = pathname;
   const m = pathname.match(/^\/([a-z]{2})(\/.*)?$/);
   if (m && m[1] !== DEFAULT_LANG && CODES.includes(m[1])) { lang = m[1]; rest = m[2] || '/'; }
-  const slug = rest.replace(/^\/+|\/+$/g, '');
-  const field = lang === DEFAULT_LANG ? 'vi' : 'x';
-  const r = slug.match(new RegExp(`^${PAGES.routes[field]}/([a-z0-9-]+)$`));
-  if (r) return { lang, key: 'route', routeId: r[1] };
-  for (const [key, p] of Object.entries(PAGES)) if (p[field] === slug) return { lang, key, routeId: '' };
-  return null;
+  const hit = matchSlug(rest.replace(/^\/+|\/+$/g, ''), fieldOf(lang));
+  return hit ? { lang, ...hit } : null;
+}
+
+// Địa chỉ cũ (trước khi tiếng Anh thành mặc định): /en/... và trang tiếng Việt không có /vi/.
+// Trả địa chỉ mới để chuyển hẳn (301), không phải địa chỉ cũ thì trả null.
+export function legacyUrl(pathname) {
+  const m = pathname.match(/^\/en(\/.*)?$/);
+  if (m) {
+    const hit = matchSlug((m[1] || '/').replace(/^\/+|\/+$/g, ''), 'x');
+    return hit ? pageUrl(hit.key, 'en', hit.routeId) : null;
+  }
+  if (/^\/[a-z]{2}(\/|$)/.test(pathname) && CODES.includes(pathname.slice(1, 3))) return null;
+  const slug = pathname.replace(/^\/+|\/+$/g, '');
+  if (!slug) return null;
+  const hit = matchSlug(slug, 'vi');
+  return hit ? pageUrl(hit.key, 'vi', hit.routeId) : null;
 }
 
 // Chọn ngôn ngữ hợp nhất từ header Accept-Language của trình duyệt

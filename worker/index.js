@@ -3,7 +3,8 @@
 // - /admin/...    : trang quản trị (worker/admin.js), cần mật khẩu ADMIN_PASSWORD
 // - /api/contact  : nhận form liên hệ, lưu vào D1, gửi thư báo
 // - /api/booking  : nhận yêu cầu đặt vé (chờ quản trị duyệt); /api/booking/lookup: khách tra vé
-// - Trang tiếng Việt: khách chưa chọn ngôn ngữ thì chuyển sang ngôn ngữ của trình duyệt
+// - Trang tiếng Anh (mặc định, ở gốc): khách chưa chọn ngôn ngữ thì chuyển sang ngôn ngữ của trình duyệt
+// - Địa chỉ cũ (/en/..., trang tiếng Việt không có /vi/): chuyển hẳn sang địa chỉ mới
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
 import { loadLive, rewrite } from './live.js';
@@ -11,7 +12,7 @@ import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
-import { parsePath, pickLang, pageUrl } from '../src/i18n/langs.js';
+import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -37,16 +38,16 @@ async function contact(request, env, ctx) {
 
 const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview/i;
 
-// Khách mở trang tiếng Việt mà trình duyệt dùng ngôn ngữ khác, và chưa từng tự chọn ngôn ngữ: chuyển sang bản dịch
+// Khách mở trang tiếng Anh (mặc định) mà trình duyệt dùng ngôn ngữ khác, và chưa từng tự chọn ngôn ngữ: chuyển sang bản dịch
 function langRedirect(request, url) {
   if (request.method !== 'GET') return null;
   const info = parsePath(url.pathname);
-  if (!info || info.lang !== 'vi') return null;
+  if (!info || info.lang !== DEFAULT_LANG) return null;
   if (/(?:^|;\s*)lang=/.test(request.headers.get('cookie') || '')) return null;
   // Máy tìm kiếm (Google, Bing...) đọc đúng trang tiếng Việt, không chuyển, để trang nào cũng được lập chỉ mục
   if (BOT.test(request.headers.get('user-agent') || '')) return null;
   const want = pickLang(request.headers.get('accept-language'));
-  if (!want || want === 'vi') return null;
+  if (!want || want === DEFAULT_LANG) return null;
   return new Response(null, {
     status: 302,
     headers: { location: pageUrl(info.key, want, info.routeId) + url.search, vary: 'Accept-Language, Cookie', 'cache-control': 'private, no-cache' },
@@ -72,6 +73,9 @@ async function handle(request, env, ctx) {
   if (path === '/api/contact') return contact(request, env, ctx);
   if (path === '/api/booking') return createBooking(request, env, ctx);
   if (path === '/api/booking/lookup') return lookupBooking(request, env);
+
+  const moved = (request.method === 'GET' || request.method === 'HEAD') && legacyUrl(path);
+  if (moved) return new Response(null, { status: 301, headers: { location: moved + url.search } });
 
   const redirect = langRedirect(request, url);
   if (redirect) return redirect;
@@ -106,7 +110,7 @@ async function handle(request, env, ctx) {
     const headers = new Headers(out.headers);
     headers.delete('etag');
     headers.set('cache-control', 'no-cache');
-    if (parsePath(path)?.lang === 'vi') headers.set('vary', 'Accept-Language, Cookie');
+    if (parsePath(path)?.lang === DEFAULT_LANG) headers.set('vary', 'Accept-Language, Cookie');
     return new Response(out.body, { status: res.status, headers });
   } catch (e) {
     console.error('Không đọc được D1, trả bản tĩnh', e);
