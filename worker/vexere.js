@@ -1,14 +1,16 @@
-// Lấy chuyến Huế ⇄ Phong Nha từ Vexere, lưu vào D1 (bảng vexere_trips), chạy 2 tiếng một lần bằng Cron.
+// Lấy chuyến Huế ⇄ Phong Nha từ Vexere, lưu vào D1 (bảng vexere_trips).
 // Chưa hiện trên trang khách; xem và cập nhật bằng tay ở /admin/vexere/.
 //
-// Cách lấy (theo monitor.py của HK Buslines):
-//   1. GET https://vexere.com, lấy token trong "serverAuthorization":{"accessToken":"..."}
-//   2. GET route API với Bearer token, Origin/Referer vexere.com, lọc theo mã thành phố và ngày (+07:00)
-//   3. Gặp 401 thì lấy token mới và thử lại một lần.
+// Vexere chặn IP Cloudflare ở trang chủ (HTTP 403), nên Worker không tự lấy token được.
+// Cách làm:
+//   1. VPS chạy scripts/vexere_token_push.py 2 tiếng một lần: tải vexere.com, lấy token
+//      "serverAuthorization":{"accessToken":"..."}, POST lên /api/vexere/token (khoá riêng).
+//   2. Worker lưu token vào vexere_meta rồi chạy cập nhật ngay: gọi route API với Bearer token,
+//      Origin/Referer vexere.com, lọc theo mã thành phố và ngày (+07:00), lưu vào D1.
+// Khoá gửi token được tính từ ADMIN_PASSWORD (không cần secret mới), hiện ở /admin/vexere/.
 import { esc } from '../src/shared/render.js';
 import { html, layout, redirect } from './admin.js';
 
-const HOME_URL = 'https://vexere.com';
 const ROUTE_API = 'https://internal-vroute-cmc.vexere.com/v2/route';
 const HUE_ID = 57;          // Huế trên Vexere
 const PHONG_NHA_ID = 114261; // Phong Nha trên Vexere
@@ -17,7 +19,7 @@ const PAGE_SIZE = 50;
 const DELAY_MS = 300;       // nghỉ giữa hai lần gọi Vexere
 const TOKEN_MARGIN_SEC = 120;
 const TZ = 7;
-// Gói Free cho 50 request ra ngoài mỗi lần chạy. Chừa chỗ cho token và thử lại.
+// Gói Free cho 50 request ra ngoài mỗi lần chạy.
 const MAX_FETCHES = 45;
 const LOCK_MS = 10 * 60 * 1000;
 
@@ -27,7 +29,6 @@ export const DIRECTIONS = [
 ];
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
-const TOKEN_MARKER = '"serverAuthorization":{"accessToken":"';
 
 const log = (level, msg, data) => {
   const line = JSON.stringify({ tag: 'vexere', level, msg, ...(data || {}) });
@@ -52,7 +53,7 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
   log('info', 'Bắt đầu', { run_id: runId, trigger, dirs: dirs.map((d) => d.dir), dates });
   try {
     await env.DB.prepare('DELETE FROM vexere_trips WHERE travel_date < ?').bind(vnDates(1)[0]).run();
-    const tokenBox = { token: await getToken(env.DB, ctx, false) };
+    const tokenBox = { token: await getToken(env.DB) };
     let stop = false;
     for (const route of dirs) {
       for (const date of dates) {
@@ -98,9 +99,13 @@ async function fetchDay(db, ctx, route, date, tokenBox, day) {
   for (let page = 1; page <= 20; page++) {
     const res = await routeGet(db, ctx, routeUrl(route, date, page), tokenBox);
     if (res.status !== 200) {
-      const fatal = [401, 403, 429].includes(res.status);
-      const err = new Error(`HTTP ${res.status} từ Vexere${res.text ? `: ${res.text.slice(0, 200)}` : ''}`);
-      err.fatal = fatal;
+      const why = {
+        401: 'Vexere từ chối token (401): token hết hạn hoặc không hợp lệ. Chờ VPS gửi token mới.',
+        403: 'API chuyến Vexere chặn IP Cloudflare (HTTP 403). Cần chuyển sang cách để VPS lấy cả chuyến.',
+        429: 'Vexere báo gọi quá nhiều (HTTP 429). Thử lại sau.',
+      }[res.status];
+      const err = new Error(why || `HTTP ${res.status} từ API chuyến Vexere${res.text ? `: ${res.text.replace(/\s+/g, ' ').slice(0, 200)}` : ''}`);
+      err.fatal = !!why;
       throw err;
     }
     const items = Array.isArray(res.data?.data) ? res.data.data : [];
@@ -192,67 +197,74 @@ async function pace(ctx) {
   ctx.lastCallAt = Date.now();
 }
 
-/** Token còn hạn trong D1 thì dùng lại; không thì tải trang chủ vexere lấy token mới. */
-async function getToken(db, ctx, forceNew) {
-  if (!forceNew) {
-    const row = await db.prepare("SELECT value FROM vexere_meta WHERE key = 'token'").first();
-    try {
-      const saved = row?.value ? JSON.parse(row.value) : null;
-      const left = (saved?.exp || 0) - Math.floor(Date.now() / 1000);
-      if (saved?.token && left > TOKEN_MARGIN_SEC) {
-        log('info', 'Dùng lại token', { secs_left: left });
-        return saved.token;
-      }
-    } catch { /* hỏng thì lấy mới */ }
+/** Token VPS gửi lên, lưu trong vexere_meta. Thiếu hoặc sắp hết hạn thì báo lỗi rõ. */
+async function getToken(db) {
+  const saved = await tokenInfo(db);
+  if (!saved) throw fatal('Chưa có token từ VPS. Kiểm tra script vexere_token_push.py trên VPS.');
+  if (saved.secs_left <= TOKEN_MARGIN_SEC) {
+    throw fatal(`Token từ VPS đã hết hạn (nhận lúc ${vnTime(saved.received_at)}). Chờ VPS gửi token mới.`);
   }
-  const token = await scrapeToken(ctx);
-  const exp = jwtExp(token);
-  log('info', 'Lấy token mới', { exp, secs_left: exp ? exp - Math.floor(Date.now() / 1000) : null });
-  await db.prepare(`INSERT INTO vexere_meta (key, value, updated_at) VALUES ('token', ?, ?)
-      ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
-    .bind(JSON.stringify({ token, exp: exp || Math.floor(Date.now() / 1000) + 600 }), new Date().toISOString()).run();
-  return token;
+  return saved.token;
 }
 
-// Đọc trang chủ từng phần và dừng ngay khi thấy token, đỡ CPU trên gói Free.
-async function scrapeToken(ctx) {
-  ctx.fetches++;
-  const res = await fetch(HOME_URL, {
-    headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'vi-VN,vi;q=0.9,en;q=0.8' },
-    redirect: 'follow',
-  });
-  if (!res.ok || !res.body) {
-    const text = await res.text().catch(() => '');
-    throw fatal(`Trang chủ vexere trả HTTP ${res.status}${challenge(text) ? ' (có vẻ bị Cloudflare/captcha chặn)' : ''}: ${text.replace(/\s+/g, ' ').slice(0, 200)}`);
-  }
-  const reader = res.body.getReader();
-  const decoder = new TextDecoder();
-  let buf = '', head = '', total = 0;
+export async function tokenInfo(db) {
+  const row = await db.prepare("SELECT value FROM vexere_meta WHERE key = 'token'").first();
   try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      total += value.byteLength;
-      const chunk = decoder.decode(value, { stream: true });
-      if (head.length < 500) head += chunk.slice(0, 500 - head.length);
-      buf += chunk;
-      const i = buf.indexOf(TOKEN_MARKER);
-      if (i !== -1) {
-        const start = i + TOKEN_MARKER.length;
-        const end = buf.indexOf('"', start);
-        if (end !== -1) {
-          reader.cancel().catch(() => {});
-          return buf.slice(start, end);
-        }
-        buf = buf.slice(i); // token bị cắt giữa hai phần, chờ phần sau
-      } else {
-        buf = buf.slice(-TOKEN_MARKER.length); // giữ đuôi phòng marker bị cắt đôi
-      }
-    }
-  } finally {
-    try { reader.releaseLock(); } catch { /* bỏ qua */ }
+    const t = row?.value ? JSON.parse(row.value) : null;
+    if (!t?.token) return null;
+    return { ...t, secs_left: (t.exp || 0) - Math.floor(Date.now() / 1000) };
+  } catch {
+    return null;
   }
-  throw fatal(`Không thấy token trong trang chủ vexere (${total} byte)${challenge(head) ? ', có vẻ bị Cloudflare/captcha chặn' : ''}. Đầu trang: ${head.replace(/\s+/g, ' ').slice(0, 200)}`);
+}
+
+// Khoá để VPS gửi token: HMAC của ADMIN_PASSWORD, nên không cần thêm secret. Đổi mật khẩu quản trị thì khoá đổi theo.
+export async function pushKey(env) {
+  if (!env.ADMIN_PASSWORD) return null;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.ADMIN_PASSWORD), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('vexere-token-push-v1'));
+  return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 32);
+}
+
+const sameStr = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+};
+
+const jsonRes = (data, status = 200) => new Response(JSON.stringify(data, null, 2), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
+});
+
+/**
+ * POST /api/vexere/token  (Authorization: Bearer <khoá ở /admin/vexere/>)
+ * Thân JSON: { "token": "<accessToken>", "run": true }
+ * Lưu token; run khác false thì chạy cập nhật ngay và trả kết quả.
+ */
+export async function handleTokenPush(request, env) {
+  if (request.method !== 'POST') return jsonRes({ ok: false, error: 'Chỉ nhận POST' }, 405);
+  const expected = await pushKey(env);
+  const auth = request.headers.get('authorization') || '';
+  if (!expected || !sameStr(auth.startsWith('Bearer ') ? auth.slice(7).trim() : '', expected)) {
+    return jsonRes({ ok: false, error: 'Sai khoá' }, 401);
+  }
+  let body;
+  try { body = await request.json(); } catch { return jsonRes({ ok: false, error: 'Thân phải là JSON' }, 400); }
+  const token = typeof body?.token === 'string' ? body.token.trim() : '';
+  if (!/^[\w-]+\.[\w-]+\.[\w-]*$/.test(token) || token.length > 8000) return jsonRes({ ok: false, error: 'Token không đúng dạng JWT' }, 400);
+  const exp = jwtExp(token);
+  const now = Math.floor(Date.now() / 1000);
+  if (exp && exp <= now) return jsonRes({ ok: false, error: 'Token đã hết hạn' }, 400);
+  const received = new Date().toISOString();
+  await env.DB.prepare(`INSERT INTO vexere_meta (key, value, updated_at) VALUES ('token', ?, ?)
+      ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`)
+    .bind(JSON.stringify({ token, exp: exp || now + 600, received_at: received, source: 'vps' }), received).run();
+  log('info', 'Nhận token từ VPS', { exp, secs_left: exp ? exp - now : null });
+  const out = { ok: true, token_exp: exp, token_secs_left: exp ? exp - now : null };
+  if (body.run === false) return jsonRes(out);
+  const r = await runVexereUpdate(env, 'vps');
+  return jsonRes({ ...out, ok: r.ok, update: { trips_saved: r.trips_saved, requests: r.requests, errors: r.errors, warnings: r.warnings, days: r.days } }, r.ok ? 200 : 502);
 }
 
 /** Gọi route API; 401 thì lấy token mới và thử lại một lần. Trả { status, data, text }. */
@@ -267,16 +279,21 @@ async function routeGet(db, ctx, url, tokenBox) {
       },
     });
     if (res.status === 401 && attempt === 0) {
-      log('warn', '401 từ Vexere, lấy token mới');
+      // Có thể VPS vừa gửi token mới trong lúc đang chạy: đọc lại một lần.
       await res.body?.cancel();
-      tokenBox.token = await getToken(db, ctx, true);
-      continue;
+      const fresh = await tokenInfo(db);
+      if (fresh?.token && fresh.token !== tokenBox.token) {
+        log('warn', '401 từ Vexere, dùng token mới VPS vừa gửi');
+        tokenBox.token = fresh.token;
+        continue;
+      }
+      return { status: 401, data: null, text: '' };
     }
     const text = await res.text().catch(() => '');
     if (res.status !== 200) return { status: res.status, data: null, text };
     try { return { status: 200, data: JSON.parse(text), text: null }; } catch { return { status: 599, data: null, text: `JSON lỗi: ${text.slice(0, 300)}` }; }
   }
-  return { status: 401, data: null, text: 'Vẫn 401 sau khi lấy token mới' };
+  return { status: 401, data: null, text: 'Vẫn 401 với token mới' };
 }
 
 function routeUrl(route, date, page) {
@@ -311,6 +328,7 @@ async function releaseLock(db, runId) {
 // ───────────── Trang quản trị /admin/vexere/ ─────────────
 
 const vnTime = (iso) => (iso ? new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(iso)) : '–');
+const howRan = (t) => ({ cron: 'tự động', tay: 'bấm tay', vps: 'VPS gửi token' }[t] || t || '–');
 const money = (n) => (n ? `${Number(n).toLocaleString('vi-VN')}đ` : '–');
 
 export async function vexereAdmin(env, url) {
@@ -318,6 +336,7 @@ export async function vexereAdmin(env, url) {
   const days = vnDates(DAYS);
   const date = days.includes(url.searchParams.get('date')) ? url.searchParams.get('date') : days[0];
   const dir = DIRECTIONS.find((d) => d.dir === url.searchParams.get('dir')) || DIRECTIONS[0];
+  const [tok, key] = await Promise.all([tokenInfo(db), pushKey(env)]);
   const [runs, perDay, trips] = await db.batch([
     db.prepare('SELECT * FROM vexere_runs ORDER BY id DESC LIMIT 10'),
     db.prepare('SELECT direction, travel_date, COUNT(*) AS n, SUM(status = \'full\') AS full FROM vexere_trips GROUP BY direction, travel_date'),
@@ -331,9 +350,12 @@ export async function vexereAdmin(env, url) {
   const error = url.searchParams.get('msg') === 'ran' && last && !last.ok ? `Lần cập nhật vừa rồi có lỗi: ${last.message || 'không rõ'}` : (url.searchParams.get('msg') === 'busy' ? 'Một lần cập nhật khác đang chạy. Thử lại sau vài phút.' : '');
 
   const body = `<h1>Chuyến từ Vexere</h1>
-<p class="muted">Tự cập nhật 2 tiếng một lần, ${DAYS} ngày tới, cả hai chiều. Chưa hiện trên trang khách.</p>
+<p class="muted">VPS lấy token Vexere 2 tiếng một lần và gửi lên, trang tự lấy chuyến ${DAYS} ngày tới, cả hai chiều. Chưa hiện trên trang khách.</p>
+<div class="card">${tok
+    ? `Token từ VPS: nhận lúc <b>${esc(vnTime(tok.received_at))}</b>, ${tok.secs_left > TOKEN_MARGIN_SEC ? `<span class="badge">còn hạn ${esc(fmtLeft(tok.secs_left))}</span>` : '<b style="color:#b91c1c">đã hết hạn</b>, chờ VPS gửi token mới'}`
+    : '<b style="color:#b91c1c">Chưa có token từ VPS.</b> Cài script trên VPS theo hướng dẫn dưới.'}</div>
 <div class="card"><div class="row" style="justify-content:space-between">
-<div>${last ? `Lần gần nhất: <b>${esc(vnTime(last.started_at))}</b> (${last.trigger === 'cron' ? 'tự động' : 'bấm tay'}) · ${last.ok ? '<span class="badge">ổn</span>' : '<span class="badge off" style="color:#b91c1c">lỗi</span>'} · ${last.trips_saved} chuyến · ${last.requests} lần gọi` : 'Chưa chạy lần nào.'}</div>
+<div>${last ? `Lần gần nhất: <b>${esc(vnTime(last.started_at))}</b> (${esc(howRan(last.trigger))}) · ${last.ok ? '<span class="badge">ổn</span>' : '<span class="badge off" style="color:#b91c1c">lỗi</span>'} · ${last.trips_saved} chuyến · ${last.requests} lần gọi` : 'Chưa chạy lần nào.'}</div>
 <form class="inline" method="post" action="/admin/vexere/cap-nhat" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Đang lấy, chờ khoảng nửa phút...'"><button class="btn btn-p">Cập nhật ngay</button></form>
 </div>${last?.message ? `<p class="hint" style="margin:10px 0 0">${esc(last.message)}</p>` : ''}</div>
 
@@ -351,12 +373,19 @@ ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'fu
     : '<tr><td colspan="6" class="muted">Chưa có chuyến nào cho ngày này.</td></tr>'}
 </table></div>
 
+<h2>Gửi token từ VPS</h2>
+<div class="card"><p>Script <code>scripts/vexere_token_push.py</code> trong repo chạy trên VPS: tải vexere.com, lấy token, gửi lên <code>${esc(url.origin)}/api/vexere/token</code>, rồi trang tự cập nhật chuyến.</p>
+<p>Khoá gửi token: <code style="user-select:all">${esc(key || 'chưa đặt ADMIN_PASSWORD')}</code></p>
+<p class="hint">Khoá tính từ mật khẩu quản trị. Đổi mật khẩu quản trị thì khoá đổi theo, khi đó sửa lại khoá trên VPS.</p>
+<pre style="white-space:pre-wrap">VEXERE_PUSH_URL=${esc(url.origin)} VEXERE_PUSH_KEY=${esc(key || '')} python3 vexere_token_push.py
+5 */2 * * * VEXERE_PUSH_URL=${esc(url.origin)} VEXERE_PUSH_KEY=... /usr/bin/python3 /opt/vexere/vexere_token_push.py &gt;&gt; /var/log/vexere_token_push.log 2&gt;&amp;1</pre></div>
+
 <h2>Kiểm tra</h2>
 <div class="card"><p>Xem dữ liệu gốc Vexere trả về (để kiểm tra Vexere có chặn không và tên các trường): <a href="/admin/vexere/thu?dir=${dir.dir}&date=${date}" target="_blank" rel="noopener">mở dữ liệu gốc ${esc(dir.label)} ${esc(date)}</a></p></div>
 
 <h2>10 lần chạy gần nhất</h2>
 <div class="scroll"><table><tr><th>Lúc</th><th>Cách</th><th>Kết quả</th><th>Chuyến</th><th>Gọi</th><th>Ghi chú</th></tr>
-${runs.results.map((r) => `<tr><td>${esc(vnTime(r.started_at))}</td><td>${r.trigger === 'cron' ? 'tự động' : 'bấm tay'}</td><td>${r.ok ? 'ổn' : '<b style="color:#b91c1c">lỗi</b>'}</td><td>${r.trips_saved}</td><td>${r.requests}</td><td class="hint">${esc(r.message || '')}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Chưa có.</td></tr>'}
+${runs.results.map((r) => `<tr><td>${esc(vnTime(r.started_at))}</td><td>${esc(howRan(r.trigger))}</td><td>${r.ok ? 'ổn' : '<b style="color:#b91c1c">lỗi</b>'}</td><td>${r.trips_saved}</td><td>${r.requests}</td><td class="hint">${esc(r.message || '')}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Chưa có.</td></tr>'}
 </table></div>`;
   return html(layout('Chuyến Vexere', body, { active: 'vexere', flash, error }));
 }
@@ -374,7 +403,7 @@ export async function vexereProbe(env, url) {
   const ctx = { fetches: 0, lastCallAt: 0 };
   let out;
   try {
-    const tokenBox = { token: await getToken(env.DB, ctx, false) };
+    const tokenBox = { token: await getToken(env.DB) };
     const apiUrl = routeUrl(dir, date, 1);
     const res = await routeGet(env.DB, ctx, apiUrl, tokenBox);
     const items = Array.isArray(res.data?.data) ? res.data.data : [];
@@ -394,6 +423,12 @@ export async function vexereProbe(env, url) {
 
 // ───────────── Tiện ích ─────────────
 
+function fmtLeft(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  return h ? `${h} giờ ${m} phút` : `${m} phút`;
+}
+
 function vnDates(days) {
   const base = Date.now() + TZ * 3600 * 1000;
   return Array.from({ length: days }, (_, i) => new Date(base + i * 86400000).toISOString().slice(0, 10));
@@ -411,7 +446,6 @@ function jwtExp(token) {
 }
 
 const fatal = (msg) => Object.assign(new Error(msg), { fatal: true });
-const challenge = (t) => /cf-chl|challenge-platform|Just a moment|captcha|Attention Required/i.test(t || '');
 const hhmm = (h, m) => (h == null || h === '' ? null : `${String(h).padStart(2, '0')}:${String(m ?? 0).padStart(2, '0')}`);
 function toInt(v) {
   if (v == null || v === '') return null;

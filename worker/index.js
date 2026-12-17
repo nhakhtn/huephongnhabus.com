@@ -7,14 +7,15 @@
 // - Địa chỉ cũ (/en/..., trang tiếng Việt không có /vi/): chuyển hẳn sang địa chỉ mới
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
-// - Cron 2 tiếng một lần: lấy chuyến Huế ⇄ Phong Nha từ Vexere vào D1 (worker/vexere.js), xem ở /admin/vexere/
+// - /api/vexere/token: VPS gửi token Vexere lên (có khoá), trang lưu rồi lấy chuyến Huế ⇄ Phong Nha vào D1
+//   (worker/vexere.js), xem ở /admin/vexere/. Vexere chặn IP Cloudflare ở trang chủ nên token phải lấy từ VPS.
 import { loadLive, rewrite } from './live.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
 import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
-import { runVexereUpdate } from './vexere.js';
+import { runVexereUpdate, handleTokenPush } from './vexere.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -73,7 +74,7 @@ export default {
     return out;
   },
 
-  // Cron Trigger (wrangler.jsonc): lấy chuyến từ Vexere
+  // Cron Trigger (wrangler.jsonc, đang tắt vì VPS gửi token là lúc cập nhật): lấy chuyến bằng token đã lưu
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runVexereUpdate(env, 'cron'));
   },
@@ -87,6 +88,7 @@ async function handle(request, env, ctx) {
   if (path === '/api/contact') return contact(request, env, ctx);
   if (path === '/api/booking') return createBooking(request, env, ctx);
   if (path === '/api/booking/lookup') return lookupBooking(request, env);
+  if (path === '/api/vexere/token') return handleTokenPush(request, env);
 
   const moved = (request.method === 'GET' || request.method === 'HEAD') && (oldSiteUrl(path) || legacyUrl(path));
   if (moved) return new Response(null, { status: 301, headers: { location: moved + url.search } });

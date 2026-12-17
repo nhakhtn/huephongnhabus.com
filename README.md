@@ -14,7 +14,7 @@ Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](ht
 - **Nhà xe**, **Loại xe**: thêm, sửa; tắt nhà xe thì mọi chuyến của nhà xe đó ẩn.
 - **Dòng thông báo đầu trang**: sửa ở trang Tổng quan; để trống là ẩn.
 - **Tin nhắn**: lời nhắn khách gửi từ trang Liên hệ.
-- **Vexere**: chuyến Huế ⇄ Phong Nha lấy tự động từ Vexere (7 ngày tới, 2 tiếng một lần bằng Cron), nút "Cập nhật ngay" và xem dữ liệu gốc. Chưa hiện trên trang khách. Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026).
+- **Vexere**: chuyến Huế ⇄ Phong Nha lấy từ Vexere (7 ngày tới), nút "Cập nhật ngay" và xem dữ liệu gốc. Chưa hiện trên trang khách. Vexere chặn IP Cloudflare ở trang chủ, nên VPS chạy `scripts/vexere_token_push.py` 2 tiếng một lần: lấy token rồi gửi lên `/api/vexere/token` (khoá xem ở /admin/vexere/), trang lấy chuyến ngay lúc đó. Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026).
 
 Đặt mật khẩu: thêm secret `ADMIN_PASSWORD` trong GitHub (Settings → Secrets and variables → Actions), rồi chạy lại Action deploy. Action chuyển mật khẩu sang Worker. Đổi mật khẩu thì mọi phiên đăng nhập cũ hết hiệu lực. Sai mật khẩu 10 lần trong 15 phút sẽ bị chặn 15 phút.
 
