@@ -306,3 +306,6 @@ dialog h3 { margin-top: 0; }
 .dir-tab { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 .dir-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
 .home-trips-more { margin: 16px 0 0; text-align: center; }
+.btn-outline { background: #fff; color: var(--brand); border: 2px solid var(--brand); padding: 10px 20px; text-align: center; }
+.btn-outline:hover { background: var(--brand); color: #fff; }
+@media (max-width: 600px) { .home-trips-more .btn { width: 100%; } }

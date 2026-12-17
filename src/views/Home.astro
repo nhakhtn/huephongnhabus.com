@@ -54,7 +54,7 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       {featured.map((r) => (
         <div class="home-trip-panel" data-dir={r.id} data-url={pageUrl('route', lang, r.id)} hidden={r.id !== defaultDir}>
           <div class="trips" data-live="home-trips" data-route={r.id} set:html={tripList(tripsOf(r.id).slice(0, HOME_TRIPS).map((x) => tripView(x, lang)), lang, hueSide(r.from, r.to))} />
-          <p class="home-trips-more"><a class="btn btn-ghost" href={pageUrl('route', lang, r.id)}>{h.tripsAll}</a></p>
+          <p class="home-trips-more"><a class="btn btn-outline" href={pageUrl('route', lang, r.id)}>{h.tripsAll}</a></p>
         </div>
       ))}
     </div>
