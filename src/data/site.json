@@ -11,6 +11,7 @@
   "facebook": "",
   "currency": "USD",
   "usdRate": 24000,
+  "holdHours": 12,
   "company": {
     "legalName": "",
     "taxCode": "",

@@ -63,7 +63,7 @@ const L = c.lookup;
       list.replaceChildren();
       const items = [
         row(S.code, b.code), row(S.trip, b.trip), row(S.date, b.date), row(S.seats, b.seats),
-        row(S.pickup, b.pickup), row(S.total, b.total), row(S.note, b.admin_note),
+        row(S.pickup, b.pickup), row(S.total, b.total), row(S.payBy, b.payBy), row(S.note, b.admin_note),
       ];
       items.forEach((it) => it && list.append(...it));
       box.hidden = false;

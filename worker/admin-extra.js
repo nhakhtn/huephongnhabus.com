@@ -5,11 +5,18 @@ import { CONTACT_KEYS, contactDefaults, contactHref, intlDigits, telegramUser } 
 import site from '../src/data/site.json';
 import { html, redirect, layout, str, flashOf, deleteBtn, toggleBtn } from './admin.js';
 import { mailConfig, mailReady, sendMail, encryptSecret, EMAIL_RE } from './mail.js';
-import { STATUS_VI, CONTACT_PREF_VI, customerMailText, formatDate, tripLabelFor, formatUsd, usdRate } from './booking.js';
+import { STATUS_VI, CONTACT_PREF_VI, customerMailText, formatDate, tripLabelFor, formatUsd, usdRate, nowUtc, payDeadline } from './booking.js';
 import { toUsd, formatVnd } from '../src/i18n/ui.js';
 
 const setSetting = (db, key, value) => db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(key, value);
 const okPhone = (p) => /^[+\d(][\d\s().-]{6,24}$/.test(p) && p.replace(/\D/g, '').length >= 8;
+// Hạn thanh toán của đơn đã gửi hóa đơn, kèm chữ "quá hạn" khi đã qua
+const deadlineHtml = (b) => {
+  const d = b.status === 'da_gui_hoa_don' ? payDeadline(b) : null;
+  if (!d) return '';
+  const t = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(d);
+  return d < new Date() ? `<span style="color:#b91c1c;font-weight:600">${t} · quá hạn</span>` : esc(t);
+};
 const vnTime = (utc) => {
   try { return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(utc.replace(' ', 'T') + 'Z')); } catch { return utc; }
 };
@@ -230,7 +237,7 @@ export async function bookingList(env, url) {
   const rows = list.map((b) => `<tr><td><a href="/admin/dat-ve/${encodeURIComponent(b.code)}/"><b>${esc(b.code)}</b></a><div class="hint">${esc(vnTime(b.created_at))}</div></td>
 <td><b>${esc(b.travel_date)}</b><div class="hint">${esc(b.trip_info || b.trip_id || '')}</div></td><td>${b.seats}</td>
 <td>${esc(b.customer_name)}<div class="hint"><a href="tel:${esc(b.customer_phone.replace(/[^\d+]/g, ''))}">${esc(b.customer_phone)}</a> · <a href="${esc(waLink(b.customer_phone))}" target="_blank" rel="noopener">WhatsApp</a>${b.lang ? ` · ${esc(LANG_NAME[b.lang] || b.lang)}` : ''}${b.contact_pref ? ` · muốn qua ${prefHtml(b)}` : ''}</div></td>
-<td>${stBadge(b.status)}</td><td><a class="btn" href="/admin/dat-ve/${encodeURIComponent(b.code)}/">Xem</a></td></tr>`).join('');
+<td>${stBadge(b.status)}${deadlineHtml(b) ? `<div class="hint">hạn trả ${deadlineHtml(b)}</div>` : ''}</td><td><a class="btn" href="/admin/dat-ve/${encodeURIComponent(b.code)}/">Xem</a></td></tr>`).join('');
   const body = `<h1>Đơn đặt vé</h1>
 <div class="tabs">${tabs.map(([k, l]) => `<a href="/admin/dat-ve/?st=${k}"${k === st ? ' class="on"' : ''}>${l}${k !== 'all' && counts[k] ? ` (${counts[k]})` : ''}</a>`).join('')}</div>
 <p class="hint">Các bước: khách đặt trên trang → bạn hỏi chỗ nhà xe và nhắn khách qua kênh khách chọn (Đã xác nhận chỗ) → gửi hóa đơn PayPal tới email khách (Đã gửi hóa đơn) → khách trả xong (Đã thanh toán) → gửi thông tin vé (Đã có vé). Khách tra cứu được bằng mã vé kèm số điện thoại hoặc email.</p>
@@ -245,7 +252,7 @@ async function invoiceBox(env, b) {
   const vi = b.lang === 'vi';
   const item = `${vi ? 'Vé xe' : 'Bus ticket'} ${b.code} · ${await tripLabelFor(env, b, vi ? 'vi' : 'en')} · ${b.travel_date} · ${b.seats} ${vi ? 'khách' : b.seats > 1 ? 'passengers' : 'passenger'}`;
   return `<h2>Lập hóa đơn PayPal</h2><div class="card">
-<p class="hint">Trong PayPal chọn Gửi hóa đơn (Send invoice), chọn đồng tiền USD, dán email, nội dung và số tiền dưới đây. Gửi xong thì đổi trạng thái sang Đã gửi hóa đơn.</p>
+<p class="hint">Trong PayPal chọn Gửi hóa đơn (Send invoice), chọn đồng tiền USD, dán email, nội dung và số tiền dưới đây. Gửi xong thì đổi trạng thái sang Đã gửi hóa đơn: từ lúc đó khách có ${site.holdHours} giờ để trả, trang tra vé và thư cho khách ghi rõ hạn.</p>
 <label class="f">Email khách<input readonly value="${esc(b.customer_email)}" onclick="this.select()"></label>
 <label class="f">Nội dung <span class="hint">viết theo ngôn ngữ khách (tiếng Anh cho khách nước ngoài)</span><input readonly value="${esc(item)}" onclick="this.select()"></label>
 <label class="f">Số tiền (USD) <span class="hint">lấy từ ô Số tiền trên hóa đơn PayPal bên dưới; tổng tiền đồng ${b.total_price ? esc(formatVnd(b.total_price)) : 'chưa có'}</span><input readonly value="${b.invoice_usd ? (b.invoice_usd / 100).toFixed(2) : ''}" onclick="this.select()"></label></div>`;
@@ -263,7 +270,7 @@ ${row('Chuyến', esc(b.trip_info || b.trip_id))}${row('Ngày đi', `<b>${esc(b.
 ${row('Họ tên', esc(b.customer_name))}
 ${row('Điện thoại', `<a href="tel:${esc(b.customer_phone.replace(/[^\d+]/g, ''))}">${esc(b.customer_phone)}</a> · <a href="${esc(waLink(b.customer_phone))}" target="_blank" rel="noopener">Nhắn WhatsApp</a> · <a href="https://zalo.me/${esc(b.customer_phone.replace(/\D/g, ''))}" target="_blank" rel="noopener">Zalo</a>`)}
 ${row('Email', b.customer_email ? `<a href="mailto:${esc(b.customer_email)}">${esc(b.customer_email)}</a>` : '<span class="muted">không có</span>')}
-${row('Muốn liên hệ qua', prefHtml(b))}
+${row('Muốn liên hệ qua', prefHtml(b))}${row('Hạn thanh toán', deadlineHtml(b))}
 ${row('Khách sạn, địa chỉ ở Huế', esc(b.pickup))}${row('Ghi chú của khách', `<span style="white-space:pre-wrap">${esc(b.note)}</span>`)}
 ${row('Ngôn ngữ khách', esc(LANG_NAME[b.lang] || b.lang || ''))}${row('Lúc đặt', esc(vnTime(b.created_at)))}${row('Cập nhật', b.updated_at ? esc(vnTime(b.updated_at)) : '')}
 </table></div>
@@ -292,11 +299,13 @@ export async function saveBooking(env, url, code, form) {
   let usd = usdRaw === '' ? null : Math.round(Number(usdRaw) * 100);
   if (usd !== null && (!Number.isFinite(usd) || usd < 0 || usd > 10000000)) return bookingDetail(env, url, code, { error: 'Số tiền USD chưa đúng, ví dụ 27.50.' });
   if (usd === null && total) usd = toUsd(total / (b.seats || 1), await usdRate(env)) * (b.seats || 1) * 100; // làm tròn lên theo từng vé
-  await env.DB.prepare("UPDATE bookings SET status = ?, total_price = ?, admin_note = ?, invoice_usd = ?, updated_at = datetime('now') WHERE code = ?").bind(status, total, note || null, usd, code).run();
+  // Bắt đầu tính giờ giữ chỗ khi đơn vừa chuyển sang Đã gửi hóa đơn
+  const invoicedAt = status === 'da_gui_hoa_don' && b.status !== 'da_gui_hoa_don' ? nowUtc() : b.invoiced_at;
+  await env.DB.prepare("UPDATE bookings SET status = ?, total_price = ?, admin_note = ?, invoice_usd = ?, invoiced_at = ?, updated_at = datetime('now') WHERE code = ?").bind(status, total, note || null, usd, invoicedAt || null, code).run();
   if (form.get('send_mail') && b.customer_email) {
     const cfg = await mailConfig(env);
     if (!mailReady(cfg)) return bookingDetail(env, url, code, { error: 'Đã lưu, nhưng chưa gửi thư vì chưa cài Gmail.' });
-    const m = await customerMailText(env, { ...b, status, total_price: total, admin_note: note, invoice_usd: usd }, 'update');
+    const m = await customerMailText(env, { ...b, status, total_price: total, admin_note: note, invoice_usd: usd, invoiced_at: invoicedAt }, 'update');
     const r = await sendMail(env, cfg, { to: b.customer_email, ...m, replyTo: cfg.to });
     return r.ok ? bookingDetail(env, url, code, { flash: `Đã lưu và gửi thư cho ${b.customer_email}.` }) : bookingDetail(env, url, code, { error: `Đã lưu, nhưng chưa gửi được thư: ${r.error}` });
   }

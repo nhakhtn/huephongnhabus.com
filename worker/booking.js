@@ -13,6 +13,14 @@ export async function usdRate(env) {
     return Number(r?.value) || site.usdRate;
   } catch { return site.usdRate; }
 }
+// Hạn thanh toán: giữ chỗ site.holdHours giờ kể từ lúc chuyển đơn sang Đã gửi hóa đơn (invoiced_at, giờ UTC)
+export const nowUtc = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
+export const payDeadline = (b) => (b.invoiced_at ? new Date(new Date(b.invoiced_at.replace(' ', 'T') + 'Z').getTime() + site.holdHours * 36e5) : null);
+const deadlineText = (b, lang, L) => {
+  const d = payDeadline(b);
+  if (!d || STATUS[b.status] !== 'invoiced') return '';
+  return `${new Intl.DateTimeFormat(langInfo(lang).locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(d)} (${L.vnTime})`;
+};
 // Số tiền hóa đơn (cent): ô quản trị nhập; đơn cũ chưa có thì quy theo tổng tiền đồng
 const invoiceCents = (b, rate) => b.invoice_usd || (b.total_price ? toUsd(b.total_price / (b.seats || 1), rate) * (b.seats || 1) * 100 : null);
 import { contactDefaults, effective } from '../src/shared/contact.js';
@@ -98,6 +106,8 @@ export async function customerMailText(env, b, kind) {
   if (b.pickup) lines.push(`${L.pickup}: ${b.pickup}`);
   const cents = invoiceCents(b, await usdRate(env));
   if (cents) lines.push(`${L.total}: ${formatUsd(cents, lang)}`);
+  const dl = deadlineText(b, lang, L);
+  if (dl) lines.push(`${L.payBy}: ${dl}`);
   if (b.admin_note) lines.push(`${L.note}: ${b.admin_note}`);
   const cts = await contactsOf(env);
   const link = site.url + pageUrl('lookup', lang) + '?code=' + encodeURIComponent(b.code);
@@ -207,6 +217,7 @@ export async function lookupBooking(request, env) {
       code: b.code, status: STATUS[b.status] || 'pending',
       trip: trip ? tripLabel(trip, lang) : b.trip_info, date: formatDate(b.travel_date, lang), seats: b.seats,
       pickup: b.pickup || '', total: (() => { const c = invoiceCents(b, rate); return c ? formatUsd(c, lang) : ''; })(), admin_note: b.admin_note || '',
+      payBy: deadlineText(b, lang, CONTENT[lang]?.lookup || CONTENT.en.lookup),
     },
   });
 }

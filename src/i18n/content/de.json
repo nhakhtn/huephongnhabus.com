@@ -165,7 +165,7 @@
     ],
     [
       "Wie bezahle ich?",
-      "Per PayPal-Rechnung. Nachdem wir Ihren Platz bestätigt haben, senden wir Ihnen eine Rechnung per E-Mail, die Sie mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen können, auch ohne PayPal-Konto. Details auf der Seite Bezahlung. Die Rechnung lautet auf US-Dollar."
+      "Per PayPal-Rechnung. Nachdem wir Ihren Platz bestätigt haben, senden wir Ihnen eine Rechnung per E-Mail, die Sie mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen können, auch ohne PayPal-Konto. Details auf der Seite Bezahlung. Die Rechnung lautet auf US-Dollar. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit."
     ]
   ],
   "pages": {
@@ -190,7 +190,7 @@
       "title": "Bezahlung",
       "desc": "So bezahlen Sie Ihr Busticket bei {site}.",
       "lead": "Sie bezahlen per PayPal-Rechnung, erst nachdem wir Ihren Platz bestätigt haben.",
-      "when": "<h2>So funktioniert es</h2><ol><li>Sie senden eine Buchungsanfrage auf der Busseite oder kontaktieren uns per Telefon, WhatsApp, Telegram oder Zalo.</li><li>Wir prüfen die Plätze beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis über den von Ihnen gewählten Kanal.</li><li>Wir senden Ihnen per E-Mail eine PayPal-Rechnung mit Ihrem Buchungscode. Die Rechnung lautet auf US-Dollar.</li><li>Sie bezahlen die Rechnung mit PayPal oder mit Kredit- oder Debitkarte. Ein PayPal-Konto ist nicht nötig.</li><li>Nach Ihrer Zahlung bestätigen wir Ihr Ticket.</li></ol>",
+      "when": "<h2>So funktioniert es</h2><ol><li>Sie senden eine Buchungsanfrage auf der Busseite oder kontaktieren uns per Telefon, WhatsApp, Telegram oder Zalo.</li><li>Wir prüfen die Plätze beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis über den von Ihnen gewählten Kanal.</li><li>Wir senden Ihnen per E-Mail eine PayPal-Rechnung mit Ihrem Buchungscode. Die Rechnung lautet auf US-Dollar. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit.</li><li>Sie bezahlen die Rechnung mit PayPal oder mit Kredit- oder Debitkarte. Ein PayPal-Konto ist nicht nötig.</li><li>Nach Ihrer Zahlung bestätigen wir Ihr Ticket.</li></ol>",
       "methodsTitle": "Zahlungsarten",
       "methodsNone": "PayPal-Rechnung, bezahlbar mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte. Die Rechnung lautet auf US-Dollar.",
       "safety": "<h2>Sicher bezahlen</h2><ul><li>Bezahlen Sie nur eine PayPal-Rechnung, die Ihren Buchungscode und den mit Ihnen bestätigten Betrag zeigt.</li><li>Wir fragen nie per Nachricht oder Telefon nach Ihrer Kartennummer.</li><li>Bewahren Sie Ihren PayPal-Beleg bis zum Ende Ihrer Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an oder schreiben Sie uns auf WhatsApp, Telegram oder Zalo.</p>"
@@ -305,10 +305,12 @@
     "next": {
       "pending": "Wir prüfen die Plätze beim Busunternehmen und melden uns über den von Ihnen gewählten Kanal.",
       "confirmed": "Ihr Platz ist bestätigt. Wir senden Ihnen eine PayPal-Rechnung über den Gesamtbetrag per E-Mail. Die Rechnung lautet auf US-Dollar.",
-      "invoiced": "Wir haben Ihnen eine PayPal-Rechnung per E-Mail gesendet. Sie können mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen, auch ohne PayPal-Konto. Nach der Zahlung ist Ihre Buchung abgeschlossen.",
+      "invoiced": "Wir haben Ihnen eine PayPal-Rechnung per E-Mail gesendet. Sie können mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen, auch ohne PayPal-Konto. Nach der Zahlung ist Ihre Buchung abgeschlossen. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit.",
       "paid": "Danke, wir haben Ihre Zahlung erhalten. Wir senden Ihnen die Ticketdaten.",
       "done": "Ihr Ticket ist ausgestellt. Bitte seien Sie vor der Abfahrtszeit am Abholort."
-    }
+    },
+    "payBy": "Zahlbar bis",
+    "vnTime": "vietnamesische Zeit"
   },
   "mail": {
     "hello": "Hallo {name},",
