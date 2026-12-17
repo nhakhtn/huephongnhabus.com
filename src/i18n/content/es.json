@@ -102,7 +102,9 @@
     "ctaText": "Llámanos o escribe por WhatsApp, Telegram o Zalo y te recomendamos una salida y un punto de recogida.",
     "ctaCall": "Llamar al {phone}",
     "ctaZalo": "Escribir por Zalo",
-    "searchGo": "Buscar autobuses"
+    "searchGo": "Buscar autobuses",
+    "tripsTitle": "Horarios y precios",
+    "tripsAll": "Ver todos los viajes y filtros"
   },
   "dir": {
     "perDay": "salidas al día",

@@ -79,7 +79,7 @@ export function langOfPath(pathname) {
   return { lang: m && CODES.includes(m[1]) ? m[1] : 'en', key: null, routeId: '' };
 }
 
-export function rewrite(response, live, pathname) {
+export function rewrite(response, live, pathname, opts = {}) {
   const { lang, key, routeId: rid } = langOfPath(pathname);
   const c = CONTENT[lang] || CONTENT.vi;
   const routeId = key === 'route' && live.routes.has(rid) ? rid : null;
@@ -104,6 +104,26 @@ export function rewrite(response, live, pathname) {
     .on('[data-ch]', { element(el) { const k = el.getAttribute('data-ch'); if (cts[k]) el.setAttribute('href', contactHref(k, cts[k])); } })
     .on('[data-ct]', { element(el) { const k = el.getAttribute('data-ct'); el.setInnerContent(contactText(k, cts[k])); } })
     .on('[data-cs]', { element(el) { if (cts[el.getAttribute('data-cs')]) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } });
+
+  if (key === 'home') {
+    // Danh sách chuyến trên trang chủ (8 chuyến đầu của mỗi chiều)
+    rw = rw.on('[data-live="home-trips"]', {
+      element(el) {
+        const id = el.getAttribute('data-route');
+        const r = live.routes.get(id);
+        if (r) el.setInnerContent(tripList(live.tripsOf(id, lang).slice(0, 8), lang, hueSide(r.from_city, r.to_city)), { html: true });
+      },
+    });
+    // Khách ở gần Phong Nha (đoán theo mạng): mở sẵn chiều Phong Nha → Huế
+    const pn = opts.near === 'phong-nha' ? [...live.routes].find(([, r]) => r.to_city === 'hue')?.[0] : null;
+    if (pn) {
+      rw = rw
+        .on('#home-trips', { element(el) { el.setAttribute('data-default', pn); } })
+        .on('.dir-tab', { element(el) { el.setAttribute('aria-selected', String(el.getAttribute('data-dir') === pn)); } })
+        .on('.home-trip-panel', { element(el) { if (el.getAttribute('data-dir') === pn) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } })
+        .on('#hero-search option[data-dir]', { element(el) { if (el.getAttribute('data-dir') === pn) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } });
+    }
+  }
 
   const faqs = live.faqs ? faqFor(live.faqs, lang) : null;
   if (faqs && faqs.length) {

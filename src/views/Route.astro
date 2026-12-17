@@ -170,6 +170,9 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
     dialog.showModal();
   });
   dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  // Mở sẵn hộp đặt chỗ khi khách bấm Đặt chỗ ở trang chủ (?trip=)
+  const qt = qs.get('trip');
+  if (qt) box.querySelector<HTMLButtonElement>(`.book[data-trip="${CSS.escape(qt)}"]`)?.click();
 
   const say = (text: string) => { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = text; };
   form.addEventListener('submit', async (e) => {

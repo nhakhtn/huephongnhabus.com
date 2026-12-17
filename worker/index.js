@@ -7,6 +7,7 @@
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
 import { loadLive, rewrite } from './live.js';
+import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
@@ -87,7 +88,7 @@ export default {
     if (request.method !== 'GET' || !type.includes('text/html') || (res.status !== 200 && res.status !== 404)) return res;
     try {
       const live = await loadLive(env.DB);
-      const out = rewrite(new Response(res.body, res), live, path);
+      const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude) });
       const headers = new Headers(out.headers);
       headers.delete('etag');
       headers.set('cache-control', 'no-cache');

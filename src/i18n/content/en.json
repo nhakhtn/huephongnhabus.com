@@ -102,7 +102,9 @@
     "ctaText": "Call or message us on WhatsApp, Telegram or Zalo and we will suggest a departure and pick-up point that suit you.",
     "ctaCall": "Call {phone}",
     "ctaZalo": "Message on Zalo",
-    "searchGo": "Find buses"
+    "searchGo": "Find buses",
+    "tripsTitle": "Bus times and fares",
+    "tripsAll": "See all trips and filters"
   },
   "dir": {
     "perDay": "departures a day",

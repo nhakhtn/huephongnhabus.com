@@ -102,7 +102,9 @@
     "ctaText": "전화, WhatsApp, Telegram, Zalo로 연락 주시면 알맞은 편과 승차 장소를 추천해 드립니다.",
     "ctaCall": "{phone}로 전화",
     "ctaZalo": "Zalo로 문의",
-    "searchGo": "버스 찾기"
+    "searchGo": "버스 찾기",
+    "tripsTitle": "시간표와 요금",
+    "tripsAll": "전체 버스와 필터 보기"
   },
   "dir": {
     "perDay": "편/일",

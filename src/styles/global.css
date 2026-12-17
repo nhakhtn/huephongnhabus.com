@@ -300,3 +300,9 @@ dialog h3 { margin-top: 0; }
 .hero-search .btn { align-self: end; padding: 12px 20px; }
 @media (min-width: 760px) { .hero-search { grid-template-columns: 1.6fr 1.2fr .8fr auto; align-items: end; } }
 .no-fee { color: #047857; font-weight: 600; margin: 2px 0 6px; }
+
+.home-trips .section-head { margin-bottom: 14px; }
+.dir-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.dir-tab { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.dir-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.home-trips-more { margin: 16px 0 0; text-align: center; }

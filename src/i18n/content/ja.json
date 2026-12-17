@@ -102,7 +102,9 @@
     "ctaText": "お電話・WhatsApp・Telegram・Zalo でご連絡ください。ぴったりの便と乗車場所をご提案します。",
     "ctaCall": "{phone} に電話",
     "ctaZalo": "Zalo で連絡",
-    "searchGo": "便を探す"
+    "searchGo": "便を探す",
+    "tripsTitle": "時刻と料金",
+    "tripsAll": "すべての便と絞り込みを見る"
   },
   "dir": {
     "perDay": "便/日",
