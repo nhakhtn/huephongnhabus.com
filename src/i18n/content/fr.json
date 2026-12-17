@@ -162,7 +162,7 @@
     ],
     [
       "Puis-je modifier ou annuler mon billet ?",
-      "Les modifications et annulations suivent les règles de chaque compagnie. Consultez la page Modifications et annulations ou demandez-nous avant de payer."
+      "Oui. Avant de payer, l’annulation est gratuite. Après paiement : plus de 48 heures avant le départ, remboursement intégral ; entre 24 et 48 heures, 50 % ; moins de 24 heures, aucun remboursement. Vous pouvez changer de date ou d’horaire jusqu’à 24 heures avant le départ, s’il reste des places. Détails sur la page Modifications et annulations."
     ],
     [
       "Comment payer ?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Modifications et annulations",
       "desc": "Modifier ou annuler un billet réservé via {site}.",
-      "body": "<h2>1. Principe général</h2><p>Chaque compagnie a ses propres règles de modification et d'annulation (délai de prévenance, frais de modification, frais d'annulation). Lors de la réservation, nous vous communiquons les règles de la compagnie choisie avant le paiement.</p><h2>2. Demander une modification ou une annulation</h2><ul><li>Appelez le {hotline} ou écrivez sur WhatsApp, Telegram ou Zalo avec le code du trajet, la date et le nom de la personne qui a réservé.</li><li>Prévenez-nous le plus tôt possible avant le départ pour avoir plus de choix.</li></ul><h2>3. Remboursement</h2><p>Tout remboursement suit les règles de la compagnie communiquées lors de la réservation. Nous vous indiquons le montant et le délai.</p><h2>4. Si la compagnie annule ou modifie un départ</h2><p>Nous vous contactons pour vous placer sur un autre départ ou vous rembourser selon l'accord avec la compagnie.</p>"
+      "body": "<h2>1. Avant de payer</h2><p>Tant que vous n’avez pas payé la facture PayPal, l’annulation est gratuite. Nous gardons votre place pendant 12 heures après l’envoi de la facture. Si elle n’est toujours pas payée ensuite, nous pouvons libérer la place.</p><h2>2. Annulation après paiement</h2><ul><li>Plus de 48 heures avant le départ : remboursement intégral.</li><li>Entre 24 et 48 heures avant le départ : remboursement de 50 %.</li><li>Moins de 24 heures avant le départ : aucun remboursement.</li><li>Si vous manquez le bus ou n’êtes pas à l’heure au point de prise en charge sans nous prévenir : aucun remboursement.</li></ul><p>Le délai est compté entre la réception de votre demande et l’heure de départ du bus.</p><h2>3. Changer de date ou d’horaire</h2><p>Prévenez-nous au moins 24 heures avant le départ. Le changement est possible s’il reste des places dans le nouveau bus. Si le nouveau billet coûte plus cher, vous payez la différence.</p><h2>4. Si la compagnie annule</h2><p>Si la compagnie de bus annule votre départ, vous choisissez un autre départ (selon les places disponibles) ou un remboursement intégral.</p><h2>5. Comment nous remboursons</h2><p>Nous remboursons via PayPal sur le compte ou la carte utilisés pour payer. Le remboursement arrive en général sous 5 à 10 jours ouvrés, selon PayPal et votre banque.</p><h2>6. Comment faire une demande</h2><ul><li>Appelez le {hotline} ou écrivez-nous sur WhatsApp, Telegram ou Zalo avec votre code de réservation, la date du voyage et le nom de la réservation.</li><li>Prévenez-nous le plus tôt possible : vous aurez plus de départs au choix.</li></ul>"
     },
     "privacy": {
       "title": "Politique de confidentialité",

@@ -162,7 +162,7 @@
     ],
     [
       "Posso alterar ou cancelar minha passagem?",
-      "Alterações e cancelamentos seguem as regras de cada empresa. Veja a página Alterações e cancelamentos ou pergunte antes de pagar."
+      "Sim. Antes de pagar, o cancelamento é gratuito. Depois de pagar: mais de 48 horas antes da partida, reembolso integral; entre 24 e 48 horas, 50%; menos de 24 horas, sem reembolso. Você pode mudar a data ou o horário até 24 horas antes, se houver lugares. Detalhes na página Alterações e cancelamentos."
     ],
     [
       "Como pago?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Alterações e cancelamentos",
       "desc": "Como alterar ou cancelar uma passagem reservada com {site}.",
-      "body": "<h2>1. Regra geral</h2><p>Cada empresa tem suas próprias regras de alteração e cancelamento (prazo de aviso, taxa de alteração, taxa de cancelamento). Na reserva, informamos as regras da empresa escolhida antes do pagamento.</p><h2>2. Pedir alteração ou cancelamento</h2><ul><li>Ligue para {hotline} ou fale no WhatsApp, Telegram ou Zalo com o código da viagem, a data e o nome de quem reservou.</li><li>Avise o quanto antes da saída para ter mais opções.</li></ul><h2>3. Reembolso</h2><p>Reembolsos seguem as regras da empresa informadas na reserva. Diremos o valor e o prazo.</p><h2>4. Se a empresa cancelar ou mudar uma saída</h2><p>Entramos em contato para passar você para outra saída ou devolver o dinheiro conforme o acordo com a empresa.</p>"
+      "body": "<h2>1. Antes de pagar</h2><p>Enquanto você não pagar a fatura do PayPal, pode cancelar sem custo. Reservamos seu lugar por 12 horas após o envio da fatura. Se ela continuar sem pagamento depois disso, podemos liberar o lugar.</p><h2>2. Cancelar depois de pagar</h2><ul><li>Mais de 48 horas antes da partida: reembolso integral.</li><li>Entre 24 e 48 horas antes da partida: reembolso de 50%.</li><li>Menos de 24 horas antes da partida: sem reembolso.</li><li>Se você perder o ônibus ou não estiver no ponto de embarque na hora sem nos avisar: sem reembolso.</li></ul><p>O prazo é contado entre o recebimento do seu pedido e o horário de partida do ônibus.</p><h2>3. Mudar a data ou o horário</h2><p>Avise-nos com pelo menos 24 horas de antecedência. Podemos mudar se houver lugares no novo ônibus. Se a nova passagem custar mais, você paga a diferença.</p><h2>4. Se a empresa cancelar</h2><p>Se a empresa de ônibus cancelar sua partida, você escolhe outra partida (se houver lugares) ou o reembolso integral.</p><h2>5. Como reembolsamos</h2><p>Reembolsamos pelo PayPal para a conta ou o cartão usado no pagamento. Costuma chegar em 5 a 10 dias úteis, conforme o PayPal e seu banco.</p><h2>6. Como pedir</h2><ul><li>Ligue para {hotline} ou fale conosco no WhatsApp, Telegram ou Zalo com seu código de reserva, a data da viagem e o nome da reserva.</li><li>Avise o quanto antes: você terá mais partidas para escolher.</li></ul>"
     },
     "privacy": {
       "title": "Política de privacidade",

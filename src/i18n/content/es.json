@@ -162,7 +162,7 @@
     ],
     [
       "¿Puedo cambiar o cancelar mi billete?",
-      "Los cambios y cancelaciones siguen las normas de cada compañía. Consulta la página Cambios y cancelaciones o pregúntanos antes de pagar."
+      "Sí. Antes de pagar, cancelas gratis. Después de pagar: más de 48 horas antes de la salida, reembolso completo; entre 24 y 48 horas, el 50 %; menos de 24 horas, sin reembolso. Puedes cambiar la fecha o la salida hasta 24 horas antes, si hay plazas. Más detalles en la página Cambios y cancelaciones."
     ],
     [
       "¿Cómo pago?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Cambios y cancelaciones",
       "desc": "Cómo cambiar o cancelar un billete reservado con {site}.",
-      "body": "<h2>1. Principio general</h2><p>Cada compañía tiene sus propias normas de cambio y cancelación (plazo de aviso, coste del cambio, coste de cancelación). Al reservar te indicamos las normas de la compañía elegida antes de pagar.</p><h2>2. Pedir un cambio o una cancelación</h2><ul><li>Llama al {hotline} o escribe por WhatsApp, Telegram o Zalo con el código del viaje, la fecha y el nombre de quien reservó.</li><li>Avísanos lo antes posible antes de la salida para tener más opciones.</li></ul><h2>3. Reembolsos</h2><p>Los reembolsos siguen las normas de la compañía que te indicamos al reservar. Te diremos el importe y el plazo.</p><h2>4. Si la compañía cancela o cambia una salida</h2><p>Te contactamos para pasarte a otra salida o devolverte el dinero según lo acordado con la compañía.</p>"
+      "body": "<h2>1. Antes de pagar</h2><p>Mientras no hayas pagado la factura de PayPal, puedes cancelar gratis. Guardamos tu plaza durante 12 horas desde que enviamos la factura. Si después sigue sin pagar, podemos liberar la plaza.</p><h2>2. Cancelar después de pagar</h2><ul><li>Más de 48 horas antes de la salida: reembolso completo.</li><li>Entre 24 y 48 horas antes de la salida: reembolso del 50 %.</li><li>Menos de 24 horas antes de la salida: sin reembolso.</li><li>Si pierdes el autobús o no estás a tiempo en el punto de recogida sin avisarnos: sin reembolso.</li></ul><p>El plazo se cuenta desde que recibimos tu solicitud hasta la hora de salida del autobús.</p><h2>3. Cambiar la fecha o la salida</h2><p>Avísanos al menos 24 horas antes de la salida. Podemos cambiarte si hay plazas en el nuevo autobús. Si el nuevo billete cuesta más, pagas la diferencia.</p><h2>4. Si la compañía cancela</h2><p>Si la compañía de autobuses cancela tu salida, eliges otra salida (si hay plazas) o el reembolso completo.</p><h2>5. Cómo reembolsamos</h2><p>Reembolsamos por PayPal a la cuenta o tarjeta con la que pagaste. Suele llegar en 5 a 10 días hábiles, según PayPal y tu banco.</p><h2>6. Cómo solicitarlo</h2><ul><li>Llama al {hotline} o escríbenos por WhatsApp, Telegram o Zalo con tu código de reserva, la fecha del viaje y el nombre de la reserva.</li><li>Avísanos cuanto antes: tendrás más salidas para elegir.</li></ul>"
     },
     "privacy": {
       "title": "Política de privacidad",

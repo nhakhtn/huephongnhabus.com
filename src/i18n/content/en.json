@@ -162,7 +162,7 @@
     ],
     [
       "Can I change or cancel my ticket?",
-      "Changes and cancellations follow each bus company's rules. See our Changes and cancellations page or ask us before you pay."
+      "Yes. Before you pay, you can cancel for free. After you pay: more than 48 hours before departure you get a full refund, 24 to 48 hours a 50% refund, and less than 24 hours no refund. You can change the date or departure up to 24 hours before, if seats are available. Details on our Changes and cancellations page."
     ],
     [
       "How do I pay?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Changes and cancellations",
       "desc": "How changes and cancellations work when you book through {site}.",
-      "body": "<h2>1. General rule</h2><p>Each bus company has its own rules for changes and cancellations (notice period, change fee, cancellation fee). When you reserve, we tell you the rules of the company you chose before you pay.</p><h2>2. How to request a change or cancellation</h2><ul><li>Call {hotline} or message us on WhatsApp, Telegram or Zalo with your trip code, travel date and the name of the person who booked.</li><li>Tell us as early as possible before departure to have more alternative buses to choose from.</li></ul><h2>3. Refunds</h2><p>Any refund follows the bus company's rules given to you when you reserved. We will tell you the amount and when you will receive it.</p><h2>4. If the bus company cancels or changes a departure</h2><p>If the bus company cancels or reschedules, we contact you to move you to another departure or refund you as agreed with the bus company.</p>"
+      "body": "<h2>1. Before you pay</h2><p>Until you pay the PayPal invoice, you can cancel for free. We hold your seat for 12 hours after we send the invoice. If it is still unpaid after that, we may release the seat.</p><h2>2. Cancelling after you pay</h2><ul><li>More than 48 hours before departure: full refund.</li><li>Between 24 and 48 hours before departure: 50% refund.</li><li>Less than 24 hours before departure: no refund.</li><li>If you miss the bus or are not at the pick-up point on time without telling us: no refund.</li></ul><p>Times are counted from the moment we receive your request to the departure time of your bus.</p><h2>3. Changing your date or departure</h2><p>Tell us at least 24 hours before departure. We can move you if seats are available on the new bus. If the new ticket costs more, you pay the difference.</p><h2>4. If the bus company cancels</h2><p>If the bus company cancels your departure, you can choose another departure (if seats are available) or a full refund.</p><h2>5. How we refund</h2><p>We refund through PayPal to the account or card you paid with. It usually reaches you in 5 to 10 business days, depending on PayPal and your bank.</p><h2>6. How to ask</h2><ul><li>Call {hotline} or message us on WhatsApp, Telegram or Zalo with your booking code, travel date and the name you booked under.</li><li>Ask as early as you can: you will have more departures to choose from.</li></ul>"
     },
     "privacy": {
       "title": "Privacy policy",

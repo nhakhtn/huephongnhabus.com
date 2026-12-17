@@ -162,7 +162,7 @@
     ],
     [
       "Tôi có đổi hoặc hủy vé được không?",
-      "Việc đổi, hủy vé theo quy định của từng nhà xe. Xem trang Chính sách đổi, hủy vé hoặc hỏi nhân viên trước khi thanh toán."
+      "Được. Khi chưa thanh toán, bạn hủy miễn phí. Sau khi thanh toán: hủy trước giờ xe chạy hơn 48 giờ được hoàn đủ, từ 24 đến 48 giờ hoàn 50%, dưới 24 giờ không hoàn. Bạn đổi ngày hoặc giờ đi được nếu báo trước ít nhất 24 giờ và chuyến mới còn chỗ. Chi tiết ở trang Chính sách đổi, hủy vé."
     ],
     [
       "Thanh toán bằng cách nào?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Chính sách đổi, hủy vé",
       "desc": "Quy định đổi chuyến, hủy vé khi đặt qua {site}.",
-      "body": "<h2>1. Nguyên tắc chung</h2><p>Mỗi nhà xe có quy định đổi, hủy vé riêng (thời hạn báo trước, phí đổi, phí hủy). Khi giữ chỗ, nhân viên sẽ báo quy định của nhà xe bạn chọn trước khi bạn thanh toán.</p><h2>2. Cách yêu cầu đổi hoặc hủy</h2><ul><li>Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram, kèm mã chuyến, ngày đi và họ tên người đặt.</li><li>Báo càng sớm càng tốt trước giờ xe chạy để có nhiều lựa chọn chuyến thay thế.</li></ul><h2>3. Hoàn tiền</h2><p>Số tiền hoàn lại (nếu có) theo quy định của nhà xe đã báo khi giữ chỗ. Nhân viên sẽ thông báo số tiền và thời gian hoàn cho bạn.</p><h2>4. Khi nhà xe hủy hoặc đổi chuyến</h2><p>Nếu nhà xe hủy chuyến hoặc đổi giờ, chúng tôi liên hệ bạn để chuyển sang chuyến khác hoặc hoàn tiền theo thỏa thuận với nhà xe.</p>"
+      "body": "<h2>1. Trước khi thanh toán</h2><p>Khi chưa trả hóa đơn PayPal, bạn hủy miễn phí. Chúng tôi giữ chỗ 12 giờ kể từ khi gửi hóa đơn. Quá thời gian này mà chưa thanh toán, chúng tôi có thể nhả chỗ.</p><h2>2. Hủy sau khi đã thanh toán</h2><ul><li>Hủy trước giờ xe chạy hơn 48 giờ: hoàn đủ 100%.</li><li>Hủy trước giờ xe chạy từ 24 đến 48 giờ: hoàn 50%.</li><li>Hủy trước giờ xe chạy dưới 24 giờ: không hoàn tiền.</li><li>Lỡ xe hoặc không có mặt ở điểm đón đúng giờ mà không báo trước: không hoàn tiền.</li></ul><p>Thời gian tính từ lúc chúng tôi nhận được yêu cầu của bạn đến giờ xe chạy.</p><h2>3. Đổi ngày hoặc giờ đi</h2><p>Bạn báo trước giờ xe chạy ít nhất 24 giờ. Chúng tôi đổi được nếu chuyến mới còn chỗ. Vé mới đắt hơn thì bạn trả thêm phần chênh lệch.</p><h2>4. Khi nhà xe hủy chuyến</h2><p>Nếu nhà xe hủy chuyến của bạn, bạn chọn đi chuyến khác (nếu còn chỗ) hoặc được hoàn đủ tiền.</p><h2>5. Cách hoàn tiền</h2><p>Chúng tôi hoàn qua PayPal về đúng tài khoản hoặc thẻ bạn đã dùng để trả. Tiền thường về trong 5 đến 10 ngày làm việc, tùy PayPal và ngân hàng của bạn.</p><h2>6. Cách yêu cầu đổi hoặc hủy</h2><ul><li>Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram, kèm mã đặt chỗ, ngày đi và họ tên người đặt.</li><li>Báo càng sớm càng tốt để có nhiều chuyến thay thế hơn.</li></ul>"
     },
     "privacy": {
       "title": "Chính sách bảo mật",

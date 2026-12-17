@@ -162,7 +162,7 @@
     ],
     [
       "Kann ich mein Ticket ändern oder stornieren?",
-      "Umbuchungen und Stornierungen richten sich nach den Regeln des jeweiligen Busunternehmens. Lesen Sie die Seite Umbuchung und Stornierung oder fragen Sie uns vor der Zahlung."
+      "Ja. Vor der Bezahlung stornieren Sie kostenlos. Nach der Bezahlung: mehr als 48 Stunden vor Abfahrt volle Erstattung, 24 bis 48 Stunden 50 %, weniger als 24 Stunden keine Erstattung. Datum oder Abfahrt können Sie bis 24 Stunden vorher ändern, wenn Plätze frei sind. Details auf der Seite Umbuchung und Stornierung."
     ],
     [
       "Wie bezahle ich?",
@@ -224,7 +224,7 @@
     "cancel": {
       "title": "Umbuchung und Stornierung",
       "desc": "So ändern oder stornieren Sie ein über {site} gebuchtes Ticket.",
-      "body": "<h2>1. Grundsatz</h2><p>Jedes Busunternehmen hat eigene Regeln für Umbuchung und Stornierung (Frist, Umbuchungsgebühr, Stornogebühr). Bei der Buchung nennen wir Ihnen die Regeln des gewählten Unternehmens vor der Zahlung.</p><h2>2. Umbuchung oder Stornierung anfragen</h2><ul><li>Rufen Sie {hotline} an oder schreiben Sie auf WhatsApp, Telegram oder Zalo mit Fahrtcode, Reisedatum und Namen der buchenden Person.</li><li>Melden Sie sich so früh wie möglich vor der Abfahrt, dann gibt es mehr Möglichkeiten.</li></ul><h2>3. Erstattung</h2><p>Erstattungen richten sich nach den bei der Buchung genannten Regeln des Busunternehmens. Wir nennen Ihnen Betrag und Zeitpunkt.</p><h2>4. Wenn das Busunternehmen eine Fahrt absagt oder ändert</h2><p>Wir melden uns, um Sie auf eine andere Abfahrt umzubuchen oder Ihnen nach Absprache mit dem Unternehmen das Geld zu erstatten.</p>"
+      "body": "<h2>1. Vor der Bezahlung</h2><p>Solange Sie die PayPal-Rechnung nicht bezahlt haben, stornieren Sie kostenlos. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Ist sie danach noch offen, können wir den Platz freigeben.</p><h2>2. Stornierung nach der Bezahlung</h2><ul><li>Mehr als 48 Stunden vor Abfahrt: volle Erstattung.</li><li>24 bis 48 Stunden vor Abfahrt: 50 % Erstattung.</li><li>Weniger als 24 Stunden vor Abfahrt: keine Erstattung.</li><li>Wenn Sie den Bus verpassen oder ohne Nachricht nicht rechtzeitig am Abholpunkt sind: keine Erstattung.</li></ul><p>Maßgeblich ist die Zeit zwischen dem Eingang Ihrer Anfrage bei uns und der Abfahrt des Busses.</p><h2>3. Datum oder Abfahrt ändern</h2><p>Geben Sie uns mindestens 24 Stunden vor Abfahrt Bescheid. Wir buchen um, wenn im neuen Bus Plätze frei sind. Ist die neue Fahrkarte teurer, zahlen Sie die Differenz.</p><h2>4. Wenn das Busunternehmen absagt</h2><p>Sagt das Busunternehmen Ihre Fahrt ab, wählen Sie eine andere Abfahrt (sofern Plätze frei sind) oder die volle Erstattung.</p><h2>5. So erstatten wir</h2><p>Wir erstatten über PayPal auf das Konto oder die Karte, mit der Sie bezahlt haben. Das Geld kommt meist innerhalb von 5 bis 10 Werktagen an, je nach PayPal und Ihrer Bank.</p><h2>6. So stellen Sie eine Anfrage</h2><ul><li>Rufen Sie {hotline} an oder schreiben Sie uns über WhatsApp, Telegram oder Zalo mit Buchungscode, Reisedatum und dem Namen der Buchung.</li><li>Melden Sie sich so früh wie möglich, dann haben Sie mehr Abfahrten zur Auswahl.</li></ul>"
     },
     "privacy": {
       "title": "Datenschutzerklärung",
