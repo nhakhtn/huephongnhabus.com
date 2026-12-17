@@ -54,6 +54,19 @@ function langRedirect(request, url) {
   });
 }
 
+// Địa chỉ của trang cũ (trước khi làm lại) mà Google từng đưa lên kết quả: chuyển hẳn sang trang mới gần nhất.
+// Thêm dòng khi Search Console báo thêm địa chỉ cũ.
+const OLD_SITE = {
+  '/guides/sleeper-bus': '/routes/hue-phong-nha/',
+  '/guides': '/booking-guide/',
+};
+function oldSiteUrl(path) {
+  const p = path.replace(/\/+$/, '').toLowerCase();
+  if (OLD_SITE[p]) return OLD_SITE[p];
+  if (p.startsWith('/guides/')) return '/routes/hue-phong-nha/';
+  return null;
+}
+
 // Địa chỉ tạm *.workers.dev là bản trùng của huephongnhabus.com: báo máy tìm kiếm đừng đưa vào kết quả
 export default {
   async fetch(request, env, ctx) {
@@ -74,7 +87,7 @@ async function handle(request, env, ctx) {
   if (path === '/api/booking') return createBooking(request, env, ctx);
   if (path === '/api/booking/lookup') return lookupBooking(request, env);
 
-  const moved = (request.method === 'GET' || request.method === 'HEAD') && legacyUrl(path);
+  const moved = (request.method === 'GET' || request.method === 'HEAD') && (oldSiteUrl(path) || legacyUrl(path));
   if (moved) return new Response(null, { status: 301, headers: { location: moved + url.search } });
 
   const redirect = langRedirect(request, url);
