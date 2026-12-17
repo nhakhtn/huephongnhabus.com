@@ -7,6 +7,7 @@ import { toUsd, formatVnd } from '../src/i18n/ui.js';
 import { usdRate } from './booking.js';
 import { LANGS } from '../src/i18n/langs.js';
 import * as X from './admin-extra.js';
+import { vexereAdmin, vexereRunNow, vexereProbe } from './vexere.js';
 import { isLoggedIn, sessionCookie, clearCookie, clientIp, tooManyFails, checkPassword, recordFail, clearFails, sameOrigin } from './auth.js';
 
 const MESSAGES = {
@@ -45,7 +46,7 @@ textarea{min-height:80px}.hint{font-weight:400;color:#6b7280;font-size:.82rem}
 
 export function layout(title, body, { active = '', flash = '', error = '' } = {}) {
   const nav = [['/admin/', 'Tổng quan', 'home'], ['/admin/dat-ve/', 'Đặt vé', 'book'], ['/admin/chuyen/', 'Chuyến xe', 'trips'], ['/admin/nha-xe/', 'Nhà xe', 'ops'], ['/admin/loai-xe/', 'Loại xe', 'types'],
-    ['/admin/cau-hoi/', 'Câu hỏi', 'faq'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs'], ['/admin/thong-tin/', 'Liên hệ', 'info'], ['/admin/email/', 'Gmail', 'mail']];
+    ['/admin/cau-hoi/', 'Câu hỏi', 'faq'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs'], ['/admin/thong-tin/', 'Liên hệ', 'info'], ['/admin/email/', 'Gmail', 'mail'], ['/admin/vexere/', 'Vexere', 'vexere']];
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · Quản trị</title><link rel="icon" href="/favicon.svg"><style>${CSS}</style></head><body>
 <header><div class="w"><a class="brand" href="/admin/">Quản trị Huế Phong Nha Bus</a>
@@ -474,6 +475,10 @@ export async function handleAdmin(request, env) {
     if (m[2] === 'xoa' && form) return X.deleteBooking(env, m[1]);
     if (!m[2]) return X.bookingDetail(env, url, m[1]);
   }
+
+  if (path === '/admin/vexere') return vexereAdmin(env, url);
+  if (path === '/admin/vexere/cap-nhat' && form) return vexereRunNow(env);
+  if (path === '/admin/vexere/thu' && method === 'GET') return vexereProbe(env, url);
 
   if (path === '/admin/tin-nhan') return messages(env, url);
   m = path.match(/^\/admin\/tin-nhan\/(\d+)\/(da-doc|xoa)$/);

@@ -7,12 +7,14 @@
 // - Địa chỉ cũ (/en/..., trang tiếng Việt không có /vi/): chuyển hẳn sang địa chỉ mới
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
+// - Cron 2 tiếng một lần: lấy chuyến Huế ⇄ Phong Nha từ Vexere vào D1 (worker/vexere.js), xem ở /admin/vexere/
 import { loadLive, rewrite } from './live.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
 import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
+import { runVexereUpdate } from './vexere.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -69,6 +71,11 @@ export default {
     const out = new Response(res.body, res);
     out.headers.set('x-robots-tag', 'noindex');
     return out;
+  },
+
+  // Cron Trigger (wrangler.jsonc): lấy chuyến từ Vexere
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runVexereUpdate(env, 'cron'));
   },
 };
 

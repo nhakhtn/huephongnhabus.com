@@ -26,6 +26,9 @@
     }
   ],
 
+  // Chạy 2 tiếng một lần (giờ UTC, tức 7h, 9h, 11h... giờ Việt Nam): lấy chuyến từ Vexere (worker/vexere.js)
+  "triggers": { "crons": ["0 */2 * * *"] },
+
   // Kho ảnh R2
   "r2_buckets": [
     {
