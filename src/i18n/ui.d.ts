@@ -10,3 +10,4 @@ export function formatVnd(n: number): string;
 export function hueSide(fromCity: string, toCity: string): 'pick' | 'drop' | null;
 export function formatDuration(m: number, lang?: string): string;
 export function localName(name: string, names: unknown, lang: string): string;
+export const NO_FEE: Record<string, string>;

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "顺化 – 峰牙 巴士票",
+    "tagline": "顺化 – 峰牙 卧铺巴士与VIP包厢车票",
     "homeDesc": "顺化往峰牙、峰牙往顺化的巴士票。比较多家客运公司的班次和票价，通过电话、WhatsApp、Telegram、Zalo 或在线表单预订。"
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "需要帮忙安排行程吗？",
     "ctaText": "打电话，或通过 WhatsApp、Telegram、Zalo 联系，我们为您推荐合适的班次和上车地点。",
     "ctaCall": "拨打 {phone}",
-    "ctaZalo": "Zalo 联系"
+    "ctaZalo": "Zalo 联系",
+    "searchGo": "查找班次"
   },
   "dir": {
     "perDay": "班/天",
@@ -118,7 +119,7 @@
     "lead": "选择方向，查看今天的班次。"
   },
   "route": {
-    "title": "{from} – {to} 巴士：班次与票价",
+    "title": "{from} – {to} 卧铺巴士（VIP包厢）：班次与票价",
     "crumb": "{from} – {to} 巴士",
     "h1": "{from} 到 {to} 的巴士",
     "lead": "每天发车。选择一班车并点击“预订”提交申请，也可以通过电话、WhatsApp、Telegram 或 Zalo 预订。",
@@ -165,7 +166,7 @@
     ],
     [
       "如何付款？",
-      "通过 PayPal 账单付款。座位确认后，我们通过电子邮件发送账单，您可以用 PayPal 账户付款，也可以不注册 PayPal、直接用信用卡或借记卡付款。详情见付款方式页面。账单以美元计价。发送账单后，我们为您保留座位12小时，请在此期间内付款。"
+      "通过 PayPal 账单付款。座位确认后，我们通过电子邮件发送账单，您可以用 PayPal 账户付款，也可以不注册 PayPal、直接用信用卡或借记卡付款。详情见付款方式页面。账单以美元计价。发送账单后，我们为您保留座位12小时，请在此期间内付款。我们不加收 PayPal 手续费，您支付的就是网站上显示的价格。"
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "座位确认后，您通过 PayPal 账单付款。",
       "when": "<h2>流程</h2><ol><li>在班次页面提交预订申请，或通过电话、WhatsApp、Telegram、Zalo 联系我们。</li><li>我们向客运公司核实座位，并通过您选择的方式确认班次、日期、座位数和总价。</li><li>我们通过电子邮件发送注明您预订编号的 PayPal 账单。账单以美元计价。发送账单后，我们为您保留座位12小时，请在此期间内付款。</li><li>您用 PayPal 或信用卡、借记卡支付账单，无需 PayPal 账户。</li><li>付款后，我们为您确认车票。</li></ol>",
       "methodsTitle": "付款方式",
-      "methodsNone": "PayPal 账单，可用 PayPal 账户或信用卡、借记卡支付。账单以美元计价。",
+      "methodsNone": "PayPal 账单，可用 PayPal 账户或信用卡、借记卡支付。账单以美元计价。我们不加收 PayPal 手续费，您支付的就是网站上显示的价格。",
       "safety": "<h2>安全提示</h2><ul><li>只支付注明您的预订编号、金额与我们确认一致的 PayPal 账单。</li><li>我们绝不会通过消息或电话索要您的卡号。</li><li>请保留 PayPal 付款凭证，直到行程结束。</li></ul><p class=\"note\">付款有疑问？请拨打 {hotline}，或通过 WhatsApp、Telegram、Zalo 联系我们。</p>"
     },
     "contact": {

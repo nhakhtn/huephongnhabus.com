@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "Hue to Phong Nha Sleeper Bus Tickets",
+    "tagline": "Hue to Phong Nha Sleeper Bus and VIP Cabin Tickets",
     "homeDesc": "Book a Hue to Phong Nha or Phong Nha to Hue sleeper bus online. Compare times, fares and pick-up points of several bus companies and reserve in minutes."
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "Need help planning your trip?",
     "ctaText": "Call or message us on WhatsApp, Telegram or Zalo and we will suggest a departure and pick-up point that suit you.",
     "ctaCall": "Call {phone}",
-    "ctaZalo": "Message on Zalo"
+    "ctaZalo": "Message on Zalo",
+    "searchGo": "Find buses"
   },
   "dir": {
     "perDay": "departures a day",
@@ -118,7 +119,7 @@
     "lead": "Choose your direction to see today's departures."
   },
   "route": {
-    "title": "{from} to {to} Sleeper Bus: Timetable and Fares",
+    "title": "{from} to {to} Sleeper Bus and VIP Cabin Fares",
     "crumb": "Bus {from} to {to}",
     "h1": "{from} to {to} sleeper bus",
     "lead": "Daily sleeper buses and limousines. Choose a bus and tap Book to send your request, or reserve by WhatsApp, Telegram, Zalo or phone.",
@@ -165,7 +166,7 @@
     ],
     [
       "How do I pay?",
-      "By PayPal invoice. After we confirm your seat, we email you an invoice that you can pay with your PayPal account or with a credit or debit card, without a PayPal account. See our Payment page for details. The invoice is in US dollars. We hold your seat for 12 hours after we send the invoice. Please pay within that time."
+      "By PayPal invoice. After we confirm your seat, we email you an invoice that you can pay with your PayPal account or with a credit or debit card, without a PayPal account. See our Payment page for details. The invoice is in US dollars. We hold your seat for 12 hours after we send the invoice. Please pay within that time. We don’t add PayPal fees: you pay the price shown on the site."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "You pay by PayPal invoice, only after we have confirmed your seat.",
       "when": "<h2>How it works</h2><ol><li>You send a booking request on the bus page, or contact us by phone, WhatsApp, Telegram or Zalo.</li><li>We check seats with the bus company and confirm the departure, date, number of seats and total price on the channel you chose.</li><li>We email you a PayPal invoice that shows your booking code. The invoice is in US dollars. We hold your seat for 12 hours after we send the invoice. Please pay within that time.</li><li>You pay the invoice with PayPal or with a credit or debit card. You don't need a PayPal account.</li><li>Once you have paid, we confirm your ticket.</li></ol>",
       "methodsTitle": "Payment methods",
-      "methodsNone": "PayPal invoice, paid with your PayPal account or with a credit or debit card. The invoice is in US dollars.",
+      "methodsNone": "PayPal invoice, paid with your PayPal account or with a credit or debit card. The invoice is in US dollars. We don’t add PayPal fees: you pay the price shown on the site.",
       "safety": "<h2>Stay safe</h2><ul><li>Only pay a PayPal invoice that shows your booking code and the amount we confirmed with you.</li><li>We never ask for your card number by message or phone.</li><li>Keep your PayPal receipt until your trip is completed.</li></ul><p class=\"note\">Questions about payment? Call {hotline} or message us on WhatsApp, Telegram or Zalo.</p>"
     },
     "contact": {

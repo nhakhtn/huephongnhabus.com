@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "Passagens de ônibus Hue – Phong Nha",
+    "tagline": "Ônibus leito e cabine VIP Hue – Phong Nha",
     "homeDesc": "Passagens de ônibus de Hue para Phong Nha e de Phong Nha para Hue. Compare horários e preços de várias empresas e reserve por telefone, WhatsApp, Telegram, Zalo ou formulário."
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "Precisa de ajuda com a viagem?",
     "ctaText": "Ligue ou fale no WhatsApp, Telegram ou Zalo e indicamos uma saída e um local de embarque adequados.",
     "ctaCall": "Ligar para {phone}",
-    "ctaZalo": "Falar no Zalo"
+    "ctaZalo": "Falar no Zalo",
+    "searchGo": "Buscar ônibus"
   },
   "dir": {
     "perDay": "saídas por dia",
@@ -118,7 +119,7 @@
     "lead": "Escolha o sentido para ver as saídas de hoje."
   },
   "route": {
-    "title": "Ônibus {from} – {to}: horários e preços",
+    "title": "Ônibus leito e cabine VIP {from} – {to}: preços",
     "crumb": "Ônibus {from} – {to}",
     "h1": "Ônibus de {from} para {to}",
     "lead": "Saídas diárias. Escolha um ônibus e toque em Reservar para enviar seu pedido, ou reserve por telefone, WhatsApp, Telegram ou Zalo.",
@@ -165,7 +166,7 @@
     ],
     [
       "Como pago?",
-      "Por fatura do PayPal. Depois de confirmarmos seu lugar, enviamos por e-mail uma fatura que você paga com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Detalhes na página Pagamento. A fatura é em dólares americanos. Reservamos seu lugar por 12 horas após o envio da fatura. Pague dentro desse prazo."
+      "Por fatura do PayPal. Depois de confirmarmos seu lugar, enviamos por e-mail uma fatura que você paga com sua conta PayPal ou com cartão de crédito ou débito, sem conta PayPal. Detalhes na página Pagamento. A fatura é em dólares americanos. Reservamos seu lugar por 12 horas após o envio da fatura. Pague dentro desse prazo. Não cobramos taxa do PayPal: você paga o preço mostrado no site."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "Você paga por fatura do PayPal, somente depois de confirmarmos seu lugar.",
       "when": "<h2>Como funciona</h2><ol><li>Você envia um pedido na página do ônibus, ou fala conosco por telefone, WhatsApp, Telegram ou Zalo.</li><li>Verificamos os lugares com a empresa e confirmamos a saída, a data, o número de lugares e o preço total pelo canal que você escolheu.</li><li>Enviamos por e-mail uma fatura do PayPal com seu código de reserva. A fatura é em dólares americanos. Reservamos seu lugar por 12 horas após o envio da fatura. Pague dentro desse prazo.</li><li>Você paga a fatura com PayPal ou com cartão de crédito ou débito. Não precisa ter conta PayPal.</li><li>Depois do pagamento, confirmamos sua passagem.</li></ol>",
       "methodsTitle": "Formas de pagamento",
-      "methodsNone": "Fatura do PayPal, paga com sua conta PayPal ou com cartão de crédito ou débito. A fatura é em dólares americanos.",
+      "methodsNone": "Fatura do PayPal, paga com sua conta PayPal ou com cartão de crédito ou débito. A fatura é em dólares americanos. Não cobramos taxa do PayPal: você paga o preço mostrado no site.",
       "safety": "<h2>Pague com segurança</h2><ul><li>Pague apenas uma fatura do PayPal que mostre seu código de reserva e o valor que confirmamos com você.</li><li>Nunca pedimos o número do seu cartão por mensagem ou telefone.</li><li>Guarde o recibo do PayPal até o fim da viagem.</li></ul><p class=\"note\">Dúvidas sobre o pagamento? Ligue para {hotline} ou fale conosco no WhatsApp, Telegram ou Zalo.</p>"
     },
     "contact": {

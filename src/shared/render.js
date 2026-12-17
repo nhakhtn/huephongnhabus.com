@@ -27,6 +27,7 @@ export function tripCard(t, lang = 'vi', side = null) {
   </div>
   <div class="trip-buy">
     <div class="price">${esc(formatPrice(t.price, lang))}</div>
+    <div class="no-fee small">${esc(u.noFee)}</div>
     <button type="button" class="btn btn-primary book" data-trip="${esc(t.id)}">${esc(u.book)}</button>
   </div>
 </article>`;

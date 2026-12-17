@@ -101,7 +101,8 @@
     "ctaTitle": "Cần tư vấn chuyến đi?",
     "ctaText": "Gọi hoặc nhắn Zalo, WhatsApp, Telegram, chúng tôi gợi ý chuyến hợp lịch và điểm đón gần bạn.",
     "ctaCall": "Gọi {phone}",
-    "ctaZalo": "Nhắn Zalo"
+    "ctaZalo": "Nhắn Zalo",
+    "searchGo": "Tìm chuyến"
   },
   "dir": {
     "perDay": "chuyến mỗi ngày",
@@ -165,7 +166,7 @@
     ],
     [
       "Thanh toán bằng cách nào?",
-      "Bằng hóa đơn PayPal. Sau khi xác nhận chỗ, chúng tôi gửi hóa đơn qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Xem chi tiết ở trang Hướng dẫn thanh toán. Hóa đơn ghi bằng đô la Mỹ. Chúng tôi giữ chỗ 12 giờ kể từ khi gửi hóa đơn. Bạn vui lòng thanh toán trong thời gian này."
+      "Bằng hóa đơn PayPal. Sau khi xác nhận chỗ, chúng tôi gửi hóa đơn qua email. Bạn trả bằng tài khoản PayPal hoặc bằng thẻ tín dụng, thẻ ghi nợ mà không cần tài khoản PayPal. Xem chi tiết ở trang Hướng dẫn thanh toán. Hóa đơn ghi bằng đô la Mỹ. Chúng tôi giữ chỗ 12 giờ kể từ khi gửi hóa đơn. Bạn vui lòng thanh toán trong thời gian này. Chúng tôi không cộng phí PayPal: bạn trả đúng giá trên trang."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "Bạn thanh toán bằng hóa đơn PayPal, sau khi nhân viên đã xác nhận còn chỗ.",
       "when": "<h2>Các bước</h2><ol><li>Bạn gửi yêu cầu đặt vé trên trang chuyến, hoặc liên hệ qua hotline, Zalo, WhatsApp, Telegram.</li><li>Nhân viên kiểm tra chỗ với nhà xe và xác nhận chuyến, ngày đi, số ghế, tổng tiền qua kênh bạn chọn.</li><li>Chúng tôi gửi hóa đơn PayPal có ghi mã đặt vé của bạn qua email. Hóa đơn ghi bằng đô la Mỹ. Chúng tôi giữ chỗ 12 giờ kể từ khi gửi hóa đơn. Bạn vui lòng thanh toán trong thời gian này.</li><li>Bạn trả hóa đơn bằng PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Không cần có tài khoản PayPal.</li><li>Thanh toán xong, chúng tôi xác nhận vé cho bạn.</li></ol>",
       "methodsTitle": "Hình thức thanh toán",
-      "methodsNone": "Hóa đơn PayPal, trả bằng tài khoản PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Hóa đơn ghi bằng đô la Mỹ.",
+      "methodsNone": "Hóa đơn PayPal, trả bằng tài khoản PayPal hoặc thẻ tín dụng, thẻ ghi nợ. Hóa đơn ghi bằng đô la Mỹ. Chúng tôi không cộng phí PayPal: bạn trả đúng giá trên trang.",
       "safety": "<h2>Lưu ý an toàn</h2><ul><li>Chỉ trả hóa đơn PayPal có ghi mã đặt vé và số tiền nhân viên đã xác nhận với bạn.</li><li>Chúng tôi không bao giờ hỏi số thẻ qua tin nhắn hay điện thoại.</li><li>Giữ lại biên nhận PayPal cho đến khi hoàn thành chuyến đi.</li></ul><p class=\"note\">Có thắc mắc về thanh toán? Gọi {hotline} hoặc nhắn Zalo, WhatsApp, Telegram.</p>"
     },
     "contact": {

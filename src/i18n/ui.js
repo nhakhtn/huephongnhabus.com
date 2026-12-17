@@ -94,6 +94,10 @@ export const HUE_DOOR = {
   ]
 };
 for (const [l, [pick, drop]] of Object.entries(HUE_DOOR)) Object.assign(UI[l], { hotelPick: pick, hotelDrop: drop });
+
+// Dòng dưới giá trên thẻ chuyến: không cộng phí PayPal vào giá
+export const NO_FEE = { vi: 'Không cộng phí PayPal', en: 'No PayPal fee', fr: 'Sans frais PayPal', de: 'Keine PayPal-Gebühr', es: 'Sin comisión de PayPal', pt: 'Sem taxa do PayPal', zh: '不加收PayPal手续费', ja: 'PayPal手数料なし', ko: 'PayPal 수수료 없음', th: 'ไม่บวกค่าธรรมเนียม PayPal', ru: 'Без комиссии PayPal' };
+for (const [l, x] of Object.entries(NO_FEE)) UI[l].noFee = x;
 // Phía Huế của một tuyến: 'pick' khi đi từ Huế, 'drop' khi về Huế
 export const hueSide = (fromCity, toCity) => (fromCity === 'hue' ? 'pick' : toCity === 'hue' ? 'drop' : null);
 

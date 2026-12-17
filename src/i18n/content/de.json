@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "Busfahrkarten Hue – Phong Nha",
+    "tagline": "Schlafbus und VIP-Kabine Hue – Phong Nha",
     "homeDesc": "Busfahrkarten Hue – Phong Nha und zurück. Vergleichen Sie Abfahrtszeiten, Preise und Abholorte mehrerer Busunternehmen und reservieren Sie online."
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "Brauchen Sie Hilfe bei der Planung?",
     "ctaText": "Rufen Sie an oder schreiben Sie auf WhatsApp, Telegram oder Zalo: Wir empfehlen Ihnen eine passende Abfahrt und einen Abholort.",
     "ctaCall": "{phone} anrufen",
-    "ctaZalo": "Auf Zalo schreiben"
+    "ctaZalo": "Auf Zalo schreiben",
+    "searchGo": "Busse finden"
   },
   "dir": {
     "perDay": "Abfahrten pro Tag",
@@ -118,7 +119,7 @@
     "lead": "Wählen Sie Ihre Richtung, um die heutigen Abfahrten zu sehen."
   },
   "route": {
-    "title": "Bus {from} – {to}: Abfahrtszeiten und Preise",
+    "title": "Schlafbus und VIP-Kabine {from} – {to}: Preise",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus von {from} nach {to}",
     "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihre Anfrage zu senden, oder reservieren Sie per Telefon, WhatsApp, Telegram oder Zalo.",
@@ -165,7 +166,7 @@
     ],
     [
       "Wie bezahle ich?",
-      "Per PayPal-Rechnung. Nachdem wir Ihren Platz bestätigt haben, senden wir Ihnen eine Rechnung per E-Mail, die Sie mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen können, auch ohne PayPal-Konto. Details auf der Seite Bezahlung. Die Rechnung lautet auf US-Dollar. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit."
+      "Per PayPal-Rechnung. Nachdem wir Ihren Platz bestätigt haben, senden wir Ihnen eine Rechnung per E-Mail, die Sie mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte bezahlen können, auch ohne PayPal-Konto. Details auf der Seite Bezahlung. Die Rechnung lautet auf US-Dollar. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit. Wir schlagen keine PayPal-Gebühren auf: Sie zahlen den auf der Website angezeigten Preis."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "Sie bezahlen per PayPal-Rechnung, erst nachdem wir Ihren Platz bestätigt haben.",
       "when": "<h2>So funktioniert es</h2><ol><li>Sie senden eine Buchungsanfrage auf der Busseite oder kontaktieren uns per Telefon, WhatsApp, Telegram oder Zalo.</li><li>Wir prüfen die Plätze beim Busunternehmen und bestätigen Abfahrt, Datum, Anzahl der Plätze und Gesamtpreis über den von Ihnen gewählten Kanal.</li><li>Wir senden Ihnen per E-Mail eine PayPal-Rechnung mit Ihrem Buchungscode. Die Rechnung lautet auf US-Dollar. Wir halten Ihren Platz 12 Stunden nach dem Versand der Rechnung frei. Bitte bezahlen Sie innerhalb dieser Zeit.</li><li>Sie bezahlen die Rechnung mit PayPal oder mit Kredit- oder Debitkarte. Ein PayPal-Konto ist nicht nötig.</li><li>Nach Ihrer Zahlung bestätigen wir Ihr Ticket.</li></ol>",
       "methodsTitle": "Zahlungsarten",
-      "methodsNone": "PayPal-Rechnung, bezahlbar mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte. Die Rechnung lautet auf US-Dollar.",
+      "methodsNone": "PayPal-Rechnung, bezahlbar mit Ihrem PayPal-Konto oder mit Kredit- oder Debitkarte. Die Rechnung lautet auf US-Dollar. Wir schlagen keine PayPal-Gebühren auf: Sie zahlen den auf der Website angezeigten Preis.",
       "safety": "<h2>Sicher bezahlen</h2><ul><li>Bezahlen Sie nur eine PayPal-Rechnung, die Ihren Buchungscode und den mit Ihnen bestätigten Betrag zeigt.</li><li>Wir fragen nie per Nachricht oder Telefon nach Ihrer Kartennummer.</li><li>Bewahren Sie Ihren PayPal-Beleg bis zum Ende Ihrer Reise auf.</li></ul><p class=\"note\">Fragen zur Bezahlung? Rufen Sie {hotline} an oder schreiben Sie uns auf WhatsApp, Telegram oder Zalo.</p>"
     },
     "contact": {

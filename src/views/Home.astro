@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DirCard from '../components/DirCard.astro';
 import Icon from '../components/Icon.astro';
-import { routes } from '../lib/data';
+import { routes, city } from '../lib/data';
 import { pageUrl } from '../i18n/langs.js';
 import { cityName } from '../i18n/ui.js';
 import { t, fill, fillText, contacts, siteName } from '../i18n/t';
@@ -24,6 +24,14 @@ const icons = ['compare', 'chat', 'tag', 'pin'];
       <h1>{h.h1}</h1>
       <p class="hero-lead">{h.lead}</p>
       <ul class="hero-badges">{h.badges.map((b: string) => <li>{b}</li>)}</ul>
+      <form class="hero-search" id="hero-search" method="get" action={pageUrl('route', lang, featured[0].id)}>
+        <label>{c.route.tabs}
+          <select name="dir">{featured.map((r) => <option value={pageUrl('route', lang, r.id)}>{cityName(r.from, city(r.from).name, lang)} → {cityName(r.to, city(r.to).name, lang)}</option>)}</select>
+        </label>
+        <label>{c.book.date}<input type="date" name="date" /></label>
+        <label>{c.book.seats}<input type="number" name="seats" min="1" max="20" value="1" inputmode="numeric" /></label>
+        <button type="submit" class="btn btn-primary">{h.searchGo}</button>
+      </form>
     </div>
   </section>
 
@@ -114,3 +122,24 @@ const icons = ['compare', 'chat', 'tag', 'pin'];
     </div>
   </section>
 </Base>
+
+<script>
+  // Thanh tìm nhanh: mở trang chiều xe đã chọn, mang theo ngày và số khách để điền sẵn khi bấm Đặt chỗ
+  const f = document.getElementById('hero-search') as HTMLFormElement | null;
+  if (f) {
+    const d = f.elements.namedItem('date') as HTMLInputElement;
+    const fmt = (x: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(x);
+    d.min = fmt(new Date());
+    d.max = fmt(new Date(Date.now() + 180 * 864e5));
+    d.value = d.min;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = (f.elements.namedItem('dir') as HTMLSelectElement).value;
+      const q = new URLSearchParams();
+      if (d.value) q.set('date', d.value);
+      const n = (f.elements.namedItem('seats') as HTMLInputElement).value;
+      if (n) q.set('seats', n);
+      location.href = url + (q.toString() ? '?' + q : '') + '#trips';
+    });
+  }
+</script>

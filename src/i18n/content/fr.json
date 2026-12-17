@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "Billets de bus Hué – Phong Nha",
+    "tagline": "Bus couchette et cabine VIP Hué – Phong Nha",
     "homeDesc": "Billets de bus Hué – Phong Nha dans les deux sens. Comparez horaires, prix et lieux de prise en charge de plusieurs compagnies et réservez en ligne."
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "Besoin d'aide pour votre trajet ?",
     "ctaText": "Appelez-nous ou écrivez sur WhatsApp, Telegram ou Zalo : nous vous proposons un départ et un lieu de prise en charge adaptés.",
     "ctaCall": "Appeler le {phone}",
-    "ctaZalo": "Écrire sur Zalo"
+    "ctaZalo": "Écrire sur Zalo",
+    "searchGo": "Voir les bus"
   },
   "dir": {
     "perDay": "départs par jour",
@@ -118,7 +119,7 @@
     "lead": "Choisissez votre sens pour voir les départs du jour."
   },
   "route": {
-    "title": "Bus {from} – {to} : horaires et prix",
+    "title": "Bus couchette et cabine VIP {from} – {to} : prix",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus de {from} à {to}",
     "lead": "Départs quotidiens. Choisissez un bus et touchez Réserver pour envoyer votre demande, ou réservez par téléphone, WhatsApp, Telegram ou Zalo.",
@@ -165,7 +166,7 @@
     ],
     [
       "Comment payer ?",
-      "Par facture PayPal. Après confirmation de votre place, nous vous envoyons par e-mail une facture que vous pouvez payer avec votre compte PayPal ou par carte de crédit ou de débit, sans compte PayPal. Voir la page Paiement pour les détails. La facture est en dollars américains. Nous gardons votre place pendant 12 heures après l’envoi de la facture. Merci de payer dans ce délai."
+      "Par facture PayPal. Après confirmation de votre place, nous vous envoyons par e-mail une facture que vous pouvez payer avec votre compte PayPal ou par carte de crédit ou de débit, sans compte PayPal. Voir la page Paiement pour les détails. La facture est en dollars américains. Nous gardons votre place pendant 12 heures après l’envoi de la facture. Merci de payer dans ce délai. Nous n’ajoutons pas de frais PayPal : vous payez le prix affiché sur le site."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "Vous payez par facture PayPal, uniquement après la confirmation de votre place.",
       "when": "<h2>Comment ça marche</h2><ol><li>Vous envoyez une demande depuis la page du bus, ou nous contactez par téléphone, WhatsApp, Telegram ou Zalo.</li><li>Nous vérifions les places auprès de la compagnie et confirmons le départ, la date, le nombre de places et le prix total sur le canal choisi.</li><li>Nous vous envoyons par e-mail une facture PayPal portant votre code de réservation. La facture est en dollars américains. Nous gardons votre place pendant 12 heures après l’envoi de la facture. Merci de payer dans ce délai.</li><li>Vous payez la facture avec PayPal ou par carte de crédit ou de débit. Aucun compte PayPal n'est nécessaire.</li><li>Une fois le paiement reçu, nous confirmons votre billet.</li></ol>",
       "methodsTitle": "Moyens de paiement",
-      "methodsNone": "Facture PayPal, payable avec votre compte PayPal ou par carte de crédit ou de débit. La facture est en dollars américains.",
+      "methodsNone": "Facture PayPal, payable avec votre compte PayPal ou par carte de crédit ou de débit. La facture est en dollars américains. Nous n’ajoutons pas de frais PayPal : vous payez le prix affiché sur le site.",
       "safety": "<h2>Restez prudent</h2><ul><li>Ne payez qu'une facture PayPal qui porte votre code de réservation et le montant que nous avons confirmé avec vous.</li><li>Nous ne demandons jamais votre numéro de carte par message ou par téléphone.</li><li>Conservez votre reçu PayPal jusqu'à la fin de votre voyage.</li></ul><p class=\"note\">Une question sur le paiement ? Appelez le {hotline} ou écrivez-nous sur WhatsApp, Telegram ou Zalo.</p>"
     },
     "contact": {

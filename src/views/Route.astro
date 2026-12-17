@@ -150,6 +150,12 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   dateInput.min = today;
   const max = new Date(Date.now() + 180 * 864e5);
   dateInput.max = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(max);
+  // Ngày và số khách mang sang từ thanh tìm nhanh ở trang chủ
+  const qs = new URLSearchParams(location.search);
+  const qd = qs.get('date') || '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(qd) && qd >= dateInput.min && qd <= dateInput.max) dateInput.value = qd;
+  const qn = Number(qs.get('seats'));
+  if (Number.isInteger(qn) && qn >= 1 && qn <= 20) (form.elements.namedItem('seats') as HTMLInputElement).value = String(qn);
 
   box.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');

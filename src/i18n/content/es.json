@@ -1,6 +1,6 @@
 {
   "meta": {
-    "tagline": "Billetes de autobús Hue – Phong Nha",
+    "tagline": "Autobús cama y cabina VIP Hue – Phong Nha",
     "homeDesc": "Billetes de autobús de Hue a Phong Nha y de Phong Nha a Hue. Compara horarios y precios de varias compañías y reserva por teléfono, WhatsApp, Telegram, Zalo o formulario."
   },
   "nav": {
@@ -101,7 +101,8 @@
     "ctaTitle": "¿Necesitas ayuda con tu viaje?",
     "ctaText": "Llámanos o escribe por WhatsApp, Telegram o Zalo y te recomendamos una salida y un punto de recogida.",
     "ctaCall": "Llamar al {phone}",
-    "ctaZalo": "Escribir por Zalo"
+    "ctaZalo": "Escribir por Zalo",
+    "searchGo": "Buscar autobuses"
   },
   "dir": {
     "perDay": "salidas al día",
@@ -118,7 +119,7 @@
     "lead": "Elige tu sentido para ver las salidas de hoy."
   },
   "route": {
-    "title": "Autobús {from} – {to}: horarios y precios",
+    "title": "Autobús cama y cabina VIP {from} – {to}: precios",
     "crumb": "Autobús {from} – {to}",
     "h1": "Autobús de {from} a {to}",
     "lead": "Salidas diarias. Elige un autobús y toca Reservar para enviar tu solicitud, o reserva por teléfono, WhatsApp, Telegram o Zalo.",
@@ -165,7 +166,7 @@
     ],
     [
       "¿Cómo pago?",
-      "Con una factura de PayPal. Cuando confirmamos tu plaza, te enviamos por correo una factura que puedes pagar con tu cuenta de PayPal o con tarjeta de crédito o débito, sin cuenta de PayPal. Más detalles en la página Pago. La factura está en dólares estadounidenses. Guardamos su plaza durante 12 horas desde el envío de la factura. Por favor, pague dentro de ese plazo."
+      "Con una factura de PayPal. Cuando confirmamos tu plaza, te enviamos por correo una factura que puedes pagar con tu cuenta de PayPal o con tarjeta de crédito o débito, sin cuenta de PayPal. Más detalles en la página Pago. La factura está en dólares estadounidenses. Guardamos su plaza durante 12 horas desde el envío de la factura. Por favor, pague dentro de ese plazo. No añadimos comisiones de PayPal: paga el precio que ve en la web."
     ]
   ],
   "pages": {
@@ -192,7 +193,7 @@
       "lead": "Pagas con una factura de PayPal, solo después de que confirmemos tu plaza.",
       "when": "<h2>Cómo funciona</h2><ol><li>Envías una solicitud desde la página del autobús, o nos contactas por teléfono, WhatsApp, Telegram o Zalo.</li><li>Comprobamos las plazas con la compañía y confirmamos la salida, la fecha, el número de plazas y el precio total por el canal que elegiste.</li><li>Te enviamos por correo una factura de PayPal con tu código de reserva. La factura está en dólares estadounidenses. Guardamos su plaza durante 12 horas desde el envío de la factura. Por favor, pague dentro de ese plazo.</li><li>Pagas la factura con PayPal o con tarjeta de crédito o débito. No necesitas cuenta de PayPal.</li><li>Una vez pagado, confirmamos tu billete.</li></ol>",
       "methodsTitle": "Formas de pago",
-      "methodsNone": "Factura de PayPal, que se paga con tu cuenta de PayPal o con tarjeta de crédito o débito. La factura está en dólares estadounidenses.",
+      "methodsNone": "Factura de PayPal, que se paga con tu cuenta de PayPal o con tarjeta de crédito o débito. La factura está en dólares estadounidenses. No añadimos comisiones de PayPal: paga el precio que ve en la web.",
       "safety": "<h2>Paga con seguridad</h2><ul><li>Paga solo una factura de PayPal que muestre tu código de reserva y el importe que confirmamos contigo.</li><li>Nunca te pedimos el número de tarjeta por mensaje ni por teléfono.</li><li>Guarda el recibo de PayPal hasta terminar tu viaje.</li></ul><p class=\"note\">¿Dudas sobre el pago? Llama al {hotline} o escríbenos por WhatsApp, Telegram o Zalo.</p>"
     },
     "contact": {
