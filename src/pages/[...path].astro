@@ -8,7 +8,9 @@ import Faq from '../views/Faq.astro';
 import Payment from '../views/Payment.astro';
 import Contact from '../views/Contact.astro';
 import Lookup from '../views/Lookup.astro';
-import { LANGS, PAGES, pageUrl } from '../i18n/langs.js';
+import Guide from '../views/Guide.astro';
+import Guides from '../views/Guides.astro';
+import { LANGS, PAGES, GUIDES, pageUrl } from '../i18n/langs.js';
 import { routes, type Route } from '../lib/data';
 
 export function getStaticPaths() {
@@ -17,11 +19,12 @@ export function getStaticPaths() {
   for (const l of LANGS) {
     for (const key of Object.keys(PAGES)) out.push({ params: { path: param(pageUrl(key, l.code)) }, props: { lang: l.code, key } });
     for (const r of routes) out.push({ params: { path: param(pageUrl('route', l.code, r.id)) }, props: { lang: l.code, key: 'route', route: r } });
+    for (const id of GUIDES) out.push({ params: { path: param(pageUrl('post', l.code, id)) }, props: { lang: l.code, key: 'post', post: id } });
   }
   return out;
 }
 
-const { lang, key, route } = Astro.props as { lang: string; key: string; route?: Route };
+const { lang, key, route, post } = Astro.props as { lang: string; key: string; route?: Route; post?: string };
 ---
 {key === 'home' && <Home lang={lang} />}
 {key === 'routes' && <Routes lang={lang} />}
@@ -31,3 +34,5 @@ const { lang, key, route } = Astro.props as { lang: string; key: string; route?:
 {key === 'payment' && <Payment lang={lang} />}
 {key === 'contact' && <Contact lang={lang} />}
 {key === 'lookup' && <Lookup lang={lang} />}
+{key === 'guides' && <Guides lang={lang} />}
+{key === 'post' && post && <Guide lang={lang} id={post} />}

@@ -9,6 +9,10 @@ const CONTENT: Record<string, any> = {};
 for (const l of LANGS) CONTENT[l.code] = files[`./content/${l.code}.json`];
 
 export const t = (lang: string) => CONTENT[lang] || CONTENT.vi;
+
+// Bài hướng dẫn: src/i18n/guides/<mã>.json; ngôn ngữ chưa dịch thì dùng bản tiếng Anh
+const guideFiles = import.meta.glob('./guides/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+export const guides = (lang: string) => guideFiles[`./guides/${lang}.json`] || guideFiles['./guides/en.json'];
 export const contacts = effective(contactDefaults(site));
 export const siteName = (lang: string) => (lang === 'vi' ? site.nameVi : site.name);
 export const domain = new URL(site.url).host;
@@ -29,6 +33,7 @@ export function fill(str: string, lang: string, vars: Record<string, string | nu
       case 'telegram': return chLink('telegram', 'Telegram');
       case 'url': return pageUrl(arg, lang);
       case 'route': return pageUrl('route', lang, arg);
+      case 'guide': return pageUrl('post', lang, arg);
       default: return k in vars ? String(vars[k]) : m;
     }
   });

@@ -55,16 +55,10 @@ function langRedirect(request, url) {
 }
 
 // Địa chỉ của trang cũ (trước khi làm lại) mà Google từng đưa lên kết quả: chuyển hẳn sang trang mới gần nhất.
-// Thêm dòng khi Search Console báo thêm địa chỉ cũ.
-const OLD_SITE = {
-  '/guides/sleeper-bus': '/routes/hue-phong-nha/',
-  '/guides': '/booking-guide/',
-};
+// Thêm dòng khi Search Console báo thêm địa chỉ cũ. (Các bài /guides/... nay là trang thật, không chuyển nữa.)
+const OLD_SITE = {};
 function oldSiteUrl(path) {
-  const p = path.replace(/\/+$/, '').toLowerCase();
-  if (OLD_SITE[p]) return OLD_SITE[p];
-  if (p.startsWith('/guides/')) return '/routes/hue-phong-nha/';
-  return null;
+  return OLD_SITE[path.replace(/\/+$/, '').toLowerCase()] || null;
 }
 
 // Địa chỉ tạm *.workers.dev là bản trùng của huephongnhabus.com: báo máy tìm kiếm đừng đưa vào kết quả

@@ -1,0 +1,38 @@
+---
+// Danh sách bài hướng dẫn, chia nhóm
+import Base from '../layouts/Base.astro';
+import { pageUrl } from '../i18n/langs.js';
+import { t, guides } from '../i18n/t';
+interface Props { lang: string }
+const { lang } = Astro.props;
+const c = t(lang);
+const G = guides(lang);
+const ix = G.index;
+---
+<Base lang={lang} pageKey="guides" title={ix.metaTitle || ix.title} description={ix.lead}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs"><a href={pageUrl('home', lang)}>{c.nav.home}</a> › {G.ui.label}</nav>
+      <h1>{ix.title}</h1>
+      <p>{ix.lead}</p>
+    </div>
+  </section>
+  <div class="wrap guide">
+    <p class="guide-intro">{ix.intro}</p>
+    {ix.groups.map((grp: { title: string; desc: string; items: string[] }) => (
+      <section class="guide-section">
+        <h2>{grp.title}</h2>
+        <p class="muted">{grp.desc}</p>
+        <div class="guide-cards">
+          {grp.items.filter((id) => G.items[id]).map((id) => (
+            <a class="guide-card" href={pageUrl('post', lang, id)}>
+              <span class="kicker">{G.items[id].kicker}</span>
+              <strong>{G.items[id].title}</strong>
+              <span>{G.items[id].card}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

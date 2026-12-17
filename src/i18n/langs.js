@@ -33,21 +33,31 @@ export const PAGES = {
   cancel: { vi: 'chinh-sach/doi-huy-ve', x: 'policy/cancellation' },
   privacy: { vi: 'chinh-sach/bao-mat', x: 'policy/privacy' },
   lookup: { vi: 'tra-cuu-ve', x: 'my-booking' },
+  guides: { vi: 'guides', x: 'guides' },
 };
+
+// Bài hướng dẫn (src/i18n/guides/<mã>.json): địa chỉ giống nhau ở mọi ngôn ngữ, giữ đúng địa chỉ cũ của trang.
+// Hầu hết nằm dưới /guides/<bài>/; riêng Huế và Phong Nha nằm ở gốc (/hue/, /phong-nha/).
+export const GUIDES = ['sleeper-bus', 'vietnam-by-bus-north-to-south', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hanoi', 'ninh-binh',
+  'da-nang-hoi-an', 'nha-trang-da-lat', 'hai-van-pass', 'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days', 'hue', 'phong-nha'];
+const ROOT_GUIDES = ['hue', 'phong-nha'];
+const guidePath = (id) => (ROOT_GUIDES.includes(id) ? id : `guides/${id}`);
 
 const fieldOf = (lang) => (lang === 'vi' ? 'vi' : 'x');
 
 function matchSlug(slug, field) {
   const r = slug.match(new RegExp(`^${PAGES.routes[field]}/([a-z0-9-]+)$`));
   if (r) return { key: 'route', routeId: r[1] };
+  const g = GUIDES.find((id) => guidePath(id) === slug);
+  if (g) return { key: 'post', routeId: g };
   for (const [key, p] of Object.entries(PAGES)) if (p[field] === slug) return { key, routeId: '' };
   return null;
 }
 
-// key: tên trang trong PAGES, hoặc 'route' kèm routeId
+// key: tên trang trong PAGES, hoặc 'route' kèm routeId, hoặc 'post' (bài hướng dẫn) kèm mã bài
 export function pageUrl(key, lang = DEFAULT_LANG, routeId = '') {
   const f = fieldOf(lang);
-  const slug = key === 'route' ? `${PAGES.routes[f]}/${routeId}` : PAGES[key][f];
+  const slug = key === 'route' ? `${PAGES.routes[f]}/${routeId}` : key === 'post' ? guidePath(routeId) : PAGES[key][f];
   const prefix = lang === DEFAULT_LANG ? '' : `/${lang}`;
   return slug ? `${prefix}/${slug}/` : `${prefix}/`;
 }
@@ -71,7 +81,7 @@ export function legacyUrl(pathname) {
   }
   if (/^\/[a-z]{2}(\/|$)/.test(pathname) && CODES.includes(pathname.slice(1, 3))) return null;
   const slug = pathname.replace(/^\/+|\/+$/g, '');
-  if (!slug) return null;
+  if (!slug || matchSlug(slug, 'x')) return null; // đã là trang tiếng Anh (vd. /guides/..., /hue/)
   const hit = matchSlug(slug, 'vi');
   return hit ? pageUrl(hit.key, 'vi', hit.routeId) : null;
 }

@@ -1,0 +1,67 @@
+---
+// Một bài hướng dẫn (nội dung ở src/i18n/guides/<mã>.json)
+import Base from '../layouts/Base.astro';
+import DirCard from '../components/DirCard.astro';
+import { routes } from '../lib/data';
+import { pageUrl } from '../i18n/langs.js';
+import { t, fill, fillText, guides, siteName } from '../i18n/t';
+import site from '../data/site.json';
+interface Props { lang: string; id: string }
+const { lang, id } = Astro.props;
+const c = t(lang);
+const G = guides(lang);
+const g = G.items[id];
+const faq: string[][] = g.faq || [];
+const facts: string[][] = g.facts || [];
+const url = (u: string) => new URL(u, site.url).href;
+const strip = (s: string) => fill(s, lang).replace(/<[^>]+>/g, '');
+const jsonLd: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: fillText(g.lead, lang), inLanguage: lang, mainEntityOfPage: url(pageUrl('post', lang, id)), publisher: { '@type': 'Organization', name: siteName(lang), url: url(pageUrl('home', lang)) } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: c.nav.home, item: url(pageUrl('home', lang)) },
+    { '@type': 'ListItem', position: 2, name: G.ui.label, item: url(pageUrl('guides', lang)) },
+    { '@type': 'ListItem', position: 3, name: g.title, item: url(pageUrl('post', lang, id)) },
+  ] },
+];
+if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map((f) => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: strip(f[1]) } })) });
+const related: string[] = (g.related || []).filter((r: string) => G.items[r]);
+---
+<Base lang={lang} pageKey="post" routeId={id} title={g.metaTitle || g.title} description={fillText(g.lead, lang)} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs"><a href={pageUrl('home', lang)}>{c.nav.home}</a> › <a href={pageUrl('guides', lang)}>{G.ui.label}</a> › {g.title}</nav>
+      {g.kicker && <p class="kicker">{g.kicker}</p>}
+      <h1>{g.title}</h1>
+      <p set:html={fill(g.lead, lang)} />
+    </div>
+  </section>
+  <div class="wrap guide">
+    {facts.length > 0 && <ul class="facts">{facts.map((f) => <li><span class="muted">{f[0]}</span><strong>{f[1]}</strong></li>)}</ul>}
+    <article class="prose" set:html={fill(g.body, lang)} />
+    {faq.length > 0 && (
+      <section class="guide-section">
+        <h2>{G.ui.faq}</h2>
+        <div class="faq">{faq.map((f) => <details><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}</div>
+      </section>
+    )}
+    <section class="guide-section">
+      <h2>{G.ui.ctaTitle}</h2>
+      <p class="muted">{G.ui.ctaText}</p>
+      <div class="directions guide-dirs">{routes.map((r) => <DirCard route={r} lang={lang} />)}</div>
+    </section>
+    {related.length > 0 && (
+      <section class="guide-section">
+        <h2>{G.ui.more}</h2>
+        <div class="guide-cards">
+          {related.map((r) => (
+            <a class="guide-card" href={pageUrl('post', lang, r)}>
+              <span class="kicker">{G.items[r].kicker}</span>
+              <strong>{G.items[r].title}</strong>
+              <span>{G.items[r].card}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</Base>

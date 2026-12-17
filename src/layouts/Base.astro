@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { LANGS, langInfo, pageUrl } from '../i18n/langs.js';
 import { cityName } from '../i18n/ui.js';
-import { t, fill, chLink, contacts, siteName } from '../i18n/t';
+import { t, fill, chLink, contacts, siteName, guides } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import { routes, city } from '../lib/data';
 import site from '../data/site.json';
@@ -16,11 +16,12 @@ const info = langInfo(lang);
 const name = siteName(lang);
 const here = pageUrl(pageKey, lang, routeId);
 const canonical = new URL(here, Astro.site).href;
-const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : `${title} | ${name}`;
+const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : pageKey === 'post' || pageKey === 'guides' ? title : `${title} | ${name}`;
 const vi = lang === 'vi';
 const cn = (id: string) => cityName(id, city(id).name, lang);
 const nav = [
   ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, ...(r.from === 'hue' ? { from: `${cn(r.from)} →`, to: cn(r.to) } : { from: cn(r.from), to: `→ ${cn(r.to)}` }), dir: true })),
+  { href: pageUrl('guides', lang), label: guides(lang).ui.label, current: pageKey === 'post' },
   { href: pageUrl('guide', lang), label: c.nav.guide },
   { href: pageUrl('lookup', lang), label: c.nav.lookup },
   { href: pageUrl('contact', lang), label: c.nav.contact },
@@ -59,7 +60,7 @@ const hidden = (k: string) => !contacts[k];
         <label for="menu-toggle" class="menu-btn" aria-label={c.nav.menu}>☰</label>
         <nav class="main-nav" aria-label={c.nav.main}>
           {nav.map((n) => (
-            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={here === n.href ? 'page' : undefined} aria-label={n.dir ? n.label : undefined}>{n.dir ? <><span>{n.from}</span> <span>{n.to}</span></> : n.label}</a>
+            <a href={n.href} class={n.dir ? 'dir' : undefined} aria-current={here === n.href || n.current ? 'page' : undefined} aria-label={n.dir ? n.label : undefined}>{n.dir ? <><span>{n.from}</span> <span>{n.to}</span></> : n.label}</a>
           ))}
         </nav>
         <div class="header-tools">
@@ -105,6 +106,7 @@ const hidden = (k: string) => !contacts[k];
           <h4>{c.footer.support}</h4>
           <ul>
             <li><a href={pageUrl('guide', lang)}>{c.links.guide}</a></li>
+            <li><a href={pageUrl('guides', lang)}>{guides(lang).ui.label}</a></li>
             <li><a href={pageUrl('lookup', lang)}>{c.links.lookup}</a></li>
             <li><a href={pageUrl('payment', lang)}>{c.links.payment}</a></li>
             <li><a href={pageUrl('faq', lang)}>{c.links.faq}</a></li>

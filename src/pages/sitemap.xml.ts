@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
 import { routes } from '../lib/data';
-import { LANGS, PAGES, pageUrl } from '../i18n/langs.js';
+import { LANGS, PAGES, GUIDES, pageUrl } from '../i18n/langs.js';
 
 // Mỗi trang kèm các bản ngôn ngữ khác (hreflang) để công cụ tìm kiếm hiểu đó là bản dịch của nhau
 export const GET: APIRoute = ({ site }) => {
   const abs = (u: string) => new URL(u, site).href;
-  const items: [string, string][] = [...Object.keys(PAGES).map((k) => [k, ''] as [string, string]), ...routes.map((r) => ['route', r.id] as [string, string])];
+  const items: [string, string][] = [...Object.keys(PAGES).map((k) => [k, ''] as [string, string]), ...routes.map((r) => ['route', r.id] as [string, string]), ...GUIDES.map((id) => ['post', id] as [string, string])];
   const urls: string[] = [];
   for (const [key, id] of items) {
     const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.html || l.code}" href="${abs(pageUrl(key, l.code, id))}"/>`).join('\n')
