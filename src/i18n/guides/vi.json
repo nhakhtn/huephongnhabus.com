@@ -5,225 +5,444 @@
     "more": "Cẩm nang khác",
     "read": "Đọc cẩm nang",
     "ctaTitle": "Sẵn sàng đặt vé?",
-    "ctaText": "Xem tất cả các chuyến giữa Huế và Phong Nha và đặt vé chỉ trong vài phút. Bạn chỉ thanh toán sau khi chúng tôi xác nhận chỗ."
+    "ctaText": "So sánh mọi chuyến xe giữa Huế và Phong Nha, gửi yêu cầu đặt vé chỉ trong một phút, và bạn chỉ thanh toán sau khi chúng tôi xác nhận chỗ."
   },
   "index": {
-    "metaTitle": "Cẩm nang du lịch Việt Nam: xe giường nằm, tuyến đường và điểm đến",
-    "title": "Cẩm nang du lịch Việt Nam",
+    "metaTitle": "Cẩm nang du lịch Huế & Phong Nha: xe khách, hang động và lịch trình",
+    "title": "Cẩm nang du lịch Huế & Phong Nha",
     "kicker": "Cẩm nang du lịch",
-    "lead": "Lời khuyên thật lòng, thiết thực để đi Việt Nam bằng xe khách, từ chính những người giữ chỗ cho bạn.",
-    "intro": "Dù là đêm đầu tiên bạn đi xe giường nằm hay chặng tiếp theo trong hành trình xuyên Việt, các cẩm nang này giúp bạn chọn đúng xe, biết trước những gì sẽ gặp và tận hưởng trọn vẹn từng nơi bạn ghé.",
+    "lead": "Mọi điều bạn cần cho chuyến đi giữa Huế và Phong Nha: nên đi xe nào, xem gì ở mỗi đầu tuyến và sắp xếp ngày đi ra sao.",
+    "intro": "Chúng tôi chỉ bán vé một tuyến duy nhất, Huế ⇄ Phong Nha, nên các cẩm nang này tập trung vào tuyến đó. Bạn sẽ biết xe khách trên cung đường này hoạt động thế nào, nên làm gì ở cố đô và ở vùng hang động, cùng những lịch trình đơn giản khớp với giờ xe chạy.",
     "groups": [
-      { "title": "Huế & Phong Nha", "desc": "Tuyến xe chính của chúng tôi: xe khách và lịch trình giữa Huế và các hang động Phong Nha.", "items": ["hue-to-phong-nha", "phong-nha-to-hue", "phong-nha-day-trip-from-hue", "phong-nha-2-days"] },
-      { "title": "Lên kế hoạch", "desc": "Xe giường nằm và limousine hoạt động thế nào, một lộ trình dọc cả nước và các mẹo hữu ích.", "items": ["sleeper-bus", "vietnam-by-bus-north-to-south", "limousine-vs-sleeper-bus", "bus-travel-tips"] },
-      { "title": "Điểm đến", "desc": "Nên xem gì, ăn gì ở từng điểm dừng, đi lúc nào, và xe nào đưa bạn đi tiếp.", "items": ["hue", "phong-nha", "hanoi", "ninh-binh", "da-nang-hoi-an", "nha-trang-da-lat", "hai-van-pass"] }
+      {
+        "title": "Chuyến đi Huế – Phong Nha",
+        "desc": "Đi từ nơi này đến nơi kia, theo cả hai chiều, và nên dành bao nhiêu thời gian cho Phong Nha.",
+        "items": [
+          "hue-to-phong-nha",
+          "phong-nha-to-hue",
+          "phong-nha-day-trip-from-hue",
+          "phong-nha-2-days"
+        ]
+      },
+      {
+        "title": "Chọn xe",
+        "desc": "Các loại xe trên tuyến này, đi xe cảm giác ra sao, và mẹo thiết thực cho ngày lên đường.",
+        "items": [
+          "sleeper-bus",
+          "limousine-vs-sleeper-bus",
+          "bus-travel-tips"
+        ]
+      },
+      {
+        "title": "Hai đầu tuyến",
+        "desc": "Nên xem gì, ăn gì và làm gì ở Huế và ở Phong Nha.",
+        "items": [
+          "hue",
+          "phong-nha"
+        ]
+      }
     ]
   },
   "items": {
     "sleeper-bus": {
-      "metaTitle": "Cẩm nang xe giường nằm ở Việt Nam: cabin, nhà vệ sinh, hành lý và mẹo hay",
-      "kicker": "Lên kế hoạch",
-      "title": "Cẩm nang đầy đủ về xe giường nằm ở Việt Nam",
-      "lead": "Xe giường nằm cabin VIP thực sự ra sao, cách chọn xe tốt và cách ngủ ngon trên chuyến xe đêm.",
-      "card": "Cabin, nhà vệ sinh, hành lý và cách ngủ ngon trên chuyến xe đêm đầu tiên.",
-      "facts": [["Giường", "Nằm phẳng, dài khoảng 1,8 m"], ["Nhà vệ sinh", "Có trên xe 22 cabin"], ["Hành lý", "Vali lớn để dưới khoang hành lý"], ["Đồ quý giá", "Luôn giữ bên mình"]],
-      "body": "<h2>Xe giường nằm là gì?</h2><p>Việt Nam dài và hẹp: từ Hà Nội ở phía Bắc đến Nha Trang ở phía Nam là hơn 1.200 km đường bộ. Xe giường nằm biến những quãng đường dài ấy thành một đêm nghỉ ngơi. Thay vì ghế ngồi, xe có hai tầng giường, nên bạn nằm xuống, ngủ một giấc và thức dậy ở thành phố mới mà không tốn tiền khách sạn đêm đó.</p><p>Có hai loại chính. Xe giường nằm thường kiểu cũ có ba dãy giường ngả lưng với hai lối đi hẹp. Xe giường nằm cabin VIP đời mới có cabin riêng với rèm hoặc cửa trượt, nệm tử tế, màn hình, cổng sạc và riêng tư hơn nhiều. Với đa số du khách, xe cabin đáng để trả thêm chút ít.</p><h2>Bên trong một cabin VIP</h2><ul><li>Giường nằm phẳng dài khoảng 1,8 m, có gối và chăn sạch</li><li>Rèm hoặc cửa trượt để riêng tư</li><li>Màn hình riêng, đèn đọc sách và cửa gió điều hòa tự chỉnh</li><li>Cổng sạc USB hoặc USB-C, và Wi-Fi trên hầu hết các xe</li><li>Nước suối đóng chai, nhiều xe còn có khăn ướt</li></ul><p><strong>Tầng trên hay tầng dưới?</strong> Cabin tầng dưới dễ leo vào hơn và cảm giác vững hơn một chút. Cabin tầng trên nhìn đường rõ hơn và đôi khi rẻ hơn chút ít. Các cặp đôi thường đặt được hai cabin cạnh nhau; gia đình có con nhỏ thường chọn tầng dưới.</p><h2>22 hay 24 cabin: chuyện nhà vệ sinh</h2><p>Phần lớn xe cabin VIP có hai kiểu bố trí. Xe 22 cabin bớt đi hai cabin để làm nhà vệ sinh trên xe. Xe 24 cabin không có nhà vệ sinh, nên bạn phải đợi đến trạm dừng nghỉ, thường cứ 3–4 tiếng một lần. Trên chuyến xe đêm 10–13 tiếng, có nhà vệ sinh là khác hẳn, nên bạn hãy hỏi chúng tôi chuyến của mình dùng kiểu xe nào trước khi đặt.</p><h2>Một chuyến xe đêm diễn ra thế nào</h2><ul><li><strong>Đón khách:</strong> trên nhiều tuyến, nhà xe đón bạn tại khách sạn hoặc văn phòng ở trung tâm; riêng tuyến Huế – Phong Nha, mọi nhà xe trên trang của chúng tôi đều đón bạn tận khách sạn ở Huế. Bạn chuẩn bị sẵn sàng trước 30 phút, vì xe trung chuyển và xe khách có thể đến sớm hoặc trễ một chút.</li><li><strong>Lên xe:</strong> bạn cởi giày ở cửa (có túi nilon để đựng) và vali lớn được xếp vào khoang hành lý.</li><li><strong>Ban đêm:</strong> đèn được tắt bớt sau giờ đầu tiên. Xe dừng ở một hai quán ăn ven đường để hành khách ăn uống và đi vệ sinh.</li><li><strong>Đến nơi:</strong> xe đường dài thường đến vào sáng sớm. Nhiều khách sạn sẽ giữ hành lý giúp hoặc cho nhận phòng sớm với phụ phí nhỏ nếu bạn hỏi trước.</li></ul><h2>Hành lý, trẻ em và đồ ăn</h2><ul><li><strong>Hành lý:</strong> mỗi người một vali lớn và một túi nhỏ là bình thường. Đồ quá nặng hoặc cồng kềnh (xe đạp, thùng hàng, đồ điện tử lớn) cần thỏa thuận trước khi đi.</li><li><strong>Đồ quý giá:</strong> giữ hộ chiếu, điện thoại, sạc và tiền bên mình trong cabin, đừng bao giờ để dưới khoang hành lý.</li><li><strong>Trẻ em:</strong> trên hầu hết các xe, trẻ nhỏ có thể nằm chung cabin với bố mẹ; trẻ lớn hơn cần vé riêng. Bạn hỏi chúng tôi khi đặt vé nhé.</li><li><strong>Đồ ăn:</strong> mang theo đồ ăn vặt và nước uống cho cả đêm. Quán ở trạm dừng có bán cơm, mì và đồ uống, nhưng chất lượng không đồng đều.</li></ul><h2>Mẹo để ngủ ngon</h2><ul><li>Mang theo áo khoác mỏng hoặc khăn quàng: điều hòa ban đêm có thể khá lạnh.</li><li>Nút tai và bịt mắt giúp ích rất nhiều trong đêm đầu tiên.</li><li>Tránh ăn quá no và uống cà phê ngay trước giờ xe chạy.</li><li>Tải sẵn phim, nhạc trước khi đi; Wi-Fi trên đường có thể chậm.</li><li>Nếu hay say xe, bạn chọn cabin tầng dưới và uống thuốc trước khi xe chạy.</li></ul>",
-      "faq": [
-        ["Xe giường nằm ở Việt Nam có an toàn không?", "Có. Xe khách đường dài là cách đi lại bình thường của các gia đình Việt. Bạn chọn nhà xe uy tín, giữ đồ quý giá bên mình và đặt vé qua đơn vị xác nhận chỗ bằng văn bản."],
-        ["Người cao có nằm vừa cabin giường nằm không?", "Giường dài khoảng 1,8 m. Người cao đến khoảng 1,85 m thường nằm vừa; người cao hơn có thể phải co gối một chút. Cabin tầng dưới thường cho cảm giác rộng rãi hơn."],
-        ["Xe giường nằm có nhà vệ sinh không?", "Nhiều xe cabin VIP có. Xe 22 cabin có nhà vệ sinh trên xe; xe 24 cabin thì không và dừng nghỉ cứ 3–4 tiếng một lần. Bạn hỏi chúng tôi chuyến của mình dùng kiểu xe nào nhé."],
-        ["Tôi có cần in vé không?", "Không cần. Chỉ cần xác nhận đặt vé trên điện thoại là đủ. Bạn mở sẵn khi lên xe."]
+      "metaTitle": "Cẩm nang xe giường nằm Huế – Phong Nha: cabin, nhà vệ sinh và mẹo hay",
+      "kicker": "Chọn xe",
+      "title": "Cẩm nang đầy đủ về xe giường nằm giữa Huế và Phong Nha",
+      "lead": "Bên trong xe cabin trên tuyến này ra sao, cách chọn xe phù hợp và cách nghỉ ngơi dọc đường.",
+      "card": "Cabin, nhà vệ sinh, hành lý và cách nghỉ ngơi thoải mái trên xe giường nằm Huế – Phong Nha.",
+      "facts": [
+        [
+          "Giường",
+          "Nằm phẳng, trong cabin riêng"
+        ],
+        [
+          "Nhà vệ sinh",
+          "Có trên một số xe"
+        ],
+        [
+          "Hành lý lớn",
+          "Để dưới khoang hành lý"
+        ],
+        [
+          "Hành trình",
+          "Khoảng 4 tiếng"
+        ]
       ],
-      "related": ["vietnam-by-bus-north-to-south", "limousine-vs-sleeper-bus", "bus-travel-tips"]
-    },
-    "vietnam-by-bus-north-to-south": {
-      "metaTitle": "Đi Việt Nam bằng xe khách: lộ trình 2–3 tuần từ Hà Nội đến Đà Lạt",
-      "kicker": "Lịch trình",
-      "title": "Xuyên Việt bằng xe khách: từ Hà Nội đến Đà Lạt trong 2–3 tuần",
-      "lead": "Một lộ trình dọc đất nước đã được kiểm chứng, kèm loại xe và thời gian cho từng chặng.",
-      "card": "Hà Nội → Ninh Bình → Phong Nha → Huế → Hội An → Nha Trang → Đà Lạt, từng chặng một.",
-      "facts": [["Thời gian", "14–21 ngày"], ["Số chặng", "6–7 chuyến xe"], ["Xe đêm", "3–4"], ["Chiều đi", "Chiều nào cũng được"]],
-      "body": "<h2>Toàn cảnh lộ trình</h2><p>Phần lớn du khách đi Việt Nam theo một đường thẳng, từ Bắc vào Nam hoặc ngược lại. Xe khách nối mọi điểm dừng trên lộ trình kinh điển này, và xe đêm giúp bạn đi hết những chặng dài trong lúc ngủ. Dưới đây là kế hoạch đủ thời gian để tận hưởng từng nơi.</p><div class='table-wrap'><table><thead><tr><th>Chặng</th><th>Loại xe</th><th>Thời gian</th></tr></thead><tbody><tr><td>Hà Nội → Ninh Bình</td><td>Xe limousine địa phương</td><td>Khoảng 2 tiếng</td></tr><tr><td>Ninh Bình → Phong Nha</td><td>Cabin VIP, chạy đêm</td><td>Khoảng 6 tiếng</td></tr><tr><td><a href='{route:phong-nha-hue}'>Phong Nha → Huế</a></td><td>Xe giường nằm hoặc xe ngày</td><td>Khoảng 4 tiếng</td></tr><tr><td>Huế → Hội An</td><td>Limousine, đón trả tận khách sạn</td><td>Khoảng 3,5 tiếng</td></tr><tr><td>Hội An → Nha Trang</td><td>Cabin VIP, chạy ngày hoặc đêm</td><td>Khoảng 9 tiếng</td></tr><tr><td>Nha Trang → Đà Lạt</td><td>Xe khách địa phương hoặc limousine</td><td>Khoảng 4 tiếng</td></tr></tbody></table></div><p>Trên trang này, chúng tôi bán vé chặng Phong Nha ↔ Huế cả hai chiều. Với các chặng khác, khách sạn hoặc đại lý địa phương có thể đặt xe giúp bạn.</p><p>Ít thời gian? Bỏ qua Ninh Bình và đi thẳng xe đêm Hà Nội → Phong Nha, hoặc đi một mạch từ Hà Nội đến Hội An trong một đêm.</p><h2>Ngày 1–5: Hà Nội và Ninh Bình</h2><p>Dành hai ba ngày ở <a href='{guide:hanoi}'>Hà Nội</a>: phố cổ, hồ Hoàn Kiếm, Văn Miếu và ăn món đường phố nhiều nhất có thể. Sau đó đi một đoạn ngắn về phía Nam đến <a href='{guide:ninh-binh}'>Ninh Bình</a>, nơi những ngọn núi đá vôi nhô lên giữa đồng lúa. Ở hai đêm là lý tưởng: một ngày đi thuyền ở Tràng An hoặc Tam Cốc, một ngày đạp xe và leo Hang Múa ngắm cảnh.</p><p>Từ Ninh Bình, xe đêm đi Phong Nha xuất phát vào buổi tối, nhiều chuyến đón tại khách sạn.</p><h2>Ngày 6–11: Phong Nha, Huế và Hội An</h2><p><a href='{guide:phong-nha}'>Phong Nha</a> có những hang động thuộc loại lớn nhất thế giới. Bạn nên dành hai ngày: động Thiên Đường, đi thuyền vào động Phong Nha và dạo một vòng vùng quê. Rồi đi tiếp đến <a href='{guide:hue}'>Huế</a>, cố đô xưa, với Kinh thành, lăng tẩm các vua và ẩm thực nổi tiếng.</p><p>Từ Huế đi Hội An, xe limousine đón bạn tại khách sạn rồi vượt <a href='{guide:hai-van-pass}'>đèo Hải Vân</a> hoặc đi qua hầm. Dành ít nhất ba đêm ở <a href='{guide:da-nang-hoi-an}'>Hội An và Đà Nẵng</a>: phố cổ lung linh đèn lồng, bãi biển và một chiếc áo sơ mi hay váy may đo.</p><h2>Ngày 12–18: Nha Trang và Đà Lạt</h2><p>Xe Hội An → Nha Trang chạy buổi sáng hoặc qua đêm, mất khoảng 9 tiếng. <a href='{guide:nha-trang-da-lat}'>Nha Trang</a> là nơi để tắm biển, ra đảo và lặn ngắm san hô. Từ đó, xe khách địa phương leo dốc khoảng 4 tiếng lên Đà Lạt, thành phố núi mát mẻ với rừng thông, thác nước và vườn hoa.</p><p>Từ Đà Lạt, bạn có thể quay ra Bắc bằng xe Đà Lạt → Hội An, hoặc đi tiếp về TP Hồ Chí Minh.</p><h2>Khi nào nên đi</h2><p>Thời tiết ở miền Bắc, miền Trung và miền Nam khác nhau, nên lúc nào cũng có một vùng đang đẹp:</p><ul><li><strong>Miền Bắc (Hà Nội, Ninh Bình):</strong> đẹp nhất từ tháng 10 đến tháng 4; mùa đông (tháng 12–tháng 2) có thể se lạnh và âm u, mùa hè nóng ẩm.</li><li><strong>Miền Trung (Phong Nha, Huế, Hội An):</strong> đẹp nhất từ tháng 2 đến tháng 8; từ tháng 9 đến tháng 12 thường mưa lớn và có bão.</li><li><strong>Nam Trung Bộ (Nha Trang, Đà Lạt):</strong> Nha Trang nắng gần như quanh năm, trừ tháng 10–12; Đà Lạt mát mẻ quanh năm và khô ráo nhất từ tháng 12 đến tháng 4.</li></ul><h2>Mẹo cho cả hành trình</h2><ul><li>Đặt xe đêm trước vài ngày vào mùa cao điểm (tháng 7–8, dịp Giáng sinh và nhất là Tết Nguyên đán).</li><li>Sau mỗi chuyến xe đêm, dành một ngày thong thả.</li><li>Mang một túi nhỏ đựng nước, đồ ăn vặt, áo khoác và sạc điện thoại để dùng trên xe.</li><li>Lưu số WhatsApp của chúng tôi: nếu chuyến xe Huế ↔ Phong Nha của bạn có gì thay đổi, chúng tôi làm việc với nhà xe giúp bạn.</li></ul>",
+      "body": "<h2>Một chuyến xe giường nằm ngắn</h2><p>Xe giường nằm ở Việt Nam vốn sinh ra cho những chuyến đêm đường dài, nhưng trên chặng 4 tiếng giữa Huế và Phong Nha, đây đơn giản là cách đi thoải mái nhất. Bạn được nằm duỗi thẳng thay vì ngồi suốt chặng, và với chuyến đêm hay chuyến trước bình minh, bạn có thể ngủ thật sự.</p><h2>Bên trong cabin</h2><p>Phần lớn xe trên tuyến này là limousine giường phòng có cabin riêng. Một cabin thông thường có:</p><ul><li>Giường nằm phẳng, có gối và chăn</li><li>Rèm hoặc cửa để riêng tư</li><li>Đèn, cửa gió điều hòa và cổng sạc riêng</li><li>Trên nhiều xe có thêm Wi-Fi và một chai nước</li></ul><p><strong>Tầng dưới hay tầng trên?</strong> Cabin tầng dưới dễ leo vào hơn và đỡ chòng chành khi qua khúc cua; cabin tầng trên ngắm cảnh rõ hơn. Gia đình có con nhỏ thường chọn tầng dưới.</p><h2>Có hay không có nhà vệ sinh</h2><p>Bảng giờ chạy của chúng tôi có hai loại xe cabin: có nhà vệ sinh trên xe và không có. Với chuyến ban ngày khoảng 4 tiếng, loại nào cũng ổn vì xe có dừng dọc đường. Với chuyến đêm hoặc trước bình minh, xe có nhà vệ sinh sẽ dễ chịu hơn. Bảng giờ chạy ghi rõ loại xe của từng chuyến: <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a> và <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</p><h2>Chuyến đi diễn ra thế nào</h2><ol><li><strong>Đón khách:</strong> ở Huế, nhà xe đón bạn tại khách sạn; ở Phong Nha, bạn lên xe trong thị trấn. Bạn chuẩn bị sẵn sàng trước 30 phút so với giờ chúng tôi báo, vì xe có thể đến sớm hoặc trễ.</li><li><strong>Lên xe:</strong> bạn cởi giày ở cửa, hành lý lớn được xếp vào khoang hành lý.</li><li><strong>Trên đường:</strong> ban đêm đèn được tắt bớt, và xe có thể dừng nghỉ ngắn dọc đường.</li><li><strong>Đến nơi:</strong> ở Huế, xe trả bạn tận khách sạn; ở Phong Nha, xe dừng trong thị trấn.</li></ol><h2>Hành lý và đồ quý giá</h2><ul><li>Mỗi người thường mang một vali lớn và một túi nhỏ. Nếu có xe đạp, thùng hàng hay đồ cồng kềnh, bạn báo chúng tôi trước chuyến đi.</li><li>Luôn giữ hộ chiếu, điện thoại, tiền và thuốc bên mình trong cabin, đừng bao giờ để dưới khoang hành lý.</li><li>Trẻ nhỏ thường có thể nằm chung cabin với bố hoặc mẹ; bạn hỏi chúng tôi khi đặt vé.</li></ul><h2>Nghỉ ngơi thoải mái</h2><ul><li>Một áo khoác mỏng hoặc khăn quàng: điều hòa có thể khá lạnh.</li><li>Nút tai và bịt mắt cho các chuyến đêm.</li><li>Tất (vớ), vì bạn đi chân không trên xe.</li><li>Nếu hay say xe, bạn chọn cabin tầng dưới và uống thuốc trước khi lên xe.</li></ul>",
       "faq": [
-        ["Đi Việt Nam bằng xe khách cần bao nhiêu ngày?", "Hai tuần là đủ cho những điểm nổi bật từ Hà Nội đến Hội An; ba tuần thì bạn thêm được Nha Trang và Đà Lạt mà không phải vội."],
-        ["Nên đi từ Bắc vào Nam hay từ Nam ra Bắc?", "Chiều nào cũng ổn như nhau. Bạn chọn chiều đi hợp với thời tiết: miền Trung đẹp nhất từ tháng 2 đến tháng 8, miền Bắc từ tháng 10 đến tháng 4."],
-        ["Tôi có thể đặt trước các chuyến xe không?", "Trên trang này, bạn đặt được chặng Huế ↔ Phong Nha cả hai chiều, và chúng tôi xác nhận từng vé trước khi bạn thanh toán. Nhiều du khách đặt chặng kế tiếp trước vài ngày để giữ lịch linh hoạt."]
+        [
+          "Xe giường nằm có an toàn không?",
+          "Có. Xe khách là phương tiện đi lại hằng ngày ở Việt Nam. Bạn giữ đồ quý giá bên mình và đặt vé qua dịch vụ xác nhận chỗ bằng văn bản trước khi bạn thanh toán."
+        ],
+        [
+          "Xe có nhà vệ sinh không?",
+          "Một số xe có. Bảng giờ chạy của chúng tôi ghi rõ chuyến nào là xe cabin có nhà vệ sinh trên xe."
+        ],
+        [
+          "Người cao có nằm vừa cabin không?",
+          "Giường được thiết kế cho người lớn có chiều cao trung bình. Người rất cao có thể phải co gối một chút; cabin tầng dưới thường cảm giác rộng hơn."
+        ],
+        [
+          "Tôi có cần vé in ra giấy không?",
+          "Không. Xác nhận trên điện thoại là đủ. Bạn mở sẵn khi lên xe."
+        ]
       ],
-      "related": ["sleeper-bus", "hanoi", "da-nang-hoi-an"]
+      "related": [
+        "limousine-vs-sleeper-bus",
+        "bus-travel-tips",
+        "hue-to-phong-nha"
+      ]
     },
     "limousine-vs-sleeper-bus": {
-      "metaTitle": "Xe limousine hay xe giường nằm ở Việt Nam? Cách chọn",
-      "kicker": "Lên kế hoạch",
-      "title": "Xe limousine hay xe giường nằm: loại nào hợp với chuyến đi của bạn?",
-      "lead": "Hai cách đi lại thoải mái giữa các thành phố Việt Nam, mỗi cách hợp với một kiểu hành trình.",
-      "card": "So sánh độ thoải mái, thời gian, cách đón và giá vé để bạn chọn đúng xe.",
-      "facts": [["Limousine", "Hợp nhất dưới 5 tiếng"], ["Giường nằm", "Hợp nhất trên 6 tiếng"], ["Đón khách", "Thường tận khách sạn"], ["Huế ↔ Phong Nha", "Có cả hai, khoảng 4 tiếng"]],
-      "body": "<h2>Trả lời ngắn gọn</h2><p>Với hành trình đến khoảng năm tiếng, như Đà Nẵng đi Huế hay Huế đi Hội An, xe limousine nhanh hơn, linh hoạt hơn và thường đón bạn tận khách sạn. Với hành trình dài từ sáu tiếng trở lên, nhất là đi đêm, xe giường nằm cabin VIP cho bạn nằm thẳng mà ngủ, lại tiết kiệm được một đêm khách sạn.</p><h2>So sánh song song</h2><div class='table-wrap'><table><thead><tr><th></th><th>Xe limousine (9 chỗ)</th><th>Xe VIP 28 chỗ</th><th>Xe giường nằm cabin VIP</th></tr></thead><tbody><tr><th>Chỗ ngồi</th><td>Ghế da rộng kiểu thương gia</td><td>Ghế ngả có massage</td><td>Giường nằm phẳng trong cabin riêng</td></tr><tr><th>Phù hợp cho</th><td>Chuyến ngày 2–5 tiếng</td><td>Chuyến ngày 3–4 tiếng</td><td>Chuyến 6–13 tiếng, đi đêm</td></tr><tr><th>Đón khách</th><td>Thường tại khách sạn</td><td>Văn phòng hoặc điểm đón trung tâm</td><td>Khách sạn hoặc văn phòng, tùy tuyến</td></tr><tr><th>Nhà vệ sinh</th><td>Không có; chuyến ngắn</td><td>Không có; dừng ở trạm nghỉ</td><td>Có trên xe 22 cabin</td></tr><tr><th>Hành lý</th><td>Vừa phải; báo trước nếu có vali lớn</td><td>Khoang hành lý dưới gầm xe</td><td>Khoang hành lý rộng</td></tr></tbody></table></div><h2>Vì sao chọn xe limousine</h2><ul><li><strong>Đón trả tận nơi:</strong> trên nhiều tuyến, tài xế đón bạn tại khách sạn và trả ở khách sạn tiếp theo.</li><li>Nhiều chuyến, có tuyến cứ mỗi tiếng một chuyến.</li><li>Nhanh hơn xe lớn trên đường đèo và trong phố đông.</li><li>Yên tĩnh, riêng tư: chỉ có chín hành khách.</li></ul><h2>Vì sao chọn xe giường nằm</h2><ul><li>Nằm thẳng mà ngủ: chuyến 12 tiếng đi qua đêm thấy ngắn hơn hẳn.</li><li>Tiết kiệm một đêm khách sạn và một ngày đi đường.</li><li>Cabin riêng có màn hình, cổng sạc và chăn.</li><li>Có nhà vệ sinh trên xe 22 cabin.</li></ul><p>Đọc <a href='{guide:sleeper-bus}'>cẩm nang đầy đủ về xe giường nằm</a> để biết những gì sẽ gặp trên chuyến xe đêm đầu tiên.</p><h2>Gợi ý của chúng tôi theo từng tuyến</h2><ul><li><strong>Huế ↔ Phong Nha:</strong> khoảng 4 tiếng, nên loại nào cũng hợp: limousine hoặc xe ngày, hoặc xe giường nằm cabin nếu bạn muốn nằm nghỉ. Xem <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a> và <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</li><li><strong>Huế ↔ Đà Nẵng / Hội An:</strong> limousine hoặc xe VIP 28 chỗ chạy ban ngày.</li><li><strong>Phong Nha → Đà Nẵng / Hội An:</strong> limousine chạy ban ngày, khoảng 6–7 tiếng.</li><li><strong>Hà Nội → Huế, Đà Nẵng hoặc Hội An:</strong> xe giường nằm cabin VIP chạy đêm.</li><li><strong>Hội An / Đà Nẵng → Nha Trang hoặc Đà Lạt:</strong> xe giường nằm cabin VIP chạy đêm.</li></ul>",
-      "faq": [
-        ["Xe limousine có giống xe riêng không?", "Không. Xe limousine đi chung với tối đa tám hành khách khác, nhưng thoải mái hơn nhiều so với xe khách nhỏ thông thường và thường đón bạn tận khách sạn."],
-        ["Tôi có mang vali lớn lên xe limousine được không?", "Thường là được, mỗi người một vali. Nếu bạn mang nhiều hơn hoặc có đồ cồng kềnh, hãy báo khi đặt vé để chúng tôi kiểm tra với nhà xe."]
+      "metaTitle": "Limousine hay xe giường nằm từ Huế đi Phong Nha? Cách chọn",
+      "kicker": "Chọn xe",
+      "title": "Limousine hay xe giường nằm: loại nào hợp với chuyến Huế – Phong Nha của bạn?",
+      "lead": "So sánh ba loại xe trên tuyến này để bạn chọn được loại hợp với giờ đi của mình.",
+      "card": "Ghế ngồi, cabin, cabin có nhà vệ sinh: nên đặt loại nào và vào lúc nào.",
+      "facts": [
+        [
+          "Limousine ghế ngồi",
+          "Chuyến ban ngày"
+        ],
+        [
+          "Xe cabin",
+          "Giờ nào cũng hợp"
+        ],
+        [
+          "Cabin + WC",
+          "Chuyến đêm"
+        ],
+        [
+          "Mọi loại xe",
+          "Khoảng 4 tiếng"
+        ]
       ],
-      "related": ["sleeper-bus", "hue-to-phong-nha", "bus-travel-tips"]
+      "body": "<h2>Ba lựa chọn</h2><p>Trên tuyến Huế – Phong Nha, bảng giờ chạy của chúng tôi có ba loại xe. Loại nào cũng mất khoảng 4 tiếng, và ở Huế loại nào cũng đón hoặc trả bạn tận khách sạn.</p><div class='table-wrap'><table><thead><tr><th></th><th>Limousine ghế ngồi</th><th>Limousine giường phòng</th><th>Limousine giường phòng có WC</th></tr></thead><tbody><tr><th>Cách đi</th><td>Ngồi, trên ghế lớn ngả được</td><td>Nằm, trong cabin riêng</td><td>Nằm, trong cabin riêng</td></tr><tr><th>Nhà vệ sinh</th><td>Không, dừng nghỉ ngắn dọc đường</td><td>Không, dừng nghỉ ngắn dọc đường</td><td>Có, ngay trên xe</td></tr><tr><th>Hợp nhất với</th><td>Ban ngày, nhóm nhỏ</td><td>Ngày hay đêm đều được</td><td>Chuyến đêm và trước bình minh</td></tr><tr><th>Số chuyến</th><td>Ít hơn, chủ yếu ban ngày</td><td>Phần lớn các chuyến</td><td>Vài chuyến mỗi ngày</td></tr></tbody></table></div><h2>Limousine ghế ngồi</h2><p>Xe van chỉ có ít ghế, rộng và êm. Cảm giác như đi xe đưa đón riêng, thường nhanh hơn một chút, và hợp với chuyến ban ngày khi bạn muốn ngồi ngắm cảnh qua cửa sổ. Nếu muốn ngủ thì loại này không lý tưởng lắm.</p><h2>Limousine giường phòng</h2><p>Lựa chọn phổ biến nhất trên tuyến này. Bạn nằm duỗi thẳng trong cabin riêng có rèm, đèn và cổng sạc. Đi giờ nào cũng thoải mái, và với chuyến đêm, bạn có thể nghỉ ngơi thật sự. Đọc <a href='{guide:sleeper-bus}'>cẩm nang xe giường nằm</a> để biết bên trong xe ra sao.</p><h2>Limousine giường phòng có WC</h2><p>Vẫn là những cabin ấy, nhưng có thêm nhà vệ sinh trên xe. Với chuyến ban ngày 4 tiếng thì khác biệt không nhiều, nhưng với xe chạy sau nửa đêm hoặc trước bình minh, bạn có thể nghỉ ngơi mà không phải chờ đến trạm dừng.</p><h2>Chúng tôi gợi ý</h2><ul><li><strong>Đi buổi sáng hoặc buổi chiều, muốn ngắm cảnh:</strong> limousine ghế ngồi, hoặc xe cabin giường nằm.</li><li><strong>Đi tối muộn, sau nửa đêm hoặc trước bình minh:</strong> limousine giường phòng có WC.</li><li><strong>Đi cùng trẻ nhỏ:</strong> cabin giường nằm tầng dưới, để các bé được nằm.</li></ul><p>Bảng giờ chạy ghi rõ loại xe của từng chuyến: <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a> và <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</p>",
+      "faq": [
+        [
+          "Limousine có giống xe riêng không?",
+          "Không. Limousine đi chung với hành khách khác, nhưng có ít ghế hơn và ghế rộng hơn xe khách nhỏ thông thường, và đón bạn tận khách sạn ở Huế."
+        ],
+        [
+          "Tôi có mang được vali lớn không?",
+          "Thường mỗi người một vali. Nếu bạn có nhiều hơn hoặc có đồ cồng kềnh, hãy báo khi đặt vé để chúng tôi hỏi lại nhà xe."
+        ]
+      ],
+      "related": [
+        "sleeper-bus",
+        "hue-to-phong-nha",
+        "bus-travel-tips"
+      ]
     },
     "bus-travel-tips": {
-      "metaTitle": "Mẹo đi xe khách ở Việt Nam: an toàn, chiêu lừa, thanh toán và hành lý",
-      "kicker": "Mẹo hay",
-      "title": "Đi xe khách ở Việt Nam: mẹo về an toàn, thanh toán và hành lý",
-      "lead": "Lời khuyên thiết thực từ đội ngũ hỗ trợ của chúng tôi để mọi chuyến xe đều suôn sẻ, an toàn và nhẹ nhàng.",
-      "card": "Đặt vé an toàn, thanh toán, giờ đón và nên mang gì lên xe.",
-      "facts": [["Sẵn sàng", "Trước 30 phút"], ["Thanh toán", "Sau khi được xác nhận"], ["Giữ bên mình", "Hộ chiếu, điện thoại, tiền"], ["Hỗ trợ", "WhatsApp, Telegram, Zalo"]],
-      "body": "<h2>Đặt vé an toàn</h2><ul><li>Đặt vé với đơn vị xác nhận chỗ, giờ chạy và điểm đón bằng văn bản trước khi bạn trả tiền.</li><li>Cẩn thận với vé rất rẻ bán ngoài đường: có thể đó là xe giường nằm thường kiểu cũ chứ không phải xe cabin VIP.</li><li>Kiểm tra điểm trả. Có xe dừng trên quốc lộ ngoài thị trấn; chúng tôi luôn báo bạn sẽ được trả ở đâu.</li><li>Đặt trước vài ngày vào tháng 7–8, dịp Giáng sinh và nhất là Tết Nguyên đán, khi xe hết chỗ.</li></ul><h2>Thanh toán tiền vé</h2><p>Với {site}, bạn không bao giờ phải trả tiền khi gửi yêu cầu đặt vé. Chúng tôi kiểm tra chỗ với nhà xe trước, rồi gửi hóa đơn PayPal bằng đô la Mỹ qua email. Xem chi tiết ở <a href='{url:payment}'>Hướng dẫn thanh toán</a>.</p><ul><li>Chỉ thanh toán qua hóa đơn PayPal chúng tôi gửi cho bạn.</li><li>Đừng bao giờ chuyển tiền cho người tự xưng là nhân viên nhà xe liên hệ với bạn.</li><li>Giữ lại mã đặt vé: đó là mã để đối chiếu khi thanh toán và lên xe.</li></ul><h2>Vào ngày đi</h2><ol><li>Có mặt sẵn ở điểm đón trước 30 phút so với giờ chúng tôi báo.</li><li>Sạc đầy điện thoại và bật WhatsApp: tài xế và nhân viên của chúng tôi có thể nhắn bạn giờ đón chính xác.</li><li>Đưa xác nhận đặt vé khi lên xe.</li><li>Để vali lớn dưới khoang hành lý; giữ đồ quý giá, thuốc men và sạc bên mình.</li><li>Nếu bị trễ hoặc lạc đường, nhắn ngay cho chúng tôi: nhiều khi chúng tôi nhờ được tài xế chờ vài phút hoặc tìm cách khác.</li></ol><h2>Mang gì lên xe giường nằm</h2><ul><li>Áo khoác mỏng hoặc khăn quàng vì điều hòa</li><li>Nút tai và bịt mắt</li><li>Nước uống và đồ ăn vặt</li><li>Sạc dự phòng và dây sạc</li><li>Khăn ướt, khăn giấy và nước rửa tay</li><li>Tất: bạn sẽ cởi giày khi lên xe</li><li>Thuốc chống say xe nếu cần</li></ul><h2>Nếu kế hoạch thay đổi</h2><p>Nhắn cho chúng tôi càng sớm càng tốt. Đổi vé tùy vào chỗ trống, còn hoàn tiền tùy vào việc bạn hủy trước giờ xe chạy bao lâu: xem <a href='{url:cancel}'>Chính sách đổi, hủy vé</a>. Bạn báo càng sớm, chúng tôi càng có nhiều lựa chọn.</p><h2>Phép lịch sự trên xe khách ở Việt Nam</h2><ul><li>Cởi giày trước khi bước lên xe.</li><li>Nói chuyện điện thoại và xem video nhỏ tiếng, dùng tai nghe.</li><li>Không hút thuốc và không mang đồ ăn nặng mùi (như sầu riêng) lên xe.</li><li>Dừng nghỉ thường ngắn, khoảng 15–20 phút: hỏi tài xế dừng bao lâu trước khi đi xa.</li></ul>",
-      "faq": [
-        ["Nếu chuyến xe bị hủy thì sao?", "Nếu nhà xe hủy chuyến, chúng tôi đề xuất chuyến khác nếu còn chỗ, hoặc hoàn đủ số tiền bạn đã trả."],
-        ["Nếu tôi lỡ xe thì sao?", "Liên hệ ngay với chúng tôi. Không có mặt mà không báo trước thì không được hoàn tiền, nhưng chúng tôi sẽ cố hết sức tìm cho bạn chỗ khác."],
-        ["Xe khách ở Việt Nam có Wi-Fi không?", "Phần lớn xe VIP có Wi-Fi, nhưng sóng có thể chập chờn khi qua vùng núi. Bạn tải sẵn phim và bản đồ trước khi đi."]
+      "metaTitle": "Mẹo đi xe khách Huế – Phong Nha: đặt vé, thanh toán và hành lý",
+      "kicker": "Chọn xe",
+      "title": "Mẹo đi xe khách: đặt vé, thanh toán và chuẩn bị hành lý cho chặng Huế – Phong Nha",
+      "lead": "Lời khuyên thiết thực cho ngày bạn đi giữa Huế và Phong Nha, từ lúc đặt vé đến lúc xuống xe.",
+      "card": "Đặt vé và thanh toán thế nào, sẵn sàng chờ xe đón, và nên mang theo gì.",
+      "facts": [
+        [
+          "Sẵn sàng",
+          "Trước 30 phút"
+        ],
+        [
+          "Thanh toán",
+          "Sau khi chúng tôi xác nhận"
+        ],
+        [
+          "Giữ bên mình",
+          "Hộ chiếu, điện thoại, tiền"
+        ],
+        [
+          "Hỗ trợ",
+          "WhatsApp, Telegram, Zalo"
+        ]
       ],
-      "related": ["sleeper-bus", "limousine-vs-sleeper-bus", "hue-to-phong-nha"]
-    },
-    "hanoi": {
-      "metaTitle": "Cẩm nang du lịch Hà Nội: tham quan, ăn gì và xe đi tiếp",
-      "kicker": "Điểm đến · Miền Bắc",
-      "title": "Cẩm nang du lịch Hà Nội: phố cổ, ẩm thực và xe đi tiếp",
-      "lead": "Thủ đô Việt Nam ồn ào, cổ kính, ngon miệng và tràn đầy sức sống. Đây là cách tận hưởng Hà Nội, và cách đi tiếp.",
-      "card": "Phố cổ, hồ Hoàn Kiếm, ẩm thực đường phố và xe đêm vào Nam.",
-      "facts": [["Ở lại", "2–3 ngày"], ["Thời điểm đẹp", "Tháng 10–tháng 4"], ["Phải ăn", "Phở, bún chả"], ["Đi tiếp", "Xe đêm vào Nam"]],
-      "body": "<h2>Tham quan gì</h2><ul><li><strong>Phố cổ:</strong> mê cung phố nhỏ xưa kia mỗi phố một nghề, nay đầy quán cà phê, cửa hàng và đồ ăn đường phố. Dạo vào sáng sớm và quay lại lúc tối.</li><li><strong>Hồ Hoàn Kiếm:</strong> trái tim thành phố, với cầu Thê Húc đỏ thắm và đền Ngọc Sơn. Cuối tuần, các tuyến phố quanh hồ thành phố đi bộ.</li><li><strong>Văn Miếu – Quốc Tử Giám:</strong> trường đại học đầu tiên của Việt Nam, lập năm 1070, với những khoảng sân yên tĩnh và bia đá cổ.</li><li><strong>Lăng Chủ tịch Hồ Chí Minh và quảng trường Ba Đình:</strong> xem giờ mở cửa trước khi đi; ăn mặc lịch sự.</li><li><strong>Múa rối nước:</strong> loại hình nghệ thuật truyền thống có nhạc sống, một buổi tối vui cho mọi lứa tuổi.</li></ul><h2>Ăn gì</h2><ul><li><strong>Phở:</strong> món phở bò hoặc phở gà nổi tiếng của Hà Nội, ngon nhất vào bữa sáng.</li><li><strong>Bún chả:</strong> thịt lợn nướng ăn với bún, rau thơm và nước chấm chua ngọt.</li><li><strong>Bánh mì và bánh cuốn:</strong> bánh mì giòn rụm và bánh cuốn hấp mềm mịn.</li><li><strong>Cà phê trứng:</strong> cà phê Việt đậm đặc phủ lớp kem trứng đánh bông ngọt ngào.</li></ul><p>Đồ ăn ngon nhất thường ở các quán vỉa hè nhỏ ngồi ghế nhựa: hãy tìm quán đông người địa phương.</p><h2>Ở bao lâu và ở đâu</h2><p>Hai ba ngày là đủ cho thành phố. Bạn nên ở trong hoặc gần phố cổ: đi bộ đâu cũng tới, và nhiều xe giường nằm đón khách tại các khách sạn ở đây. Nhiều du khách còn đi thêm du thuyền qua đêm ở vịnh Hạ Long hoặc vài ngày ở <a href='{guide:ninh-binh}'>Ninh Bình</a>.</p><h2>Khi nào nên đến</h2><p>Hà Nội có bốn mùa. Mùa thu (tháng 10–11) và mùa xuân (tháng 3–4) dễ chịu nhất. Mùa đông (tháng 12–tháng 2) se lạnh và hay âm u, nên mang áo khoác. Mùa hè (tháng 5–9) nóng, ẩm và đôi khi mưa.</p><h2>Xe giường nằm từ Hà Nội</h2><p>Xe đêm rời Hà Nội vào buổi tối, thường từ 18:00 đến 21:00, đón khách tại các khách sạn khu phố cổ.</p><div class='table-wrap'><table><thead><tr><th>Tuyến</th><th>Thời gian</th></tr></thead><tbody><tr><td>Hà Nội → Phong Nha</td><td>Khoảng 7 tiếng (xe đêm) hoặc 6 tiếng (xe ngày)</td></tr><tr><td>Hà Nội → Huế</td><td>Khoảng 10 tiếng</td></tr><tr><td>Hà Nội → Đà Nẵng</td><td>Khoảng 12 tiếng</td></tr><tr><td>Hà Nội → Hội An</td><td>Khoảng 13 tiếng</td></tr></tbody></table></div><p>Khách sạn hoặc đại lý địa phương ở Hà Nội có thể đặt các chuyến xe này. Khi đã đến Phong Nha hoặc Huế, chúng tôi đặt giúp bạn xe giữa hai nơi: xem <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</p><p>Quay ra Bắc? Có xe đêm từ Hội An đi Hà Nội, trả khách tận khách sạn ở khu phố cổ.</p>",
+      "body": "<h2>Đặt vé với chúng tôi thế nào</h2><ol><li>Bạn chọn một chuyến trên bảng giờ chạy và gửi yêu cầu đặt vé, hoặc nhắn cho chúng tôi qua WhatsApp, Telegram hay Zalo.</li><li>Chúng tôi kiểm tra chỗ với nhà xe và xác nhận với bạn chuyến xe, điểm đón và tổng giá.</li><li>Chúng tôi gửi bạn hóa đơn PayPal bằng đô la Mỹ qua email. Bạn có thể thanh toán bằng tài khoản PayPal hoặc bằng thẻ.</li><li>Sau khi bạn thanh toán, chỗ của bạn được xác nhận.</li></ol><p>Bạn không bao giờ phải trả tiền khi gửi yêu cầu. Xem <a href='{url:payment}'>cách thanh toán</a> để biết chi tiết.</p><h2>Thanh toán an toàn</h2><ul><li>Chỉ thanh toán qua hóa đơn chúng tôi gửi cho bạn.</li><li>Đừng bao giờ chuyển tiền cho người tự liên hệ với bạn và xưng là người của nhà xe.</li><li>Giữ lại mã đặt vé: đó là mã tham chiếu khi thanh toán và khi lên xe.</li></ul><h2>Nên đặt vé khi nào</h2><p>Trên tuyến này, đặt trước một hai ngày thường là đủ. Bạn nên đặt sớm hơn vào cuối tuần mùa hè, dịp Giáng sinh và nhất là dịp Tết Nguyên đán, khi vé hết rất nhanh.</p><h2>Vào ngày đi</h2><ul><li>Sẵn sàng trước 30 phút so với giờ đón chúng tôi báo: ở sảnh khách sạn của bạn tại Huế, hoặc ở điểm đón trong thị trấn Phong Nha.</li><li>Giữ điện thoại đầy pin và bật thông báo tin nhắn, vì tài xế hoặc đội ngũ của chúng tôi có thể nhắn bạn giờ đón chính xác.</li><li>Đưa xác nhận đặt vé khi lên xe.</li><li>Nếu bạn bị trễ hoặc không tìm thấy xe, hãy nhắn cho chúng tôi ngay.</li></ul><h2>Mang gì cho chuyến đi 4 tiếng</h2><ul><li>Một áo khoác mỏng vì điều hòa</li><li>Nước uống và đồ ăn nhẹ</li><li>Sạc dự phòng và dây sạc</li><li>Tất (vớ), vì bạn cởi giày trên xe</li><li>Thuốc chống say xe nếu bạn cần</li></ul><h2>Ứng xử trên xe</h2><ul><li>Cởi giày trước khi bước lên xe.</li><li>Dùng tai nghe khi xem video hay gọi điện.</li><li>Không hút thuốc và không mang đồ ăn nặng mùi như sầu riêng.</li><li>Các điểm dừng đều ngắn: hỏi tài xế dừng bao lâu trước khi bạn rời xe.</li></ul><h2>Nếu kế hoạch thay đổi</h2><p>Hãy báo chúng tôi càng sớm càng tốt. Việc đổi chuyến tùy vào còn chỗ hay không, còn hoàn tiền tùy vào bạn hủy trước giờ khởi hành bao lâu: xem <a href='{url:cancel}'>chính sách hủy vé và hoàn tiền</a>.</p>",
       "faq": [
-        ["Đi từ Hà Nội đến Hội An bằng xe khách thế nào?", "Bạn đi xe giường nằm cabin VIP chạy đêm. Xe rời Hà Nội buổi tối, đi khoảng 13 tiếng và đến Hội An sáng hôm sau."],
-        ["Xe có đón tại khách sạn của tôi ở Hà Nội không?", "Trên hầu hết các tuyến thì có, tại các khách sạn khu phố cổ. Bạn báo tên khách sạn cho nhà xe khi đặt vé và nhờ họ xác nhận điểm đón."]
+        [
+          "Nếu nhà xe hủy chuyến của tôi thì sao?",
+          "Chúng tôi đề nghị bạn một chuyến khác nếu còn chỗ, hoặc hoàn lại toàn bộ số tiền bạn đã trả."
+        ],
+        [
+          "Nếu tôi lỡ chuyến xe thì sao?",
+          "Bạn liên hệ chúng tôi ngay. Không đi mà không báo trước thì không được hoàn tiền, nhưng chúng tôi sẽ cố tìm cho bạn một chỗ khác."
+        ],
+        [
+          "Trên xe có Wi-Fi không?",
+          "Nhiều xe có Wi-Fi, nhưng sóng có thể chập chờn dọc đường. Bạn tải sẵn những gì cần trước khi đi."
+        ]
       ],
-      "related": ["ninh-binh", "vietnam-by-bus-north-to-south", "sleeper-bus"]
-    },
-    "ninh-binh": {
-      "metaTitle": "Cẩm nang du lịch Ninh Bình: Tam Cốc, Tràng An và xe khách",
-      "kicker": "Điểm đến · Miền Bắc",
-      "title": "Cẩm nang du lịch Ninh Bình: Tam Cốc, Tràng An và Hang Múa",
-      "lead": "Núi đá vôi, sông luồn qua hang và đồng lúa chín vàng, chỉ cách Hà Nội hai tiếng về phía Nam.",
-      "card": "Đi thuyền xuyên hang, ngắm cảnh từ Hang Múa và xe đêm đi Phong Nha.",
-      "facts": [["Ở lại", "2 đêm"], ["Lúa chín vàng", "Cuối tháng 5–đầu tháng 6"], ["Phải thử", "Đi thuyền"], ["Đi tiếp", "Xe đêm đi Phong Nha"]],
-      "body": "<h2>Tham quan gì</h2><ul><li><strong>Tràng An:</strong> quần thể cảnh quan được UNESCO công nhận Di sản thế giới, nơi thuyền chèo tay đưa bạn dọc sông, xuyên hang và qua những ngôi đền. Tuyến kinh điển mất 2–3 tiếng.</li><li><strong>Tam Cốc:</strong> tuyến thuyền ngắn hơn, qua ba hang và cánh đồng lúa; là nơi lưu trú tiện nhất với khách sạn, quán cà phê và chỗ thuê xe đạp.</li><li><strong>Hang Múa:</strong> khoảng 500 bậc đá dẫn lên tượng rồng và góc nhìn nổi tiếng xuống dòng sông. Nên đi sớm hoặc chiều muộn để tránh nắng.</li><li><strong>Hoa Lư:</strong> cố đô của Việt Nam vào thế kỷ 10, với những ngôi đền yên tĩnh thờ hai vị vua thời kỳ đầu.</li><li><strong>Chùa Bái Đính:</strong> một trong những quần thể chùa lớn nhất Việt Nam.</li></ul><h2>Hai ngày ở Ninh Bình</h2><p><strong>Ngày 1:</strong> sáng đi thuyền ở Tràng An, trưa ăn ở Tam Cốc, chiều ngắm hoàng hôn từ Hang Múa. <strong>Ngày 2:</strong> thuê xe đạp hoặc xe máy dạo quanh làng quê và đồng lúa quanh Tam Cốc, rồi ghé Hoa Lư. Buổi tối, lên xe đêm vào Nam.</p><h2>Khi nào nên đến</h2><p>Cuối tháng 5 đến đầu tháng 6 nổi tiếng với lúa chín vàng trước mùa gặt. Mùa xuân (tháng 2–4) xanh mát, ôn hòa; mùa thu (tháng 9–11) trong trẻo, dễ chịu. Mùa hè rất nóng, còn mùa đông có thể se lạnh và nhiều sương mù.</p><h2>Xe đi và đến Ninh Bình</h2><div class='table-wrap'><table><thead><tr><th>Tuyến</th><th>Thời gian</th></tr></thead><tbody><tr><td>Ninh Bình → Phong Nha</td><td>Khoảng 6 tiếng, chạy buổi tối</td></tr><tr><td>Huế → Ninh Bình</td><td>Khoảng 10 tiếng</td></tr><tr><td>Đà Nẵng → Ninh Bình</td><td>Khoảng 12 tiếng</td></tr><tr><td>Hội An → Ninh Bình</td><td>Khoảng 12 tiếng</td></tr></tbody></table></div><p>Từ Hà Nội đến Ninh Bình mất khoảng hai tiếng đường bộ; khách sạn có thể đặt giúp bạn xe limousine hoặc xe khách địa phương, cả xe đêm vào Nam. Sau Phong Nha, chúng tôi đặt giúp bạn xe đi tiếp Huế: xem <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</p>",
-      "faq": [
-        ["Tam Cốc hay Tràng An: tuyến thuyền nào hay hơn?", "Tràng An dài hơn, nhiều hang và đền hơn, và là Di sản UNESCO. Tam Cốc ngắn hơn và đi qua đồng lúa. Nếu có thời gian, bạn đi cả hai."],
-        ["Có thể đi thẳng từ Ninh Bình đến Phong Nha không?", "Có. Xe giường nằm cabin VIP rời Ninh Bình buổi tối và đến Phong Nha sau khoảng 6 tiếng."]
-      ],
-      "related": ["phong-nha", "hanoi", "vietnam-by-bus-north-to-south"]
-    },
-    "da-nang-hoi-an": {
-      "metaTitle": "Cẩm nang Đà Nẵng và Hội An: biển, phố cổ và xe khách",
-      "kicker": "Điểm đến · Miền Trung",
-      "title": "Đà Nẵng và Hội An: biển, đèn lồng và xe đi tiếp",
-      "lead": "Một thành phố biển hiện đại và một thương cảng xưa lung linh đèn lồng, cách nhau 30 km: cặp đôi hoàn hảo của miền Trung.",
-      "card": "Biển Mỹ Khê, phố cổ Hội An, may đo và xe ra Bắc, vào Nam.",
-      "facts": [["Ở lại", "3–4 ngày"], ["Thời điểm đẹp", "Tháng 2–tháng 8"], ["Phải thử", "May đồ ở Hội An"], ["Giữa hai nơi", "Khoảng 45 phút"]],
-      "body": "<h2>Điểm nổi bật ở Đà Nẵng</h2><ul><li><strong>Biển Mỹ Khê:</strong> bãi biển thành phố dài, sạch, với hàng quán hải sản dọc đường.</li><li><strong>Ngũ Hành Sơn:</strong> năm ngọn núi đá vôi có hang động, chùa chiền và điểm ngắm cảnh, nằm trên đường đi Hội An.</li><li><strong>Bán đảo Sơn Trà:</strong> đồi xanh, bãi biển yên tĩnh và tượng Phật Bà Quan Âm lớn.</li><li><strong>Cầu Rồng:</strong> tối cuối tuần, rồng phun lửa và phun nước.</li><li><strong>Bà Nà Hills:</strong> đi cáp treo lên núi tới Cầu Vàng nổi tiếng, được nâng bởi hai bàn tay đá khổng lồ.</li></ul><h2>Điểm nổi bật ở Hội An</h2><ul><li><strong>Phố cổ:</strong> thương cảng được UNESCO công nhận Di sản thế giới, với những ngôi nhà vàng, hội quán và Chùa Cầu. Cần mua vé để vào tham quan nhà cổ và hội quán.</li><li><strong>Đêm đèn lồng:</strong> khi trời tối, phố và sông rực sáng đèn lồng lụa; hãy đi thuyền nhỏ và thả đèn hoa đăng trên sông.</li><li><strong>May đo:</strong> may một bộ vest, áo sơ mi hay váy trong 24–48 giờ. Nhớ chừa thời gian để thử đồ.</li><li><strong>Biển An Bàng và Cửa Đại:</strong> đạp xe một đoạn ngắn từ phố cổ.</li><li><strong>Làng quê:</strong> đạp xe qua đồng lúa đến làng rau Trà Quế.</li></ul><h2>Nên ở đâu</h2><p>Chọn Đà Nẵng nếu bạn thích biển, cuộc sống về đêm và không khí thành phố lớn; chọn Hội An nếu thích không khí cổ kính, ẩm thực và những ngày thong thả. Nhiều du khách ở Hội An và đi Đà Nẵng trong ngày: taxi giữa hai nơi mất khoảng 45 phút.</p><h2>Khi nào nên đến</h2><p>Tháng 2 đến tháng 8 phần lớn nắng ráo, biển êm từ tháng 4 đến tháng 8. Tháng 9 đến tháng 12 là mùa mưa, thỉnh thoảng có bão và lũ ở phố cổ Hội An. Bạn nên xem dự báo thời tiết trước khi đi vào tháng 10 và tháng 11.</p><h2>Xe từ Đà Nẵng và Hội An</h2><div class='table-wrap'><table><thead><tr><th>Tuyến</th><th>Loại xe</th><th>Thời gian</th></tr></thead><tbody><tr><td>Đà Nẵng → Huế</td><td>Limousine 9 chỗ, mỗi tiếng một chuyến</td><td>Khoảng 2,5 tiếng</td></tr><tr><td>Hội An → Huế</td><td>Limousine 9 chỗ</td><td>Khoảng 3 tiếng</td></tr><tr><td>Hội An → Huế</td><td>Xe VIP 28 chỗ</td><td>Khoảng 3,5 tiếng</td></tr><tr><td>Đà Nẵng → Nha Trang</td><td>Giường nằm cabin VIP</td><td>Khoảng 9 tiếng</td></tr><tr><td>Hội An → Nha Trang</td><td>Giường nằm cabin VIP</td><td>Khoảng 9 tiếng</td></tr><tr><td>Đà Nẵng → Đà Lạt</td><td>Giường nằm cabin VIP</td><td>Khoảng 12 tiếng</td></tr><tr><td>Hội An → Hà Nội</td><td>Giường nằm cabin VIP</td><td>Khoảng 13 tiếng</td></tr></tbody></table></div><p>Khách sạn hoặc đại lý địa phương có thể đặt các chuyến xe này. Muốn ra Bắc khám phá hang động? Từ Huế, chúng tôi đặt xe đi Phong Nha cho bạn: xem <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a>. Từ Phong Nha xuống? Hãy đi limousine chạy ban ngày đến Đà Nẵng hoặc Hội An.</p>",
-      "faq": [
-        ["Nên ở Đà Nẵng hay Hội An?", "Ở Hội An nếu bạn thích phố cổ và không khí xưa, ở Đà Nẵng nếu thích biển và nhịp sống thành phố. Hai nơi chỉ cách nhau 45 phút, nên bạn dễ dàng ghé cả hai."],
-        ["Đi từ Hội An đến Huế thế nào?", "Bạn đi limousine 9 chỗ đón tận khách sạn (khoảng 3 tiếng) hoặc xe VIP 28 chỗ từ văn phòng ở trung tâm Hội An (khoảng 3,5 tiếng)."]
-      ],
-      "related": ["hai-van-pass", "hue", "nha-trang-da-lat"]
-    },
-    "nha-trang-da-lat": {
-      "metaTitle": "Cẩm nang Nha Trang và Đà Lạt: biển đảo, núi đồi và xe khách",
-      "kicker": "Điểm đến · Nam Trung Bộ",
-      "title": "Nha Trang và Đà Lạt: biển đảo, núi non và xe khách",
-      "lead": "Vịnh biển xanh ngọc và tour đảo ở Nha Trang, đồi thông mát lạnh ở Đà Lạt, cách nhau bốn tiếng.",
-      "card": "Đi tour đảo ở Nha Trang, ngắm thác ở Đà Lạt và xe ra Bắc.",
-      "facts": [["Ở lại", "Mỗi nơi 2–3 ngày"], ["Nha Trang", "Nắng từ tháng 1–tháng 9"], ["Đà Lạt", "Mát quanh năm"], ["Đi tiếp", "Xe đêm ra Bắc"]],
-      "body": "<h2>Điểm nổi bật ở Nha Trang</h2><ul><li><strong>Bãi biển:</strong> dải cát dài 6 km ngay trước mặt thành phố.</li><li><strong>Tour đảo:</strong> đi thuyền ra các đảo trong vịnh Nha Trang, lặn ngắm san hô và lặn bình khí quanh Hòn Mun.</li><li><strong>Tháp Bà Ponagar:</strong> các đền tháp gạch đỏ do người Chăm xây dựng hơn một nghìn năm trước.</li><li><strong>Tắm bùn và suối khoáng nóng:</strong> nửa ngày thư giãn ngay ngoại ô thành phố.</li><li><strong>Hải sản:</strong> mực nướng, cá và các loại sò ốc ở quán địa phương.</li></ul><h2>Điểm nổi bật ở Đà Lạt</h2><ul><li><strong>Khí hậu mát mẻ:</strong> ở độ cao khoảng 1.500 m, Đà Lạt như mùa xuân quanh năm, một nơi trốn nóng lý tưởng.</li><li><strong>Hồ Xuân Hương và chợ đêm:</strong> dạo quanh hồ, rồi thử bánh tráng nướng và sữa đậu nành nóng.</li><li><strong>Thác nước:</strong> thác Datanla và thác Voi; ai thích mạo hiểm có thể thử vượt thác (canyoning).</li><li><strong>Vườn cà phê và vườn hoa:</strong> đồi núi quanh thành phố trồng cà phê, dâu tây và hoa.</li><li><strong>Kiến trúc độc đáo:</strong> biệt thự Pháp, ga xe lửa cổ và “Ngôi nhà điên” kỳ lạ.</li></ul><h2>Khi nào nên đến</h2><p>Nha Trang nắng từ tháng 1 đến tháng 9; tháng 10 đến tháng 12 mưa nhiều nhất và biển động hơn. Đà Lạt mát mẻ quanh năm và khô ráo nhất từ tháng 12 đến tháng 4; ban đêm có thể lạnh, nên mang thêm áo ấm.</p><h2>Giữa Nha Trang và Đà Lạt</h2><p>Đường đèo giữa hai nơi mất khoảng 4 tiếng. Xe khách địa phương và xe limousine chạy nhiều chuyến mỗi ngày; khách sạn có thể đặt giúp bạn. Cung đường rất đẹp, nên đi ban ngày.</p><h2>Xe giường nằm ra Bắc</h2><div class='table-wrap'><table><thead><tr><th>Tuyến</th><th>Thời gian</th></tr></thead><tbody><tr><td>Nha Trang → Hội An</td><td>Khoảng 9 tiếng</td></tr><tr><td>Nha Trang → Đà Nẵng</td><td>Khoảng 10 tiếng</td></tr><tr><td>Nha Trang → Huế</td><td>Khoảng 11 tiếng</td></tr><tr><td>Đà Lạt → Hội An</td><td>Khoảng 11 tiếng</td></tr></tbody></table></div><p>Khách sạn hoặc đại lý địa phương có thể đặt các chuyến xe này. Đi theo chiều vào Nam? Cũng có xe giường nằm từ Hội An và Huế đi Nha Trang, và từ Đà Nẵng đi Đà Lạt.</p>",
-      "faq": [
-        ["Có xe đi thẳng từ Đà Lạt đến Hội An không?", "Có. Xe giường nằm cabin VIP chạy từ Đà Lạt đến phố cổ Hội An trong khoảng 11 tiếng, có một chuyến buổi sáng và vài chuyến buổi tối."],
-        ["Nha Trang hay Đà Lạt: nên chọn nơi nào?", "Nha Trang dành cho biển, đảo và lặn biển; Đà Lạt dành cho không khí mát lành, thiên nhiên và trải nghiệm mạo hiểm. Có ba bốn ngày thì bạn tận hưởng được cả hai."]
-      ],
-      "related": ["da-nang-hoi-an", "vietnam-by-bus-north-to-south", "sleeper-bus"]
-    },
-    "hai-van-pass": {
-      "metaTitle": "Huế đi Hội An qua đèo Hải Vân: cảnh đẹp, điểm dừng và mẹo hay",
-      "kicker": "Cung đường đẹp · Miền Trung",
-      "title": "Từ Huế đi Hội An hoặc Đà Nẵng qua đèo Hải Vân",
-      "lead": "Vượt con đèo đẹp nhất Việt Nam theo đường cũ trên đỉnh, có dừng chụp ảnh, thay vì chui qua hầm bên dưới.",
-      "card": "Vượt con đèo nổi tiếng, có dừng chụp ảnh, đón trả tận khách sạn.",
-      "facts": [["Đường", "21 km vượt đèo"], ["Độ cao", "Khoảng 500 m"], ["Thêm thời gian", "Khoảng 30 phút"], ["Cảnh rõ nhất", "Tháng 2–tháng 8"]],
-      "body": "<h2>Đèo Hải Vân là gì?</h2><p>Đèo Hải Vân (nghĩa là “đèo mây biển”) là cung đường núi dài 21 km trên Quốc lộ 1 cũ giữa Huế và Đà Nẵng. Đường leo lên khoảng 500 mét, vượt qua một nhánh của dãy Trường Sơn đâm thẳng ra biển, nên một bên bạn nhìn xuống Biển Đông và những bãi biển dài của vịnh Đà Nẵng, bên kia là Lăng Cô và đầm Lập An.</p><p>Từ khi hầm Hải Vân thông xe, gần như mọi xe khách và limousine đều đi hầm, nhanh hơn nhưng chẳng thấy gì. Một số chuyến limousine ngắm cảnh đi đường cũ vượt qua đỉnh đèo, nên bạn được ngắm đèo mà không phải thuê xe máy hay xe riêng. Trước khi đặt, hãy kiểm tra chắc chắn chuyến limousine hoặc tour của bạn thật sự đi qua đèo chứ không phải đi hầm.</p><h2>Những gì bạn thấy trên đường</h2><ul><li><strong>Lăng Cô và đầm Lập An:</strong> mặt đầm phẳng lặng giữa núi non dưới chân đèo phía Huế, với thuyền đánh cá và bè nuôi hàu.</li><li><strong>Những khúc cua tay áo:</strong> đường uốn lượn qua rừng, nhìn ra vịnh; tài xế dừng ở những chỗ an toàn để bạn chụp ảnh.</li><li><strong>Đỉnh đèo và Hải Vân Quan:</strong> cửa ải cổ trên đỉnh, xây từ thế kỷ 19, đánh dấu ranh giới lịch sử giữa Đại Việt và Chăm Pa. Trời quang có thể thấy Đà Nẵng và bán đảo Sơn Trà.</li><li><strong>Xuống đèo về Đà Nẵng:</strong> nhìn xa ra Nam Ô và các bãi biển vịnh Đà Nẵng trước khi đường vào thành phố.</li></ul><p>Các điểm dừng chỉ để chụp ảnh nhanh, thường 10–20 phút mỗi chỗ, nên cả chuyến lâu hơn đi hầm khoảng 30 phút. Tài xế điều chỉnh điểm dừng theo thời tiết và giao thông.</p><h2>Thời điểm và thời tiết đẹp nhất</h2><p>Đèo là ranh giới khí hậu: phía Bắc đèo, quanh Huế, thường mát hơn và mưa nhiều hơn; phía Nam đèo, ở Đà Nẵng và Hội An, thường nắng hơn. Từ tháng 2 đến tháng 8 cảnh rõ nhất. Từ tháng 9 đến tháng 12, mùa mưa có thể mang mây và sương mù lên đỉnh; xe vẫn chạy, nhưng có thể không thấy biển, và gặp mưa lớn thì điểm dừng có thể ngắn hơn.</p><p>Chuyến sáng từ Huế lên đến đỉnh vào khoảng giữa trưa, khi trời sáng rõ. Chuyến chiều từ Hội An và Đà Nẵng qua đèo lúc chiều muộn, ánh nắng trên mặt đầm thường dịu hơn.</p><h2>Limousine, xe máy hay xe riêng?</h2><ul><li><strong>Limousine ngắm cảnh:</strong> cách rẻ nhất để ngắm đèo mà hành lý vẫn theo xe, đón trả tận khách sạn, tài xế chuyên nghiệp. Điểm dừng đi chung với các hành khách khác.</li><li><strong>Tour xe máy có người lái:</strong> rất được ưa chuộng và linh hoạt, nhưng đắt hơn và hành lý phải gửi riêng; chỉ đi với người lái có kinh nghiệm.</li><li><strong>Xe riêng:</strong> dừng ở đâu tùy thích, thường kết hợp Lăng Cô và Ngũ Hành Sơn, nhưng với một hai người thì đắt gấp mấy lần.</li></ul><h2>Mẹo cho chuyến đi</h2><ul><li>Đặt trước một hai ngày: chỉ có chín chỗ, các chuyến ngắm cảnh hết chỗ rất nhanh vào mùa cao điểm.</li><li>Ngồi cạnh cửa sổ nếu được: cảnh mở ra hai bên khi đường lên cao.</li><li>Mang áo khoác mỏng; trên đỉnh mát và gió hơn dưới thành phố.</li><li>Giữ ít tiền lẻ để mua nước hoặc đi vệ sinh ở điểm dừng trên đỉnh.</li></ul><p>Muốn đi ra Bắc từ Huế đến hang động? Xem <a href='{guide:hue-to-phong-nha}'>cách đi từ Huế đến Phong Nha</a>.</p>",
-      "faq": [
-        ["Có phải mọi xe Huế đi Hội An đều qua đèo Hải Vân?", "Không. Phần lớn xe khách và limousine đi hầm Hải Vân. Chỉ một số chuyến limousine ngắm cảnh và tour đi qua đèo có dừng chụp ảnh, nên bạn hỏi trước khi đặt."],
-        ["Dừng ở đèo Hải Vân bao lâu?", "Các điểm dừng chụp ảnh tổng cộng thêm khoảng 30 phút. Tài xế thường dừng ở Lăng Cô, ở các khúc cua tay áo và trên đỉnh đèo, tùy thời tiết và giao thông."],
-        ["Đi đèo Hải Vân vào mùa mưa có đáng không?", "Từ tháng 9 đến tháng 12, đỉnh đèo có thể nhiều mây hoặc sương mù, nên chưa chắc ngắm được cảnh. Xe chạy quanh năm; nếu thời tiết quá xấu, thời gian dừng sẽ ngắn hơn."]
-      ],
-      "related": ["da-nang-hoi-an", "hue", "limousine-vs-sleeper-bus"]
+      "related": [
+        "sleeper-bus",
+        "limousine-vs-sleeper-bus",
+        "hue-to-phong-nha"
+      ]
     },
     "hue": {
-      "metaTitle": "Cẩm nang Huế: Đại Nội, lăng tẩm, ẩm thực và xe đi Phong Nha",
+      "metaTitle": "Cẩm nang du lịch Huế: Đại Nội, ẩm thực và xe đi Phong Nha",
       "kicker": "Điểm đến · Miền Trung",
       "title": "Cẩm nang du lịch Huế",
-      "lead": "Cố đô của Việt Nam bên dòng sông Hương, và là cửa ngõ đi Phong Nha.",
-      "card": "Đại Nội, lăng tẩm các vua, ẩm thực và nên ở bao lâu.",
-      "facts": [["Ở lại", "2–3 ngày"], ["Phải xem", "Đại Nội"], ["Phải ăn", "Bún bò Huế"], ["Đi Phong Nha", "Khoảng 4 tiếng đi xe"]],
-      "body": "<h2>Vì sao nên đến Huế</h2><p>Huế là kinh đô của Việt Nam dưới triều Nguyễn, từ năm 1802 đến 1945. Các vua để lại một kinh thành có tường thành bao quanh, cung điện, chùa chiền và những lăng tẩm đồ sộ trải dọc sông Hương. Tất cả hợp thành Quần thể di tích Cố đô Huế, được UNESCO công nhận Di sản thế giới năm 1993.</p><p>Ngày nay Huế là thành phố yên bình, xanh mát, có nền ẩm thực thuộc hàng ngon nhất Việt Nam, và là điểm dừng thuận tiện giữa Hội An, Đà Nẵng ở phía Nam và Phong Nha ở phía Bắc.</p><h2>Tham quan gì</h2><h3>Đại Nội</h3><p>Nằm trong Kinh thành ở bờ Bắc sông Hương, Đại Nội (Hoàng thành) có điện ngai vàng, miếu thờ, cổng thành và vườn ngự của triều Nguyễn. Bạn nên dành ít nhất nửa ngày.</p><h3>Lăng tẩm các vua</h3><p>Ở phía Nam thành phố, các vua tự xây lăng cho mình như những công viên cảnh quan. Nổi tiếng nhất là lăng Tự Đức, lăng Minh Mạng và lăng Khải Định, mỗi lăng một phong cách rất khác. Nhiều du khách ghé hai ba lăng trong một ngày bằng xe đạp, taxi hoặc thuyền.</p><h3>Chùa Thiên Mụ</h3><p>Ngọn tháp bảy tầng của chùa Thiên Mụ đứng trên đồi nhìn xuống sông Hương, là một trong những biểu tượng của Huế. Chiều muộn đến đây rất đẹp.</p><h3>Sông Hương</h3><p>Đi thuyền chậm rãi trên sông là cách thư thả để đến chùa và một số lăng.</p><h2>Ăn gì</h2><p>Ẩm thực cung đình và đường phố Huế nổi tiếng khắp Việt Nam. Đừng rời Huế mà chưa thử:</p><ul><li><strong>Bún bò Huế</strong>, món bún bò cay thơm mùi sả mang tên thành phố</li><li><strong>Bánh bèo</strong>, bánh gạo hấp nhỏ rắc tôm chấy</li><li><strong>Cơm hến</strong>, cơm trộn hến và rau thơm</li><li><strong>Bánh khoái</strong>, bánh chiên giòn ăn với nước lèo đậu phộng</li><li><strong>Chè</strong>, các món chè bán khắp thành phố</li></ul><h2>Ở bao lâu và khi nào nên đi</h2><p>Hai đến ba ngày là đủ cho Đại Nội, vài lăng tẩm, chùa Thiên Mụ và ăn uống thỏa thích. Miền Trung có mùa mưa khoảng từ tháng 9 đến tháng 12, mưa nhiều nhất thường vào tháng 10 và tháng 11. Thời gian còn lại khô ráo hơn, mùa hè có thể rất nóng.</p><h2>Từ Huế đi Phong Nha</h2><p>Phong Nha cách Huế khoảng 4 tiếng đi xe về phía Bắc. Mọi nhà xe trên trang của chúng tôi đều đón bạn tại khách sạn ở Huế và đưa đến thị trấn Phong Nha, và bạn có thể chọn xe giường nằm cabin riêng hoặc xe limousine. Xem <a href='{route:hue-phong-nha}'>tất cả các chuyến xe Huế đi Phong Nha</a>.</p><p>Phong Nha đáng để ở ít nhất hai đêm thay vì đi về trong ngày từ Huế. Đọc <a href='{guide:phong-nha}'>cẩm nang Phong Nha</a> để lên kế hoạch.</p>",
-      "faq": [],
-      "related": ["phong-nha", "hue-to-phong-nha", "hai-van-pass"]
+      "lead": "Cố đô bên dòng sông Hương, và là đầu phía Nam của tuyến xe đi Phong Nha.",
+      "card": "Xem gì, ăn gì ở Huế, nên ở bao lâu, và cách đi ra Bắc đến vùng hang động.",
+      "facts": [
+        [
+          "Ở lại",
+          "2–3 ngày"
+        ],
+        [
+          "Phải xem",
+          "Đại Nội"
+        ],
+        [
+          "Phải ăn",
+          "Bún bò Huế"
+        ],
+        [
+          "Đi Phong Nha",
+          "Khoảng 4 tiếng đi xe"
+        ]
+      ],
+      "body": "<h2>Huế trong vài dòng</h2><p>Từ năm 1802 đến 1945, Huế là kinh đô của các vua nhà Nguyễn, triều đại phong kiến cuối cùng của Việt Nam. Kinh thành, cung điện, chùa chiền và lăng tẩm dọc sông Hương được UNESCO công nhận năm 1993 với tên Quần thể di tích Cố đô Huế. Ngày nay Huế là thành phố yên bình, xanh mát, nổi tiếng về ẩm thực, và là nơi tự nhiên nhất để bắt đầu hay kết thúc chuyến đi Phong Nha.</p><h2>Lịch trình hai ngày</h2><h3>Ngày 1: Kinh thành và dòng sông</h3><ul><li><strong>Buổi sáng:</strong> Đại Nội trong Kinh thành, với điện ngai vàng, cổng thành, miếu thờ và vườn ngự. Bạn nên dành ít nhất nửa ngày.</li><li><strong>Buổi chiều:</strong> chùa Thiên Mụ với ngọn tháp bảy tầng nhìn xuống sông, đẹp nhất vào cuối ngày.</li><li><strong>Buổi tối:</strong> dạo bộ dọc sông Hương và ăn tối trong thành phố.</li></ul><h3>Ngày 2: lăng tẩm các vua</h3><p>Ở phía Nam thành phố, các vua tự xây lăng cho mình như những công viên cảnh quan. Nổi tiếng nhất là lăng Tự Đức, lăng Minh Mạng và lăng Khải Định, mỗi lăng một phong cách rất khác. Bạn có thể ghé hai ba lăng trong một ngày bằng xe đạp, taxi hoặc thuyền.</p><h2>Ăn gì</h2><ul><li><strong>Bún bò Huế:</strong> bún bò cay thơm mùi sả, món đặc trưng của thành phố</li><li><strong>Bánh bèo:</strong> bánh gạo hấp nhỏ rắc tôm chấy</li><li><strong>Cơm hến:</strong> cơm trộn hến nhỏ và rau thơm</li><li><strong>Bánh khoái:</strong> bánh chiên giòn chấm nước lèo đậu phộng</li><li><strong>Chè:</strong> đủ loại chè bán khắp thành phố</li></ul><h2>Khi nào nên đến</h2><p>Mùa mưa kéo dài khoảng từ tháng 9 đến tháng 12, mưa nhiều nhất thường vào tháng 10 và tháng 11. Thời gian còn lại trong năm khô ráo hơn, và những tháng hè có thể rất nóng.</p><h2>Đi ra Bắc đến Phong Nha</h2><p>Xe đi Phong Nha rời Huế suốt ngày đêm, và mọi nhà xe trên trang của chúng tôi đều đón bạn tận khách sạn. Đi xe buổi sáng, bạn đến nơi kịp một buổi chiều trên sông; đi xe sau nửa đêm, bạn đến nơi để bắt đầu khám phá hang động từ sáng sớm. So sánh các chuyến trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>, và đọc <a href='{guide:hue-to-phong-nha}'>Huế đi Phong Nha: xe khách, tàu hỏa hay ô tô</a> để chọn.</p>",
+      "faq": [
+        [
+          "Tôi cần bao nhiêu ngày ở Huế?",
+          "Hai đến ba ngày là đủ cho Đại Nội, vài lăng tẩm, chùa Thiên Mụ và ăn uống thỏa thích."
+        ],
+        [
+          "Đi từ Huế đến Phong Nha bằng cách nào?",
+          "Bằng xe khách, khoảng 4 tiếng, đón tận khách sạn ở Huế. Ngoài ra mỗi ngày có một chuyến tàu di sản, dừng ở ngoài thị trấn Phong Nha."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue-to-phong-nha",
+        "phong-nha-to-hue"
+      ]
     },
     "phong-nha": {
-      "metaTitle": "Cẩm nang du lịch Phong Nha: hang động, khi nào nên đi và xe về Huế",
+      "metaTitle": "Cẩm nang du lịch Phong Nha: hang động, mùa đẹp và xe về Huế",
       "kicker": "Điểm đến · Miền Trung",
       "title": "Cẩm nang du lịch Phong Nha",
-      "lead": "Núi đá vôi phủ rừng rậm và những hang động thuộc loại lớn nhất Trái Đất.",
-      "card": "Hang động Phong Nha – Kẻ Bàng, khi nào nên đi và cách đến.",
-      "facts": [["Ở lại", "2–3 đêm"], ["Phải xem", "Động Thiên Đường"], ["Thời điểm đẹp", "Mùa xuân đến cuối hè"], ["Về Huế", "Khoảng 4 tiếng đi xe"]],
-      "body": "<h2>Vì sao nên đến Phong Nha</h2><p>Vườn quốc gia Phong Nha – Kẻ Bàng bảo vệ một vùng núi đá vôi karst rộng lớn với sông suối, rừng nhiệt đới và hang động. UNESCO công nhận nơi đây là Di sản thế giới năm 2003 và mở rộng vào năm 2015. Vườn quốc gia nằm ở tỉnh Quảng Trị (trước đây là Quảng Bình), cách Huế khoảng 4 tiếng về phía Bắc.</p><p>Du khách thường ở thị trấn Phong Nha, một thị trấn nhỏ bên sông ở rìa vườn quốc gia, với nhà nghỉ, hostel, quán cà phê và văn phòng tour dọc con phố chính.</p><h2>Các hang động</h2><h3>Động Phong Nha</h3><p>Hang động đã đặt tên cho cả vùng. Bạn đi thuyền dọc sông Son từ thị trấn Phong Nha, rồi thuyền lướt vào trong hang qua những khối thạch nhũ.</p><h3>Động Thiên Đường</h3><p>Hang khô khổng lồ, tham quan trên một lối đi gỗ dài, được chiếu sáng để làm nổi bật những khối thạch nhũ, măng đá đồ sộ. Đây là một trong những hang ấn tượng nhất mà bạn có thể tham quan không cần dụng cụ chuyên dụng.</p><h3>Hang Tối</h3><p>Điểm dừng cho người thích phiêu lưu: du khách thường đi zipline, bơi hoặc chèo kayak, và lội qua hồ bùn tự nhiên trong hang. Mang theo quần áo không ngại lấm bùn.</p><h3>Sơn Đoòng</h3><p>Hang động có lòng hang lớn nhất thế giới từng được biết. Chỉ có thể tham quan theo các chuyến thám hiểm nhiều ngày với đơn vị được cấp phép, số chỗ mỗi năm có hạn và thường được đặt kín từ rất sớm.</p><h2>Ngoài hang động</h2><p>Đạp xe qua đồng lúa và làng quê quanh thị trấn Phong Nha, chèo kayak trên sông và trekking xuyên rừng đều là những cách được ưa chuộng để tận hưởng một ngày rảnh.</p><h2>Ở bao lâu và khi nào nên đi</h2><p>Bạn nên ở hai hoặc ba đêm: một ngày cho động Phong Nha và động Thiên Đường, một ngày cho hang Tối hoặc trekking. Những tháng khô ráo hơn, khoảng từ mùa xuân đến cuối hè, là lúc đi thuận lợi nhất. Khoảng từ tháng 9 đến tháng 12 miền Trung vào mùa mưa, một số hang và tuyến đi thuyền có thể đóng cửa khi nước lên cao, nên bạn kiểm tra trước khi đi.</p><h2>Đi lại giữa Phong Nha và Huế</h2><p>Xe giường nằm và xe limousine chạy giữa Phong Nha và Huế hằng ngày, mỗi chiều khoảng 4 tiếng. Ở Phong Nha, bạn lên xe ở trung tâm thị trấn; ở Huế, mọi nhà xe trên trang của chúng tôi đều đón bạn tại khách sạn khi đi Phong Nha, và trả tận khách sạn khi bạn quay về. Xem <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a> và <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a>.</p><p>Từ Huế đến? Đọc <a href='{guide:hue}'>cẩm nang Huế</a>.</p>",
-      "faq": [],
-      "related": ["phong-nha-2-days", "phong-nha-day-trip-from-hue", "hue"]
+      "lead": "Núi đá vôi, rừng rậm và những hang động thuộc loại lớn nhất Trái Đất, cách Huế 4 tiếng về phía Bắc.",
+      "card": "Các hang động chính, nên ở bao lâu, mùa đẹp nhất, và xe đi về Huế.",
+      "facts": [
+        [
+          "Ở lại",
+          "2–3 đêm"
+        ],
+        [
+          "Phải xem",
+          "Động Thiên Đường"
+        ],
+        [
+          "Thời điểm đẹp",
+          "Mùa xuân đến cuối hè"
+        ],
+        [
+          "Về Huế",
+          "Khoảng 4 tiếng đi xe"
+        ]
+      ],
+      "body": "<h2>Về vườn quốc gia</h2><p>Vườn quốc gia Phong Nha – Kẻ Bàng bảo vệ một vùng núi đá vôi mênh mông với sông suối, rừng nhiệt đới và hang động. UNESCO công nhận nơi đây là Di sản thế giới năm 2003 và mở rộng công nhận vào năm 2015. Vườn nằm ở tỉnh Quảng Trị (trước đây là Quảng Bình), và du khách thường ở thị trấn Phong Nha, một thị trấn nhỏ bên sông Son với nhà nghỉ, quán cà phê và văn phòng tour.</p><h2>Nên xem hang nào</h2><ul><li><strong>Động Phong Nha:</strong> đi thuyền từ bến trong thị trấn, một chuyến xuôi sông êm đềm rồi lướt vào trong hang. Ai cũng đi được.</li><li><strong>Động Thiên Đường:</strong> hang khô khổng lồ, tham quan trên lối đi gỗ dài, được chiếu sáng làm nổi bật những khối thạch nhũ khổng lồ. Hang không thể bỏ qua.</li><li><strong>Hang Tối:</strong> lựa chọn cho người thích vận động, với đu zipline, bơi hoặc chèo kayak và tắm bùn ngay trong hang.</li><li><strong>Sơn Đoòng:</strong> hang động có lòng hang lớn nhất thế giới từng được biết, chỉ tham quan được qua các chuyến thám hiểm nhiều ngày có giấy phép, mỗi năm rất ít chỗ và phải đặt từ rất sớm.</li></ul><h2>Ngoài hang động</h2><p>Đạp xe qua đồng lúa và làng quê, chèo kayak trên sông và đi bộ xuyên rừng là những cách tuyệt nhất để tận hưởng một ngày rảnh. Thung lũng Bồng Lai, cách thị trấn vài cây số, có farmstay và homestay nằm giữa đồng ruộng.</p><h2>Ở bao lâu và khi nào nên đi</h2><p>Bạn nên ở hai hoặc ba đêm: một ngày cho động Phong Nha và động Thiên Đường, một ngày cho Hang Tối hoặc trekking. Những tháng khô ráo hơn, từ mùa xuân đến cuối hè, là lúc đi thuận lợi nhất. Khoảng từ tháng 9 đến tháng 12, mùa mưa có thể khiến một số hang và tuyến đi thuyền đóng cửa khi nước lên cao, nên bạn kiểm tra trước khi đi.</p><h2>Xe đi lại giữa Phong Nha và Huế</h2><p>Xe chạy cả hai chiều mỗi ngày, mất khoảng 4 tiếng. Rời Phong Nha, bạn lên xe trong thị trấn; đến Huế, xe trả bạn tận khách sạn. Chiều ngược lại, xe đón bạn tại khách sạn ở Huế và trả bạn ở thị trấn Phong Nha. Xem <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a> và <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a>, và sắp xếp ngày đi với <a href='{guide:phong-nha-2-days}'>lịch trình 2 ngày</a>.</p>",
+      "faq": [
+        [
+          "Nên ở Phong Nha bao nhiêu ngày?",
+          "Hai hoặc ba đêm là lý tưởng để xem các hang chính và vùng quê xung quanh."
+        ],
+        [
+          "Mùa mưa ở Phong Nha là khi nào?",
+          "Khoảng từ tháng 9 đến tháng 12. Một số hang và tuyến đi thuyền có thể đóng cửa khi nước lên cao."
+        ]
+      ],
+      "related": [
+        "phong-nha-2-days",
+        "phong-nha-day-trip-from-hue",
+        "hue"
+      ]
     },
     "hue-to-phong-nha": {
-      "metaTitle": "Đi từ Huế đến Phong Nha: xe khách, tàu hỏa hay ô tô riêng",
+      "metaTitle": "Huế đi Phong Nha: xe khách, tàu hỏa hay ô tô, nên chọn gì",
       "kicker": "Huế & Phong Nha",
-      "title": "Đi từ Huế đến Phong Nha bằng cách nào",
-      "lead": "Xe khách, tàu hỏa hay ô tô riêng: mỗi cách mất bao lâu, tốn bao nhiêu và hợp với ai.",
-      "card": "So sánh xe khách, tàu hỏa và ô tô riêng, kèm thời gian và giá.",
-      "facts": [],
-      "body": "<h2>Trả lời ngắn gọn</h2><p>Với đa số du khách, <strong>xe giường nằm</strong> là cách dễ nhất: xe đón bạn tại khách sạn ở Huế, đi khoảng 4 tiếng và trả bạn ở thị trấn Phong Nha, nơi tập trung nhà nghỉ và văn phòng tour. Nếu mê tàu hỏa, <strong>tàu di sản</strong> là lựa chọn nhiều cảnh đẹp, nhưng tàu dừng ngoài thị trấn nên bạn cần phương tiện đi tiếp.</p><div class='table-wrap'><table><thead><tr><th></th><th>Xe khách</th><th>Tàu hỏa</th><th>Ô tô riêng</th></tr></thead><tbody><tr><th>Thời gian</th><td>Khoảng 4 tiếng</td><td>Khoảng 4 tiếng 40 phút</td><td>Khoảng 4 tiếng</td></tr><tr><th>Đi từ</th><td>Khách sạn của bạn ở Huế</td><td>Ga Huế</td><td>Khách sạn của bạn</td></tr><tr><th>Đến</th><td>Thị trấn Phong Nha</td><td>Ga Thọ Lộc, ngoài thị trấn</td><td>Tận nơi</td></tr><tr><th>Giá</th><td><a href='{route:hue-phong-nha}'>Xem giá vé hiện tại</a></td><td>Từ khoảng 260.000 đồng</td><td>Cao hơn nhiều</td></tr><tr><th>Số chuyến</th><td>Nhiều chuyến mỗi ngày</td><td>Mỗi ngày một chuyến</td><td>Bất cứ lúc nào</td></tr></tbody></table></div><h2>Đi xe giường nằm</h2><p>Nhiều nhà xe chạy tuyến này, có xe giường nằm cabin và xe limousine. Trên xe cabin, mỗi hành khách có một cabin riêng có rèm, giường nằm phẳng, đèn đọc sách và cổng sạc, nhiều xe còn có nhà vệ sinh, Wi-Fi và nước uống.</p><ul><li><strong>Đón khách:</strong> mọi nhà xe trên trang của chúng tôi đều đón bạn tận khách sạn hoặc địa chỉ ở Huế. Bạn ghi khách sạn khi đặt vé, chúng tôi sẽ xác nhận chi tiết điểm đón với bạn.</li><li><strong>Trả khách:</strong> ở thị trấn Phong Nha; xác nhận đặt vé sẽ ghi rõ điểm trả.</li><li><strong>Giờ chạy:</strong> xe chạy từ sáng sớm đến tối muộn. Xem <a href='{route:hue-phong-nha}'>bảng giờ chạy</a> cho ngày bạn đi.</li><li><strong>Giá vé:</strong> tùy nhà xe và loại cabin; bảng giờ chạy hiện giá vé hiện tại của từng chuyến. Bạn thanh toán sau khi chúng tôi xác nhận chỗ.</li></ul><p>Nhiều chuyến là xe đường dài chạy ra Bắc, nên giờ đón chỉ là dự kiến; bạn vui lòng có mặt ở sảnh khách sạn trước 30 phút so với giờ đón chúng tôi báo.</p><h2>Đi tàu di sản</h2><p>Từ cuối tháng 8 năm 2026, đoàn tàu du lịch “Phong Nha – Huế: Hành trình Di sản thế giới” chạy giữa Huế và ga Thọ Lộc gần Phong Nha. Tàu buổi sáng HQ2 rời Huế lúc 07:15 và đến Thọ Lộc lúc 11:55; tàu chiều về HQ1 rời Thọ Lộc lúc 13:15 và đến Huế lúc 17:25. Ghế mềm giá từ khoảng 260.000 đồng (tháng 11 năm 2026), tàu đi qua Đông Hà, Mỹ Trạch và Đồng Hới.</p><p>Đây là chuyến đi thong thả, nhiều cảnh đẹp, nhưng ga Thọ Lộc nằm ngoài thị trấn Phong Nha, nên bạn cần đặt taxi hoặc nhờ nhà nghỉ đón cho đoạn cuối. Hãy kiểm tra lịch tàu mới nhất trước khi đi, vì tàu du lịch có thể thay đổi theo mùa.</p><h2>Đi ô tô riêng</h2><p>Thuê ô tô riêng có tài xế mất thời gian gần như đi xe khách và cho phép bạn dừng dọc đường. Với một hai người thì đắt hơn xe khách nhiều, nhưng có thể hợp lý cho gia đình hoặc nhóm đi chung xe.</p><h2>Nên chọn cách nào?</h2><ul><li><strong>Tiết kiệm hoặc đi một mình:</strong> xe giường nằm. Rẻ nhất, đón tận khách sạn, và đến thẳng trung tâm thị trấn.</li><li><strong>Mê tàu hỏa và muốn đi sớm:</strong> tàu di sản, rồi đi taxi từ Thọ Lộc.</li><li><strong>Nhóm hoặc gia đình muốn dừng dọc đường:</strong> ô tô riêng.</li></ul><p>Đang lên kế hoạch lưu trú? Đọc <a href='{guide:phong-nha}'>cẩm nang Phong Nha</a> và <a href='{guide:phong-nha-2-days}'>lịch trình 2 ngày</a>.</p>",
-      "faq": [],
-      "related": ["phong-nha-to-hue", "sleeper-bus", "phong-nha-day-trip-from-hue", "phong-nha-2-days"]
+      "title": "Huế đi Phong Nha: xe khách, tàu hỏa hay ô tô?",
+      "lead": "Ba cách đi chặng 4 tiếng ra Bắc đến vùng hang động, và cách chọn cách nào hợp với kế hoạch của bạn.",
+      "card": "Xe khách, tàu di sản hay ô tô riêng: thời gian, điểm trả của từng cách, và lời khuyên của chúng tôi.",
+      "facts": [
+        [
+          "Quãng đường",
+          "Khoảng 4 tiếng"
+        ],
+        [
+          "Xe đón",
+          "Khách sạn của bạn ở Huế"
+        ],
+        [
+          "Đến",
+          "Thị trấn Phong Nha"
+        ],
+        [
+          "Thanh toán",
+          "Sau khi chúng tôi xác nhận"
+        ]
+      ],
+      "body": "<h2>Bắt đầu từ giờ bạn muốn đến nơi</h2><p>Cách chọn hay nhất là tính ngược từ lúc bạn muốn có mặt ở Phong Nha. Đa số mọi người muốn có một buổi chiều để đi thuyền vào động Phong Nha, nên họ rời Huế vào buổi sáng. Nếu bạn muốn bắt đầu bằng trọn một ngày trong hang, xe đêm sẽ đưa bạn đến nơi trước bình minh.</p><div class='table-wrap'><table><thead><tr><th></th><th>Xe khách</th><th>Tàu di sản</th><th>Ô tô riêng</th></tr></thead><tbody><tr><th>Thời gian</th><td>Khoảng 4 tiếng</td><td>Khoảng 4 tiếng 40 phút</td><td>Khoảng 4 tiếng</td></tr><tr><th>Đi từ</th><td>Khách sạn của bạn ở Huế</td><td>Ga Huế</td><td>Khách sạn của bạn</td></tr><tr><th>Đến</th><td>Thị trấn Phong Nha</td><td>Ga Thọ Lộc, ngoài thị trấn</td><td>Nhà nghỉ của bạn</td></tr><tr><th>Số chuyến</th><td>Nhiều chuyến cả ngày lẫn đêm</td><td>Mỗi ngày một chuyến</td><td>Bất cứ lúc nào bạn muốn</td></tr><tr><th>Giá</th><td><a href='{route:hue-phong-nha}'>Giá vé hiện tại</a></td><td>Từ khoảng 260.000 đồng</td><td>Đắt nhất</td></tr></tbody></table></div><h2>Xe khách: lựa chọn của đa số du khách</h2><p>Trên tuyến này, bạn chọn giữa ba loại xe: limousine ghế ngồi, limousine giường phòng có cabin riêng, và cabin như vậy nhưng có nhà vệ sinh trên xe. Bạn có thể đọc sự khác biệt trong bài <a href='{guide:limousine-vs-sleeper-bus}'>limousine hay xe giường nằm</a>.</p><ul><li><strong>Xe buổi sáng và buổi trưa</strong> đưa bạn đến Phong Nha kịp bữa trưa hoặc một buổi chiều trên sông.</li><li><strong>Xe buổi tối</strong> hợp với bạn nếu muốn ở Huế thêm một ngày và có một đêm yên tĩnh ở Phong Nha.</li><li><strong>Xe sau nửa đêm</strong> đến nơi vào sáng sớm, nên bạn bắt đầu khám phá hang động mà không mất ngày nào.</li></ul><p>Dù chọn chuyến nào, nhà xe cũng đón bạn tại khách sạn hoặc địa chỉ của bạn ở Huế và trả bạn ở thị trấn Phong Nha. Bạn ghi khách sạn vào mẫu đặt vé, và chúng tôi xác nhận điểm đón với bạn trước khi bạn thanh toán.</p><h2>Tàu di sản</h2><p>Đoàn tàu du lịch “Phong Nha – Huế: Hành trình Di sản thế giới” rời Huế lúc 07:15 (tàu HQ2) và đến ga Thọ Lộc lúc 11:55, đi qua Đông Hà, Mỹ Trạch và Đồng Hới. Ghế mềm giá từ khoảng 260.000 đồng (tháng 11 năm 2026). Đây là chuyến đi chậm rãi, nhiều cảnh đẹp, nhưng ga Thọ Lộc nằm ngoài thị trấn Phong Nha, nên bạn cần taxi hoặc nhờ nhà nghỉ đón cho đoạn cuối. Hãy kiểm tra lịch tàu trước khi đi, vì tàu du lịch có thể thay đổi theo mùa.</p><h2>Ô tô riêng</h2><p>Thuê ô tô có tài xế mất thời gian gần như đi xe khách và cho phép bạn dừng ở bất cứ đâu bạn muốn. Với một hai người thì đắt hơn xe khách rất nhiều; với gia đình hoặc nhóm nhỏ đi chung xe, chênh lệch sẽ ít hơn.</p><h2>Lời khuyên của chúng tôi</h2><ul><li><strong>Đa số du khách:</strong> đi xe buổi sáng có đón tận khách sạn, rồi đi thuyền vào động Phong Nha vào buổi chiều.</li><li><strong>Người mê tàu hỏa và có thời gian:</strong> tàu di sản, cộng thêm taxi từ ga Thọ Lộc.</li><li><strong>Gia đình muốn dừng dọc đường:</strong> ô tô riêng.</li></ul><p>Khi đã biết giờ đến nơi, bạn lên kế hoạch cho phần còn lại với <a href='{guide:phong-nha-2-days}'>lịch trình Phong Nha 2 ngày</a>.</p>",
+      "faq": [
+        [
+          "Xe có đón tôi tại khách sạn ở Huế không?",
+          "Có. Mọi nhà xe trên trang của chúng tôi đều đón bạn tại khách sạn hoặc địa chỉ của bạn ở Huế. Bạn ghi vào yêu cầu đặt vé và chúng tôi xác nhận điểm đón với bạn."
+        ],
+        [
+          "Xe dừng ở đâu tại Phong Nha?",
+          "Ở thị trấn Phong Nha, nơi có nhà nghỉ, quán ăn và bến thuyền đi động Phong Nha. Xác nhận đặt vé sẽ ghi rõ điểm dừng."
+        ],
+        [
+          "Tôi có thể đi Phong Nha bằng tàu hỏa không?",
+          "Có, bằng tàu di sản mỗi ngày một chuyến. Tàu dừng ở ga Thọ Lộc ngoài thị trấn, nên bạn cần sắp xếp taxi hoặc xe đón từ đó."
+        ]
+      ],
+      "related": [
+        "phong-nha-to-hue",
+        "limousine-vs-sleeper-bus",
+        "phong-nha-2-days",
+        "phong-nha"
+      ]
     },
     "phong-nha-to-hue": {
-      "metaTitle": "Xe giường nằm Phong Nha đi Huế: xe cabin VIP êm ái",
+      "metaTitle": "Xe giường nằm Phong Nha đi Huế: giờ chạy, cabin và trả tận khách sạn",
       "kicker": "Huế & Phong Nha",
-      "title": "Xe giường nằm Phong Nha đi Huế",
-      "lead": "Đi từ Phong Nha về Huế thoải mái, sang trọng trong cabin giường nằm VIP của riêng bạn.",
-      "card": "Xe sáng sớm hoặc buổi chiều, trả tận khách sạn ở Huế.",
-      "facts": [],
-      "body": "<h2>Đi từ Phong Nha về Huế thoải mái và sang trọng</h2><p>Bạn đang tìm cách đi từ Phong Nha về Huế vừa thoải mái vừa tiện lợi? Nhiều nhà xe chạy xe giường nằm và xe limousine nối Phong Nha xinh đẹp với thành phố Huế giàu lịch sử.</p><p>Tận hưởng hành trình thư thái với cabin giường nằm êm ái, tiện nghi hiện đại và phục vụ chuyên nghiệp. Dù bạn đi một mình, đi cùng bạn bè hay đi đôi, xe giường nằm VIP được thiết kế để chuyến đi thêm dễ chịu.</p><h2>Giờ chạy và giá vé</h2><ul><li><strong>Giờ xe chạy:</strong> hằng ngày, sáng sớm, trong ngày và buổi chiều; khoảng 4 tiếng đến Huế.</li><li><strong>Đón khách:</strong> ở thị trấn Phong Nha; xác nhận đặt vé sẽ ghi rõ điểm đón.</li><li><strong>Trả khách:</strong> tận khách sạn hoặc địa chỉ của bạn trong thành phố Huế, với mọi nhà xe trên trang của chúng tôi.</li><li><strong>Giá vé:</strong> tùy nhà xe và loại cabin; bảng giờ chạy hiện giá vé hiện tại của từng chuyến.</li></ul><p>Xem tất cả các chuyến trên <a href='{route:phong-nha-hue}'>bảng giờ chạy Phong Nha → Huế</a>.</p><h2>Vì sao nên chọn xe cabin VIP từ Phong Nha đi Huế?</h2><h3>1. Cabin giường nằm VIP thoải mái</h3><p>Thư giãn trong cabin giường nằm rộng rãi, được thiết kế để bạn riêng tư và dễ chịu suốt hành trình.</p><h3>2. Tiện nghi hiện đại</h3><p>Có điều hòa, chăn nệm êm, đèn riêng và các tiện nghi hiện đại trên xe; nhiều xe có nhà vệ sinh.</p><h3>3. Đi lại tiện lợi</h3><p>Đi thẳng từ Phong Nha đến khách sạn của bạn ở Huế, không phải lo sắp xếp nhiều phương tiện.</p><h3>4. Phục vụ chuyên nghiệp</h3><p>Các nhà xe chạy tuyến này hằng ngày với tài xế giàu kinh nghiệm, và chúng tôi giữ liên lạc với bạn từ lúc đặt vé đến khi tới nơi.</p><h3>5. Giá vé hợp lý</h3><p>Đi xe chất lượng cao với giá cạnh tranh. Bạn chỉ thanh toán sau khi chúng tôi xác nhận chỗ.</p><h2>Khám phá Huế, cố đô của Việt Nam</h2><p>Đến Huế, bạn hãy khám phá lịch sử phong phú, kiến trúc đẹp và văn hóa địa phương đặc sắc của thành phố. Những điểm tham quan nổi tiếng gồm:</p><ul><li>Đại Nội Huế</li><li>Chùa Thiên Mụ</li><li>Sông Hương</li><li>Lăng Khải Định</li><li>Chợ Đông Ba</li></ul><p>Huế là điểm đến tuyệt vời cho những ai muốn trải nghiệm lịch sử, văn hóa và ẩm thực Việt Nam. Đọc <a href='{guide:hue}'>cẩm nang Huế</a> để có thêm gợi ý.</p>",
-      "faq": [],
-      "related": ["hue-to-phong-nha", "hue", "sleeper-bus", "phong-nha-2-days"]
+      "title": "Từ Phong Nha về Huế bằng xe giường nằm",
+      "lead": "Xe rời Phong Nha lúc nào, cabin ra sao, và cách về thẳng khách sạn của bạn ở Huế.",
+      "card": "Xe trước bình minh, ban ngày hoặc buổi tối, trả tận khách sạn ở Huế.",
+      "facts": [
+        [
+          "Hành trình",
+          "Khoảng 4 tiếng"
+        ],
+        [
+          "Lên xe",
+          "Thị trấn Phong Nha"
+        ],
+        [
+          "Trả khách",
+          "Khách sạn của bạn ở Huế"
+        ],
+        [
+          "Thanh toán",
+          "Sau khi chúng tôi xác nhận"
+        ]
+      ],
+      "body": "<h2>Ba khung giờ để lên đường</h2><p>Xe từ Phong Nha về Huế chia thành ba nhóm, mỗi nhóm hợp với một kiểu kế hoạch.</p><ul><li><strong>Trước bình minh</strong> (thường khoảng từ 2:30 đến 5:30 sáng): bạn lên xe ở Phong Nha, nằm nghỉ trong cabin và đến Huế vào buổi sáng. Bạn tiết kiệm một đêm lưu trú mà vẫn có trọn một ngày ở Huế.</li><li><strong>Từ sáng đến chiều:</strong> tận hưởng buổi sáng cuối ở Phong Nha, hoặc thêm một hang nữa, rồi đến Huế vào buổi chiều hoặc buổi tối.</li><li><strong>Tối muộn:</strong> bữa tối cuối cùng ở Phong Nha, rồi đi xe đêm về Huế.</li></ul><p>Xem giờ chạy chính xác cho ngày bạn đi trên <a href='{route:phong-nha-hue}'>bảng giờ chạy Phong Nha → Huế</a>.</p><h2>Lên xe ở đâu, xuống xe ở đâu</h2><p>Ở Phong Nha, bạn lên xe trong thị trấn; xác nhận đặt vé sẽ ghi rõ điểm đón. Ở Huế, mọi nhà xe trên trang của chúng tôi đều trả bạn tận khách sạn hoặc địa chỉ trong thành phố, nên khi đến nơi bạn không phải tìm taxi. Bạn ghi khách sạn ở Huế vào mẫu đặt vé.</p><h2>Cabin</h2><p>Phần lớn các chuyến trên tuyến này là limousine giường phòng có cabin riêng: giường nằm phẳng, rèm, đèn và cổng sạc riêng. Một số xe còn có nhà vệ sinh trên xe, rất đáng chọn cho chuyến đêm. Một vài chuyến là limousine ghế ngồi với ghế lớn thay vì giường. Bảng giờ chạy ghi rõ loại xe của từng chuyến, và <a href='{guide:sleeper-bus}'>cẩm nang xe giường nằm</a> giải thích bên trong xe ra sao.</p><h2>Trước khi rời Phong Nha</h2><ul><li>Nếu đi xe trước bình minh, bạn thanh toán tiền phòng và xếp đồ từ tối hôm trước.</li><li>Hỏi nhà nghỉ xem có thể để lại chìa khóa ở quầy lễ tân không, vì lúc đó có thể chưa ai thức.</li><li>Có mặt ở điểm đón sớm một chút; chúng tôi báo giờ đón khi xác nhận vé.</li><li>Để sẵn áo khoác bên mình: điều hòa ban đêm có thể khá lạnh.</li></ul><h2>Ngày đầu tiên trở lại Huế</h2><p>Đến nơi vào buổi sáng? Nhiều khách sạn sẽ giữ hành lý giúp bạn cho đến giờ nhận phòng. Bắt đầu bằng bữa sáng với một tô bún bò Huế, rồi đến Đại Nội trước khi trời nắng gắt buổi trưa. <a href='{guide:hue}'>Cẩm nang Huế</a> có thêm nhiều gợi ý.</p>",
+      "faq": [
+        [
+          "Xe có trả tôi tận khách sạn ở Huế không?",
+          "Có. Mọi nhà xe trên trang của chúng tôi đều trả bạn tận khách sạn hoặc địa chỉ trong thành phố Huế. Bạn ghi vào khi đặt vé."
+        ],
+        [
+          "Đi xe sáng sớm có phải ý hay không?",
+          "Rất được ưa chuộng: bạn ngủ trong cabin nằm phẳng, tiết kiệm một đêm lưu trú và đến Huế vào buổi sáng với cả một ngày phía trước."
+        ],
+        [
+          "Từ Phong Nha về Huế mất bao lâu?",
+          "Khoảng 4 tiếng. Bảng giờ chạy ghi giờ đến dự kiến của từng chuyến."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "sleeper-bus",
+        "phong-nha-2-days"
+      ]
     },
     "phong-nha-day-trip-from-hue": {
-      "metaTitle": "Đi Phong Nha trong ngày từ Huế: có đáng không?",
+      "metaTitle": "Đi Phong Nha trong ngày từ Huế: có đáng không? Lời khuyên thật lòng",
       "kicker": "Huế & Phong Nha",
-      "title": "Đi Phong Nha về trong ngày từ Huế: có đáng không?",
-      "lead": "Đi được, nhưng đó là một ngày rất dài. Đây là những gì bạn nên biết, và lựa chọn tốt hơn cho phần lớn mọi người.",
-      "card": "Thời gian đi đường, một ngày đi được những đâu, và lựa chọn tốt hơn.",
-      "facts": [],
-      "body": "<h2>Câu trả lời thật lòng</h2><p>Phong Nha cách Huế khoảng 4 tiếng đường bộ, nên đi về trong ngày nghĩa là ngồi xe khoảng 8 tiếng để ở hang động chừng 4 tiếng. Đi theo tour khởi hành rất sớm và về khuya thì vẫn được, nhưng bạn chỉ xem được nhiều nhất một hai hang và ngồi trên xe gần hết ngày.</p><p>Phần lớn du khách đã thử cả hai cách đều nói giống nhau: hãy ở lại ít nhất một đêm, tốt nhất là hai. Thị trấn Phong Nha nhỏ và thư thái, làng quê đạp xe rất đẹp, và bạn xem hang động mà không phải vội.</p><h2>Nếu bạn chỉ có một đêm</h2><ol><li>Đi xe buổi sáng từ Huế, đón tại khách sạn; đến nơi khoảng giờ trưa.</li><li>Buổi chiều: đi thuyền vào động Phong Nha, thuyền xuất phát ngay từ thị trấn.</li><li>Sáng hôm sau: động Thiên Đường hoặc hang Tối.</li><li>Đi xe chiều về Huế, được trả tận khách sạn vào buổi tối.</li></ol><h2>Nếu bạn có hai đêm</h2><p>Hai đêm cho phép bạn xem động Phong Nha và động Thiên Đường trong một ngày, ngày còn lại đi hang Tối hoặc trekking xuyên rừng, mà vẫn có thời gian đạp xe qua các làng. Xem <a href='{guide:phong-nha-2-days}'>lịch trình 2 ngày</a>.</p><h2>Cách về khéo léo</h2><p>Các chuyến xe sáng sớm từ Phong Nha (thường trong khoảng 2:30 đến 5:30 sáng) đưa bạn về Huế vào buổi sáng. Bạn ngủ trong cabin nằm phẳng trên đường, tiết kiệm một đêm lưu trú mà vẫn có trọn một ngày ở Huế. Đọc <a href='{guide:phong-nha-to-hue}'>xe khách Phong Nha đi Huế</a>.</p><h2>Một ngày đi Phong Nha từ Huế diễn ra thế nào</h2><ul><li><strong>Khoảng 06:00:</strong> xe tour đón bạn tại khách sạn ở Huế.</li><li><strong>Khoảng 10:30:</strong> đến Phong Nha sau một lần dừng nghỉ trên Quốc lộ 1.</li><li><strong>Cuối buổi sáng:</strong> đi thuyền vào động Phong Nha, hoặc đi xe đến động Thiên Đường.</li><li>Ăn trưa ở thị trấn Phong Nha, rồi thêm một hang nữa nếu kịp giờ.</li><li><strong>Khoảng 15:00:</strong> lên xe về Huế, đến nơi khoảng 19:00–20:00.</li></ul><p>Cách này ổn nếu bạn thật sự ít thời gian, nhưng bạn sẽ ngồi trên xe lâu gấp đôi thời gian ở trong hang.</p><h2>Đi tour trong ngày hay đi xe khách và ngủ lại Phong Nha?</h2><ul><li><strong>Tour trong ngày:</strong> không phải lên kế hoạch, không cần khách sạn, nhưng ngày rất dài, điểm dừng cố định và giá mỗi người cao hơn.</li><li><strong>Xe khách và ở lại một hai đêm:</strong> rẻ hơn, thong thả hơn, xem được nhiều hang và cảnh làng quê hơn. Xe sáng từ Huế đến nơi khoảng giờ trưa, và bạn có thể về bằng xe chiều hoặc xe sáng sớm.</li></ul>",
-      "faq": [
-        ["Từ Huế đến Phong Nha mất bao lâu?", "Khoảng 4 tiếng mỗi chiều bằng đường bộ. Đi về trong ngày nghĩa là tổng cộng khoảng 8 tiếng ngồi xe."],
-        ["Cách rẻ nhất để đi từ Huế đến Phong Nha là gì?", "Xe khách hoặc limousine đi chung là rẻ nhất, đón tận khách sạn ở Huế. Xe riêng đắt hơn nhiều nhưng có thể chia tiền nếu đi nhóm."],
-        ["Có nên ngủ lại Phong Nha không?", "Có. Ở lại một hai đêm, bạn xem được các hang chính mà không phải vội, tận hưởng cảnh làng quê và về bằng xe sáng sớm hoặc xe chiều."]
+      "title": "Đi Phong Nha trong ngày từ Huế: có đáng không?",
+      "lead": "Bạn có thể đi, nhưng thời gian trên đường gấp đôi thời gian trong hang. Đây là so sánh với việc ở lại một đêm.",
+      "card": "Một ngày dài đi được những gì, bỏ lỡ những gì, và cách dùng cùng quỹ thời gian ấy hiệu quả hơn.",
+      "facts": [
+        [
+          "Trên đường",
+          "Khoảng 8 tiếng khứ hồi"
+        ],
+        [
+          "Trong hang",
+          "Khoảng 4 tiếng"
+        ],
+        [
+          "Tốt hơn",
+          "1–2 đêm"
+        ],
+        [
+          "Về thông minh",
+          "Xe trước bình minh"
+        ]
       ],
-      "related": ["hue-to-phong-nha", "phong-nha-to-hue", "sleeper-bus", "phong-nha-2-days"]
+      "body": "<h2>Những con số</h2><p>Phong Nha cách Huế khoảng 4 tiếng mỗi chiều. Vì vậy đi trong ngày nghĩa là khoảng 8 tiếng trên đường và khoảng 4 tiếng ở hang động, đủ cho một hoặc hai hang. Tour trong ngày từ Huế thường khởi hành khoảng 6 giờ sáng và về lại khoảng 7 hoặc 8 giờ tối.</p><h2>Khi nào đi trong ngày là hợp lý</h2><ul><li>Bạn chỉ có đúng một ngày rảnh và hang động là ưu tiên hàng đầu.</li><li>Bạn không muốn đổi khách sạn hay mang theo hành lý.</li><li>Bạn hài lòng với động Thiên Đường hoặc động Phong Nha và bỏ qua phần còn lại.</li></ul><h2>Khi nào thì không</h2><ul><li>Bạn muốn đi Hang Tối, đi bộ xuyên rừng hoặc đạp xe qua các làng quê.</li><li>Bạn dễ mệt khi đi xe đường dài: 8 tiếng trên xe trong một ngày là khá nhiều.</li><li>Đằng nào bạn cũng đi ra Bắc: ở lại Phong Nha không tốn thêm chặng đường nào.</li></ul><h2>Cùng quỹ thời gian, dùng theo cách khác</h2><p>Đây là 24 tiếng ấy trông ra sao nếu bạn ở lại Phong Nha một đêm thay vì đi tour:</p><ol><li><strong>Buổi sáng:</strong> xe từ Huế đón bạn tại khách sạn và bạn đến Phong Nha vào khoảng giờ trưa.</li><li><strong>Buổi chiều:</strong> đi thuyền dọc sông Son vào động Phong Nha, rồi đạp xe ngắm hoàng hôn.</li><li><strong>Sáng hôm sau:</strong> động Thiên Đường khi còn vắng khách.</li><li><strong>Buổi chiều:</strong> đi xe về Huế, xe trả bạn tận khách sạn vào buổi tối.</li></ol><p>Ở hai đêm, bạn có thêm Hang Tối hoặc một chuyến trekking; xem <a href='{guide:phong-nha-2-days}'>lịch trình 2 ngày</a>.</p><h2>Mẹo đi xe đêm</h2><p>Xe rời Phong Nha trước bình minh, thường khoảng từ 2:30 đến 5:30 sáng, và đến Huế vào buổi sáng. Bạn ngủ đêm nằm duỗi thẳng trong cabin thay vì trả tiền phòng, mà ngày ở Huế vẫn trọn vẹn. Đọc <a href='{guide:phong-nha-to-hue}'>Từ Phong Nha về Huế bằng xe giường nằm</a>.</p>",
+      "faq": [
+        [
+          "Có thể tham quan Phong Nha trong một ngày từ Huế không?",
+          "Có, với một tour trọn gói kéo dài cả ngày, nhưng bạn chỉ xem được một hoặc hai hang và mất khoảng 8 tiếng trên đường."
+        ],
+        [
+          "Đi tour hay đi xe khách rồi ở lại một đêm thì rẻ hơn?",
+          "Với đa số mọi người, tiền xe khách cộng một nhà nghỉ bình dân rẻ hơn tour trong ngày, mà bạn còn xem được nhiều hơn."
+        ],
+        [
+          "Sau một đêm thì về Huế bằng cách nào?",
+          "Đi xe buổi chiều, hoặc xe trước bình minh sáng hôm sau. Cả hai đều trả bạn tận khách sạn ở Huế."
+        ]
+      ],
+      "related": [
+        "phong-nha-2-days",
+        "hue-to-phong-nha",
+        "phong-nha-to-hue",
+        "phong-nha"
+      ]
     },
     "phong-nha-2-days": {
-      "metaTitle": "Phong Nha 2 ngày: lịch trình nhẹ nhàng từ Huế",
+      "metaTitle": "Phong Nha 2 ngày: lịch trình đơn giản đi xe khách từ Huế",
       "kicker": "Huế & Phong Nha",
-      "title": "Phong Nha 2 ngày",
-      "lead": "Kế hoạch nhẹ nhàng để khám phá hang động và làng quê, đi và về bằng xe khách từ Huế.",
-      "card": "Kế hoạch đơn giản cho hang động và làng quê, đi xe khách từ Huế.",
-      "facts": [],
-      "body": "<h2>Đường đến Phong Nha</h2><p>Đi xe buổi sáng từ Huế: nhà xe đón bạn tại khách sạn và bạn đến thị trấn Phong Nha khoảng giờ trưa, sau chừng 4 tiếng. Nhận phòng, ăn trưa rồi bắt đầu khám phá.</p><h2>Ngày 1: động Phong Nha và dòng sông</h2><p>Buổi chiều, đi thuyền dọc sông Son vào động Phong Nha, hang động đã đặt tên cho cả vùng. Thuyền lướt vào trong hang qua những khối thạch nhũ. Về lại thị trấn, thuê xe đạp dạo qua đồng lúa và làng quê trước khi mặt trời lặn.</p><h2>Ngày 2: động Thiên Đường và hang Tối</h2><p>Bắt đầu với động Thiên Đường, hang khô khổng lồ tham quan trên lối đi gỗ dài, với những khối thạch nhũ, măng đá đồ sộ. Buổi chiều đến hang Tối để vận động nhiều hơn: du khách thường đi zipline, bơi hoặc chèo kayak và nổi bồng bềnh trong hồ bùn tự nhiên. Mang theo quần áo không ngại lấm bùn.</p><p>Muốn một ngày chậm rãi hơn? Thay hang Tối bằng trekking xuyên rừng hoặc thêm một vòng đạp xe thong thả quanh làng quê.</p><h2>Ngày 3: về lại Huế</h2><p>Hai lựa chọn nhẹ nhàng:</p><ul><li><strong>Xe sáng sớm</strong> (thường trong khoảng 2:30 đến 5:30 sáng): ngủ trong cabin và thức dậy ở Huế với trọn một ngày phía trước.</li><li><strong>Xe chiều</strong> (thường khoảng 16:00): tận hưởng buổi sáng cuối ở Phong Nha và về đến Huế vào buổi tối, xe trả bạn tận khách sạn.</li></ul><h2>Nên biết</h2><ul><li>Khoảng từ tháng 9 đến tháng 12 miền Trung vào mùa mưa, một số hang và tuyến đi thuyền có thể đóng cửa khi nước lên cao. Bạn kiểm tra trước khi đi.</li><li>Sơn Đoòng, hang động có lòng hang lớn nhất thế giới từng được biết, cần chuyến thám hiểm nhiều ngày đặt rất sớm với đơn vị được cấp phép; không thể gói gọn trong chuyến đi 2 ngày.</li></ul><p>Tìm hiểu thêm về vùng này trong <a href='{guide:phong-nha}'>cẩm nang Phong Nha</a>.</p><h2>Ở đâu</h2><p>Phần lớn nhà nghỉ, hostel và nhà hàng nằm ở thị trấn Phong Nha, dọc sông Son và gần bến thuyền. Muốn yên tĩnh hơn, thung lũng Bồng Lai cách đó vài cây số có farmstay và homestay giữa đồng lúa, nhiều nơi cho mượn xe đạp. Nên đặt trước vào cuối tuần và dịp lễ ở Việt Nam.</p><h2>Đi lại</h2><p>Trong thị trấn có thể đi bộ, nhưng các hang nằm rải rác: động Thiên Đường cách thị trấn khoảng 25 km, hang Tối khoảng 15 km. Phần lớn du khách thuê xe máy, đi taxi hoặc theo tour nhóm nhỏ kết hợp hai hang trong một ngày. Đạp xe rất hợp để dạo các làng và đồng lúa gần thị trấn.</p><h2>Mang theo gì</h2><ul><li>Giày đi bộ tốt cho lối đi gỗ trong hang, và dép hoặc giày cũ cho hang Tối.</li><li>Đồ bơi và quần áo thay nếu bạn định đi hang Tối hoặc đi thuyền trên sông.</li><li>Áo mưa, kem chống nắng và thuốc chống côn trùng.</li><li>Tiền mặt: thị trấn có ATM, nhưng quán nhỏ chỉ nhận tiền mặt.</li></ul>",
-      "faq": [
-        ["Hai ngày có đủ cho Phong Nha không?", "Hai ngày đủ cho ba hang được ghé nhiều nhất (động Phong Nha, động Thiên Đường và hang Tối) và một vòng đạp xe qua làng quê. Thêm ngày thứ ba nếu muốn trekking xuyên rừng hoặc đi tour phiêu lưu cả ngày."],
-        ["Có cần đi tour để tham quan hang động không?", "Không. Động Phong Nha, động Thiên Đường và hang Tối đều có thể tự đi, mua vé ở cửa và đi taxi hoặc xe máy. Nếu không muốn tự lái xe, đi tour nhóm nhỏ từ thị trấn sẽ dễ hơn."],
-        ["Nên ở đâu tại Phong Nha?", "Ở thị trấn Phong Nha, gần sông: xe khách dừng ở đây, và thuyền vào động Phong Nha xuất phát từ bến thuyền thị trấn. Homestay ở thung lũng Bồng Lai thì yên tĩnh và xanh mát hơn."]
+      "title": "Phong Nha 2 ngày, đi xe khách từ Huế",
+      "lead": "Lịch trình thong thả khớp với giờ xe chạy: ba hang nổi tiếng nhất, vùng quê, và cách về dễ dàng.",
+      "card": "Từng ngày một: hang nào vào lúc nào, ở đâu, và đi xe nào về Huế.",
+      "facts": [
+        [
+          "Số đêm",
+          "2"
+        ],
+        [
+          "Hang động",
+          "Phong Nha, Thiên Đường, Hang Tối"
+        ],
+        [
+          "Đi lại",
+          "Xe máy, taxi hoặc tour"
+        ],
+        [
+          "Về Huế",
+          "Xe buổi chiều hoặc trước bình minh"
+        ]
       ],
-      "related": ["phong-nha-day-trip-from-hue", "phong-nha", "hue-to-phong-nha"]
+      "body": "<h2>Trước khi đi</h2><p>Bạn đặt một chuyến xe buổi sáng từ Huế. Nhà xe đón bạn tại khách sạn và bạn đến thị trấn Phong Nha vào khoảng giờ trưa. Đặt nhà nghỉ trong thị trấn hoặc ở thung lũng Bồng Lai, và mang theo tiền mặt, vì các cơ sở nhỏ không nhận thẻ.</p><h2>Ngày 1: dòng sông và hang động đầu tiên</h2><ul><li><strong>Đến nơi và ăn trưa:</strong> gửi lại hành lý và ăn trưa gần bờ sông.</li><li><strong>Động Phong Nha:</strong> thuyền rời bến trong thị trấn, theo sông Son vào hang động đã đặt tên cho cả vùng.</li><li><strong>Hoàng hôn:</strong> thuê xe đạp và đạp ra giữa đồng lúa, làng quê.</li></ul><h2>Ngày 2: những hang động lớn</h2><ul><li><strong>Buổi sáng, động Thiên Đường:</strong> cách thị trấn khoảng 25 km, hang khô khổng lồ tham quan trên lối đi gỗ dài. Bạn đi sớm, trước khi các đoàn khách đến.</li><li><strong>Buổi chiều, Hang Tối:</strong> cách thị trấn khoảng 15 km, để đu zipline, bơi hoặc chèo kayak và tắm bùn tự nhiên. Mang theo quần áo cũ không ngại hỏng.</li><li><strong>Không thích lấm bùn?</strong> Bạn chọn đi bộ xuyên rừng hoặc thong thả dạo quanh thung lũng.</li></ul><h2>Ngày 3: về Huế</h2><p>Chọn chuyến xe hợp với bạn trên <a href='{route:phong-nha-hue}'>bảng giờ chạy Phong Nha → Huế</a>:</p><ul><li><strong>Trước bình minh</strong> (thường khoảng từ 2:30 đến 5:30 sáng): ngủ trên đường đi và có trọn một ngày ở Huế.</li><li><strong>Buổi chiều:</strong> một buổi sáng cuối thảnh thơi, rồi đến Huế vào buổi tối.</li></ul><p>Chuyến nào thì xe cũng trả bạn tận khách sạn ở Huế.</p><h2>Đi lại ở Phong Nha</h2><p>Trong thị trấn đi bộ là đủ, nhưng các hang động nằm rải rác. Đa số du khách thuê xe máy, đi taxi, hoặc đi tour nhóm nhỏ ghép hai hang trong một ngày. Xe đạp hợp nhất cho các làng gần thị trấn.</p><h2>Nên mang gì</h2><ul><li>Giày đi bộ cho lối đi gỗ, và dép cũ cho Hang Tối</li><li>Đồ bơi và một bộ quần áo để thay</li><li>Áo mưa, kem chống nắng và thuốc chống muỗi</li><li>Tiền mặt để mua vé, đi thuyền và ăn ở các quán nhỏ</li></ul><h2>Mùa trong năm</h2><p>Mùa mưa ở miền Trung kéo dài khoảng từ tháng 9 đến tháng 12, và một số hang cùng tuyến đi thuyền có thể đóng cửa khi nước lên cao. Bạn hỏi thông tin tại chỗ trước khi đi. Sơn Đoòng, hang động lớn nhất thế giới từng được biết, cần một chuyến thám hiểm nhiều ngày đặt từ rất sớm và không vừa với chuyến đi 2 ngày.</p>",
+      "faq": [
+        [
+          "Hai ngày có đủ cho Phong Nha không?",
+          "Hai đêm đủ cho động Phong Nha, động Thiên Đường và Hang Tối, còn dư thời gian đạp xe. Bạn thêm ngày thứ ba nếu muốn trekking hoặc đi tour mạo hiểm."
+        ],
+        [
+          "Tôi có cần đi tour để vào hang không?",
+          "Không. Bạn có thể mua vé tại từng hang và đến đó bằng xe máy hoặc taxi. Tour nhóm nhỏ tiện hơn nếu bạn không muốn tự lái."
+        ],
+        [
+          "Nên ở đâu là tốt nhất?",
+          "Thị trấn Phong Nha là tiện nhất: xe dừng ở đó và thuyền đi động Phong Nha rời bến ngay trong thị trấn. Thung lũng Bồng Lai yên tĩnh và xanh mát hơn."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "phong-nha-day-trip-from-hue",
+        "hue-to-phong-nha"
+      ]
     }
   }
 }

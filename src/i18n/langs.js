@@ -38,8 +38,11 @@ export const PAGES = {
 
 // Bài hướng dẫn (src/i18n/guides/<mã>.json): địa chỉ giống nhau ở mọi ngôn ngữ, giữ đúng địa chỉ cũ của trang.
 // Hầu hết nằm dưới /guides/<bài>/; riêng Huế và Phong Nha nằm ở gốc (/hue/, /phong-nha/).
-export const GUIDES = ['sleeper-bus', 'vietnam-by-bus-north-to-south', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hanoi', 'ninh-binh',
-  'da-nang-hoi-an', 'nha-trang-da-lat', 'hai-van-pass', 'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days', 'hue', 'phong-nha'];
+export const GUIDES = ['sleeper-bus', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hue', 'phong-nha',
+  'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days'];
+// Bài đã gỡ (không thuộc tuyến Huế – Phong Nha): chuyển hẳn (301) sang bài gần nhất, '' = trang mục lục Cẩm nang.
+const REMOVED_GUIDES = { hanoi: 'phong-nha', 'ninh-binh': 'phong-nha', 'da-nang-hoi-an': 'hue', 'hai-van-pass': 'hue',
+  'nha-trang-da-lat': '', 'vietnam-by-bus-north-to-south': '' };
 const ROOT_GUIDES = ['hue', 'phong-nha'];
 const guidePath = (id) => (ROOT_GUIDES.includes(id) ? id : `guides/${id}`);
 
@@ -74,6 +77,12 @@ export function parsePath(pathname) {
 // Địa chỉ cũ (trước khi tiếng Anh thành mặc định): /en/... và trang tiếng Việt không có /vi/.
 // Trả địa chỉ mới để chuyển hẳn (301), không phải địa chỉ cũ thì trả null.
 export function legacyUrl(pathname) {
+  const r = pathname.match(/^(?:\/([a-z]{2}))?\/guides\/([a-z0-9-]+)\/?$/);
+  if (r && r[2] in REMOVED_GUIDES) {
+    const lang = r[1] && CODES.includes(r[1]) ? r[1] : DEFAULT_LANG;
+    const to = REMOVED_GUIDES[r[2]];
+    return to ? pageUrl('post', lang, to) : pageUrl('guides', lang);
+  }
   const m = pathname.match(/^\/en(\/.*)?$/);
   if (m) {
     const hit = matchSlug((m[1] || '/').replace(/^\/+|\/+$/g, ''), 'x');

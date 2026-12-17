@@ -5,225 +5,444 @@
     "more": "Mais guias",
     "read": "Ler o guia",
     "ctaTitle": "Pronto para reservar?",
-    "ctaText": "Veja todas as saídas entre Hue e Phong Nha e reserve em poucos minutos. Você só paga depois que confirmamos seus lugares."
+    "ctaText": "Compare todas as saídas entre Hue e Phong Nha, envie um pedido de reserva em um minuto e só pague depois que confirmarmos seus lugares."
   },
   "index": {
-    "metaTitle": "Guias de viagem pelo Vietnã: ônibus leito, rotas e destinos",
-    "title": "Guias de viagem pelo Vietnã",
+    "metaTitle": "Guias de viagem de Hue e Phong Nha: ônibus, cavernas e roteiros",
+    "title": "Guias de viagem de Hue e Phong Nha",
     "kicker": "Guias de viagem",
-    "lead": "Dicas sinceras e práticas para viajar de ônibus pelo Vietnã, de quem reserva os seus lugares.",
-    "intro": "Seja a sua primeira noite em um ônibus leito ou a próxima parada de uma longa viagem pelo país, estes guias ajudam você a escolher o ônibus certo, saber o que esperar e aproveitar ao máximo cada lugar que visitar.",
+    "lead": "Tudo o que você precisa para a viagem entre Hue e Phong Nha: qual ônibus pegar, o que ver em cada ponta e como planejar os seus dias.",
+    "intro": "Vendemos uma única rota, Hue ⇄ Phong Nha, por isso estes guias se concentram nela. Aqui você descobre como funcionam os ônibus nesta estrada, o que fazer na antiga capital e na terra das cavernas, e roteiros simples que combinam com os horários dos ônibus.",
     "groups": [
-      { "title": "Hue e Phong Nha", "desc": "A nossa rota: ônibus e roteiros entre Hue e as cavernas de Phong Nha.", "items": ["hue-to-phong-nha", "phong-nha-to-hue", "phong-nha-day-trip-from-hue", "phong-nha-2-days"] },
-      { "title": "Planeje sua viagem", "desc": "Como funcionam os ônibus leito e as limusines, uma rota pelo país inteiro e dicas práticas.", "items": ["sleeper-bus", "vietnam-by-bus-north-to-south", "limousine-vs-sleeper-bus", "bus-travel-tips"] },
-      { "title": "Destinos", "desc": "O que ver e comer em cada parada, quando ir e os ônibus para seguir viagem.", "items": ["hue", "phong-nha", "hanoi", "ninh-binh", "da-nang-hoi-an", "nha-trang-da-lat", "hai-van-pass"] }
+      {
+        "title": "A viagem Hue – Phong Nha",
+        "desc": "Como ir de uma ponta à outra, nos dois sentidos, e quanto tempo reservar para Phong Nha.",
+        "items": [
+          "hue-to-phong-nha",
+          "phong-nha-to-hue",
+          "phong-nha-day-trip-from-hue",
+          "phong-nha-2-days"
+        ]
+      },
+      {
+        "title": "Escolhendo o seu ônibus",
+        "desc": "Os tipos de ônibus desta rota, como é a viagem e dicas práticas para o dia em que você viaja.",
+        "items": [
+          "sleeper-bus",
+          "limousine-vs-sleeper-bus",
+          "bus-travel-tips"
+        ]
+      },
+      {
+        "title": "As duas pontas da rota",
+        "desc": "O que ver, comer e fazer em Hue e em Phong Nha.",
+        "items": [
+          "hue",
+          "phong-nha"
+        ]
+      }
     ]
   },
   "items": {
     "sleeper-bus": {
-      "metaTitle": "Guia do ônibus leito no Vietnã: cabines, banheiro, bagagem e dicas",
-      "kicker": "Planejamento",
-      "title": "Guia completo dos ônibus leito do Vietnã",
-      "lead": "Como é de verdade um ônibus leito com cabines VIP, como escolher um bom e como dormir bem em uma viagem noturna.",
-      "card": "Cabines, banheiro, bagagem e como dormir bem no seu primeiro ônibus noturno.",
-      "facts": [["Cama", "Plana, cerca de 1,8 m"], ["Banheiro", "Nos ônibus de 22 cabines"], ["Bagagem", "Malas grandes no bagageiro"], ["Objetos de valor", "Fique com eles"]],
-      "body": "<h2>O que é um ônibus leito?</h2><p>O Vietnã é comprido e estreito: de Hanói, no norte, até Nha Trang, no sul, são mais de 1.200 km por estrada. Os ônibus leito transformam essas longas distâncias em uma noite de descanso. Em vez de poltronas, o ônibus tem dois andares de camas: você se deita, dorme e acorda em uma nova cidade sem pagar hotel naquela noite.</p><p>Há dois tipos principais. O ônibus leito aberto, mais antigo, tem três fileiras de beliches reclináveis com dois corredores estreitos. O ônibus leito com cabines VIP, mais novo, tem cabines individuais com cortina ou porta de correr, um colchão de verdade, tela, entradas para carregar o celular e muito mais privacidade. Para a maioria dos viajantes, o ônibus de cabines vale a pequena diferença de preço.</p><h2>Por dentro de uma cabine VIP</h2><ul><li>Uma cama plana de cerca de 1,8 m, com travesseiro e cobertor limpo</li><li>Cortina ou porta de correr para ter privacidade</li><li>Tela individual, luz de leitura e saída de ar que você mesmo regula</li><li>Carregador USB ou USB-C e Wi-Fi na maioria dos ônibus</li><li>Água mineral e, em muitos ônibus, uma toalhinha umedecida</li></ul><p><strong>Andar de cima ou de baixo?</strong> As cabines de baixo são mais fáceis de acessar e parecem um pouco mais estáveis. As de cima têm uma vista melhor da estrada e às vezes custam um pouco menos. Casais muitas vezes conseguem reservar duas cabines lado a lado; famílias com crianças pequenas costumam preferir o andar de baixo.</p><h2>22 ou 24 cabines: a questão do banheiro</h2><p>A maioria dos ônibus com cabines VIP tem uma de duas configurações. O ônibus de 22 cabines abre mão de duas cabines para ter um banheiro a bordo. O de 24 cabines não tem banheiro, então você espera as paradas, geralmente a cada 3–4 horas. Em um ônibus noturno de 10–13 horas, o banheiro faz uma diferença real, por isso pergunte qual configuração tem a sua saída antes de reservar.</p><h2>Como funciona uma viagem noturna</h2><ul><li><strong>Busca:</strong> em muitas rotas, a empresa de ônibus busca você no hotel ou em um escritório central; entre Hue e Phong Nha, todas as empresas do nosso site buscam você no hotel em Hue. Esteja pronto 30 minutos antes, porque as vans e os ônibus que fazem a busca podem chegar um pouco antes ou um pouco depois.</li><li><strong>Embarque:</strong> você tira os sapatos na porta (recebe um saquinho plástico para eles) e sua mala grande vai no bagageiro.</li><li><strong>A noite:</strong> as luzes diminuem depois da primeira hora. O ônibus para em um ou dois restaurantes de beira de estrada para comer e ir ao banheiro.</li><li><strong>Chegada:</strong> os ônibus de longa distância muitas vezes chegam de manhã cedo. Muitos hotéis guardam sua mala ou liberam o check-in antecipado por uma pequena taxa, se você pedir com antecedência.</li></ul><h2>Bagagem, crianças e comida</h2><ul><li><strong>Bagagem:</strong> uma mala grande e uma pequena por pessoa é o normal. Itens muito pesados ou volumosos (bicicletas, caixas, eletrônicos grandes) devem ser combinados antes da viagem.</li><li><strong>Objetos de valor:</strong> mantenha passaporte, celular, carregador e dinheiro com você na cabine, nunca no bagageiro.</li><li><strong>Crianças:</strong> na maioria dos ônibus, crianças pequenas podem dividir a cabine com um dos pais; crianças maiores precisam de passagem própria. Pergunte ao reservar.</li><li><strong>Comida:</strong> leve lanches e água para a noite. Os restaurantes das paradas vendem arroz, macarrão e bebidas, mas a qualidade varia.</li></ul><h2>Dicas para dormir bem</h2><ul><li>Leve um casaco leve ou um cachecol: o ar-condicionado pode ficar frio à noite.</li><li>Protetores de ouvido e máscara de dormir ajudam muito na primeira noite.</li><li>Evite refeições pesadas e café logo antes da partida.</li><li>Baixe filmes ou músicas antes de sair; o Wi-Fi na estrada pode ser lento.</li><li>Se você costuma enjoar, escolha uma cabine de baixo e tome o remédio antes de o ônibus sair.</li></ul>",
-      "faq": [
-        ["Os ônibus leito no Vietnã são seguros?", "Sim. Os ônibus de longa distância são um meio de transporte comum para as famílias vietnamitas. Escolha uma empresa de boa reputação, mantenha seus objetos de valor com você e reserve com uma agência que confirme seus lugares por escrito."],
-        ["Pessoas altas cabem em uma cabine?", "As camas têm cerca de 1,8 m. Viajantes de até cerca de 1,85 m costumam caber; quem é mais alto pode precisar dobrar um pouco os joelhos. As cabines de baixo costumam parecer mais espaçosas."],
-        ["Os ônibus leito têm banheiro?", "Muitos ônibus com cabines VIP têm. O ônibus de 22 cabines tem banheiro a bordo; o de 24 cabines não tem e para a cada 3–4 horas. Pergunte qual configuração tem a sua saída."],
-        ["Preciso imprimir a passagem?", "Não. A confirmação da reserva no celular basta. Deixe-a à mão na hora de embarcar."]
+      "metaTitle": "Guia do ônibus leito: cabines, banheiro e dicas para Hue – Phong Nha",
+      "kicker": "Escolhendo o seu ônibus",
+      "title": "Guia completo dos ônibus leito entre Hue e Phong Nha",
+      "lead": "Como são por dentro os ônibus de cabines desta rota, como escolher o certo e como descansar no caminho.",
+      "card": "Cabines, banheiro, bagagem e como descansar bem no ônibus leito Hue – Phong Nha.",
+      "facts": [
+        [
+          "Cama",
+          "Plana, em cabine individual"
+        ],
+        [
+          "Banheiro",
+          "Em alguns ônibus"
+        ],
+        [
+          "Malas grandes",
+          "No bagageiro"
+        ],
+        [
+          "Viagem",
+          "Cerca de 4 horas"
+        ]
       ],
-      "related": ["vietnam-by-bus-north-to-south", "limousine-vs-sleeper-bus", "bus-travel-tips"]
-    },
-    "vietnam-by-bus-north-to-south": {
-      "metaTitle": "Vietnã de ônibus: rota de 2–3 semanas de Hanói a Da Lat",
-      "kicker": "Roteiro",
-      "title": "Vietnã de ônibus: de Hanói a Da Lat em 2–3 semanas",
-      "lead": "Uma rota testada e aprovada pelo país, com o ônibus de cada trecho e o tempo de viagem.",
-      "card": "Hanói → Ninh Binh → Phong Nha → Hue → Hoi An → Nha Trang → Da Lat, trecho por trecho.",
-      "facts": [["Duração", "14–21 dias"], ["Trechos", "6–7 viagens de ônibus"], ["Ônibus noturnos", "3–4"], ["Sentido", "Funciona nos dois sentidos"]],
-      "body": "<h2>A rota em resumo</h2><p>A maioria dos viajantes conhece o Vietnã em linha reta, de norte a sul ou ao contrário. Há ônibus ligando todas as paradas da rota clássica, e os ônibus noturnos permitem cobrir os trechos longos enquanto você dorme. Veja um plano que deixa tempo suficiente para aproveitar cada lugar.</p><div class='table-wrap'><table><thead><tr><th>Trecho</th><th>Ônibus</th><th>Duração</th></tr></thead><tbody><tr><td>Hanói → Ninh Binh</td><td>Van limusine local</td><td>Cerca de 2 h</td></tr><tr><td>Ninh Binh → Phong Nha</td><td>Cabine VIP, noturno</td><td>Cerca de 6 h</td></tr><tr><td><a href='{route:phong-nha-hue}'>Phong Nha → Hue</a></td><td>Leito ou ônibus diurno</td><td>Cerca de 4 h</td></tr><tr><td>Hue → Hoi An</td><td>Limusine, de hotel a hotel</td><td>Cerca de 3,5 h</td></tr><tr><td>Hoi An → Nha Trang</td><td>Cabine VIP, de dia ou à noite</td><td>Cerca de 9 h</td></tr><tr><td>Nha Trang → Da Lat</td><td>Ônibus local ou limusine</td><td>Cerca de 4 h</td></tr></tbody></table></div><p>Neste site reservamos o trecho Phong Nha ↔ Hue nos dois sentidos. Para os outros trechos, seu hotel ou uma agência local pode reservar o ônibus.</p><p>Pouco tempo? Pule Ninh Binh e pegue o ônibus noturno direto Hanói → Phong Nha, ou vá direto de Hanói a Hoi An em uma noite.</p><h2>Dias 1–5: Hanói e Ninh Binh</h2><p>Passe dois ou três dias em <a href='{guide:hanoi}'>Hanói</a>: o Bairro Antigo, o lago Hoan Kiem, o Templo da Literatura e toda a comida de rua que você aguentar. Depois faça uma curta viagem ao sul até <a href='{guide:ninh-binh}'>Ninh Binh</a>, onde picos de calcário se erguem entre os arrozais. Duas noites lá é o ideal: um dia para o passeio de barco em Trang An ou Tam Coc, outro para pedalar e subir ao mirante de Hang Mua.</p><p>De Ninh Binh, os ônibus noturnos para Phong Nha saem no começo da noite, muitos com busca no hotel.</p><h2>Dias 6–11: Phong Nha, Hue e Hoi An</h2><p><a href='{guide:phong-nha}'>Phong Nha</a> abriga algumas das maiores cavernas do planeta. Reserve dois dias para ela: a caverna do Paraíso, a caverna de Phong Nha de barco e um passeio pelo interior. Depois siga para <a href='{guide:hue}'>Hue</a>, a antiga capital imperial, com sua cidadela, os túmulos reais e a famosa culinária.</p><p>De Hue a Hoi An, uma van limusine busca você no hotel e segue pelo <a href='{guide:hai-van-pass}'>passo Hai Van</a>, por cima ou pelo túnel. Fique pelo menos três noites em <a href='{guide:da-nang-hoi-an}'>Hoi An e Da Nang</a>: a cidade antiga iluminada por lanternas, a praia e uma camisa ou um vestido feitos sob medida.</p><h2>Dias 12–18: Nha Trang e Da Lat</h2><p>O ônibus Hoi An → Nha Trang sai de manhã ou à noite e leva cerca de 9 horas. <a href='{guide:nha-trang-da-lat}'>Nha Trang</a> é o lugar para praias, ilhas e snorkel. De lá, ônibus locais sobem a serra por cerca de 4 horas até Da Lat, uma cidade de montanha fresca, com florestas de pinheiros, cachoeiras e plantações de flores.</p><p>De Da Lat você pode voltar para o norte no ônibus Da Lat → Hoi An ou seguir até a Cidade de Ho Chi Minh.</p><h2>Quando ir</h2><p>O clima no norte, no centro e no sul do Vietnã é diferente, então sempre há alguma parte do país com tempo bom:</p><ul><li><strong>Norte (Hanói, Ninh Binh):</strong> melhor de outubro a abril; o inverno (dezembro–fevereiro) pode ser fresco e nublado, e o verão é quente e úmido.</li><li><strong>Centro (Phong Nha, Hue, Hoi An):</strong> melhor de fevereiro a agosto; chuvas fortes e tempestades são comuns de setembro a dezembro.</li><li><strong>Centro-Sul (Nha Trang, Da Lat):</strong> Nha Trang tem sol na maior parte do ano, exceto em outubro–dezembro; Da Lat é fresca o ano todo e mais seca de dezembro a abril.</li></ul><h2>Dicas para a viagem toda</h2><ul><li>Reserve os ônibus noturnos com alguns dias de antecedência na alta temporada (julho–agosto, Natal e principalmente o Tet, o Ano Novo Lunar).</li><li>Planeje um dia tranquilo depois de cada ônibus noturno.</li><li>Leve uma mochilinha com água, lanches, um casaco e o carregador para o ônibus.</li><li>Salve o nosso número de WhatsApp: se algo mudar no seu ônibus Hue ↔ Phong Nha, falamos com a empresa de ônibus por você.</li></ul>",
+      "body": "<h2>Uma viagem curta de leito</h2><p>Os ônibus leito do Vietnã foram feitos para longas viagens noturnas, mas nas 4 horas entre Hue e Phong Nha eles são simplesmente o jeito mais confortável de viajar. Você vai deitado em vez de sentado e, em uma saída à noite ou de madrugada, consegue dormir de verdade.</p><h2>Como são as cabines</h2><p>A maioria dos ônibus desta rota são limusines com cabines-leito individuais. Em uma cabine típica você tem:</p><ul><li>Uma cama plana com travesseiro e cobertor</li><li>Cortina ou porta para ter privacidade</li><li>Luz, saída de ar e tomada para carregar o celular só para você</li><li>Em muitos ônibus, Wi-Fi e uma garrafa de água</li></ul><p><strong>Embaixo ou em cima?</strong> As cabines de baixo são mais fáceis de acessar e balançam menos nas curvas; as de cima têm uma vista melhor. Famílias com crianças pequenas costumam preferir o andar de baixo.</p><h2>Com ou sem banheiro</h2><p>A nossa tabela de horários mostra dois tipos de ônibus de cabines: com banheiro a bordo e sem. Em uma viagem diurna de cerca de 4 horas, qualquer um serve, porque os ônibus param no caminho. Em uma saída à noite ou de madrugada, um ônibus com banheiro é mais confortável. As tabelas mostram o tipo de cada ônibus: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> e <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p><h2>Como funciona a viagem</h2><ol><li><strong>Busca:</strong> em Hue, a empresa de ônibus busca você no hotel; em Phong Nha, você embarca na cidade. Esteja pronto 30 minutos antes do horário que informarmos, porque a busca pode atrasar ou adiantar.</li><li><strong>Embarque:</strong> você tira os sapatos na porta, e as malas grandes vão no bagageiro.</li><li><strong>Na estrada:</strong> à noite as luzes ficam baixas, e o ônibus pode fazer uma parada rápida no caminho.</li><li><strong>Chegada:</strong> em Hue, o ônibus deixa você no hotel; em Phong Nha, ele para na cidade.</li></ol><h2>Bagagem e objetos de valor</h2><ul><li>O normal é uma mala grande e uma pequena por pessoa. Avise-nos antes da viagem se levar bicicleta, caixas ou qualquer volume grande.</li><li>Mantenha passaporte, celular, dinheiro e remédios com você na cabine, nunca no bagageiro.</li><li>Crianças pequenas muitas vezes podem dividir a cabine com um dos pais; pergunte ao reservar.</li></ul><h2>Para descansar bem</h2><ul><li>Um casaco leve ou um lenço: o ar-condicionado pode ficar frio.</li><li>Protetores de ouvido e máscara de dormir para as saídas noturnas.</li><li>Meias, já que você viaja sem sapatos.</li><li>Se você enjoa em viagens, escolha uma cabine de baixo e tome o seu remédio antes de embarcar.</li></ul>",
       "faq": [
-        ["Quantos dias preciso para viajar pelo Vietnã de ônibus?", "Duas semanas bastam para os destaques de Hanói a Hoi An; com três semanas dá para incluir Nha Trang e Da Lat sem correria."],
-        ["É melhor ir de norte a sul ou de sul a norte?", "Os dois funcionam igualmente bem. Escolha o sentido conforme o clima: o centro é melhor de fevereiro a agosto, e o norte, de outubro a abril."],
-        ["Posso reservar os ônibus com antecedência?", "Neste site você pode reservar o trecho Hue ↔ Phong Nha nos dois sentidos, e confirmamos cada reserva antes de você pagar. Muitos viajantes reservam o trecho seguinte com alguns dias de antecedência para manter a flexibilidade."]
+        [
+          "Os ônibus leito são seguros?",
+          "Sim. O ônibus é um meio de transporte do dia a dia no Vietnã. Mantenha os objetos de valor com você e reserve por um serviço que confirme o seu lugar por escrito antes de você pagar."
+        ],
+        [
+          "Os ônibus têm banheiro?",
+          "Alguns têm. A nossa tabela de horários mostra quais saídas são ônibus de cabines com banheiro a bordo."
+        ],
+        [
+          "Pessoas altas cabem na cabine?",
+          "As camas são feitas para adultos de altura média. Viajantes muito altos talvez precisem dobrar um pouco os joelhos; as cabines de baixo costumam parecer mais espaçosas."
+        ],
+        [
+          "Preciso de passagem impressa?",
+          "Não. A confirmação no celular basta. Deixe-a à mão na hora de embarcar."
+        ]
       ],
-      "related": ["sleeper-bus", "hanoi", "da-nang-hoi-an"]
+      "related": [
+        "limousine-vs-sleeper-bus",
+        "bus-travel-tips",
+        "hue-to-phong-nha"
+      ]
     },
     "limousine-vs-sleeper-bus": {
-      "metaTitle": "Van limusine ou ônibus leito no Vietnã? Como escolher",
-      "kicker": "Planejamento",
-      "title": "Van limusine ou ônibus leito: qual é o certo para a sua viagem?",
-      "lead": "Dois jeitos confortáveis de viajar entre as cidades do Vietnã, cada um melhor para um tipo de trajeto.",
-      "card": "Conforto, tempo, busca e preço comparados, para você escolher bem.",
-      "facts": [["Limusine", "Ideal até 5 horas"], ["Leito", "Ideal acima de 6 horas"], ["Busca", "Muitas vezes de hotel a hotel"], ["Hue ↔ Phong Nha", "Os dois, cerca de 4 h"]],
-      "body": "<h2>A resposta curta</h2><p>Para trajetos de até cerca de cinco horas, como Da Nang–Hue ou Hue–Hoi An, a van limusine é mais rápida, mais flexível e muitas vezes busca você no hotel. Para viagens longas, de seis horas ou mais, principalmente à noite, o ônibus leito com cabines VIP permite deitar e dormir, e você economiza uma noite de hospedagem.</p><h2>Comparação lado a lado</h2><div class='table-wrap'><table><thead><tr><th></th><th>Van limusine (9 lugares)</th><th>Ônibus VIP de 28 lugares</th><th>Ônibus leito com cabines VIP</th></tr></thead><tbody><tr><th>Assentos</th><td>Poltronas grandes de couro</td><td>Poltronas reclináveis com massagem</td><td>Camas planas em cabines individuais</td></tr><tr><th>Ideal para</th><td>Viagens diurnas de 2–5 horas</td><td>Viagens diurnas de 3–4 horas</td><td>Viagens de 6–13 horas, noturnas</td></tr><tr><th>Busca</th><td>Geralmente no seu hotel</td><td>Escritório ou ponto central</td><td>Hotel ou escritório, conforme a rota</td></tr><tr><th>Banheiro</th><td>Não; viagens curtas</td><td>Não; paradas no caminho</td><td>Nos ônibus de 22 cabines</td></tr><tr><th>Bagagem</th><td>Média; avise-nos sobre malas grandes</td><td>Bagageiro embaixo do ônibus</td><td>Bagageiro grande</td></tr></tbody></table></div><h2>Por que escolher uma van limusine</h2><ul><li><strong>Porta a porta:</strong> em muitas rotas, o motorista busca você no hotel e deixa você no próximo.</li><li>Saídas frequentes, às vezes de hora em hora.</li><li>Mais rápida que um ônibus grande em estradas de montanha e no trânsito da cidade.</li><li>Silenciosa e reservada: apenas nove passageiros.</li></ul><h2>Por que escolher um ônibus leito</h2><ul><li>Deite e durma: uma viagem de 12 horas parece bem mais curta à noite.</li><li>Economize uma noite de hotel e um dia de viagem.</li><li>Cabine individual com tela, carregador e cobertor.</li><li>Banheiro a bordo nos ônibus de 22 cabines.</li></ul><p>Leia o nosso <a href='{guide:sleeper-bus}'>guia completo do ônibus leito</a> para saber o que esperar no seu primeiro ônibus noturno.</p><h2>Nossa recomendação por rota</h2><ul><li><strong>Hue ↔ Phong Nha:</strong> cerca de 4 horas, então as duas opções funcionam: limusine ou ônibus diurno, ou leito com cabines se você quiser ir deitado. Veja <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> e <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</li><li><strong>Hue ↔ Da Nang / Hoi An:</strong> van limusine ou ônibus VIP de 28 lugares, de dia.</li><li><strong>Phong Nha → Da Nang / Hoi An:</strong> limusine diurna, cerca de 6–7 horas.</li><li><strong>Hanói → Hue, Da Nang ou Hoi An:</strong> leito com cabines VIP, à noite.</li><li><strong>Hoi An / Da Nang → Nha Trang ou Da Lat:</strong> leito com cabines VIP, à noite.</li></ul>",
-      "faq": [
-        ["Van limusine é o mesmo que carro particular?", "Não. A van limusine é compartilhada com até oito outros passageiros, mas é bem mais confortável que uma van comum e muitas vezes busca você no hotel."],
-        ["Posso levar uma mala grande na limusine?", "Geralmente sim, uma mala por pessoa. Se tiver mais bagagem ou itens volumosos, avise-nos ao reservar para que possamos confirmar com a empresa de ônibus."]
+      "metaTitle": "Limusine ou ônibus leito de Hue a Phong Nha? Como escolher",
+      "kicker": "Escolhendo o seu ônibus",
+      "title": "Limusine ou ônibus leito: qual é o certo para a sua viagem Hue – Phong Nha?",
+      "lead": "Os três tipos de veículo desta rota comparados, para você escolher o que combina com o horário da sua viagem.",
+      "card": "Assentos, cabines ou cabines com banheiro: qual reservar, e quando.",
+      "facts": [
+        [
+          "Van com assentos",
+          "Viagens de dia"
+        ],
+        [
+          "Ônibus de cabines",
+          "Qualquer horário"
+        ],
+        [
+          "Cabines + banheiro",
+          "Viagens à noite"
+        ],
+        [
+          "Todos",
+          "Cerca de 4 horas"
+        ]
       ],
-      "related": ["sleeper-bus", "hue-to-phong-nha", "bus-travel-tips"]
+      "body": "<h2>As três opções</h2><p>Na rota Hue – Phong Nha, a nossa tabela de horários traz três tipos de veículo. Todos levam cerca de 4 horas e, em Hue, todos buscam ou deixam você no hotel.</p><div class='table-wrap'><table><thead><tr><th></th><th>Limusine com assentos</th><th>Cabines-leito</th><th>Cabines-leito com banheiro</th></tr></thead><tbody><tr><th>Como você viaja</th><td>Sentado, em uma poltrona grande reclinável</td><td>Deitado, em uma cabine individual</td><td>Deitado, em uma cabine individual</td></tr><tr><th>Banheiro</th><td>Não, parada rápida no caminho</td><td>Não, parada rápida no caminho</td><td>Sim, a bordo</td></tr><tr><th>Ideal para</th><td>Viagens de dia, grupos pequenos</td><td>Dia ou noite</td><td>Viagens à noite e de madrugada</td></tr><tr><th>Saídas</th><td>Menos, principalmente de dia</td><td>A maioria das saídas</td><td>Várias por dia</td></tr></tbody></table></div><h2>Limusine com assentos</h2><p>Uma van com poucas poltronas grandes e confortáveis. Parece um transfer particular, muitas vezes é um pouco mais rápida e combina com uma viagem de dia em que você prefere ir sentado olhando pela janela. Não é a melhor escolha se você quer dormir.</p><h2>Limusine com cabines-leito</h2><p>A opção mais comum nesta rota. Você vai deitado na sua própria cabine, com cortina, luz e tomada para carregar o celular. É confortável a qualquer hora do dia e, em uma saída noturna, permite descansar de verdade. Leia o nosso <a href='{guide:sleeper-bus}'>guia do ônibus leito</a> para saber o que esperar lá dentro.</p><h2>Cabines-leito com banheiro</h2><p>As mesmas cabines, com banheiro a bordo. Em uma viagem diurna de 4 horas a diferença é pequena, mas em um ônibus que sai depois da meia-noite ou antes do amanhecer você pode descansar sem esperar uma parada.</p><h2>O que recomendamos</h2><ul><li><strong>De manhã ou à tarde, para ver a paisagem:</strong> limusine com assentos ou uma cabine-leito.</li><li><strong>No fim da noite, depois da meia-noite ou antes do amanhecer:</strong> cabines-leito com banheiro.</li><li><strong>Viajando com crianças pequenas:</strong> uma cabine-leito de baixo, para que elas possam se deitar.</li></ul><p>As tabelas de horários mostram o tipo de cada saída: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> e <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p>",
+      "faq": [
+        [
+          "Limusine é o mesmo que carro particular?",
+          "Não. A limusine é compartilhada com outros passageiros, mas tem menos poltronas, e maiores, que um micro-ônibus comum, e busca você no hotel em Hue."
+        ],
+        [
+          "Posso levar uma mala grande?",
+          "Normalmente uma mala por pessoa. Avise-nos ao reservar se tiver mais bagagem ou volumes grandes, e verificamos com a empresa de ônibus."
+        ]
+      ],
+      "related": [
+        "sleeper-bus",
+        "hue-to-phong-nha",
+        "bus-travel-tips"
+      ]
     },
     "bus-travel-tips": {
-      "metaTitle": "Dicas para viajar de ônibus no Vietnã: segurança, golpes, pagamento e bagagem",
-      "kicker": "Dicas",
-      "title": "Viajar de ônibus no Vietnã: dicas de segurança, pagamento e bagagem",
-      "lead": "Conselhos práticos da nossa equipe de atendimento para que cada viagem de ônibus seja tranquila, segura e sem estresse.",
-      "card": "Como reservar com segurança, pagar, horários de busca e o que levar no ônibus.",
-      "facts": [["Esteja pronto", "30 min antes"], ["Pague", "Depois da confirmação"], ["Leve com você", "Passaporte, celular, dinheiro"], ["Ajuda", "WhatsApp, Telegram, Zalo"]],
-      "body": "<h2>Reserve com segurança</h2><ul><li>Reserve com uma empresa que confirme por escrito o seu lugar, o horário de saída e o local de embarque antes de você pagar.</li><li>Cuidado com passagens muito baratas vendidas na rua: podem ser de um ônibus leito aberto, mais antigo, e não de um ônibus com cabines VIP.</li><li>Confira o local de chegada. Alguns ônibus param na rodovia, fora da cidade; nós sempre informamos onde você vai desembarcar.</li><li>Reserve com alguns dias de antecedência em julho–agosto, perto do Natal e principalmente no Tet (Ano Novo Lunar), quando os ônibus lotam.</li></ul><h2>Como pagar a passagem</h2><p>Com a {site}, você nunca paga ao enviar um pedido de reserva. Primeiro verificamos os lugares com a empresa de ônibus e depois enviamos por e-mail uma fatura do PayPal em dólares americanos. Leia <a href='{url:payment}'>como pagar</a> para mais detalhes.</p><ul><li>Pague apenas pela fatura do PayPal que enviamos a você.</li><li>Nunca envie dinheiro a alguém que entre em contato dizendo ser de uma empresa de ônibus.</li><li>Guarde seu código de reserva: ele é a sua referência para o pagamento e o embarque.</li></ul><h2>No dia da viagem</h2><ol><li>Esteja pronto no local de embarque 30 minutos antes do horário que informamos.</li><li>Mantenha o celular carregado e o WhatsApp ligado: os motoristas e a nossa equipe podem mandar mensagem sobre o horário exato da busca.</li><li>Mostre a confirmação da reserva ao embarcar.</li><li>Coloque as malas grandes no bagageiro; mantenha objetos de valor, remédios e carregadores com você.</li><li>Se estiver atrasado ou perdido, mande mensagem na hora: muitas vezes conseguimos pedir ao motorista que espere alguns minutos ou encontrar outra solução.</li></ol><h2>O que levar em um ônibus leito</h2><ul><li>Casaco leve ou cachecol para o ar-condicionado</li><li>Protetores de ouvido e máscara de dormir</li><li>Água e lanches</li><li>Bateria externa e cabo de carregamento</li><li>Lenços umedecidos, lenços de papel e álcool em gel</li><li>Meias: você tira os sapatos a bordo</li><li>Remédio para enjoo, se precisar</li></ul><h2>Se seus planos mudarem</h2><p>Mande mensagem o quanto antes. As alterações dependem da disponibilidade de lugares, e o reembolso depende da antecedência com que você cancela: veja a nossa <a href='{url:cancel}'>política de cancelamento e reembolso</a>. Quanto antes você avisar, mais opções teremos.</p><h2>Etiqueta nos ônibus do Vietnã</h2><ul><li>Tire os sapatos antes de entrar no ônibus.</li><li>Fale baixo ao telefone, não deixe vídeos com som alto e use fones de ouvido.</li><li>É proibido fumar e comer alimentos de cheiro forte (como durião) a bordo.</li><li>As paradas são curtas, muitas vezes de 15–20 minutos: pergunte ao motorista quanto tempo vai durar antes de se afastar.</li></ul>",
-      "faq": [
-        ["E se meu ônibus for cancelado?", "Se a empresa de ônibus cancelar a viagem, oferecemos outra saída, se houver lugares, ou o reembolso integral do valor pago."],
-        ["E se eu perder o ônibus?", "Fale conosco imediatamente. O não comparecimento sem aviso não é reembolsável, mas faremos o possível para encontrar outro lugar para você."],
-        ["Os ônibus no Vietnã têm Wi-Fi?", "A maioria dos ônibus VIP tem Wi-Fi, mas o sinal pode cair nas montanhas. Baixe filmes e mapas antes de viajar."]
+      "metaTitle": "Dicas de viagem de ônibus Hue – Phong Nha: reserva, pagamento e bagagem",
+      "kicker": "Escolhendo o seu ônibus",
+      "title": "Dicas de viagem de ônibus: reserva, pagamento e bagagem para Hue – Phong Nha",
+      "lead": "Conselhos práticos para o dia em que você viaja entre Hue e Phong Nha, da reserva até a hora de descer do ônibus.",
+      "card": "Como funcionam a reserva e o pagamento, como estar pronto para a busca e o que levar.",
+      "facts": [
+        [
+          "Esteja pronto",
+          "30 min antes"
+        ],
+        [
+          "Pagamento",
+          "Depois da confirmação"
+        ],
+        [
+          "Fique com você",
+          "Passaporte, celular, dinheiro"
+        ],
+        [
+          "Ajuda",
+          "WhatsApp, Telegram, Zalo"
+        ]
       ],
-      "related": ["sleeper-bus", "limousine-vs-sleeper-bus", "hue-to-phong-nha"]
-    },
-    "hanoi": {
-      "metaTitle": "Guia de Hanói: o que ver, o que comer e ônibus para seguir viagem",
-      "kicker": "Destino · Norte",
-      "title": "Guia de Hanói: Bairro Antigo, comida e ônibus para seguir viagem",
-      "lead": "A capital do Vietnã é barulhenta, antiga, deliciosa e cheia de vida. Veja como aproveitá-la e como seguir viagem.",
-      "card": "Bairro Antigo, lago Hoan Kiem, comida de rua e ônibus noturnos para o sul.",
-      "facts": [["Quanto ficar", "2–3 dias"], ["Melhor época", "Outubro–abril"], ["Para comer", "Pho, bun cha"], ["Seguir viagem", "Ônibus noturnos para o sul"]],
-      "body": "<h2>O que ver</h2><ul><li><strong>O Bairro Antigo:</strong> um labirinto de ruelas antigamente organizadas por ofício, hoje cheias de cafés, lojas e comida de rua. Caminhe por ele de manhã cedo e de novo à noite.</li><li><strong>Lago Hoan Kiem:</strong> o coração da cidade, com a ponte vermelha Huc e o templo Ngoc Son. Nos fins de semana, as ruas ao redor do lago viram calçadão.</li><li><strong>Templo da Literatura:</strong> a primeira universidade do Vietnã, fundada em 1070, com pátios tranquilos e antigas estelas de pedra.</li><li><strong>Mausoléu de Ho Chi Minh e praça Ba Dinh:</strong> confira o horário de funcionamento antes de ir; vista-se com respeito.</li><li><strong>Teatro de marionetes na água:</strong> uma arte tradicional com música ao vivo, um programa divertido para todas as idades.</li></ul><h2>O que comer</h2><ul><li><strong>Pho:</strong> a famosa sopa de macarrão de Hanói, com carne ou frango, melhor no café da manhã.</li><li><strong>Bun cha:</strong> porco grelhado com macarrão de arroz, ervas e um molho agridoce.</li><li><strong>Banh mi e banh cuon:</strong> sanduíches de baguete crocante e rolinhos macios de arroz cozidos no vapor.</li><li><strong>Café com ovo:</strong> café vietnamita forte coberto por um creme doce de ovo batido.</li></ul><p>A melhor comida costuma estar nas barraquinhas de rua com banquinhos de plástico: procure os lugares cheios de moradores.</p><h2>Quanto tempo ficar e onde</h2><p>Dois ou três dias bastam para a cidade. Hospede-se no Bairro Antigo ou perto dele: dá para fazer tudo a pé, e muitos ônibus leito buscam os passageiros nos hotéis da região. Muitos viajantes também incluem um cruzeiro de uma noite na baía de Ha Long ou alguns dias em <a href='{guide:ninh-binh}'>Ninh Binh</a>.</p><h2>Quando ir</h2><p>Hanói tem quatro estações. O outono (outubro–novembro) e a primavera (março–abril) são as mais agradáveis. O inverno (dezembro–fevereiro) é fresco e muitas vezes nublado, então leve um casaco. O verão (maio–setembro) é quente, úmido e às vezes chuvoso.</p><h2>Ônibus leito saindo de Hanói</h2><p>Os ônibus noturnos saem de Hanói no começo da noite, geralmente entre 18:00 e 21:00, com busca nos hotéis da região do Bairro Antigo.</p><div class='table-wrap'><table><thead><tr><th>Rota</th><th>Duração</th></tr></thead><tbody><tr><td>Hanói → Phong Nha</td><td>Cerca de 7 h (noturno) ou 6 h (diurno)</td></tr><tr><td>Hanói → Hue</td><td>Cerca de 10 h</td></tr><tr><td>Hanói → Da Nang</td><td>Cerca de 12 h</td></tr><tr><td>Hanói → Hoi An</td><td>Cerca de 13 h</td></tr></tbody></table></div><p>Seu hotel ou uma agência local em Hanói pode reservar esses ônibus. Quando chegar a Phong Nha ou a Hue, nós reservamos o ônibus entre as duas: veja <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p><p>Voltando para o norte? Há ônibus noturnos de Hoi An para Hanói, com desembarque no seu hotel no Bairro Antigo.</p>",
+      "body": "<h2>Como funciona a reserva conosco</h2><ol><li>Escolha uma saída na tabela de horários e envie um pedido de reserva, ou mande uma mensagem pelo WhatsApp, Telegram ou Zalo.</li><li>Verificamos os lugares com a empresa de ônibus e confirmamos com você a saída, a busca e o preço total.</li><li>Enviamos por e-mail uma fatura do PayPal em dólares americanos. Você pode pagar com uma conta PayPal ou com cartão.</li><li>Assim que você paga, o seu lugar está confirmado.</li></ol><p>Você nunca paga ao enviar um pedido. Leia <a href='{url:payment}'>como pagar</a> para mais detalhes.</p><h2>Pagamento com segurança</h2><ul><li>Pague apenas pela fatura que enviamos.</li><li>Nunca mande dinheiro para alguém que entre em contato dizendo ser de uma empresa de ônibus.</li><li>Guarde o seu código de reserva: ele é a sua referência para o pagamento e o embarque.</li></ul><h2>Quando reservar</h2><p>Nesta rota, reservar um ou dois dias antes costuma bastar. Reserve com mais antecedência para os fins de semana de verão, a época do Natal e principalmente o Tet (Ano-Novo Lunar), quando os lugares acabam rápido.</p><h2>No dia da viagem</h2><ul><li>Esteja pronto 30 minutos antes do horário de busca que informarmos: no saguão do seu hotel em Hue, ou no ponto de embarque na cidade de Phong Nha.</li><li>Mantenha o celular carregado e as mensagens ligadas, pois o motorista ou a nossa equipe podem escrever para você sobre o horário exato.</li><li>Mostre a sua confirmação ao embarcar.</li><li>Se você estiver atrasado ou não encontrar o ônibus, fale conosco imediatamente.</li></ul><h2>O que levar para uma viagem de 4 horas</h2><ul><li>Um casaco leve por causa do ar-condicionado</li><li>Água e um lanche</li><li>Carregador portátil e cabo</li><li>Meias, já que você tira os sapatos a bordo</li><li>Remédio para enjoo, se precisar</li></ul><h2>Boas maneiras a bordo</h2><ul><li>Tire os sapatos antes de subir.</li><li>Use fones de ouvido para vídeos e ligações.</li><li>Não fume nem leve comida de cheiro forte, como durião.</li><li>As paradas são curtas: pergunte ao motorista quanto tempo vão durar antes de descer.</li></ul><h2>Se os seus planos mudarem</h2><p>Avise-nos o quanto antes. As alterações dependem dos lugares disponíveis, e o reembolso depende de quanto tempo antes da saída você cancela: veja a <a href='{url:cancel}'>política de cancelamento e reembolso</a>.</p>",
       "faq": [
-        ["Como ir de Hanói a Hoi An de ônibus?", "Pegue o ônibus leito noturno com cabines VIP. Ele sai de Hanói no começo da noite, leva cerca de 13 horas e chega a Hoi An na manhã seguinte."],
-        ["Os ônibus buscam no meu hotel em Hanói?", "Na maioria das rotas, sim, nos hotéis da região do Bairro Antigo. Informe o nome do hotel à empresa de ônibus ao reservar e peça que confirme o local de embarque."]
+        [
+          "E se a empresa de ônibus cancelar o meu ônibus?",
+          "Oferecemos outra saída, se houver lugares, ou o reembolso integral do que você pagou."
+        ],
+        [
+          "E se eu perder o ônibus?",
+          "Fale conosco na hora. Quem não comparece sem avisar não é reembolsado, mas vamos tentar encontrar outro lugar para você."
+        ],
+        [
+          "Tem Wi-Fi no ônibus?",
+          "Muitos ônibus têm Wi-Fi, mas o sinal pode cair no caminho. Baixe o que precisar antes de sair."
+        ]
       ],
-      "related": ["ninh-binh", "vietnam-by-bus-north-to-south", "sleeper-bus"]
-    },
-    "ninh-binh": {
-      "metaTitle": "Guia de Ninh Binh: Tam Coc, Trang An e ônibus",
-      "kicker": "Destino · Norte",
-      "title": "Guia de Ninh Binh: Tam Coc, Trang An e Hang Mua",
-      "lead": "Montanhas de calcário, rios que atravessam cavernas e arrozais dourados, a apenas duas horas ao sul de Hanói.",
-      "card": "Passeios de barco por cavernas, o mirante de Hang Mua e ônibus noturnos para Phong Nha.",
-      "facts": [["Quanto ficar", "2 noites"], ["Arroz dourado", "Fim de maio–início de junho"], ["Imperdível", "Passeio de barco"], ["Seguir viagem", "Ônibus noturno para Phong Nha"]],
-      "body": "<h2>O que ver</h2><ul><li><strong>Trang An:</strong> uma paisagem Patrimônio Mundial da UNESCO, onde barcos a remo levam você por rios, através de cavernas e passando por templos. O passeio clássico dura 2–3 horas.</li><li><strong>Tam Coc:</strong> um passeio de barco mais curto, por três cavernas e arrozais; a melhor base para hotéis, cafés e aluguel de bicicleta.</li><li><strong>Mirante de Hang Mua:</strong> cerca de 500 degraus de pedra até uma estátua de dragão e uma vista famosa sobre o rio. Vá cedo ou no fim da tarde para fugir do calor.</li><li><strong>Hoa Lu:</strong> a antiga capital do Vietnã no século X, com templos tranquilos dedicados a dois dos primeiros reis.</li><li><strong>Pagode Bai Dinh:</strong> um dos maiores complexos budistas do Vietnã.</li></ul><h2>Como passar dois dias</h2><p><strong>Dia 1:</strong> passeio de barco em Trang An pela manhã, almoço em Tam Coc e pôr do sol em Hang Mua. <strong>Dia 2:</strong> alugue uma bicicleta ou uma scooter e percorra as vilas e os arrozais ao redor de Tam Coc; depois visite Hoa Lu. À noite, pegue o ônibus noturno para o sul.</p><h2>Quando ir</h2><p>O fim de maio e o início de junho são famosos pelo arroz dourado antes da colheita. A primavera (fevereiro–abril) é verde e amena, e o outono (setembro–novembro), limpo e agradável. O verão é muito quente, e o inverno pode ser fresco e com neblina.</p><h2>Ônibus de e para Ninh Binh</h2><div class='table-wrap'><table><thead><tr><th>Rota</th><th>Duração</th></tr></thead><tbody><tr><td>Ninh Binh → Phong Nha</td><td>Cerca de 6 h, saída à noite</td></tr><tr><td>Hue → Ninh Binh</td><td>Cerca de 10 h</td></tr><tr><td>Da Nang → Ninh Binh</td><td>Cerca de 12 h</td></tr><tr><td>Hoi An → Ninh Binh</td><td>Cerca de 12 h</td></tr></tbody></table></div><p>De Hanói, Ninh Binh fica a cerca de duas horas de estrada; seu hotel pode reservar uma van limusine ou um ônibus local, e também os ônibus noturnos para o sul. Depois de Phong Nha, nós reservamos seu ônibus até Hue: veja <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p>",
-      "faq": [
-        ["Tam Coc ou Trang An: qual passeio de barco é melhor?", "Trang An é mais longo, com mais cavernas e templos, e é Patrimônio da UNESCO. Tam Coc é mais curto e passa pelos arrozais. Se tiver tempo, faça os dois."],
-        ["Posso ir de Ninh Binh direto para Phong Nha?", "Sim. Um ônibus leito com cabines VIP sai de Ninh Binh no começo da noite e chega a Phong Nha em cerca de 6 horas."]
-      ],
-      "related": ["phong-nha", "hanoi", "vietnam-by-bus-north-to-south"]
-    },
-    "da-nang-hoi-an": {
-      "metaTitle": "Guia de Da Nang e Hoi An: praias, cidade antiga e ônibus",
-      "kicker": "Destino · Centro",
-      "title": "Da Nang e Hoi An: praias, lanternas e ônibus para seguir viagem",
-      "lead": "Uma cidade de praia moderna e um antigo porto comercial iluminado por lanternas, a 30 km um do outro: a dupla perfeita no centro do Vietnã.",
-      "card": "Praia de My Khe, cidade antiga de Hoi An, alfaiates e ônibus para o norte e o sul.",
-      "facts": [["Quanto ficar", "3–4 dias"], ["Melhor época", "Fevereiro–agosto"], ["Imperdível", "Alfaiate em Hoi An"], ["Entre as duas", "Cerca de 45 min"]],
-      "body": "<h2>Destaques de Da Nang</h2><ul><li><strong>Praia de My Khe:</strong> uma praia urbana longa e limpa, com restaurantes de frutos do mar ao longo da avenida.</li><li><strong>Montanhas de Mármore:</strong> cinco morros de calcário com cavernas, pagodes e mirantes, no caminho para Hoi An.</li><li><strong>Península de Son Tra:</strong> morros verdes, praias tranquilas e a grande estátua da Lady Buddha.</li><li><strong>Ponte do Dragão:</strong> nas noites de fim de semana, o dragão cospe fogo e água.</li><li><strong>Ba Na Hills:</strong> um teleférico sobe a montanha até a famosa Ponte Dourada, sustentada por duas mãos gigantes de pedra.</li></ul><h2>Destaques de Hoi An</h2><ul><li><strong>A cidade antiga:</strong> um porto comercial Patrimônio Mundial da UNESCO, com casas amarelas, salões de congregação e a Ponte Coberta Japonesa. É preciso ingresso para entrar nas casas antigas e nos salões.</li><li><strong>Noites de lanternas:</strong> depois que escurece, as ruas e o rio brilham com lanternas de seda; pegue um barquinho e solte uma vela na água.</li><li><strong>Alfaiates:</strong> mande fazer um terno, uma camisa ou um vestido em 24–48 horas. Reserve tempo para a prova.</li><li><strong>Praias de An Bang e Cua Dai:</strong> a um curto passeio de bicicleta da cidade.</li><li><strong>Interior:</strong> pedale pelos arrozais até a vila de hortas de Tra Que.</li></ul><h2>Onde ficar</h2><p>Escolha Da Nang pela praia, pela vida noturna e pelo clima de cidade grande; escolha Hoi An pela atmosfera, pela comida e pelos dias sem pressa. Muitos viajantes ficam em Hoi An e visitam Da Nang em um bate-volta: um táxi entre as duas leva cerca de 45 minutos.</p><h2>Quando ir</h2><p>De fevereiro a agosto o tempo é quase sempre ensolarado e seco, e o mar fica calmo de abril a agosto. De setembro a dezembro é a estação das chuvas, com tempestades ocasionais e enchentes na cidade antiga de Hoi An. Confira a previsão do tempo antes de viajar em outubro e novembro.</p><h2>Ônibus saindo de Da Nang e Hoi An</h2><div class='table-wrap'><table><thead><tr><th>Rota</th><th>Ônibus</th><th>Duração</th></tr></thead><tbody><tr><td>Da Nang → Hue</td><td>Limusine de 9 lugares, de hora em hora</td><td>Cerca de 2,5 h</td></tr><tr><td>Hoi An → Hue</td><td>Limusine de 9 lugares</td><td>Cerca de 3 h</td></tr><tr><td>Hoi An → Hue</td><td>Ônibus VIP de 28 lugares</td><td>Cerca de 3,5 h</td></tr><tr><td>Da Nang → Nha Trang</td><td>Leito com cabines VIP</td><td>Cerca de 9 h</td></tr><tr><td>Hoi An → Nha Trang</td><td>Leito com cabines VIP</td><td>Cerca de 9 h</td></tr><tr><td>Da Nang → Da Lat</td><td>Leito com cabines VIP</td><td>Cerca de 12 h</td></tr><tr><td>Hoi An → Hanói</td><td>Leito com cabines VIP</td><td>Cerca de 13 h</td></tr></tbody></table></div><p>Seu hotel ou uma agência local pode reservar esses ônibus. Vai para o norte, rumo às cavernas? A partir de Hue, nós reservamos o ônibus para Phong Nha: veja <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a>. Vindo de Phong Nha? Pegue a limusine diurna para Da Nang ou Hoi An.</p>",
-      "faq": [
-        ["É melhor ficar em Da Nang ou em Hoi An?", "Fique em Hoi An pela cidade antiga e pela atmosfera, e em Da Nang pela praia e pela vida urbana. Elas ficam a apenas 45 minutos uma da outra, então dá para visitar as duas com facilidade."],
-        ["Como ir de Hoi An a Hue?", "Pegue uma limusine de 9 lugares com busca no hotel (cerca de 3 horas) ou um ônibus VIP de 28 lugares saindo de um escritório central em Hoi An (cerca de 3,5 horas)."]
-      ],
-      "related": ["hai-van-pass", "hue", "nha-trang-da-lat"]
-    },
-    "nha-trang-da-lat": {
-      "metaTitle": "Guia de Nha Trang e Da Lat: ilhas, montanhas e ônibus",
-      "kicker": "Destino · Centro-Sul",
-      "title": "Nha Trang e Da Lat: ilhas, montanhas e ônibus",
-      "lead": "Baías azul-turquesa e passeios pelas ilhas em Nha Trang, colinas frescas cobertas de pinheiros em Da Lat, a quatro horas uma da outra.",
-      "card": "Passeio pelas ilhas em Nha Trang, cachoeiras em Da Lat e ônibus para o norte.",
-      "facts": [["Quanto ficar", "2–3 dias em cada"], ["Nha Trang", "Sol de jan. a set."], ["Da Lat", "Fresca o ano todo"], ["Seguir viagem", "Ônibus noturnos para o norte"]],
-      "body": "<h2>Destaques de Nha Trang</h2><ul><li><strong>A praia:</strong> uma faixa de areia de 6 km bem em frente à cidade.</li><li><strong>Passeio pelas ilhas:</strong> passeios de barco pelas ilhas da baía de Nha Trang, com snorkel e mergulho em torno de Hon Mun.</li><li><strong>Torres Cham de Po Nagar:</strong> templos de tijolo vermelho construídos pelo povo cham há mais de mil anos.</li><li><strong>Banhos de lama e águas termais:</strong> meio dia relaxante logo fora da cidade.</li><li><strong>Frutos do mar:</strong> lula grelhada, peixes e mariscos nos restaurantes locais.</li></ul><h2>Destaques de Da Lat</h2><ul><li><strong>Clima fresco:</strong> a cerca de 1.500 m de altitude, Da Lat tem clima de primavera o ano todo, uma pausa bem-vinda do calor.</li><li><strong>Lago Xuan Huong e mercado noturno:</strong> dê a volta no lago e depois prove o papel de arroz grelhado e o leite de soja quente.</li><li><strong>Cachoeiras:</strong> Datanla e a cachoeira do Elefante; os mais aventureiros podem fazer canionismo.</li><li><strong>Fazendas de café e de flores:</strong> as colinas ao redor da cidade cultivam café, morangos e flores.</li><li><strong>Arquitetura curiosa:</strong> casarões franceses, a antiga estação ferroviária e a extravagante “Crazy House”.</li></ul><h2>Quando ir</h2><p>Nha Trang tem sol de janeiro a setembro; de outubro a dezembro caem a maior parte das chuvas e o mar fica mais agitado. Da Lat é fresca o ano todo e mais seca de dezembro a abril; as noites podem ser frias, então leve um agasalho.</p><h2>Entre Nha Trang e Da Lat</h2><p>A estrada de montanha entre as duas leva cerca de 4 horas. Ônibus locais e vans limusine fazem o trajeto várias vezes por dia; seu hotel pode reservar um. É um percurso lindo, melhor durante o dia.</p><h2>Ônibus leito para o norte</h2><div class='table-wrap'><table><thead><tr><th>Rota</th><th>Duração</th></tr></thead><tbody><tr><td>Nha Trang → Hoi An</td><td>Cerca de 9 h</td></tr><tr><td>Nha Trang → Da Nang</td><td>Cerca de 10 h</td></tr><tr><td>Nha Trang → Hue</td><td>Cerca de 11 h</td></tr><tr><td>Da Lat → Hoi An</td><td>Cerca de 11 h</td></tr></tbody></table></div><p>Seu hotel ou uma agência local pode reservar esses ônibus. Vai para o sul? Também há ônibus leito de Hoi An e de Hue para Nha Trang, e de Da Nang para Da Lat.</p>",
-      "faq": [
-        ["Há ônibus direto de Da Lat para Hoi An?", "Sim. Um ônibus leito com cabines VIP vai de Da Lat até a cidade antiga de Hoi An em cerca de 11 horas, com uma saída de manhã e várias à noite."],
-        ["Nha Trang ou Da Lat: qual escolher?", "Nha Trang é para mar, ilhas e mergulho; Da Lat é para ar fresco, natureza e aventura. Com três ou quatro dias, dá para aproveitar as duas."]
-      ],
-      "related": ["da-nang-hoi-an", "vietnam-by-bus-north-to-south", "sleeper-bus"]
-    },
-    "hai-van-pass": {
-      "metaTitle": "De Hue a Hoi An pelo passo Hai Van: vistas, paradas e dicas",
-      "kicker": "Rota panorâmica · Centro",
-      "title": "De Hue a Hoi An ou Da Nang pelo passo Hai Van",
-      "lead": "Atravesse o passo de montanha mais bonito do Vietnã pela antiga estrada lá no alto, com paradas para fotos, em vez de passar pelo túnel embaixo.",
-      "card": "Atravesse o famoso passo com paradas para fotos, saindo do seu hotel ou chegando a ele.",
-      "facts": [["Estrada", "21 km pelo passo"], ["Altitude", "Cerca de 500 m"], ["Tempo extra", "Cerca de 30 min"], ["Vistas mais limpas", "Fevereiro–agosto"]],
-      "body": "<h2>O que é o passo Hai Van?</h2><p>O passo Hai Van (Đèo Hải Vân, o “passo das Nuvens do Mar”) é uma estrada de montanha de 21 km na antiga Rodovia 1, entre Hue e Da Nang. Ela sobe cerca de 500 metros por um contraforte da cordilheira Truong Son que avança direto sobre o mar: de um lado você vê lá embaixo o mar do Leste e as longas praias da baía de Da Nang; do outro, Lang Co e a lagoa Lap An.</p><p>Desde a abertura do túnel Hai Van, quase todos os ônibus e limusines passam pelo túnel, que é mais rápido, mas não mostra nada. Algumas saídas de limusine panorâmica pegam a antiga estrada lá por cima, para que você veja o passo sem alugar moto nem contratar carro particular. Antes de reservar, confirme que a sua limusine ou o seu passeio passa mesmo pelo alto do passo, e não pelo túnel.</p><h2>O que você vê no caminho</h2><ul><li><strong>Lang Co e a lagoa Lap An:</strong> uma lagoa calma cercada de montanhas, ao pé do passo do lado de Hue, com barcos de pesca e criações de ostras.</li><li><strong>As curvas fechadas:</strong> a estrada sobe serpenteando pela floresta, com vistas da baía; os motoristas param onde é seguro tirar fotos.</li><li><strong>O topo e a Porta Hai Van:</strong> o antigo forte no alto, construído no século XIX, marca a fronteira histórica entre os reinos de Dai Viet e Champa. Em dia claro dá para ver Da Nang e a península de Son Tra.</li><li><strong>A descida para Da Nang:</strong> vistas amplas sobre Nam O e as praias da baía de Da Nang antes de a estrada chegar à cidade.</li></ul><p>As paradas são rápidas, só para fotos, geralmente de 10–20 minutos cada, então a viagem toda leva cerca de 30 minutos a mais que pela rota do túnel. O motorista ajusta as paradas conforme o tempo e o trânsito.</p><h2>Melhor época e clima</h2><p>O passo marca uma fronteira climática: ao norte, perto de Hue, costuma ser mais fresco e chuvoso; ao sul, em Da Nang e Hoi An, geralmente faz mais sol. De fevereiro a agosto as vistas são mais limpas. De setembro a dezembro, a estação das chuvas pode trazer nuvens e neblina ao topo; as viagens continuam, mas o mar pode ficar escondido, e as paradas podem ser mais curtas com chuva forte.</p><p>Uma saída de manhã de Hue chega ao topo por volta do meio-dia, quando a luz está forte. As saídas à tarde de Hoi An e Da Nang cruzam o passo no fim da tarde, muitas vezes com uma luz mais suave sobre a lagoa.</p><h2>Limusine, moto ou carro particular?</h2><ul><li><strong>Limusine panorâmica:</strong> o jeito mais barato de ver o passo com a bagagem a bordo, de hotel a hotel, com motorista profissional. As paradas são compartilhadas com os outros passageiros.</li><li><strong>Passeio de moto com piloto:</strong> muito popular e flexível, mas mais caro, e a sua bagagem tem de ir separada; só vá com um piloto experiente.</li><li><strong>Carro particular:</strong> pare onde quiser, muitas vezes combinando com Lang Co e as Montanhas de Mármore, mas custa várias vezes mais para uma ou duas pessoas.</li></ul><h2>Dicas para a viagem</h2><ul><li>Reserve com um ou dois dias de antecedência: com apenas nove lugares, as saídas panorâmicas lotam rápido na alta temporada.</li><li>Sente-se na janela, se puder: as vistas se abrem dos dois lados conforme a estrada sobe.</li><li>Leve um casaco leve; no alto faz mais frio e venta mais do que nas cidades.</li><li>Tenha um trocado para uma bebida ou o banheiro na parada do topo.</li></ul><p>Vai para o norte, de Hue até as cavernas? Veja <a href='{guide:hue-to-phong-nha}'>como ir de Hue a Phong Nha</a>.</p>",
-      "faq": [
-        ["Todo ônibus de Hue para Hoi An passa pelo passo Hai Van?", "Não. A maioria dos ônibus e limusines passa pelo túnel Hai Van. Só algumas limusines panorâmicas e passeios sobem pelo passo com paradas para fotos, então pergunte antes de reservar."],
-        ["Quanto tempo dura a parada no passo Hai Van?", "As paradas para fotos somam cerca de 30 minutos no total. O motorista costuma parar em Lang Co, nas curvas fechadas e no topo, conforme o tempo e o trânsito."],
-        ["Vale a pena o passo Hai Van na estação das chuvas?", "De setembro a dezembro pode haver nuvens ou neblina no topo, então as vistas são menos garantidas. As viagens acontecem o ano todo; se o tempo estiver muito ruim, as paradas são mais curtas."]
-      ],
-      "related": ["da-nang-hoi-an", "hue", "limousine-vs-sleeper-bus"]
+      "related": [
+        "sleeper-bus",
+        "limousine-vs-sleeper-bus",
+        "hue-to-phong-nha"
+      ]
     },
     "hue": {
-      "metaTitle": "Guia de Hue: Cidade Imperial, túmulos, comida e ônibus para Phong Nha",
+      "metaTitle": "Guia de Hue: Cidade Imperial, comida e ônibus para Phong Nha",
       "kicker": "Destino · Centro",
       "title": "Guia de viagem de Hue",
-      "lead": "A antiga capital imperial do Vietnã, às margens do rio dos Perfumes, e a porta de entrada para Phong Nha.",
-      "card": "A Cidade Imperial, os túmulos reais, a comida e quanto tempo ficar.",
-      "facts": [["Quanto ficar", "2–3 dias"], ["Imperdível", "Cidade Imperial"], ["Para comer", "Bun bo Hue"], ["Até Phong Nha", "Cerca de 4 h de ônibus"]],
-      "body": "<h2>Por que visitar Hue</h2><p>Hue foi a capital do Vietnã sob a dinastia Nguyen, de 1802 a 1945. Os imperadores deixaram uma cidadela murada, palácios, pagodes e túmulos grandiosos espalhados ao longo do rio dos Perfumes. Juntos, eles formam o Conjunto de Monumentos de Hue, declarado Patrimônio Mundial pela UNESCO em 1993.</p><p>Hoje Hue é uma cidade tranquila e verde, com uma das melhores culinárias do Vietnã, e uma parada fácil entre Hoi An e Da Nang, ao sul, e Phong Nha, ao norte.</p><h2>O que ver</h2><h3>A Cidade Imperial</h3><p>Dentro da cidadela, na margem norte do rio, a Cidade Imperial (Dai Noi) abriga o palácio do trono, templos, portões e jardins da corte Nguyen. Reserve pelo menos meio dia.</p><h3>Os túmulos reais</h3><p>Ao sul da cidade, os imperadores construíram os próprios túmulos em forma de parques paisagísticos. Os mais conhecidos são os de Tu Duc, Minh Mang e Khai Dinh, cada um com um estilo bem diferente. Muitos viajantes visitam dois ou três em um dia, de bicicleta, táxi ou barco.</p><h3>Pagode Thien Mu</h3><p>A torre de sete andares do Thien Mu fica em uma colina sobre o rio dos Perfumes e é um dos símbolos de Hue. Fica linda no fim da tarde.</p><h3>O rio dos Perfumes</h3><p>Um passeio de barco sem pressa pelo rio é um jeito relaxante de chegar ao pagode e a alguns dos túmulos.</p><h2>O que comer</h2><p>A cozinha imperial e de rua de Hue é famosa em todo o Vietnã. Não vá embora sem provar:</p><ul><li><strong>Bun bo Hue</strong>, a sopa apimentada de macarrão com carne e capim-limão que leva o nome da cidade</li><li><strong>Banh beo</strong>, bolinhos de arroz cozidos no vapor com camarão seco</li><li><strong>Com hen</strong>, arroz com mariscos pequenos e ervas</li><li><strong>Banh khoai</strong>, panquecas crocantes com molho de amendoim</li><li><strong>Che</strong>, sobremesas doces vendidas por toda a cidade</li></ul><h2>Quanto tempo ficar e quando ir</h2><p>Dois a três dias bastam para a Cidade Imperial, alguns túmulos, o pagode Thien Mu e muita comida. O centro do Vietnã tem uma estação das chuvas de mais ou menos setembro a dezembro, com as chuvas mais fortes geralmente em outubro e novembro. No resto do ano o tempo é mais seco, e o verão pode ser muito quente.</p><h2>De Hue a Phong Nha</h2><p>Phong Nha fica a cerca de 4 horas de ônibus ao norte de Hue. Todas as empresas do nosso site buscam você no hotel em Hue e levam até a cidade de Phong Nha, e você pode escolher um ônibus leito com cabines individuais ou uma van limusine. Veja <a href='{route:hue-phong-nha}'>todos os ônibus de Hue para Phong Nha</a>.</p><p>Phong Nha merece pelo menos duas noites, em vez de um longo bate-volta saindo de Hue. Leia o nosso <a href='{guide:phong-nha}'>guia de Phong Nha</a> para planejar.</p>",
-      "faq": [],
-      "related": ["phong-nha", "hue-to-phong-nha", "hai-van-pass"]
+      "lead": "A antiga capital imperial, às margens do rio dos Perfumes, e a ponta sul da nossa rota para Phong Nha.",
+      "card": "O que ver e comer em Hue, quanto tempo ficar e como seguir para o norte, até as cavernas.",
+      "facts": [
+        [
+          "Quanto ficar",
+          "2–3 dias"
+        ],
+        [
+          "Imperdível",
+          "Cidade Imperial"
+        ],
+        [
+          "Para comer",
+          "Bun bo Hue"
+        ],
+        [
+          "Até Phong Nha",
+          "Cerca de 4 h de ônibus"
+        ]
+      ],
+      "body": "<h2>Hue em poucas linhas</h2><p>De 1802 a 1945, Hue foi a sede dos imperadores Nguyen, a última dinastia do Vietnã. A cidadela, os palácios, os pagodes e os túmulos que eles deixaram ao longo do rio dos Perfumes foram declarados pela UNESCO, em 1993, como o Conjunto de Monumentos de Hue. Hoje é uma cidade tranquila e verde, famosa pela sua comida, e o lugar natural para começar ou terminar uma viagem a Phong Nha.</p><h2>Um roteiro de dois dias</h2><h3>Dia 1: a cidadela e o rio</h3><ul><li><strong>Manhã:</strong> a Cidade Imperial, dentro da cidadela, com o palácio do trono, os portões, os templos e os jardins. Reserve pelo menos meio dia.</li><li><strong>Tarde:</strong> o pagode Thien Mu e a sua torre de sete andares sobre o rio, mais bonitos no fim do dia.</li><li><strong>Noite:</strong> uma caminhada à beira do rio dos Perfumes e jantar na cidade.</li></ul><h3>Dia 2: os túmulos reais</h3><p>Ao sul da cidade, os imperadores construíram os próprios túmulos em forma de parques paisagísticos. Os de Tu Duc, Minh Mang e Khai Dinh são os mais conhecidos, cada um com um estilo bem diferente. Dá para ver dois ou três em um dia, de bicicleta, táxi ou barco.</p><h2>O que comer</h2><ul><li><strong>Bun bo Hue:</strong> sopa apimentada de macarrão com carne e capim-limão, o prato mais famoso da cidade</li><li><strong>Banh beo:</strong> bolinhos de arroz cozidos no vapor com camarão seco por cima</li><li><strong>Com hen:</strong> arroz com mariscos miúdos e ervas frescas</li><li><strong>Banh khoai:</strong> panquecas crocantes com molho de amendoim</li><li><strong>Che:</strong> sopas doces e sobremesas vendidas por toda a cidade</li></ul><h2>Quando ir</h2><p>A estação das chuvas vai mais ou menos de setembro a dezembro, com as chuvas mais fortes geralmente em outubro e novembro. No resto do ano o tempo é mais seco, e os meses de verão podem ser muito quentes.</p><h2>Rumo ao norte, para Phong Nha</h2><p>Os ônibus para Phong Nha saem de Hue de dia e de noite, e todas as empresas do nosso site buscam você no hotel. Um ônibus da manhã leva você a tempo de uma tarde no rio; um ônibus depois da meia-noite chega cedo para você começar o dia nas cavernas. Compare-os na <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a> e leia <a href='{guide:hue-to-phong-nha}'>De Hue a Phong Nha: ônibus, trem ou carro</a> para escolher.</p>",
+      "faq": [
+        [
+          "Quantos dias preciso em Hue?",
+          "Dois a três dias bastam para a Cidade Imperial, alguns túmulos reais, o pagode Thien Mu e muita comida."
+        ],
+        [
+          "Como ir de Hue a Phong Nha?",
+          "De ônibus, em cerca de 4 horas, com busca no seu hotel em Hue. Há também um trem do patrimônio por dia, que para fora da cidade de Phong Nha."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue-to-phong-nha",
+        "phong-nha-to-hue"
+      ]
     },
     "phong-nha": {
-      "metaTitle": "Guia de Phong Nha: cavernas, quando ir e ônibus para Hue",
+      "metaTitle": "Guia de Phong Nha: cavernas, estações e ônibus para Hue",
       "kicker": "Destino · Centro",
       "title": "Guia de viagem de Phong Nha",
-      "lead": "Montanhas de calcário cobertas de selva e algumas das maiores cavernas do planeta.",
-      "card": "As cavernas de Phong Nha – Ke Bang, quando ir e como chegar.",
-      "facts": [["Quanto ficar", "2–3 noites"], ["Imperdível", "Caverna do Paraíso"], ["Melhor época", "Da primavera ao fim do verão"], ["Até Hue", "Cerca de 4 h de ônibus"]],
-      "body": "<h2>Por que visitar Phong Nha</h2><p>O Parque Nacional Phong Nha – Ke Bang protege uma enorme paisagem cárstica de calcário, cheia de rios, floresta tropical e cavernas. A UNESCO o declarou Patrimônio Mundial em 2003 e ampliou a área protegida em 2015. O parque fica na província de Quang Tri (antiga Quang Binh), cerca de 4 horas ao norte de Hue.</p><p>Os viajantes se hospedam na cidade de Phong Nha, uma pequena cidade à beira do rio, na entrada do parque, com pousadas, hostels, cafés e agências de passeios ao longo da rua principal.</p><h2>As cavernas</h2><h3>Caverna de Phong Nha</h3><p>A caverna que deu nome à região. Você chega de barco pelo rio Son, saindo da cidade de Phong Nha, e depois desliza para dentro, passando por formações rochosas.</p><h3>Caverna do Paraíso</h3><p>Uma caverna seca imensa, percorrida por uma longa passarela de madeira e iluminada para mostrar suas enormes estalactites e estalagmites. É uma das cavernas mais impressionantes que dá para visitar sem equipamento especial.</p><h3>Dark Cave (caverna Escura)</h3><p>Uma parada de aventura: os viajantes costumam descer de tirolesa, nadar ou andar de caiaque e atravessar um banho de lama natural dentro da caverna. Leve roupas que possam ficar enlameadas.</p><h3>Son Doong</h3><p>A maior galeria de caverna conhecida do mundo. Só pode ser visitada em expedições de vários dias com uma operadora licenciada, com um número limitado de vagas por ano, que costumam ser reservadas com muita antecedência.</p><h2>Além das cavernas</h2><p>Pedalar pelos arrozais e vilas ao redor da cidade de Phong Nha, andar de caiaque no rio e fazer trilhas na selva são jeitos populares de aproveitar um dia livre.</p><h2>Quanto tempo ficar e quando ir</h2><p>Planeje duas ou três noites: um dia para a caverna de Phong Nha e a caverna do Paraíso, outro para a Dark Cave ou uma trilha. Os meses mais secos, mais ou menos da primavera ao fim do verão, são a época mais fácil para visitar. De setembro a dezembro, aproximadamente, o centro do Vietnã tem a sua estação das chuvas, e algumas cavernas e passeios de rio podem fechar quando o nível da água sobe; confira antes de ir.</p><h2>Como ir e voltar entre Phong Nha e Hue</h2><p>Ônibus leito e vans limusine fazem o trajeto entre Phong Nha e Hue todos os dias, cerca de 4 horas em cada sentido. Em Phong Nha você embarca no centro da cidade; em Hue, todas as empresas do nosso site buscam você no hotel quando você vai para o norte e deixam você no hotel na volta. Veja <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a> e <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a>.</p><p>Vindo de Hue? Leia o nosso <a href='{guide:hue}'>guia de Hue</a>.</p>",
-      "faq": [],
-      "related": ["phong-nha-2-days", "phong-nha-day-trip-from-hue", "hue"]
+      "lead": "Montanhas de calcário, selva e algumas das maiores cavernas do planeta, 4 horas ao norte de Hue.",
+      "card": "As principais cavernas, quanto tempo ficar, a melhor época e os ônibus de ida e volta para Hue.",
+      "facts": [
+        [
+          "Quanto ficar",
+          "2–3 noites"
+        ],
+        [
+          "Imperdível",
+          "Caverna do Paraíso"
+        ],
+        [
+          "Melhor época",
+          "Da primavera ao fim do verão"
+        ],
+        [
+          "Até Hue",
+          "Cerca de 4 h de ônibus"
+        ]
+      ],
+      "body": "<h2>Sobre o parque</h2><p>O Parque Nacional Phong Nha – Ke Bang protege uma enorme paisagem de calcário, com rios, floresta tropical e cavernas. A UNESCO o declarou Patrimônio Mundial em 2003 e ampliou a área protegida em 2015. Ele fica na província de Quang Tri (antiga Quang Binh), e os visitantes se hospedam na cidade de Phong Nha, um lugar pequeno à beira do rio Son, com pousadas, cafés e agências de passeios.</p><h2>Quais cavernas visitar</h2><ul><li><strong>Caverna de Phong Nha:</strong> chega-se de barco a partir do píer da cidade, um passeio tranquilo pelo rio que desliza para dentro da caverna. Fácil para todo mundo.</li><li><strong>Caverna do Paraíso:</strong> uma caverna seca imensa, percorrida por uma longa passarela de madeira e iluminada para mostrar estalactites gigantes. A que não dá para perder.</li><li><strong>Dark Cave (caverna Escura):</strong> a opção de aventura, com tirolesa, natação ou caiaque e um banho de lama dentro da caverna.</li><li><strong>Son Doong:</strong> a maior galeria de caverna conhecida do mundo, visitada apenas em expedições licenciadas de vários dias, com poucas vagas por ano, reservadas com muita antecedência.</li></ul><h2>Além das cavernas</h2><p>Pedalar pelos arrozais e vilas, andar de caiaque no rio e fazer trilhas na selva são os melhores jeitos de aproveitar um dia livre. O vale de Bong Lai, a poucos quilômetros da cidade, tem hospedagens em fazendas e casas de família no meio dos campos.</p><h2>Quanto tempo ficar e quando ir</h2><p>Reserve duas ou três noites: um dia para a caverna de Phong Nha e a caverna do Paraíso, outro para a Dark Cave ou uma trilha. Os meses mais secos, da primavera ao fim do verão, são os mais fáceis. De setembro a dezembro, aproximadamente, a estação das chuvas pode fechar algumas cavernas e passeios de rio quando a água sobe, então confira antes de ir.</p><h2>Ônibus entre Phong Nha e Hue</h2><p>Há ônibus nos dois sentidos todos os dias, e a viagem leva cerca de 4 horas. Saindo de Phong Nha, você embarca na cidade; ao chegar a Hue, o ônibus deixa você no hotel. No sentido contrário, o ônibus busca você no hotel em Hue e deixa você na cidade de Phong Nha. Veja <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a> e <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a>, e planeje os seus dias com o <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a>.</p>",
+      "faq": [
+        [
+          "Quantos dias devo passar em Phong Nha?",
+          "Duas ou três noites é o ideal para as principais cavernas e o interior."
+        ],
+        [
+          "Quando é a estação das chuvas em Phong Nha?",
+          "Mais ou menos de setembro a dezembro. Algumas cavernas e passeios de rio podem fechar quando a água sobe."
+        ]
+      ],
+      "related": [
+        "phong-nha-2-days",
+        "phong-nha-day-trip-from-hue",
+        "hue"
+      ]
     },
     "hue-to-phong-nha": {
-      "metaTitle": "Como ir de Hue a Phong Nha: ônibus, trem ou carro",
+      "metaTitle": "De Hue a Phong Nha: ônibus, trem ou carro, e qual escolher",
       "kicker": "Hue e Phong Nha",
-      "title": "Como ir de Hue a Phong Nha",
-      "lead": "Ônibus, trem ou carro particular: quanto tempo leva cada um, quanto custa e qual combina com você.",
-      "card": "Ônibus, trem ou carro particular comparados, com tempos e preços.",
-      "facts": [],
-      "body": "<h2>A resposta curta</h2><p>Para a maioria dos viajantes, o <strong>ônibus leito</strong> é o jeito mais fácil: ele busca você no hotel em Hue, leva cerca de 4 horas e deixa você na cidade de Phong Nha, onde ficam as pousadas e as agências de passeios. Se você gosta de trem, o <strong>trem do patrimônio</strong> é uma alternativa panorâmica, mas para fora da cidade, então você vai precisar de transporte para o último trecho.</p><div class='table-wrap'><table><thead><tr><th></th><th>Ônibus</th><th>Trem</th><th>Carro</th></tr></thead><tbody><tr><th>Duração</th><td>Cerca de 4 h</td><td>Cerca de 4 h 40 min</td><td>Cerca de 4 h</td></tr><tr><th>Saída</th><td>Seu hotel em Hue</td><td>Estação de Hue</td><td>Seu hotel</td></tr><tr><th>Chegada</th><td>Cidade de Phong Nha</td><td>Estação Tho Loc, fora da cidade</td><td>Porta a porta</td></tr><tr><th>Preço</th><td><a href='{route:hue-phong-nha}'>Ver preços atualizados</a></td><td>A partir de cerca de 260.000 VND</td><td>Bem mais alto</td></tr><tr><th>Frequência</th><td>Várias saídas por dia</td><td>Uma vez por dia</td><td>A qualquer hora</td></tr></tbody></table></div><h2>De ônibus leito</h2><p>Várias empresas de ônibus fazem esta rota, com ônibus leito de cabines e vans limusine. No ônibus de cabines, cada passageiro tem uma cabine individual com cortina, cama plana, luz de leitura e carregador, e muitos ônibus têm banheiro a bordo, Wi-Fi e água potável.</p><ul><li><strong>Busca:</strong> todas as empresas do nosso site buscam você no hotel ou endereço em Hue. Informe o hotel ao reservar, e confirmamos os detalhes da busca com você.</li><li><strong>Desembarque:</strong> na cidade de Phong Nha; a sua confirmação informa o ponto.</li><li><strong>Horários:</strong> há ônibus desde o início da manhã até tarde da noite. Veja os <a href='{route:hue-phong-nha}'>horários atualizados</a> para a sua data.</li><li><strong>Preço:</strong> depende da empresa e da cabine; a tabela de horários mostra o preço atual de cada ônibus. Você paga depois que confirmamos seus lugares.</li></ul><p>Muitos desses ônibus são de longa distância e seguem para o norte, então os horários de busca são estimados; esteja pronto no saguão do hotel 30 minutos antes do horário de busca que informarmos.</p><h2>De trem do patrimônio</h2><p>Desde o fim de agosto de 2026, um trem turístico, o “Phong Nha – Hue: Jornada pelo Patrimônio Mundial”, circula entre Hue e a estação Tho Loc, perto de Phong Nha. O trem da manhã, HQ2, sai de Hue às 07:15 e chega a Tho Loc às 11:55; o de volta, HQ1, sai de Tho Loc às 13:15 e chega a Hue às 17:25. Os assentos macios custam a partir de cerca de 260.000 VND (novembro de 2026), e o trem passa por Dong Ha, My Trach e Dong Hoi.</p><p>É uma viagem tranquila e bonita, mas a estação Tho Loc fica fora da cidade de Phong Nha, então combine um táxi ou a busca pela sua pousada para o último trecho. Confira os horários atuais antes de viajar, pois os serviços turísticos podem mudar conforme a temporada.</p><h2>De carro particular</h2><p>Um carro particular com motorista leva mais ou menos o mesmo tempo que o ônibus e permite parar no caminho. Custa bem mais que o ônibus para uma ou duas pessoas, mas pode valer a pena para uma família ou um grupo que divida o carro.</p><h2>Qual escolher?</h2><ul><li><strong>Orçamento apertado ou viagem solo:</strong> o ônibus leito. Mais barato, com busca no hotel, e você chega bem no centro.</li><li><strong>Adora trem e não se importa de sair cedo:</strong> o trem do patrimônio, com um táxi a partir de Tho Loc.</li><li><strong>Grupo ou família que quer fazer paradas:</strong> um carro particular.</li></ul><p>Planejando a estadia? Leia o nosso <a href='{guide:phong-nha}'>guia de Phong Nha</a> e o <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a>.</p>",
-      "faq": [],
-      "related": ["phong-nha-to-hue", "sleeper-bus", "phong-nha-day-trip-from-hue", "phong-nha-2-days"]
+      "title": "De Hue a Phong Nha: ônibus, trem ou carro?",
+      "lead": "Três jeitos de percorrer as 4 horas rumo ao norte, até as cavernas, e como escolher o que combina com os seus planos.",
+      "card": "Ônibus, trem do patrimônio ou carro particular: tempos, onde cada um deixa você e a nossa dica.",
+      "facts": [
+        [
+          "Distância",
+          "Cerca de 4 horas"
+        ],
+        [
+          "Busca do ônibus",
+          "No seu hotel em Hue"
+        ],
+        [
+          "Chegada",
+          "Cidade de Phong Nha"
+        ],
+        [
+          "Pagamento",
+          "Depois da confirmação"
+        ]
+      ],
+      "body": "<h2>Comece pelo horário de chegada</h2><p>O melhor jeito de escolher é partir da hora em que você quer estar em Phong Nha. A maioria das pessoas quer uma tarde livre para o passeio de barco até a caverna de Phong Nha, então sai de Hue de manhã. Se você prefere começar com um dia inteiro nas cavernas, um ônibus noturno leva você até lá antes do amanhecer.</p><div class='table-wrap'><table><thead><tr><th></th><th>Ônibus</th><th>Trem do patrimônio</th><th>Carro particular</th></tr></thead><tbody><tr><th>Duração</th><td>Cerca de 4 h</td><td>Cerca de 4 h 40 min</td><td>Cerca de 4 h</td></tr><tr><th>Saída</th><td>Seu hotel em Hue</td><td>Estação de Hue</td><td>Seu hotel</td></tr><tr><th>Chegada</th><td>Cidade de Phong Nha</td><td>Estação Tho Loc, fora da cidade</td><td>Sua pousada</td></tr><tr><th>Frequência</th><td>Várias vezes por dia e por noite</td><td>Um trem por dia</td><td>Quando você quiser</td></tr><tr><th>Preço</th><td><a href='{route:hue-phong-nha}'>Preços atualizados</a></td><td>A partir de cerca de 260.000 VND</td><td>A opção mais cara</td></tr></tbody></table></div><h2>O ônibus: o que a maioria dos viajantes escolhe</h2><p>Nesta rota você escolhe entre três tipos de veículo: uma van limusine com poltronas grandes, uma limusine com cabines-leito individuais e as mesmas cabines com banheiro a bordo. As diferenças estão em <a href='{guide:limousine-vs-sleeper-bus}'>limusine ou ônibus leito</a>.</p><ul><li><strong>Os ônibus da manhã e do meio-dia</strong> chegam a Phong Nha a tempo do almoço ou de uma tarde no rio.</li><li><strong>Os ônibus do início da noite</strong> são para quem quer mais um dia em Hue e uma noite tranquila em Phong Nha.</li><li><strong>Os ônibus depois da meia-noite</strong> chegam de manhã cedo, e você começa as cavernas sem perder um dia.</li></ul><p>Seja qual for a sua escolha, a empresa de ônibus busca você no hotel ou endereço em Hue e deixa você na cidade de Phong Nha. Informe o seu hotel no formulário de reserva, e confirmamos a busca com você antes de você pagar.</p><h2>O trem do patrimônio</h2><p>O trem turístico “Phong Nha – Hue: Jornada pelo Patrimônio Mundial” sai de Hue às 07:15 (trem HQ2) e chega à estação Tho Loc às 11:55, passando por Dong Ha, My Trach e Dong Hoi. O assento macio custa a partir de cerca de 260.000 VND (novembro de 2026). É uma viagem lenta e bonita, mas Tho Loc fica fora da cidade de Phong Nha, então você vai precisar de um táxi ou da busca da sua pousada para o último trecho. Confira os horários antes de ir, pois os trens turísticos podem mudar conforme a temporada.</p><h2>Carro particular</h2><p>Um carro com motorista leva mais ou menos o mesmo tempo que o ônibus e permite parar onde você quiser. Para uma ou duas pessoas sai bem mais caro que o ônibus; para uma família ou um grupo pequeno que divida o carro, a diferença é menor.</p><h2>A nossa dica</h2><ul><li><strong>A maioria dos viajantes:</strong> um ônibus da manhã com busca no hotel e, à tarde, o barco até a caverna de Phong Nha.</li><li><strong>Quem adora trem e tem tempo:</strong> o trem do patrimônio, mais um táxi a partir de Tho Loc.</li><li><strong>Famílias que querem fazer paradas no caminho:</strong> um carro particular.</li></ul><p>Depois de saber a hora em que você chega, planeje o resto com o nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias em Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "O ônibus me busca no hotel em Hue?",
+          "Sim. Todas as empresas de ônibus do nosso site buscam você no hotel ou endereço em Hue. Informe-o no pedido de reserva, e confirmamos a busca com você."
+        ],
+        [
+          "Onde o ônibus para em Phong Nha?",
+          "Na cidade de Phong Nha, onde ficam as pousadas, os restaurantes e o píer dos barcos para a caverna de Phong Nha. A sua confirmação informa o ponto."
+        ],
+        [
+          "Dá para ir a Phong Nha de trem?",
+          "Sim, no trem do patrimônio, uma vez por dia. Ele para na estação Tho Loc, fora da cidade, então combine um táxi ou uma busca a partir de lá."
+        ]
+      ],
+      "related": [
+        "phong-nha-to-hue",
+        "limousine-vs-sleeper-bus",
+        "phong-nha-2-days",
+        "phong-nha"
+      ]
     },
     "phong-nha-to-hue": {
-      "metaTitle": "Ônibus leito de Phong Nha para Hue: cabines VIP confortáveis",
+      "metaTitle": "Ônibus leito de Phong Nha a Hue: horários, cabines e entrega no hotel",
       "kicker": "Hue e Phong Nha",
-      "title": "Ônibus leito de Phong Nha para Hue",
-      "lead": "Viaje de Phong Nha para Hue com conforto e estilo, na sua própria cabine VIP.",
-      "card": "Ônibus de madrugada ou à tarde, com desembarque no seu hotel em Hue.",
-      "facts": [],
-      "body": "<h2>Viaje de Phong Nha para Hue com conforto e estilo</h2><p>Procurando um jeito confortável e prático de ir de Phong Nha para Hue? Várias empresas operam ônibus leito e vans limusine que ligam o belo destino de Phong Nha à histórica cidade de Hue.</p><p>Aproveite uma viagem relaxante, com cabines confortáveis, instalações modernas e serviço profissional. Viajando sozinho, com amigos ou em casal, o ônibus leito VIP foi pensado para tornar a sua viagem mais agradável.</p><h2>Horários e preços</h2><ul><li><strong>Saídas:</strong> todos os dias, de madrugada, durante o dia e à tarde; cerca de 4 horas até Hue.</li><li><strong>Embarque:</strong> na cidade de Phong Nha; a sua confirmação informa o ponto.</li><li><strong>Desembarque:</strong> no seu hotel ou endereço na cidade de Hue, com todas as empresas do nosso site.</li><li><strong>Preços:</strong> dependem da empresa e da cabine; a tabela de horários mostra o preço atual de cada ônibus.</li></ul><p>Veja todas as saídas nos <a href='{route:phong-nha-hue}'>horários Phong Nha → Hue</a>.</p><h2>Por que escolher um ônibus com cabines VIP de Phong Nha para Hue?</h2><h3>1. Cabines VIP confortáveis</h3><p>Relaxe em cabines espaçosas, pensadas para oferecer privacidade e conforto durante toda a viagem.</p><h3>2. Ônibus modernos</h3><p>Aproveite ar-condicionado, roupa de cama macia, luz individual e comodidades modernas a bordo; muitos ônibus têm banheiro.</p><h3>3. Viagem prática</h3><p>Vá direto de Phong Nha até o seu hotel em Hue, sem a dor de cabeça de combinar vários meios de transporte.</p><h3>4. Serviço profissional</h3><p>As empresas fazem esta rota todos os dias com motoristas experientes, e nós ficamos em contato com você da reserva até a chegada.</p><h3>5. Passagens a preço acessível</h3><p>Transporte de primeira a preços competitivos. Você só paga depois que confirmamos seus lugares.</p><h2>Conheça Hue, a antiga capital do Vietnã</h2><p>Ao chegar a Hue, descubra a rica história da cidade, a bela arquitetura e a cultura local única. Entre as atrações mais procuradas estão:</p><ul><li>Cidade Imperial de Hue</li><li>Pagode Thien Mu</li><li>Rio dos Perfumes</li><li>Túmulo de Khai Dinh</li><li>Mercado Dong Ba</li></ul><p>Hue é um destino maravilhoso para quem quer conhecer a história, a cultura e a culinária vietnamitas. Leia o nosso <a href='{guide:hue}'>guia de Hue</a> para mais ideias.</p>",
-      "faq": [],
-      "related": ["hue-to-phong-nha", "hue", "sleeper-bus", "phong-nha-2-days"]
+      "title": "De Phong Nha a Hue de ônibus leito",
+      "lead": "Quando os ônibus saem de Phong Nha, como são as cabines e como chegar direto ao seu hotel em Hue.",
+      "card": "Ônibus de madrugada, de dia ou à noite, com desembarque no seu hotel em Hue.",
+      "facts": [
+        [
+          "Duração",
+          "Cerca de 4 horas"
+        ],
+        [
+          "Embarque",
+          "Cidade de Phong Nha"
+        ],
+        [
+          "Desembarque",
+          "Seu hotel em Hue"
+        ],
+        [
+          "Pagamento",
+          "Depois da confirmação"
+        ]
+      ],
+      "body": "<h2>Três horários para partir</h2><p>Os ônibus de Phong Nha para Hue se dividem em três grupos, e cada um combina com um plano diferente.</p><ul><li><strong>De madrugada</strong> (geralmente entre 2h30 e 5h30, aproximadamente): você embarca em Phong Nha, se deita na sua cabine e chega a Hue de manhã. Economiza uma noite de hospedagem e ainda tem um dia inteiro em Hue.</li><li><strong>Da manhã à tarde:</strong> aproveite uma última manhã em Phong Nha, ou mais uma caverna, e chegue a Hue à tarde ou à noite.</li><li><strong>No fim da noite:</strong> um último jantar em Phong Nha e depois uma viagem noturna até Hue.</li></ul><p>Veja os horários exatos para a sua data na <a href='{route:phong-nha-hue}'>tabela de horários Phong Nha → Hue</a>.</p><h2>Onde embarcar e onde descer</h2><p>Em Phong Nha você embarca na cidade; a sua confirmação informa o ponto exato. Em Hue, todas as empresas de ônibus do nosso site deixam você no hotel ou endereço na cidade, então não é preciso procurar táxi na chegada. Informe o seu hotel em Hue no formulário de reserva.</p><h2>As cabines</h2><p>A maioria das saídas desta rota são limusines com cabines-leito individuais: cama plana, cortina, luz própria e tomada para carregar o celular. Algumas também têm banheiro a bordo, o que vale a pena em uma viagem noturna. Poucas saídas são vans limusine com poltronas grandes em vez de camas. A tabela de horários mostra o tipo de cada ônibus, e o nosso <a href='{guide:sleeper-bus}'>guia do ônibus leito</a> explica o que esperar lá dentro.</p><h2>Antes de sair de Phong Nha</h2><ul><li>Se for pegar um ônibus de madrugada, acerte a conta da pousada e arrume a mala na noite anterior.</li><li>Pergunte à pousada se você pode deixar a chave na recepção, pois talvez não haja ninguém acordado.</li><li>Chegue ao ponto um pouco antes; informamos o horário de embarque quando confirmamos a reserva.</li><li>Deixe um casaco à mão: à noite o ar-condicionado pode ficar frio.</li></ul><h2>O seu primeiro dia de volta a Hue</h2><p>Vai chegar de manhã? Muitos hotéis guardam a sua mala até o check-in. Comece com o café da manhã, uma tigela de bun bo Hue, e siga para a Cidade Imperial antes do calor do meio-dia. O nosso <a href='{guide:hue}'>guia de Hue</a> tem mais ideias.</p>",
+      "faq": [
+        [
+          "O ônibus me deixa no hotel em Hue?",
+          "Sim. Todas as empresas de ônibus do nosso site deixam você no hotel ou endereço na cidade de Hue. Informe-o ao reservar."
+        ],
+        [
+          "O ônibus de madrugada é uma boa ideia?",
+          "É muito procurado: você dorme em uma cabine com cama plana, economiza uma noite de hospedagem e chega a Hue de manhã, com um dia inteiro pela frente."
+        ],
+        [
+          "Quanto tempo leva a viagem de Phong Nha a Hue?",
+          "Cerca de 4 horas. A tabela de horários mostra a previsão de chegada de cada ônibus."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "sleeper-bus",
+        "phong-nha-2-days"
+      ]
     },
     "phong-nha-day-trip-from-hue": {
-      "metaTitle": "Bate-volta a Phong Nha saindo de Hue: vale a pena?",
+      "metaTitle": "Bate-volta a Phong Nha saindo de Hue: vale a pena? Uma resposta sincera",
       "kicker": "Hue e Phong Nha",
-      "title": "Phong Nha em um bate-volta a partir de Hue: vale a pena?",
-      "lead": "É possível, mas é um dia muito longo. Veja o que esperar e qual é a melhor opção para a maioria das pessoas.",
-      "card": "Tempo de viagem, o que cabe em um dia e a melhor opção.",
-      "facts": [],
-      "body": "<h2>A resposta sincera</h2><p>Phong Nha fica a cerca de 4 horas de Hue por estrada, então um bate-volta significa umas 8 horas de viagem para talvez 4 horas nas cavernas. Dá para fazer com um passeio organizado que sai bem cedo e volta tarde da noite, mas você verá no máximo uma ou duas cavernas e passará a maior parte do dia dentro de um veículo.</p><p>A maioria dos viajantes que já experimentou as duas formas diz o mesmo: fique pelo menos uma noite, de preferência duas. A cidade de Phong Nha é pequena e tranquila, o interior é lindo de bicicleta e dá para ver as cavernas sem pressa.</p><h2>Se você só tem uma noite</h2><ol><li>Pegue um ônibus de manhã em Hue, com busca no hotel; você chega por volta da hora do almoço.</li><li>À tarde: o passeio de barco até a caverna de Phong Nha, que sai da cidade.</li><li>Na manhã seguinte: caverna do Paraíso ou Dark Cave.</li><li>Pegue o ônibus da tarde de volta a Hue, com desembarque no seu hotel à noite.</li></ol><h2>Se você tem duas noites</h2><p>Com duas noites dá para fazer a caverna de Phong Nha e a caverna do Paraíso em um dia e a Dark Cave ou uma trilha na selva no outro, com tempo para pedalar pelas vilas. Veja o nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a>.</p><h2>Um jeito esperto de voltar</h2><p>Os ônibus da madrugada que saem de Phong Nha (geralmente entre 2h30 e 5h30) chegam a Hue pela manhã. Você dorme em uma cabine com cama plana no caminho, economiza uma noite de hospedagem e ainda tem um dia inteiro em Hue. Leia <a href='{guide:phong-nha-to-hue}'>De Phong Nha a Hue de ônibus</a>.</p><h2>Como é um bate-volta saindo de Hue</h2><ul><li><strong>Por volta das 6h:</strong> a van do passeio busca você no hotel em Hue.</li><li><strong>Por volta das 10h30:</strong> chegada a Phong Nha, depois de uma parada na Rodovia 1.</li><li><strong>Fim da manhã:</strong> o passeio de barco até a caverna de Phong Nha, ou o trajeto até a caverna do Paraíso.</li><li>Almoço na cidade de Phong Nha e, se der tempo, mais uma caverna.</li><li><strong>Por volta das 15h:</strong> saída de volta para Hue, com chegada por volta das 19h–20h.</li></ul><p>Funciona se você estiver com muito pouco tempo, mas vai passar o dobro do tempo na van do que nas cavernas.</p><h2>Passeio de um dia ou ônibus e uma noite em Phong Nha?</h2><ul><li><strong>Passeio organizado de um dia:</strong> sem planejamento e sem hotel, mas com um dia muito longo, paradas fixas e preço mais alto por pessoa.</li><li><strong>Ônibus mais uma ou duas noites:</strong> mais barato, mais tranquilo, e você vê mais cavernas e o interior. Um ônibus de manhã saindo de Hue chega por volta da hora do almoço, e você pode voltar em um ônibus da tarde ou da madrugada.</li></ul>",
-      "faq": [
-        ["Quanto tempo leva de Hue a Phong Nha?", "Cerca de 4 horas em cada sentido por estrada. Um bate-volta significa cerca de 8 horas de viagem no total."],
-        ["Qual é o jeito mais barato de ir de Hue a Phong Nha?", "Um ônibus ou uma limusine compartilhados são a opção mais barata, com busca no hotel em Hue. Um carro particular custa bem mais, mas pode ser dividido por um grupo."],
-        ["É melhor passar a noite em Phong Nha?", "Sim. Com uma ou duas noites você vê as principais cavernas sem pressa, aproveita o interior e volta em um ônibus da madrugada ou da tarde."]
+      "title": "Bate-volta a Phong Nha saindo de Hue: vale a pena?",
+      "lead": "Dá para fazer, mas você passa o dobro do tempo na estrada do que nas cavernas. Veja como isso se compara a dormir uma noite lá.",
+      "card": "O que cabe em um dia longo, o que fica de fora e um jeito melhor de usar o mesmo tempo.",
+      "facts": [
+        [
+          "Na estrada",
+          "Cerca de 8 h ida e volta"
+        ],
+        [
+          "Nas cavernas",
+          "Cerca de 4 h"
+        ],
+        [
+          "Melhor",
+          "1–2 noites"
+        ],
+        [
+          "Volta esperta",
+          "Ônibus de madrugada"
+        ]
       ],
-      "related": ["hue-to-phong-nha", "phong-nha-to-hue", "sleeper-bus", "phong-nha-2-days"]
+      "body": "<h2>As contas</h2><p>Phong Nha fica a cerca de 4 horas de Hue em cada sentido. Um bate-volta significa, portanto, umas 8 horas na estrada e cerca de 4 horas nas cavernas, o suficiente para uma ou duas delas. Os passeios de um dia saindo de Hue costumam partir por volta das 6h e voltar por volta das 19h ou 20h.</p><h2>Quando o bate-volta faz sentido</h2><ul><li>Você só tem um dia livre e as cavernas são a sua prioridade.</li><li>Você não quer trocar de hotel nem carregar a bagagem.</li><li>Você fica satisfeito em ver a caverna do Paraíso ou a caverna de Phong Nha e deixar o resto para lá.</li></ul><h2>Quando não faz</h2><ul><li>Você quer a Dark Cave, uma trilha na selva ou um passeio de bicicleta pelas vilas.</li><li>Você se cansa em viagens longas: 8 horas de van em um único dia é muita coisa.</li><li>Você já vai seguir para o norte de qualquer jeito: ficar em Phong Nha não acrescenta nenhum deslocamento.</li></ul><h2>O mesmo tempo, usado de outro jeito</h2><p>Veja como ficam as mesmas 24 horas com uma noite em Phong Nha em vez de um passeio:</p><ol><li><strong>Manhã:</strong> um ônibus busca você no hotel em Hue, e você chega a Phong Nha por volta da hora do almoço.</li><li><strong>Tarde:</strong> o barco pelo rio Son até a caverna de Phong Nha e, depois, um passeio de bicicleta ao pôr do sol.</li><li><strong>Na manhã seguinte:</strong> a caverna do Paraíso, enquanto ainda está tranquila.</li><li><strong>Tarde:</strong> um ônibus de volta a Hue, que deixa você no hotel à noite.</li></ol><p>Com duas noites, você acrescenta a Dark Cave ou uma trilha; veja o <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a>.</p><h2>O truque do ônibus noturno</h2><p>Há ônibus que saem de Phong Nha de madrugada, geralmente entre 2h30 e 5h30, aproximadamente, e chegam a Hue de manhã. Você passa a noite deitado em uma cabine em vez de pagar um quarto, e o dia em Hue continua sendo seu. Leia <a href='{guide:phong-nha-to-hue}'>De Phong Nha a Hue de ônibus leito</a>.</p>",
+      "faq": [
+        [
+          "Dá para conhecer Phong Nha em um dia saindo de Hue?",
+          "Sim, em um longo passeio organizado, mas você vai ver uma ou duas cavernas e passar cerca de 8 horas na estrada."
+        ],
+        [
+          "Sai mais barato fazer um passeio ou pegar o ônibus e dormir uma noite?",
+          "Para a maioria das pessoas, o ônibus e uma pousada simples custam menos que um passeio de um dia, e você vê mais coisas."
+        ],
+        [
+          "Como volto a Hue depois de uma noite?",
+          "Pegue um ônibus à tarde ou um ônibus de madrugada na manhã seguinte. Os dois deixam você no hotel em Hue."
+        ]
+      ],
+      "related": [
+        "phong-nha-2-days",
+        "hue-to-phong-nha",
+        "phong-nha-to-hue",
+        "phong-nha"
+      ]
     },
     "phong-nha-2-days": {
-      "metaTitle": "Phong Nha em 2 dias: um roteiro fácil saindo de Hue",
+      "metaTitle": "Phong Nha em 2 dias: um roteiro simples de ônibus saindo de Hue",
       "kicker": "Hue e Phong Nha",
-      "title": "Phong Nha em 2 dias",
-      "lead": "Um plano fácil para as cavernas e o interior, com ida e volta de ônibus a partir de Hue.",
-      "card": "Um plano simples para as cavernas e o interior, de ônibus a partir de Hue.",
-      "facts": [],
-      "body": "<h2>Como chegar</h2><p>Pegue um ônibus de manhã em Hue: a empresa de ônibus busca você no hotel e você chega à cidade de Phong Nha por volta da hora do almoço, cerca de 4 horas depois. Faça o check-in, almoce e comece a explorar.</p><h2>Dia 1: caverna de Phong Nha e o rio</h2><p>À tarde, pegue o barco pelo rio Son até a caverna de Phong Nha, a caverna que deu nome à região. O barco desliza para dentro, passando por formações rochosas. De volta à cidade, alugue uma bicicleta e pedale pelos arrozais e vilas antes do pôr do sol.</p><h2>Dia 2: caverna do Paraíso e Dark Cave</h2><p>Comece pela caverna do Paraíso, uma caverna seca imensa percorrida por uma longa passarela de madeira, com enormes estalactites e estalagmites. À tarde, vá à Dark Cave para algo mais agitado: os viajantes costumam descer de tirolesa, nadar ou andar de caiaque e boiar em um banho de lama natural. Leve roupas que possam ficar enlameadas.</p><p>Prefere um dia mais calmo? Troque a Dark Cave por uma trilha na selva ou outro passeio tranquilo pelo interior.</p><h2>Dia 3: de volta a Hue</h2><p>Duas opções fáceis:</p><ul><li><strong>Ônibus da madrugada</strong> (geralmente entre 2h30 e 5h30): durma na sua cabine e acorde em Hue com um dia inteiro pela frente.</li><li><strong>Ônibus da tarde</strong> (geralmente por volta das 16h): aproveite uma última manhã em Phong Nha e chegue a Hue à noite, onde o ônibus deixa você no hotel.</li></ul><h2>Bom saber</h2><ul><li>De setembro a dezembro, aproximadamente, o centro do Vietnã tem a sua estação das chuvas, e algumas cavernas e passeios de rio podem fechar quando a água sobe. Confira antes de ir.</li><li>Son Doong, a maior galeria de caverna conhecida do mundo, exige uma expedição de vários dias, reservada com muita antecedência com uma operadora licenciada; não cabe em uma viagem de 2 dias.</li></ul><p>Mais sobre a região no nosso <a href='{guide:phong-nha}'>guia de Phong Nha</a>.</p><h2>Onde ficar</h2><p>A maioria das pousadas, hostels e restaurantes fica na cidade de Phong Nha, ao longo do rio Son e perto do píer dos barcos. Para mais sossego, o vale de Bong Lai, a poucos quilômetros, tem hospedagens em fazendas e casas de família entre os arrozais, muitas com bicicletas para emprestar. Reserve com antecedência para fins de semana e feriados vietnamitas.</p><h2>Como se locomover</h2><p>Dá para andar a pé pela cidade, mas as cavernas ficam espalhadas: a caverna do Paraíso fica a cerca de 25 km da cidade, e a Dark Cave, a cerca de 15 km. A maioria dos viajantes aluga uma scooter, pega um táxi ou entra em um passeio em grupo pequeno que combina duas cavernas em um dia. A bicicleta é perfeita para as vilas e os arrozais perto da cidade.</p><h2>O que levar</h2><ul><li>Bons calçados para caminhar nas passarelas das cavernas, e sandálias ou sapatos velhos para a Dark Cave.</li><li>Roupa de banho e uma muda de roupa se você pretende fazer a Dark Cave ou um passeio de rio.</li><li>Capa de chuva, protetor solar e repelente.</li><li>Dinheiro em espécie: há caixas eletrônicos na cidade, mas os lugares pequenos só aceitam dinheiro.</li></ul>",
-      "faq": [
-        ["Dois dias bastam para Phong Nha?", "Dois dias bastam para as três cavernas mais visitadas (Phong Nha, Paraíso e Dark Cave) e um passeio de bicicleta pelo interior. Acrescente um terceiro dia para uma trilha na selva ou um passeio de aventura de dia inteiro."],
-        ["Preciso de um passeio guiado para visitar as cavernas?", "Não. A caverna de Phong Nha, a caverna do Paraíso e a Dark Cave podem ser visitadas por conta própria, com ingresso comprado na entrada e um táxi ou uma scooter. Um passeio em grupo pequeno saindo da cidade é mais fácil se você não quiser dirigir."],
-        ["Onde ficar em Phong Nha?", "Fique na cidade de Phong Nha, perto do rio: os ônibus param lá, e o barco para a caverna de Phong Nha sai do píer da cidade. As casas de família no vale de Bong Lai são mais tranquilas e verdes."]
+      "title": "Phong Nha em 2 dias, de ônibus saindo de Hue",
+      "lead": "Um roteiro sem pressa que combina com os horários dos ônibus: as três cavernas mais conhecidas, o interior e uma volta fácil.",
+      "card": "Dia a dia: qual caverna e quando, onde dormir e qual ônibus pegar de volta a Hue.",
+      "facts": [
+        [
+          "Noites",
+          "2"
+        ],
+        [
+          "Cavernas",
+          "Phong Nha, Paraíso, Dark Cave"
+        ],
+        [
+          "Como circular",
+          "Scooter, táxi ou passeio"
+        ],
+        [
+          "Volta a Hue",
+          "Ônibus à tarde ou de madrugada"
+        ]
       ],
-      "related": ["phong-nha-day-trip-from-hue", "phong-nha", "hue-to-phong-nha"]
+      "body": "<h2>Antes de ir</h2><p>Reserve um ônibus da manhã saindo de Hue. A empresa de ônibus busca você no hotel, e você chega à cidade de Phong Nha por volta da hora do almoço. Reserve uma pousada na cidade ou no vale de Bong Lai e leve dinheiro em espécie, pois os lugares pequenos não aceitam cartão.</p><h2>Dia 1: o rio e a primeira caverna</h2><ul><li><strong>Chegada e almoço:</strong> deixe a mala e almoce perto do rio.</li><li><strong>Caverna de Phong Nha:</strong> os barcos saem do píer da cidade e seguem pelo rio Son até a caverna que deu nome à região.</li><li><strong>Pôr do sol:</strong> alugue uma bicicleta e pedale pelos arrozais e vilas.</li></ul><h2>Dia 2: as grandes cavernas</h2><ul><li><strong>Manhã, caverna do Paraíso:</strong> a cerca de 25 km da cidade, uma caverna seca imensa percorrida por uma longa passarela de madeira. Vá cedo, antes dos grupos.</li><li><strong>Tarde, Dark Cave:</strong> a cerca de 15 km da cidade, com tirolesa, natação ou caiaque e um banho de lama natural. Leve roupas que você não se importe de estragar.</li><li><strong>Lama não é com você?</strong> Escolha uma trilha na selva ou um passeio tranquilo pelo vale.</li></ul><h2>Dia 3: de volta a Hue</h2><p>Escolha o ônibus que combina com você na <a href='{route:phong-nha-hue}'>tabela de horários Phong Nha → Hue</a>:</p><ul><li><strong>De madrugada</strong> (geralmente entre 2h30 e 5h30, aproximadamente): durma no caminho e tenha o dia inteiro em Hue.</li><li><strong>À tarde:</strong> uma última manhã sem pressa e chegada a Hue à noite.</li></ul><p>Em qualquer caso, o ônibus deixa você no hotel em Hue.</p><h2>Como circular em Phong Nha</h2><p>Dá para andar a pé pela cidade, mas as cavernas ficam espalhadas. A maioria dos visitantes aluga uma scooter, pega um táxi ou entra em um passeio em grupo pequeno que faz duas cavernas em um dia. A bicicleta é ideal para as vilas perto da cidade.</p><h2>O que levar</h2><ul><li>Calçados para caminhar nas passarelas e sandálias velhas para a Dark Cave</li><li>Roupa de banho e uma muda de roupa</li><li>Capa de chuva, protetor solar e repelente</li><li>Dinheiro em espécie para ingressos, barcos e restaurantes pequenos</li></ul><h2>Estações</h2><p>A estação das chuvas no centro do Vietnã vai mais ou menos de setembro a dezembro, e algumas cavernas e passeios de barco podem fechar quando a água sobe. Confira no local antes de sair. Son Doong, a maior caverna conhecida do mundo, exige uma expedição de vários dias reservada com muita antecedência e não cabe em uma viagem de 2 dias.</p>",
+      "faq": [
+        [
+          "Dois dias bastam para Phong Nha?",
+          "Duas noites bastam para a caverna de Phong Nha, a caverna do Paraíso e a Dark Cave, com tempo para um passeio de bicicleta. Acrescente um terceiro dia para uma trilha ou um passeio de aventura."
+        ],
+        [
+          "Preciso de um passeio guiado para as cavernas?",
+          "Não. Você pode comprar o ingresso em cada caverna e chegar de scooter ou táxi. Um passeio em grupo pequeno é mais fácil se você não quiser dirigir."
+        ],
+        [
+          "Qual é o melhor lugar para ficar?",
+          "A cidade de Phong Nha é a mais prática: os ônibus param lá, e o barco para a caverna de Phong Nha sai do píer da cidade. O vale de Bong Lai é mais tranquilo e verde."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "phong-nha-day-trip-from-hue",
+        "hue-to-phong-nha"
+      ]
     }
   }
 }
