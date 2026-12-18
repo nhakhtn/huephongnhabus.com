@@ -8,7 +8,7 @@ import { listHtml, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
 import { VEHICLES } from '../src/i18n/langs.js';
-import { placeLabel } from '../src/shared/places.js';
+import { placeName } from '../src/shared/places.js';
 import { vehicleText } from '../src/i18n/vehicles.js';
 import { filterSched, isKind, vehicleFacts, opsTableHtml, stopsHtml, vehicleQuick, quickHtml, staticFaq, vehicleJsonLd } from '../src/shared/vehicles.js';
 import en from '../src/i18n/content/en.json';
@@ -62,7 +62,7 @@ export async function loadLive(db) {
       id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang), vehicleRaw: r.bt_name,
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
-      price: toUsd(r.price, rate), priceVnd: r.price, pickup: placeLabel(r.pickup, r.operator_id, r.op_name), dropoff: placeLabel(r.dropoff, r.operator_id, r.op_name),
+      price: toUsd(r.price, rate), priceVnd: r.price, pickup: placeName(r.pickup, lang, r.operator_id, r.op_name), dropoff: placeName(r.dropoff, lang, r.operator_id, r.op_name),
     })),
   };
 }

@@ -3,7 +3,7 @@
 // Chiều nào ngày đó không có chuyến Vexere (chưa có file, D1 trống) thì dùng lịch chạy hằng ngày nhập ở /admin/ (bảng trips).
 // Hôm nay: chỉ hiện chuyến chưa chạy (giờ đi sau giờ hiện tại ở Việt Nam).
 import { getVexereTrips } from './vexere.js';
-import { placeLabel } from '../src/shared/places.js';
+import { placeName } from '../src/shared/places.js';
 import { toUsd, localName, ui } from '../src/i18n/ui.js';
 import { tripList, filterOptions, priceOrContact } from '../src/shared/render.js';
 
@@ -92,8 +92,8 @@ export function vexereView(t, ctx) {
     durationMinutes: duration,
     price: toUsd(t.price, rate) || null,
     priceVnd: t.price || null,
-    pickup: placeLabel(t.pickup_name || '', op?.id, op?.name, t.company_name),
-    dropoff: placeLabel(t.dropoff_name || '', op?.id, op?.name, t.company_name),
+    pickup: placeName(t.pickup_name || '', lang, op?.id, op?.name, t.company_name),
+    dropoff: placeName(t.dropoff_name || '', lang, op?.id, op?.name, t.company_name),
     seatsLeft: typeof seats === 'number' ? seats : null,
     estimated: !!t.estimated,
   };

@@ -40,7 +40,7 @@ export const minPrice = (routeId: string) => Math.min(...tripsOf(routeId).map((t
 
 export { formatPrice, formatDuration } from '../shared/render.js';
 import { localName } from '../i18n/ui.js';
-import { placeLabel } from '../shared/places.js';
+import { placeName } from '../shared/places.js';
 
 // Thêm tên nhà xe, tên loại xe để dựng thẻ chuyến (giống dữ liệu Worker đọc từ D1)
 export const tripView = (t: Trip, lang = 'vi') => ({
@@ -49,6 +49,6 @@ export const tripView = (t: Trip, lang = 'vi') => ({
   rating: operator(t.operatorId).rating,
   busTypeName: localName(busType(t.busType).name, busType(t.busType).names, lang),
   vehicleRaw: busType(t.busType).name,
-  pickup: placeLabel(t.pickup, t.operatorId, operator(t.operatorId).name),
-  dropoff: placeLabel(t.dropoff, t.operatorId, operator(t.operatorId).name),
+  pickup: placeName(t.pickup, lang, t.operatorId, operator(t.operatorId).name),
+  dropoff: placeName(t.dropoff, lang, t.operatorId, operator(t.operatorId).name),
 });
