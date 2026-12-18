@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import DirCard from '../components/DirCard.astro';
+import DateBar from '../components/DateBar.astro';
 import { routes } from '../lib/data';
 import { t } from '../i18n/t';
 interface Props { lang: string }
@@ -8,5 +9,13 @@ const { lang } = Astro.props;
 const r = t(lang).routes;
 ---
 <Page lang={lang} pageKey="routes" title={r.title} crumb={r.crumb} description={r.desc} lead={r.lead} prose={false}>
-  <div class="directions" style="margin-top:24px">{routes.map((x) => <DirCard route={x} lang={lang} />)}</div>
+  <div class="dir-dates" data-dircards data-lang={lang} style="margin-top:24px">
+    <DateBar lang={lang} />
+    <div class="directions">{routes.map((x) => <DirCard route={x} lang={lang} />)}</div>
+  </div>
 </Page>
+
+<script>
+  import { initDirCardsDate } from '../shared/datebar.js';
+  initDirCardsDate(document.querySelector<HTMLElement>('[data-dircards]'));
+</script>

@@ -345,3 +345,12 @@ dialog h3 { margin-top: 0; }
 .filters { margin-top: 12px; }
 .seats-left { color: var(--muted); font-weight: 600; margin-top: -2px; }
 .seats-left.few { color: #b45309; }
+
+/* Ô tìm chuyến ở đầu trang chủ: chiều đi + ngày đi */
+.hero-search { margin-top: 26px; display: grid; gap: 10px; grid-template-columns: 1fr; background: rgba(255,255,255,.96); color: var(--text); border-radius: 16px; padding: 14px; max-width: 720px; box-shadow: var(--shadow); }
+.hero-search label { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted, #475569); }
+.hero-search select, .hero-search input { font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); min-width: 0; }
+.hero-search .btn { align-self: end; padding: 12px 20px; }
+@media (min-width: 760px) { .hero-search { grid-template-columns: 1.6fr 1.2fr auto; align-items: end; } }
+.dir-dates .directions, .guide-section .guide-dirs { margin-top: 14px; }
+.date-bar.loading ~ .directions { opacity: .55; transition: opacity .15s; }

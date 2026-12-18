@@ -129,7 +129,7 @@ async function handle(request, env, ctx) {
     const live = await loadLive(env.DB);
     // Chuyến theo ngày: trang chủ và trang chiều xe nhận ?date=, trang khác dùng hôm nay (giờ Việt Nam)
     const { lang, key } = langOfPath(path);
-    const date = pickDate(key === 'home' || key === 'route' ? url.searchParams.get('date') : null);
+    const date = pickDate(url.searchParams.get('date'));
     const sched = await scheduleFor(env.DB, live, date, lang);
     const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude), sched, date });
     const headers = new Headers(out.headers);

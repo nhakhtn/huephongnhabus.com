@@ -7,7 +7,7 @@ import { routes, city, tripsOf, tripView } from '../lib/data';
 import { tripList } from '../shared/render.js';
 import { hueSide } from '../i18n/ui.js';
 import { pageUrl } from '../i18n/langs.js';
-import { cityName } from '../i18n/ui.js';
+import { cityName, ui } from '../i18n/ui.js';
 import { t, fill, fillText, contacts, siteName } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import site from '../data/site.json';
@@ -19,6 +19,7 @@ const vi = lang === 'vi';
 const featured = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: siteName(lang), url: site.url + pageUrl('home', lang), inLanguage: lang }];
 const icons = ['compare', 'chat', 'tag', 'pin'];
+const u = ui(lang);
 // Danh sách chuyến trên trang chủ: mặc định Huế → Phong Nha; Worker đổi sang chiều ngược lại khi khách ở gần Phong Nha
 const HOME_TRIPS = 8;
 const dirName = (r: { from: string; to: string }) => `${cityName(r.from, city(r.from).name, lang)} → ${cityName(r.to, city(r.to).name, lang)}`;
@@ -31,11 +32,18 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       <h1>{h.h1}</h1>
       <p class="hero-lead">{h.lead}</p>
       <ul class="hero-badges">{h.badges.map((b: string) => <li>{b}</li>)}</ul>
+      <form class="hero-search" id="hero-search" method="get" action={pageUrl('route', lang, defaultDir)}>
+        <label>{c.route.tabs}
+          <select name="dir">{featured.map((r) => <option value={r.id} data-url={pageUrl('route', lang, r.id)} selected={r.id === defaultDir}>{dirName(r)}</option>)}</select>
+        </label>
+        <label>{u.dateLabel}<input type="date" name="date" data-live="date" /></label>
+        <button type="submit" class="btn btn-primary">{u.searchGo}</button>
+      </form>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="directions">{featured.map((r) => <DirCard route={r} lang={lang} />)}</div>
+    <div class="directions" id="home-dirs">{featured.map((r) => <DirCard route={r} lang={lang} />)}</div>
   </div>
 
   <section class="section home-trips" id="home-trips" data-default={defaultDir} data-lang={lang}>
@@ -140,17 +148,23 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
 
 <script>
   import { nearSide } from '../shared/geo.js';
-  import { initDateBar, fetchTrips, setNote } from '../shared/datebar.js';
+  import { initDateBar, fetchTrips, setNote, updateDirCards, withDate } from '../shared/datebar.js';
   // Danh sách chuyến: chọn chiều; đoán chiều theo vị trí chỉ khi khách đã cho phép trình duyệt biết vị trí từ trước (không hỏi)
   const sec = document.getElementById('home-trips');
   if (sec) {
     const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.dir-tab')];
     const panels = [...sec.querySelectorAll<HTMLElement>('.home-trip-panel')];
     let chosen = false;
+    // Ô tìm chuyến ở đầu trang: cùng chiều, cùng ngày với danh sách chuyến bên dưới
+    const form = document.getElementById('hero-search') as HTMLFormElement | null;
+    const formDir = form?.elements.namedItem('dir') as HTMLSelectElement | null;
+    const formDate = form?.elements.namedItem('date') as HTMLInputElement | null;
+    const dirCards = document.getElementById('home-dirs');
     const pick = (id: string) => {
       if (!panels.some((p) => p.dataset.dir === id)) return;
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.dir === id)));
       panels.forEach((p) => (p.hidden = p.dataset.dir !== id));
+      if (formDir) formDir.value = id;
     };
     pick(sec.dataset.default || '');
     tabs.forEach((t) => t.addEventListener('click', () => { chosen = true; pick(t.dataset.dir || ''); }));
@@ -168,6 +182,7 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       if (a) a.href = (p.dataset.url || '') + (dates.get() !== dates.today ? `?date=${dates.get()}` : '');
     });
     const dates = initDateBar(sec, async (date) => {
+      if (formDate) formDate.value = date;
       const data = await fetchTrips({ date, lang: sec.dataset.lang || 'en', routes: panels.map((p) => p.dataset.dir || ''), limit: 8 });
       if (!data || date !== dates.get()) return;
       panels.forEach((p) => {
@@ -177,8 +192,23 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       });
       setNote(sec, data.estimated);
       moreLinks();
+      if (dirCards) updateDirCards(dirCards, date, data);
     });
     moreLinks();
+    if (dirCards) updateDirCards(dirCards, dates.get(), null);
+    if (form && formDir && formDate) {
+      formDate.min = dates.today;
+      formDate.max = sec.querySelector<HTMLInputElement>('[data-datebar] input[type=date]')?.max || '';
+      formDate.value = dates.get();
+      formDate.addEventListener('change', () => { if (formDate.value) dates.set(formDate.value); });
+      formDir.addEventListener('change', () => { chosen = true; pick(formDir.value); });
+      // Tìm chuyến: mở trang chiều xe đã chọn, đúng ngày đã chọn
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = formDir.selectedOptions[0]?.dataset.url || form.action;
+        location.href = withDate(url, formDate.value || dates.get()) + '#trips';
+      });
+    }
     // Bấm Đặt chỗ: mở trang chiều xe đúng ngày đang chọn, tự mở hộp đặt chỗ đúng chuyến
     sec.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');

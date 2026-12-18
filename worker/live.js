@@ -121,6 +121,8 @@ export function rewrite(response, live, pathname, opts = {}) {
     rw = rw
       .on('input[data-live="date"]', { element(el) { el.setAttribute('value', opts.date); el.setAttribute('min', vnToday()); el.setAttribute('max', addDays(vnToday(), MAX_DAYS)); } })
       .on('[data-live="date-note"]', { element(el) { if (anyEst) { el.setInnerContent(ui(lang).estNote); el.removeAttribute('hidden'); } else el.setAttribute('hidden', ''); } });
+    // Thẻ chiều xe dẫn tới đúng ngày đang xem
+    if (opts.date !== vnToday()) rw = rw.on('a.dir-card[data-route]', { element(el) { const h = el.getAttribute('href') || ''; if (!h.includes('?')) el.setAttribute('href', `${h}?date=${opts.date}`); } });
   }
 
   if (key === 'home') {

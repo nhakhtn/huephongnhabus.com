@@ -1,6 +1,7 @@
 ---
 // Một bài hướng dẫn (nội dung ở src/i18n/guides/<mã>.json)
 import Base from '../layouts/Base.astro';
+import DateBar from '../components/DateBar.astro';
 import DirCard from '../components/DirCard.astro';
 import { routes } from '../lib/data';
 import { pageUrl } from '../i18n/langs.js';
@@ -44,9 +45,10 @@ const related: string[] = (g.related || []).filter((r: string) => G.items[r]);
         <div class="faq">{faq.map((f) => <details><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}</div>
       </section>
     )}
-    <section class="guide-section">
+    <section class="guide-section" data-dircards data-lang={lang}>
       <h2>{G.ui.ctaTitle}</h2>
       <p class="muted">{G.ui.ctaText}</p>
+      <DateBar lang={lang} />
       <div class="directions guide-dirs">{routes.map((r) => <DirCard route={r} lang={lang} />)}</div>
     </section>
     {related.length > 0 && (
@@ -65,3 +67,8 @@ const related: string[] = (g.related || []).filter((r: string) => G.items[r]);
     )}
   </div>
 </Base>
+
+<script>
+  import { initDirCardsDate } from '../shared/datebar.js';
+  initDirCardsDate(document.querySelector<HTMLElement>('[data-dircards]'));
+</script>

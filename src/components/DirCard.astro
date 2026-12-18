@@ -12,7 +12,7 @@ const list = tripsOf(route.id);
 const ops = new Set(list.map((x) => x.operatorId)).size;
 const cn = (id: string) => cityName(id, city(id).name, lang);
 ---
-<a class="dir-card" href={pageUrl('route', lang, route.id)}>
+<a class="dir-card" data-route={route.id} href={pageUrl('route', lang, route.id)}>
   <div class="dir-top">
     <div class="dir-name">{cn(route.from)}<span aria-hidden="true">→</span>{cn(route.to)}</div>
   </div>

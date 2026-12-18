@@ -34,6 +34,7 @@ Cần Node 22.23.4 trở lên.
 ## Chuyến theo ngày (trang chủ, trang chiều xe)
 
 - Khách chọn ngày đi (mặc định hôm nay, giờ Việt Nam; tối đa 180 ngày tới). Đổi ngày thì trang gọi `/api/trips` và thay danh sách, địa chỉ thêm `?date=YYYY-MM-DD`.
+- Chỗ có ô ngày: ô tìm chuyến đầu trang chủ (chiều + ngày, mở trang chiều xe đúng ngày), danh sách chuyến trang chủ, trang chiều xe, trang Các chiều xe, cuối mỗi bài hướng dẫn. Thẻ chiều xe đổi số chuyến, giờ sớm nhất, giá từ theo ngày và dẫn tới đúng ngày. Hộp đặt chỗ lấy ngày của danh sách, không sửa riêng.
 - Nguồn: chuyến Vexere của ngày đó (`vexere_trips`). Chiều nào ngày đó chưa có chuyến Vexere thì dùng lịch chạy hằng ngày ở mục **Chuyến xe**.
 - Hôm nay chỉ hiện chuyến chưa chạy. Chuyến hết chỗ, chuyến của nhà xe đã tắt trong **Nhà xe** thì ẩn. Ngày sau 15 ngày VPS lấy: dùng lịch ngày xa nhất, không hiện số chỗ, có dòng ghi chú.
 - Tên nhà xe Vexere trùng tên nhà xe trên trang thì thẻ chuyến dùng ảnh, điểm đánh giá của nhà xe đó.

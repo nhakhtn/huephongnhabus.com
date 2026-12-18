@@ -5,7 +5,7 @@ const MAX_DAYS = 180;
 
 /**
  * root: phần tử chứa [data-datebar]. onChange(date) trả Promise; trong lúc chờ, ô ngày bị khoá.
- * Trả { get(): ngày đang chọn }.
+ * Trả { get(): ngày đang chọn, set(date): đổi ngày như khách bấm }.
  */
 export function initDateBar(root, onChange) {
   const bar = root.querySelector('[data-datebar]');
@@ -44,7 +44,7 @@ export function initDateBar(root, onChange) {
   input.addEventListener('change', () => go(input.value));
   steps.forEach((b) => b.addEventListener('click', () => go(addDays(current, Number(b.dataset.step)))));
   show();
-  return { get: () => current, initial: current, today };
+  return { get: () => current, set: go, initial: current, today };
 }
 
 /** Gọi /api/trips. Trả JSON hoặc null nếu lỗi. */
@@ -63,4 +63,38 @@ export function setNote(root, show) {
   if (!note) return;
   if (note.dataset.text) note.textContent = note.dataset.text;
   note.hidden = !show;
+}
+
+/** Thêm ?date vào đường dẫn (bỏ khi là hôm nay). */
+export function withDate(href, date) {
+  const u = new URL(href, location.href);
+  if (date && date !== vnToday()) u.searchParams.set('date', date); else u.searchParams.delete('date');
+  return u.pathname + u.search + u.hash;
+}
+
+/** Thẻ chiều xe (.dir-card): đổi đường dẫn sang ngày đã chọn, và số chuyến, giờ sớm nhất, giá từ của ngày đó nếu có data. */
+export function updateDirCards(root, date, data) {
+  root.querySelectorAll('a.dir-card').forEach((a) => {
+    a.setAttribute('href', withDate(a.getAttribute('href'), date));
+    const part = data?.routes?.[a.dataset.route];
+    if (!part) return;
+    const put = (k, v) => a.querySelectorAll(`[data-live="${k}"]`).forEach((el) => (el.textContent = v));
+    put('trip-count', String(part.count));
+    put('op-count', String(part.opCount));
+    put('first-dep', part.firstDep);
+    put('min-price', part.minPrice);
+  });
+}
+
+/** Dải thẻ chiều xe kèm ô chọn ngày (trang Các chiều xe, cuối bài hướng dẫn). */
+export function initDirCardsDate(root) {
+  if (!root) return;
+  const routes = [...root.querySelectorAll('a.dir-card')].map((a) => a.dataset.route).filter(Boolean);
+  const dates = initDateBar(root, async (date) => {
+    const data = await fetchTrips({ date, lang: root.dataset.lang || document.documentElement.lang || 'en', routes, limit: 1 });
+    if (date !== dates.get()) return;
+    updateDirCards(root, date, data);
+    setNote(root, !!data?.estimated);
+  });
+  updateDirCards(root, dates.get(), null);
 }
