@@ -217,19 +217,43 @@ async function releaseLock(db, runId) {
 
 const vnTime = (iso) => (iso ? new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(iso)) : '–');
 const howRan = (t) => ({ cron: 'tự động', tay: 'bấm tay' }[t] || t || '–');
+// Chuyến của một chiều, một ngày. Ngày sau ngày xa nhất đã có dữ liệu (ngoài 15 ngày VPS lấy) thì
+// dùng chuyến của ngày xa nhất đó, đổi sang ngày được hỏi: cùng giờ, nhà xe, giá; ghế coi như không rõ
+// (available_seats null) và mỗi chuyến có estimated: true, from_date = ngày lấy dữ liệu.
+// Ngày trong khoảng đã có mà không có chuyến (file thiếu, ngày đã qua) thì trả rỗng, không chép.
+export async function getVexereTrips(db, dir, date) {
+  const rows = (await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name')
+    .bind(dir, date).all()).results;
+  if (rows.length) return { date, from_date: date, estimated: false, trips: rows.map((t) => ({ ...t, estimated: false, from_date: date })) };
+  const newest = (await db.prepare('SELECT MAX(travel_date) AS d FROM vexere_trips WHERE direction = ?').bind(dir).first())?.d;
+  if (!newest || date <= newest) return { date, from_date: null, estimated: false, trips: [] };
+  const src = (await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name')
+    .bind(dir, newest).all()).results;
+  return {
+    date, from_date: newest, estimated: true,
+    trips: src.map((t) => ({
+      ...t, travel_date: date, from_date: newest, estimated: true, available_seats: null,
+      status: t.status === 'calling' ? 'calling' : 'available',
+    })),
+  };
+}
+
 const money = (n) => (n ? `${Number(n).toLocaleString('vi-VN')}đ` : '–');
-const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? '–'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
+const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.estimated ? 'Chưa rõ' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? '–'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
 
 export async function vexereAdmin(env, url) {
   const db = env.DB;
   const days = vnDates(DAYS);
-  const date = days.includes(url.searchParams.get('date')) ? url.searchParams.get('date') : days[0];
+  const asked = url.searchParams.get('date') || '';
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= days[0] && asked <= '2100-12-31' ? asked : days[0];
   const dir = DIRECTIONS.find((d) => d.dir === url.searchParams.get('dir')) || DIRECTIONS[0];
-  const [runs, perDay, trips] = await db.batch([
+  const [runs, perDay] = await db.batch([
     db.prepare('SELECT * FROM vexere_runs ORDER BY id DESC LIMIT 10'),
     db.prepare('SELECT direction, travel_date, COUNT(*) AS n, SUM(status = \'full\') AS full, MAX(updated_at) AS at FROM vexere_trips GROUP BY direction, travel_date'),
-    db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name').bind(dir.dir, date),
   ]);
+  const view = await getVexereTrips(db, dir.dir, date);
+  const trips = { results: view.trips };
+  const later = new Date(Date.parse(days[days.length - 1]) + 30 * 86400000).toISOString().slice(0, 10);
   const count = (d, day) => perDay.results.find((r) => r.direction === d && r.travel_date === day);
   const last = runs.results[0];
   const msg = url.searchParams.get('msg');
@@ -253,6 +277,8 @@ ${days.map((day) => {
 </table></div>
 
 <h2>${esc(dir.label)} · ${esc(date)}</h2>
+${view.estimated ? `<p class="hint">Ngày này ngoài ${DAYS} ngày VPS lấy, nên dùng chuyến của ngày ${esc(view.from_date)} (cùng giờ, nhà xe, giá; ghế chưa rõ).</p>` : ''}
+<form class="inline" method="get" action="/admin/vexere/"><input type="hidden" name="dir" value="${dir.dir}"><input type="date" name="date" value="${esc(date)}" min="${days[0]}"> <button class="btn">Xem ngày</button> <a class="hint" href="/admin/vexere/?dir=${dir.dir}&date=${later}">thử một ngày sau ${DAYS} ngày</a></form>
 <div class="scroll"><table><tr><th>Giờ đi</th><th>Nhà xe</th><th>Đón / trả</th><th>Loại xe</th><th>Giá</th><th>Ghế còn</th></tr>
 ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'available' ? '' : 'off'}"><td><b>${esc(t.dep_time || '–')}</b>${t.arr_time ? ` → ${esc(t.arr_time)}` : ''}</td>
 <td>${esc(t.company_name || '–')}<div class="hint">${esc(t.route_name || '')}</div></td>
