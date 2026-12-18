@@ -358,3 +358,17 @@ dialog h3 { margin-top: 0; }
 @media (min-width: 760px) { .hero-search { grid-template-columns: 1.6fr 1.2fr auto; align-items: end; } }
 .dir-dates .directions, .guide-section .guide-dirs { margin-top: 14px; }
 .date-bar.loading ~ .directions { opacity: .55; transition: opacity .15s; }
+
+/* Trang theo loại xe (xe giường nằm, xe limousine) */
+#vehicle-page { padding-bottom: 48px; }
+@media (min-width: 760px) { #vehicle-page .facts { grid-template-columns: repeat(4, 1fr); } }
+.vehicle-note { margin: 8px 0 0; }
+.vehicle-trips { margin-top: 32px; }
+.vehicle-trips > h2 { margin: 0 0 12px; }
+#vehicle-page .prose { max-width: none; margin-top: 32px; }
+.vehicle-stops { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .vehicle-stops { grid-template-columns: 1fr 1fr; } }
+.vehicle-stops > div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.vehicle-stops h3 { margin-top: 0; }
+.vehicle-stops ul { margin: 0; padding-left: 1.1rem; }
+.home-trips .vehicle-links { margin-top: 32px; }

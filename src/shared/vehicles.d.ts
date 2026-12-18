@@ -1,0 +1,11 @@
+export const VEHICLE_KINDS: string[];
+export function kindsOf(t: any): { sleeper: boolean; limousine: boolean };
+export function isKind(t: any, kind: string): boolean;
+export function filterSched(s: any, kind: string): any;
+export function vehicleFacts(trips: any[], lang: string, contactText: string): { price: string; trips: string; ops: string; dur: string };
+export function opsTableHtml(trips: any[], lang: string, V: any): string;
+export function stopsHtml(toPn: any[], toHue: any[], V: any, names: { hue: string; pn: string }): string;
+export function vehicleQuick(trips: any[], date: string | null, lang: string, V: any, kind: string, names: { hue: string; pn: string }): { q: string; a: string }[];
+export function quickHtml(items: { q: string; a: string }[]): string;
+export function staticFaq(V: any, kind: string): { q: string; a: string }[];
+export function vehicleJsonLd(o: any): any[];

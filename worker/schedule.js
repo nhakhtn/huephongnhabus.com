@@ -46,7 +46,7 @@ function busTypeOf(raw, types, lang) {
   const pick = (id) => { const b = (types || []).find((x) => x.id === id); return b ? { id: b.id, name: localName(b.name, b.names, lang) } : null; };
   let hit = null;
   if (n.includes('phong') || n.includes('cabin')) hit = pick(/wc|vesinh|toilet/.test(n) ? 'limo-giuong-phong-wc' : 'limo-giuong-phong');
-  else if (/limo/.test(n) && /ghe|seat/.test(n) && !/giuong/.test(n)) hit = pick('limo-ghe-ngoi');
+  else if (/limo/.test(n) && (/ghe|seat/.test(n) || /\d+cho/.test(n)) && !/giuong/.test(n)) hit = pick('limo-ghe-ngoi'); // "VIP Limousine 9 chỗ"
   if (hit) return hit;
   return raw ? { id: `vx-${n.slice(0, 40)}`, name: raw } : { id: 'vx', name: '' };
 }
@@ -83,6 +83,7 @@ export function vexereView(t, ctx) {
     photo: photoOf(op),
     busType: bt.id,
     busTypeName: bt.name,
+    vehicleRaw: t.vehicle_type || '',
     departure: t.dep_time,
     arrival,
     arrivalApprox: approx,

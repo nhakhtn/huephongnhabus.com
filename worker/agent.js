@@ -9,7 +9,9 @@ import site from '../src/data/site.json';
 import { loadLive, faqFor, plainFaq, CONTENT } from './live.js';
 import { scheduleFor, pickDate, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { createBooking, CONTACT_PREFS } from './booking.js';
-import { pageUrl, CODES, LANGS, GUIDES } from '../src/i18n/langs.js';
+import { pageUrl, CODES, LANGS, GUIDES, VEHICLES } from '../src/i18n/langs.js';
+import { vehicleText } from '../src/i18n/vehicles.js';
+import { isKind } from '../src/shared/vehicles.js';
 import guidesEn from '../src/i18n/guides/en.json';
 import { cityName, formatVnd } from '../src/i18n/ui.js';
 import { routeStats } from '../src/shared/quickfacts.js';
@@ -202,6 +204,20 @@ export async function llmsTxt(env) {
   }
   if (opsAll.size) L.push(`- Bus companies on this route: ${[...opsAll].sort().join(', ')}.`);
   L.push('- Prices on the site are in US dollars, converted from the bus companies\' prices in Vietnamese dong. No booking fee or PayPal fee is added.', '');
+
+  // Theo loại xe (trang riêng cho xe giường nằm, xe limousine): số liệu 7 ngày tới, cả hai chiều
+  L.push('## By bus type (both directions, next 7 days)', '');
+  const vt = vehicleText('en');
+  for (const kind of Object.keys(VEHICLES)) {
+    const all = scheds.flatMap((s) => ids.flatMap((id) => (s.get(id)?.all || []).filter((t) => isKind(t, kind))));
+    const st = routeStats(all, null);
+    const parts = [];
+    if (st.n) parts.push(`${st.n} departures by ${st.ops} bus compan${st.ops === 1 ? 'y' : 'ies'}`);
+    if (st.minUsd) parts.push(`fares ${usd(st.minUsd)}${st.maxUsd !== st.minUsd ? `–${usd(st.maxUsd)}` : ''} per person`);
+    if (st.durMin) parts.push(`${hm(st.durMin)}${st.durMax !== st.durMin ? ` to ${hm(st.durMax)}` : ''} on the road`);
+    L.push(`- [${vt.items[kind].h1}](${url('vehicle', kind)}): ${vt.items[kind].card}${parts.length ? ` ${parts.join('; ')}.` : ''}`);
+  }
+  L.push('');
 
   L.push('## Questions travellers ask', '');
   const faqs = live.faqs ? faqFor(live.faqs, 'en') : [];

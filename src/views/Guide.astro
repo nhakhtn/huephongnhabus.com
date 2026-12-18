@@ -1,4 +1,7 @@
 ---
+import VehicleLinks from '../components/VehicleLinks.astro';
+// Bài về xe, đường đi: thêm thẻ dẫn tới trang theo loại xe
+const BUS_GUIDES = ['sleeper-bus', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days'];
 // Một bài hướng dẫn (nội dung ở src/i18n/guides/<mã>.json)
 import Base from '../layouts/Base.astro';
 import DateBar from '../components/DateBar.astro';
@@ -45,6 +48,7 @@ const related: string[] = (g.related || []).filter((r: string) => G.items[r]);
         <div class="faq">{faq.map((f) => <details><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}</div>
       </section>
     )}
+    {BUS_GUIDES.includes(id) && <VehicleLinks lang={lang} />}
     <section class="guide-section" data-dircards data-lang={lang}>
       <h2>{G.ui.ctaTitle}</h2>
       <p class="muted">{G.ui.ctaText}</p>

@@ -1,0 +1,106 @@
+{
+  "ui": {
+    "kinds": "Tipo de vehículo",
+    "price": "Precios",
+    "trips": "Salidas ese día",
+    "ops": "Compañías",
+    "dur": "Duración del viaje",
+    "factsNote": "Datos de la fecha elegida, en ambos sentidos Hue ⇄ Phong Nha.",
+    "tripsTitle": "Salidas en {kind} por fecha",
+    "dirAll": "Ver todos los tipos de bus en este sentido",
+    "opsTitle": "Compañías con viajes en {kind}",
+    "opTh": [
+      "Compañía",
+      "Vehículo",
+      "Desde",
+      "Salidas"
+    ],
+    "stopsTitle": "Puntos de recogida y bajada",
+    "stopsIn": "En {city}",
+    "stopsNote": "En la ciudad de Hue, las compañías le recogen y le dejan en su hotel: indique el hotel o la dirección al reservar. La lista muestra los puntos que dan las compañías para las salidas de la fecha elegida.",
+    "faqTitle": "Preguntas frecuentes",
+    "moreTitle": "Más para leer",
+    "noTrips": "No hay salidas de este tipo en la fecha elegida. Pruebe otra fecha o escríbanos.",
+    "contact": "Contáctenos",
+    "qPrice": "¿Cuánto cuesta viajar en {kind} de Hue a Phong Nha el {date}?",
+    "aPrice": "El {date}: {price} por persona, {n} salidas de {ops} compañías, en ambos sentidos. El precio de la web es final, sin comisión de PayPal.",
+    "aNone": "Aún no hay precios en {kind} para el {date}. Llámenos o escríbanos.",
+    "qTimes": "¿A qué hora salen los viajes en {kind} entre Hue y Phong Nha?",
+    "aTimes": "El {date} hay {n} salidas, la primera a las {first} y la última a las {last} (en ambos sentidos). Elija otra fecha arriba para ver sus horarios.",
+    "qDur": "¿Cuánto dura el viaje en {kind} de Hue a Phong Nha?",
+    "aDur": "Unas {dur}, según la compañía y los puntos de recogida y bajada. La carretera tiene unos 210 km.",
+    "linksTitle": "Elegir por tipo de vehículo"
+  },
+  "items": {
+    "sleeper": {
+      "short": "autobús cama",
+      "tab": "Autobús cama",
+      "title": "Autobús cama Hue – Phong Nha: cabinas, horarios y precios",
+      "desc": "Autobuses cama entre Hue y Phong Nha, en ambos sentidos: buses con cabinas privadas, horarios por fecha, precios de cada compañía y puntos de recogida. Reserva en línea con recogida en su hotel de Hue.",
+      "crumb": "Autobús cama Hue – Phong Nha",
+      "h1": "Autobús cama Hue ⇄ Phong Nha",
+      "lead": "Todos los buses con cama entre Hue y Phong Nha en una sola página: horarios, precios, compañías y tipos de cabina para la fecha que elija, en ambos sentidos.",
+      "kicker": "Por tipo de vehículo",
+      "card": "Cabinas privadas con cama, algunos buses con baño. Horarios y precios por fecha, en ambos sentidos.",
+      "aboutTitle": "¿Cómo es el autobús cama entre Hue y Phong Nha?",
+      "about": "<p>En esta ruta, la mayoría de los autobuses cama son <strong>buses de cabinas</strong>: cada pasajero tiene un pequeño compartimento privado con cama para todo el trayecto de unos 210 km. Las compañías ponen el número de cabinas en el nombre del vehículo, como «Limousine 22 phòng» o «Limousine 24 phòng» (phòng significa habitación). Por eso muchos autobuses cama se venden también como limusinas.</p><h3>Qué mirar en cada salida</h3><ul><li><strong>Baño:</strong> los buses con baño a bordo suelen llevar «WC» en el nombre del vehículo.</li><li><strong>Cabinas dobles:</strong> algunos buses tienen cabinas para dos personas, indicadas como «phòng đôi».</li><li><strong>Hora de llegada:</strong> cada salida muestra la hora de salida, la de llegada y el punto de bajada, para comparar los buses.</li></ul><h3>¿De día o de noche?</h3><p>Muchos días hay salidas también por la noche. Un bus nocturno le ahorra una noche de hotel, pero llega a Phong Nha de noche: pregunte en su hotel si puede entrar temprano. Para ver las carreteras de montaña y el campo de Quang Binh, tome un bus de día.</p><p>Una comparación más completa de los vehículos está en <a href=\"{guide:limousine-vs-sleeper-bus}\">Limusina o autobús cama</a>, y consejos para el viaje en <a href=\"{guide:sleeper-bus}\">Guía del autobús cama</a>.</p>",
+      "faq": [
+        [
+          "¿Los autobuses cama de Hue a Phong Nha tienen baño?",
+          "Algunos sí. Las compañías añaden «WC» al nombre del vehículo, por ejemplo «Limousine 22 phòng (WC)». Mire el nombre del vehículo en la salida, o escríbanos antes de reservar si es importante para usted."
+        ],
+        [
+          "¿Qué es un bus de cabinas (giường phòng)?",
+          "Un bus dividido en compartimentos privados, cada uno con una cama para un pasajero. En esta ruta un bus suele tener unas 21 a 24 cabinas, según los nombres que dan las compañías. Algunos buses tienen cabinas dobles para dos."
+        ],
+        [
+          "¿Dónde recoge el autobús cama en Hue?",
+          "En la ciudad de Hue, las compañías le recogen en su hotel: indique el hotel o la dirección al reservar. En Phong Nha, cada salida muestra sus puntos de recogida y bajada."
+        ],
+        [
+          "¿Hay autobús cama nocturno entre Hue y Phong Nha?",
+          "Muchos días, sí. Elija una fecha arriba para ver todos los horarios de ese día, desde la madrugada hasta la noche."
+        ],
+        [
+          "¿Cómo reservo un autobús cama?",
+          "Elija una fecha, pulse Reservar en la salida que quiera y escriba su nombre, teléfono y correo. Comprobamos la plaza con la compañía, le contactamos y le enviamos una factura de PayPal por correo. Cancelar es gratis antes de pagar."
+        ]
+      ]
+    },
+    "limousine": {
+      "short": "limusina",
+      "tab": "Limusina",
+      "title": "Limusina Hue – Phong Nha: horarios, precios y reserva",
+      "desc": "Limusinas entre Hue y Phong Nha, en ambos sentidos: limusinas con cabinas cama y furgonetas limusina con asientos, horarios por fecha, precios de cada compañía y puntos de recogida. Reserva en línea.",
+      "crumb": "Limusina Hue – Phong Nha",
+      "h1": "Limusina Hue ⇄ Phong Nha",
+      "lead": "Todas las limusinas entre Hue y Phong Nha en una sola página: horarios, precios, compañías y tipos de vehículo para la fecha que elija, en ambos sentidos.",
+      "kicker": "Por tipo de vehículo",
+      "card": "Limusinas con cabinas cama y furgonetas limusina con asientos. Horarios y precios por fecha, en ambos sentidos.",
+      "aboutTitle": "¿Qué tipos de limusina hay entre Hue y Phong Nha?",
+      "about": "<p>En Vietnam, «limusina» (limousine) es el nombre que dan las compañías a los autocares nuevos con asientos o camas más amplios. No es un coche alargado. Entre Hue y Phong Nha hay dos tipos:</p><ul><li><strong>Limusina de cabinas:</strong> un autocar grande con unas 21 a 24 cabinas con cama, vendido como «Limousine 22 phòng», «Limousine 24 phòng», etc. También es un autobús cama, vea <a href=\"{vehicle:sleeper}\">Autobús cama Hue – Phong Nha</a>.</li><li><strong>Furgoneta limusina con asientos:</strong> un vehículo pequeño de unas 9 plazas sentadas, vendido como «Limousine 9 chỗ» (chỗ significa plaza). El número de estas salidas cambia según la fecha: elija una fecha para verlas.</li></ul><h3>¿Cuál elegir?</h3><p>Para un viaje nocturno o para ir tumbado, tome una limusina de cabinas. Para un viaje de día con poco equipaje, mire las furgonetas con asientos. Cada salida muestra el nombre del vehículo, los horarios, los puntos de recogida y bajada y el precio, para comparar de un vistazo.</p><p><a href=\"{guide:limousine-vs-sleeper-bus}\">Limusina o autobús cama</a> compara con más detalle los vehículos de esta ruta.</p>",
+      "faq": [
+        [
+          "¿Qué es la limusina de Hue a Phong Nha?",
+          "Un autocar nuevo que la compañía llama limusina. En esta ruta hay limusinas de cabinas (autocar grande dividido en cabinas con cama) y furgonetas limusina de unas 9 plazas. Cada salida muestra el nombre del vehículo."
+        ],
+        [
+          "¿En qué se diferencia una limusina de un autobús cama?",
+          "Entre Hue y Phong Nha, la mayoría de las limusinas son buses de cabinas, es decir, autobuses cama. La realmente distinta es la furgoneta limusina de 9 plazas, donde se va sentado y no tumbado."
+        ],
+        [
+          "¿Dónde recoge la limusina en Hue?",
+          "En la ciudad de Hue, las compañías le recogen en su hotel: indique el hotel o la dirección al reservar. En Phong Nha, cada salida muestra sus puntos de recogida y bajada."
+        ],
+        [
+          "¿Hay furgoneta limusina de 9 plazas de Hue a Phong Nha?",
+          "Algunos días. Elija una fecha arriba: si tiene furgoneta con asientos, la salida muestra «Limousine 9 chỗ» o «Limusina con asientos»."
+        ],
+        [
+          "¿Cómo reservo una limusina?",
+          "Elija una fecha, pulse Reservar en la salida que quiera y escriba su nombre, teléfono y correo. Comprobamos la plaza con la compañía, le contactamos y le enviamos una factura de PayPal por correo. Cancelar es gratis antes de pagar."
+        ]
+      ]
+    }
+  }
+}

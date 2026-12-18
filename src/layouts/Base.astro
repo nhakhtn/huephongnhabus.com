@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { LANGS, langInfo, pageUrl } from '../i18n/langs.js';
+import { LANGS, langInfo, pageUrl, VEHICLES } from '../i18n/langs.js';
+import { vehicleText } from '../i18n/vehicles.js';
 import { cityName } from '../i18n/ui.js';
 import { t, fill, chLink, contacts, siteName, guides } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
@@ -100,7 +101,10 @@ const hidden = (k: string) => !contacts[k];
         </div>
         <div>
           <h4>{c.footer.routes}</h4>
-          <ul>{routes.map((r) => <li><a href={pageUrl('route', lang, r.id)}>{fill(c.footer.routeItem, lang, { from: cn(r.from), to: cn(r.to) })}</a></li>)}</ul>
+          <ul>
+            {routes.map((r) => <li><a href={pageUrl('route', lang, r.id)}>{fill(c.footer.routeItem, lang, { from: cn(r.from), to: cn(r.to) })}</a></li>)}
+            {Object.keys(VEHICLES).map((k) => <li><a href={pageUrl('vehicle', lang, k)}>{vehicleText(lang).items[k].crumb}</a></li>)}
+          </ul>
         </div>
         <div>
           <h4>{c.footer.support}</h4>

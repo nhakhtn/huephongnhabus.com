@@ -1,4 +1,5 @@
 ---
+import VehicleLinks from '../components/VehicleLinks.astro';
 // Trang một chiều xe. Bản build dùng dữ liệu JSON làm dự phòng;
 // khi khách mở trang, Worker thay danh sách chuyến bằng dữ liệu D1 (xem worker/live.js).
 import Base from '../layouts/Base.astro';
@@ -78,6 +79,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
       <p>{fillText(r.aboutText, lang, vars)}</p>
       <p set:html={fill(r.note, lang)} />
     </section>
+    <VehicleLinks lang={lang} />
   </div>
 
   <dialog id="book-dialog" class="book-dialog">

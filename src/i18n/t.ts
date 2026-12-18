@@ -34,6 +34,7 @@ export function fill(str: string, lang: string, vars: Record<string, string | nu
       case 'url': return pageUrl(arg, lang);
       case 'route': return pageUrl('route', lang, arg);
       case 'guide': return pageUrl('post', lang, arg);
+      case 'vehicle': return pageUrl('vehicle', lang, arg);
       default: return k in vars ? String(vars[k]) : m;
     }
   });

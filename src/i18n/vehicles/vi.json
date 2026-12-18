@@ -1,0 +1,106 @@
+{
+  "ui": {
+    "kinds": "Loại xe",
+    "price": "Giá vé",
+    "trips": "Chuyến trong ngày",
+    "ops": "Nhà xe",
+    "dur": "Thời gian đi",
+    "factsNote": "Số liệu của ngày đang chọn, tính cả hai chiều Huế ⇄ Phong Nha.",
+    "tripsTitle": "Chuyến {kind} theo ngày",
+    "dirAll": "Xem mọi loại xe chiều này",
+    "opsTitle": "Nhà xe chạy {kind}",
+    "opTh": [
+      "Nhà xe",
+      "Loại xe",
+      "Giá từ",
+      "Số chuyến"
+    ],
+    "stopsTitle": "Điểm đón và trả khách",
+    "stopsIn": "Ở {city}",
+    "stopsNote": "Trong thành phố Huế, nhà xe đón và trả tận nơi: bạn ghi khách sạn hoặc địa chỉ khi đặt vé. Danh sách dưới đây là các điểm nhà xe ghi trên chuyến của ngày đang chọn.",
+    "faqTitle": "Câu hỏi thường gặp",
+    "moreTitle": "Xem thêm",
+    "noTrips": "Chưa có chuyến loại xe này cho ngày đang chọn. Bạn chọn ngày khác hoặc nhắn cho chúng tôi nhé.",
+    "contact": "Liên hệ",
+    "qPrice": "Giá vé {kind} Huế – Phong Nha ngày {date} là bao nhiêu?",
+    "aPrice": "Ngày {date}: {price} mỗi khách, {n} chuyến của {ops} nhà xe, tính cả hai chiều. Giá trên trang là giá cuối, không cộng phí PayPal.",
+    "aNone": "Chưa có giá {kind} cho ngày {date}. Bạn gọi hoặc nhắn tin cho chúng tôi nhé.",
+    "qTimes": "{kind} Huế – Phong Nha chạy lúc mấy giờ?",
+    "aTimes": "Ngày {date} có {n} chuyến, sớm nhất lúc {first}, muộn nhất lúc {last} (cả hai chiều). Chọn ngày ở đầu trang để xem giờ của ngày khác.",
+    "qDur": "Đi {kind} từ Huế đến Phong Nha mất bao lâu?",
+    "aDur": "Khoảng {dur}, tùy nhà xe, điểm đón và điểm trả. Quãng đường khoảng 210 km.",
+    "linksTitle": "Chọn theo loại xe"
+  },
+  "items": {
+    "sleeper": {
+      "short": "xe giường nằm",
+      "tab": "Xe giường nằm",
+      "title": "Xe giường nằm Huế – Phong Nha: giờ chạy, giá vé, đặt chỗ",
+      "desc": "Xe giường nằm (giường phòng, cabin) Huế đi Phong Nha và Phong Nha về Huế: giờ chạy theo ngày, giá vé từng nhà xe, điểm đón trả. Đặt chỗ online, đón tận nơi trong TP Huế.",
+      "crumb": "Xe giường nằm Huế – Phong Nha",
+      "h1": "Xe giường nằm Huế ⇄ Phong Nha",
+      "lead": "Mọi chuyến xe có giường nằm giữa Huế và Phong Nha ở một trang: giờ chạy, giá vé, nhà xe và loại khoang của ngày bạn chọn, cả hai chiều.",
+      "kicker": "Theo loại xe",
+      "card": "Giường phòng, cabin có giường, có xe có nhà vệ sinh. Giờ chạy và giá theo ngày, cả hai chiều.",
+      "aboutTitle": "Xe giường nằm trên tuyến Huế – Phong Nha là xe gì?",
+      "about": "<p>Trên tuyến này, phần lớn xe giường nằm là loại <strong>giường phòng (cabin)</strong>: mỗi khách có một khoang riêng với giường để nằm suốt chặng khoảng 210 km. Nhà xe ghi số khoang trong tên loại xe, ví dụ \"Limousine 22 phòng\" hay \"Limousine 24 phòng\". Vì vậy nhiều xe giường nằm cũng được gọi là limousine.</p><h3>Những điều nên xem ở từng chuyến</h3><ul><li><strong>Nhà vệ sinh:</strong> xe có nhà vệ sinh thường được nhà xe ghi \"WC\" trong tên loại xe.</li><li><strong>Phòng đôi:</strong> một số xe có khoang đôi cho hai người, nhà xe ghi \"phòng đôi\".</li><li><strong>Giờ đến:</strong> mỗi thẻ chuyến ghi giờ đi, giờ đến và điểm trả, nên bạn so được thời gian của từng xe.</li></ul><h3>Đi ban ngày hay ban đêm?</h3><p>Nhiều ngày có chuyến chạy cả ban đêm. Đi đêm giúp bạn tiết kiệm một đêm khách sạn, nhưng xe đến Phong Nha khi trời còn tối, nên bạn hỏi trước khách sạn có cho nhận phòng sớm không. Nếu muốn ngắm đường đèo và làng quê Quảng Bình, hãy chọn chuyến ban ngày.</p><p>So sánh kỹ hơn giữa các loại xe ở bài <a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine hay xe giường nằm</a> và kinh nghiệm đi xe ở bài <a href=\"{guide:sleeper-bus}\">Đi xe giường nằm</a>.</p>",
+      "faq": [
+        [
+          "Xe giường nằm Huế – Phong Nha có nhà vệ sinh không?",
+          "Có xe có. Nhà xe ghi \"WC\" trong tên loại xe, ví dụ \"Limousine 22 phòng (WC)\". Bạn xem tên loại xe trên thẻ chuyến; cần chắc chắn thì nhắn chúng tôi trước khi đặt."
+        ],
+        [
+          "Giường phòng (cabin) là gì?",
+          "Là xe chia thành các khoang riêng, mỗi khoang có một giường cho một khách. Trên tuyến này mỗi xe thường có khoảng 21 đến 24 khoang, theo tên nhà xe ghi. Có xe có khoang đôi cho hai người."
+        ],
+        [
+          "Xe giường nằm đón ở đâu tại Huế?",
+          "Trong thành phố Huế, nhà xe đón tận nơi: bạn ghi khách sạn hoặc địa chỉ khi đặt vé. Ở Phong Nha, mỗi chuyến ghi rõ điểm đón và điểm trả."
+        ],
+        [
+          "Có chuyến xe giường nằm chạy đêm không?",
+          "Nhiều ngày có. Chọn ngày ở đầu trang để xem đủ giờ chạy của ngày đó, từ sáng sớm đến đêm khuya."
+        ],
+        [
+          "Đặt vé xe giường nằm thế nào?",
+          "Chọn ngày, bấm Đặt chỗ ở chuyến bạn muốn rồi điền họ tên, số điện thoại, email. Chúng tôi kiểm tra chỗ với nhà xe, liên hệ bạn rồi gửi hóa đơn PayPal qua email. Chưa thanh toán thì hủy miễn phí."
+        ]
+      ]
+    },
+    "limousine": {
+      "short": "xe limousine",
+      "tab": "Xe limousine",
+      "title": "Xe limousine Huế – Phong Nha: giờ chạy, giá vé, đặt chỗ",
+      "desc": "Xe limousine Huế đi Phong Nha và Phong Nha về Huế: limousine giường phòng và limousine ghế ngồi, giờ chạy theo ngày, giá vé từng nhà xe, điểm đón trả. Đặt chỗ online.",
+      "crumb": "Xe limousine Huế – Phong Nha",
+      "h1": "Xe limousine Huế ⇄ Phong Nha",
+      "lead": "Mọi chuyến limousine giữa Huế và Phong Nha ở một trang: giờ chạy, giá vé, nhà xe và loại xe của ngày bạn chọn, cả hai chiều.",
+      "kicker": "Theo loại xe",
+      "card": "Limousine giường phòng và limousine ghế ngồi. Giờ chạy và giá theo ngày, cả hai chiều.",
+      "aboutTitle": "Xe limousine Huế – Phong Nha gồm những loại nào?",
+      "about": "<p>Ở Việt Nam, \"limousine\" là tên nhà xe đặt cho xe khách đời mới, ghế hoặc giường rộng hơn xe thường, không phải xe con kéo dài. Trên tuyến Huế – Phong Nha có hai kiểu limousine:</p><ul><li><strong>Limousine giường phòng:</strong> xe khách lớn chia thành khoảng 21 đến 24 khoang có giường, nhà xe ghi \"Limousine 22 phòng\", \"Limousine 24 phòng\"... Đây cũng là xe giường nằm, xem thêm ở trang <a href=\"{vehicle:sleeper}\">xe giường nằm Huế – Phong Nha</a>.</li><li><strong>Limousine ghế ngồi:</strong> xe nhỏ khoảng 9 chỗ ngồi, nhà xe ghi \"Limousine 9 chỗ\". Số chuyến loại này thay đổi theo ngày, bạn chọn ngày để xem.</li></ul><h3>Chọn loại nào?</h3><p>Đi đêm hoặc muốn nằm nghỉ thì chọn limousine giường phòng. Đi ban ngày, ít hành lý và thích xe nhỏ thì xem các chuyến limousine ghế ngồi. Mỗi thẻ chuyến ghi tên loại xe, giờ đi, giờ đến, điểm đón, điểm trả và giá, nên bạn so được ngay.</p><p>Bài <a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine hay xe giường nằm</a> so sánh chi tiết hơn từng loại xe trên tuyến.</p>",
+      "faq": [
+        [
+          "Xe limousine Huế – Phong Nha là xe gì?",
+          "Là xe khách đời mới mà nhà xe gọi là limousine. Trên tuyến này có limousine giường phòng (xe lớn chia khoang có giường) và limousine ghế ngồi khoảng 9 chỗ. Tên loại xe ghi trên từng chuyến."
+        ],
+        [
+          "Limousine khác xe giường nằm thế nào?",
+          "Trên tuyến Huế – Phong Nha, phần lớn limousine chính là xe giường phòng, tức là xe giường nằm. Loại khác hẳn là limousine ghế ngồi khoảng 9 chỗ, khách ngồi chứ không nằm."
+        ],
+        [
+          "Xe limousine đón ở đâu tại Huế?",
+          "Trong thành phố Huế, nhà xe đón tận nơi: bạn ghi khách sạn hoặc địa chỉ khi đặt vé. Ở Phong Nha, mỗi chuyến ghi rõ điểm đón và điểm trả."
+        ],
+        [
+          "Có xe limousine 9 chỗ Huế – Phong Nha không?",
+          "Có ngày có. Chọn ngày ở đầu trang: nếu ngày đó có chuyến limousine ghế ngồi, thẻ chuyến ghi \"Limousine 9 chỗ\" hoặc \"Limousine ghế ngồi\"."
+        ],
+        [
+          "Đặt vé xe limousine thế nào?",
+          "Chọn ngày, bấm Đặt chỗ ở chuyến bạn muốn rồi điền họ tên, số điện thoại, email. Chúng tôi kiểm tra chỗ với nhà xe, liên hệ bạn rồi gửi hóa đơn PayPal qua email. Chưa thanh toán thì hủy miễn phí."
+        ]
+      ]
+    }
+  }
+}

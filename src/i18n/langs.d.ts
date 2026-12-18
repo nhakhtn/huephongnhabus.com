@@ -9,3 +9,4 @@ export function pageUrl(key: string, lang?: string, routeId?: string): string;
 export function parsePath(pathname: string): { lang: string; key: string; routeId: string } | null;
 export function pickLang(header: string | null): string | null;
 export function legacyUrl(pathname: string): string | null;
+export const VEHICLES: Record<string, { vi: string; x: string }>;

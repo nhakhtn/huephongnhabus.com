@@ -7,6 +7,9 @@ import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
 import { listHtml, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
+import { VEHICLES } from '../src/i18n/langs.js';
+import { vehicleText } from '../src/i18n/vehicles.js';
+import { filterSched, isKind, vehicleFacts, opsTableHtml, stopsHtml, vehicleQuick, quickHtml, staticFaq, vehicleJsonLd } from '../src/shared/vehicles.js';
 import en from '../src/i18n/content/en.json';
 import vi from '../src/i18n/content/vi.json';
 import fr from '../src/i18n/content/fr.json';
@@ -56,7 +59,7 @@ export async function loadLive(db) {
     busTypes: busTypes.results,
     tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
       id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
-      busTypeName: localName(r.bt_name, r.bt_names, lang),
+      busTypeName: localName(r.bt_name, r.bt_names, lang), vehicleRaw: r.bt_name,
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
       price: toUsd(r.price, rate), priceVnd: r.price, pickup: r.pickup, dropoff: r.dropoff,
     })),
@@ -104,6 +107,34 @@ export function quickOf(live, id, trips, date, lang) {
     trips, route: { distanceKm: r.distance_km, durationMinutes: r.duration_minutes },
     fromName: cityName(r.from_city, r.from_name, lang), toName: cityName(r.to_city, r.to_name, lang), date, lang,
   });
+}
+
+/**
+ * Phần số liệu của trang theo loại xe cho một ngày: chuyến đã lọc theo loại xe của từng chiều,
+ * số liệu đầu trang, bảng nhà xe, điểm đón trả, câu hỏi nhanh. Dùng cho trang (rewrite) và /api/trips?kind=.
+ */
+export function vehicleParts(live, sched, kind, lang, date) {
+  const V = vehicleText(lang);
+  const ids = [...live.routes.keys()];
+  const per = Object.fromEntries(ids.map((id) => {
+    const s = sched?.get(id);
+    return [id, s ? filterSched(s, kind) : { all: live.tripsOf(id, lang).filter((t) => isKind(t, kind)), upcoming: null }];
+  }));
+  const all = ids.flatMap((id) => per[id].all);
+  const byTo = (to) => ids.filter((id) => live.routes.get(id).to_city === to).flatMap((id) => per[id].all);
+  const hueR = [...live.routes.values()].find((r) => r.from_city === 'hue' || r.to_city === 'hue');
+  const names = {
+    hue: cityName('hue', hueR ? (hueR.from_city === 'hue' ? hueR.from_name : hueR.to_name) : 'Huế', lang),
+    pn: cityName('phong-nha', hueR ? (hueR.from_city === 'hue' ? hueR.to_name : hueR.from_name) : 'Phong Nha', lang),
+  };
+  const quick = vehicleQuick(all, sched ? date : null, lang, V, kind, names);
+  return {
+    V, per, all, names, quick,
+    facts: vehicleFacts(all, lang, ui(lang).contact),
+    opsHtml: opsTableHtml(all, lang, V),
+    stopsHtml: stopsHtml(byTo('phong-nha'), byTo('hue'), V, names),
+    quickHtml: quickHtml(quick),
+  };
 }
 
 export function langOfPath(pathname) {
@@ -206,6 +237,42 @@ export function rewrite(response, live, pathname, opts = {}) {
       ld = [...siteJsonLd({ lang, name: siteNameOf(lang), homeUrl, contacts: cts, routes: routesLd, areas }), ld];
     }
     rw = rw.on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(ld), { html: true }); } });
+  }
+
+  // Trang theo loại xe (xe giường nằm, xe limousine): chuyến của ngày đang xem đã lọc theo loại xe, cả hai chiều
+  if (key === 'vehicle' && VEHICLES[rid]) {
+    const v = vehicleParts(live, sched, rid, lang, day);
+    const page = site.url + pageUrl('vehicle', lang, rid);
+    const sideOf = (id) => { const r = live.routes.get(id); return r ? hueSide(r.from_city, r.to_city) : 'hue'; };
+    const tripLd = Object.entries(v.per).flatMap(([id, s]) => {
+      const r = live.routes.get(id);
+      return routeJsonLd({
+        siteUrl: site.url, homeUrl: '', routesUrl: '', homeLabel: '', routesLabel: '', currency: site.currency,
+        pageUrl: site.url + pageUrl('route', lang, id), routeLabel: '',
+        fromName: cityName(r.from_city, r.from_name, lang), toName: cityName(r.to_city, r.to_name, lang),
+        trips: (s.upcoming || s.all).slice(0, 10),
+      }).slice(1);
+    });
+    const jsonLd = vehicleJsonLd({ siteUrl: site.url, homeUrl: pageUrl('home', lang), homeLabel: c.nav.home, pageUrl: page,
+      label: v.V.items[rid].crumb, faq: [...v.quick, ...staticFaq(v.V, rid)], lang, tripLd });
+    const text = (k) => ({ element(el) { el.setInnerContent(v.facts[k]); } });
+    rw = rw
+      .on('[data-live="v-list"]', {
+        element(el) {
+          const id = el.getAttribute('data-route');
+          const s = v.per[id];
+          if (!s) return;
+          el.setInnerContent(s.upcoming ? listHtml(s, lang, sideOf(id)) : tripList(s.all, lang, sideOf(id), v.V.ui.noTrips), { html: true });
+        },
+      })
+      .on('[data-live="v-price"]', text('price'))
+      .on('[data-live="v-trips"]', text('trips'))
+      .on('[data-live="v-ops"]', text('ops'))
+      .on('[data-live="v-dur"]', text('dur'))
+      .on('[data-live="v-ops-table"]', { element(el) { el.setInnerContent(v.opsHtml, { html: true }); } })
+      .on('[data-live="v-stops"]', { element(el) { el.setInnerContent(v.stopsHtml, { html: true }); } })
+      .on('[data-live="v-quick"]', { element(el) { el.setInnerContent(v.quickHtml, { html: true }); } })
+      .on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(jsonLd), { html: true }); } });
   }
 
   if (route) {

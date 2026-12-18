@@ -1,0 +1,106 @@
+{
+  "ui": {
+    "kinds": "Vehicle type",
+    "price": "Fares",
+    "trips": "Departures that day",
+    "ops": "Bus companies",
+    "dur": "Journey time",
+    "factsNote": "Figures for the selected date, both directions Hue ⇄ Phong Nha.",
+    "tripsTitle": "{kind} departures by date",
+    "dirAll": "See every bus type this way",
+    "opsTitle": "{kind} companies",
+    "opTh": [
+      "Company",
+      "Vehicle",
+      "From",
+      "Departures"
+    ],
+    "stopsTitle": "Pickup and drop-off points",
+    "stopsIn": "In {city}",
+    "stopsNote": "In Hue city the bus companies pick you up and drop you off at your hotel: add your hotel or address when you book. The list below shows the points the companies give for departures on the selected date.",
+    "faqTitle": "Frequently asked questions",
+    "moreTitle": "More to read",
+    "noTrips": "No departures of this type for the selected date. Try another date or message us.",
+    "contact": "Contact us",
+    "qPrice": "How much is a {kind} from Hue to Phong Nha on {date}?",
+    "aPrice": "On {date}: {price} per person, {n} departures by {ops} companies, both directions. The price on the site is final, with no PayPal fee added.",
+    "aNone": "No {kind} fares for {date} yet. Call or message us.",
+    "qTimes": "What time does the {kind} between Hue and Phong Nha leave?",
+    "aTimes": "On {date} there are {n} departures, the first at {first} and the last at {last} (both directions). Pick another date at the top of the page to see its times.",
+    "qDur": "How long is the {kind} from Hue to Phong Nha?",
+    "aDur": "About {dur}, depending on the company and the pickup and drop-off points. The road is about 210 km.",
+    "linksTitle": "Choose by vehicle type"
+  },
+  "items": {
+    "sleeper": {
+      "short": "sleeper bus",
+      "tab": "Sleeper bus",
+      "title": "Hue – Phong Nha Sleeper Bus: Cabin Buses, Times and Fares",
+      "desc": "Sleeper buses between Hue and Phong Nha, both ways: private cabin buses, departure times by date, fares of each company and pickup points. Book online with hotel pickup in Hue.",
+      "crumb": "Hue – Phong Nha sleeper bus",
+      "h1": "Hue ⇄ Phong Nha sleeper bus",
+      "lead": "Every bus with beds between Hue and Phong Nha on one page: times, fares, companies and cabin types for the date you pick, in both directions.",
+      "kicker": "By vehicle type",
+      "card": "Private cabins with a bed, some buses with a toilet. Times and fares by date, both ways.",
+      "aboutTitle": "What is the sleeper bus between Hue and Phong Nha like?",
+      "about": "<p>On this route most sleeper buses are <strong>cabin buses</strong>: each passenger gets a small private compartment with a bed for the whole 210 km trip. The companies put the number of cabins in the vehicle name, such as \"Limousine 22 phòng\" or \"Limousine 24 phòng\" (phòng means room). That is why many sleeper buses here are also sold as limousines.</p><h3>What to look at on each departure</h3><ul><li><strong>Toilet:</strong> buses with a toilet on board usually have \"WC\" in the vehicle name.</li><li><strong>Double cabins:</strong> some buses have cabins for two people, written \"phòng đôi\".</li><li><strong>Arrival time:</strong> every departure shows its departure and arrival times and drop-off point, so you can compare buses.</li></ul><h3>Day or night?</h3><p>On many dates there are departures through the night. A night bus saves a hotel night, but it reaches Phong Nha in the dark, so ask your hotel about early check-in. For the mountain roads and the Quang Binh countryside, take a daytime bus.</p><p>A fuller comparison of the vehicle types is in <a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine or sleeper bus</a>, and tips for the ride are in <a href=\"{guide:sleeper-bus}\">Sleeper bus guide</a>.</p>",
+      "faq": [
+        [
+          "Do sleeper buses from Hue to Phong Nha have a toilet?",
+          "Some do. The companies add \"WC\" to the vehicle name, for example \"Limousine 22 phòng (WC)\". Check the vehicle name on the departure, or message us before you book if it matters."
+        ],
+        [
+          "What is a cabin (giường phòng) bus?",
+          "A bus divided into private compartments, each with one bed for one passenger. On this route a bus usually has about 21 to 24 cabins, going by the names the companies give. Some buses have double cabins for two."
+        ],
+        [
+          "Where does the sleeper bus pick up in Hue?",
+          "In Hue city the companies pick you up at your hotel: add your hotel or address when you book. In Phong Nha each departure shows its pickup and drop-off points."
+        ],
+        [
+          "Is there a night sleeper bus between Hue and Phong Nha?",
+          "On many dates, yes. Pick a date at the top of the page to see all of that day's times, from early morning to late night."
+        ],
+        [
+          "How do I book a sleeper bus?",
+          "Pick a date, press Book on the departure you want and enter your name, phone and email. We check the seat with the company, contact you and email a PayPal invoice. Cancelling is free before you pay."
+        ]
+      ]
+    },
+    "limousine": {
+      "short": "limousine",
+      "tab": "Limousine",
+      "title": "Hue – Phong Nha Limousine Bus: Times, Fares and Booking",
+      "desc": "Limousine buses between Hue and Phong Nha, both ways: limousine cabin sleepers and limousine seat vans, departure times by date, fares of each company and pickup points. Book online.",
+      "crumb": "Hue – Phong Nha limousine",
+      "h1": "Hue ⇄ Phong Nha limousine",
+      "lead": "Every limousine between Hue and Phong Nha on one page: times, fares, companies and vehicle types for the date you pick, in both directions.",
+      "kicker": "By vehicle type",
+      "card": "Limousine cabin sleepers and limousine seat vans. Times and fares by date, both ways.",
+      "aboutTitle": "What kinds of limousine run between Hue and Phong Nha?",
+      "about": "<p>In Vietnam, \"limousine\" is the name bus companies give to newer coaches with roomier seats or beds. It does not mean a stretched car. Between Hue and Phong Nha there are two kinds:</p><ul><li><strong>Limousine cabin bus:</strong> a full-size coach with about 21 to 24 cabins, each with a bed, sold as \"Limousine 22 phòng\", \"Limousine 24 phòng\" and so on. This is also a sleeper bus, see <a href=\"{vehicle:sleeper}\">Hue – Phong Nha sleeper bus</a>.</li><li><strong>Limousine seat van:</strong> a small van with about 9 seats, sold as \"Limousine 9 chỗ\" (chỗ means seat). The number of these departures changes by date, so pick a date to see them.</li></ul><h3>Which one to choose?</h3><p>For a night trip or to lie down, take a limousine cabin bus. For a daytime trip with light luggage, look at the seat vans. Each departure shows the vehicle name, times, pickup and drop-off points and fare, so you can compare at a glance.</p><p><a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine or sleeper bus</a> compares the vehicle types on this route in more detail.</p>",
+      "faq": [
+        [
+          "What is the limousine from Hue to Phong Nha?",
+          "A newer coach that the bus company calls a limousine. On this route there are limousine cabin buses (a large coach split into cabins with beds) and limousine vans with about 9 seats. Each departure shows its vehicle name."
+        ],
+        [
+          "How is a limousine different from a sleeper bus?",
+          "Between Hue and Phong Nha most limousines are cabin buses, which are sleeper buses. The one that is really different is the 9-seat limousine van, where you sit rather than lie down."
+        ],
+        [
+          "Where does the limousine pick up in Hue?",
+          "In Hue city the companies pick you up at your hotel: add your hotel or address when you book. In Phong Nha each departure shows its pickup and drop-off points."
+        ],
+        [
+          "Is there a 9-seat limousine van from Hue to Phong Nha?",
+          "On some dates. Pick a date at the top of the page: if it has a seat van, the departure shows \"Limousine 9 chỗ\" or \"Limousine, seats\"."
+        ],
+        [
+          "How do I book a limousine?",
+          "Pick a date, press Book on the departure you want and enter your name, phone and email. We check the seat with the company, contact you and email a PayPal invoice. Cancelling is free before you pay."
+        ]
+      ]
+    }
+  }
+}

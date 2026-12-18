@@ -11,10 +11,10 @@
 // - /media/<key>  : ảnh từ kho R2
 // - Cron mỗi giờ: đọc file chuyến Huế ⇄ Phong Nha (mọi nhà xe) do job trên VPS ghi từ Vexere, lưu vào D1
 //   (worker/vexere.js), xem ở /admin/vexere/. Vexere chặn IP Cloudflare nên trang không gọi Vexere.
-import { loadLive, rewrite, langOfPath } from './live.js';
+import { loadLive, rewrite, langOfPath, vehicleParts } from './live.js';
 import { scheduleFor, pickDate, apiPart } from './schedule.js';
 import { hueSide } from '../src/i18n/ui.js';
-import { CODES } from '../src/i18n/langs.js';
+import { CODES, VEHICLES } from '../src/i18n/langs.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
@@ -160,11 +160,15 @@ async function tripsApi(url, env) {
     const asked = (url.searchParams.get('routes') || '').split(',').filter((id) => live.routes.has(id));
     const ids = asked.length ? asked : [...live.routes.keys()];
     const sched = await scheduleFor(env.DB, live, date, lang);
+    // ?kind=sleeper|limousine (trang theo loại xe): chỉ chuyến loại xe đó, kèm số liệu, bảng nhà xe, điểm đón trả, câu hỏi nhanh
+    const kind = VEHICLES[url.searchParams.get('kind')] ? url.searchParams.get('kind') : '';
+    const v = kind ? vehicleParts(live, sched, kind, lang, date) : null;
     const routes = Object.fromEntries(ids.map((id) => {
       const r = live.routes.get(id);
-      return [id, apiPart(sched.get(id), lang, hueSide(r.from_city, r.to_city), limit)];
+      return [id, apiPart(v ? v.per[id] : sched.get(id), lang, hueSide(r.from_city, r.to_city), limit)];
     }));
-    return Response.json({ ok: true, date, estimated: Object.values(routes).some((r) => r.estimated), routes },
+    const vehicle = v ? { facts: v.facts, opsHtml: v.opsHtml, stopsHtml: v.stopsHtml, quickHtml: v.quickHtml } : undefined;
+    return Response.json({ ok: true, date, estimated: Object.values(routes).some((r) => r.estimated), routes, ...(vehicle ? { vehicle } : {}) },
       { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
   } catch (e) {
     console.error('Không đọc được chuyến theo ngày', e);

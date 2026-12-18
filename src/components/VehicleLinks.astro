@@ -1,0 +1,24 @@
+---
+// Thẻ dẫn tới các trang theo loại xe (xe giường nằm, xe limousine; sau này xe riêng, xe cào cào).
+// Thêm loại xe mới vào VEHICLES (src/i18n/langs.js) và src/i18n/vehicles/<mã>.json là thẻ tự hiện ở mọi nơi dùng component này.
+import { pageUrl, VEHICLES } from '../i18n/langs.js';
+import { vehicleText } from '../i18n/vehicles.js';
+interface Props { lang: string; except?: string; heading?: boolean }
+const { lang, except = '', heading = true } = Astro.props;
+const V = vehicleText(lang);
+const kinds = Object.keys(VEHICLES).filter((k) => k !== except);
+---
+{kinds.length > 0 && (
+  <section class="guide-section vehicle-links">
+    {heading && <h2>{V.ui.linksTitle}</h2>}
+    <div class="guide-cards">
+      {kinds.map((k) => (
+        <a class="guide-card" href={pageUrl('vehicle', lang, k)}>
+          <span class="kicker">{V.items[k].kicker}</span>
+          <strong>{V.items[k].h1}</strong>
+          <span>{V.items[k].card}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

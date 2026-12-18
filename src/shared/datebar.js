@@ -47,9 +47,10 @@ export function initDateBar(root, onChange) {
   return { get: () => current, set: go, initial: current, today };
 }
 
-/** Gọi /api/trips. Trả JSON hoặc null nếu lỗi. */
-export async function fetchTrips({ date, lang, routes, limit = 0 }) {
+/** Gọi /api/trips. Trả JSON hoặc null nếu lỗi. kind: mã loại xe (sleeper, limousine) để lọc. */
+export async function fetchTrips({ date, lang, routes, limit = 0, kind = '' }) {
   const q = new URLSearchParams({ date, lang, routes: routes.join(','), limit: String(limit) });
+  if (kind) q.set('kind', kind); // trang theo loại xe: chỉ chuyến loại xe đó (src/shared/vehicles.js)
   try {
     const res = await fetch(`/api/trips?${q}`, { headers: { accept: 'application/json' } });
     const data = await res.json();

@@ -46,6 +46,12 @@ export const GUIDES = ['sleeper-bus', 'limousine-vs-sleeper-bus', 'bus-travel-ti
 const REMOVED_GUIDES = { hanoi: 'phong-nha', 'ninh-binh': 'phong-nha', 'da-nang-hoi-an': 'hue', 'hai-van-pass': 'hue',
   'nha-trang-da-lat': '', 'vietnam-by-bus-north-to-south': '' };
 const ROOT_GUIDES = ['hue', 'phong-nha'];
+
+// Trang theo loại xe (cả hai chiều Huế ⇄ Phong Nha). Thêm loại xe: thêm 1 dòng ở đây và nội dung ở src/i18n/vehicles/.
+export const VEHICLES = {
+  sleeper: { vi: 'xe-giuong-nam-hue-phong-nha', x: 'hue-phong-nha-sleeper-bus' },
+  limousine: { vi: 'xe-limousine-hue-phong-nha', x: 'hue-phong-nha-limousine' },
+};
 const guidePath = (id) => (ROOT_GUIDES.includes(id) ? id : `guides/${id}`);
 
 const fieldOf = (lang) => (lang === 'vi' ? 'vi' : 'x');
@@ -55,14 +61,16 @@ function matchSlug(slug, field) {
   if (r) return { key: 'route', routeId: r[1] };
   const g = GUIDES.find((id) => guidePath(id) === slug);
   if (g) return { key: 'post', routeId: g };
+  const v = Object.keys(VEHICLES).find((id) => VEHICLES[id][field] === slug);
+  if (v) return { key: 'vehicle', routeId: v };
   for (const [key, p] of Object.entries(PAGES)) if (p[field] === slug) return { key, routeId: '' };
   return null;
 }
 
-// key: tên trang trong PAGES, hoặc 'route' kèm routeId, hoặc 'post' (bài hướng dẫn) kèm mã bài
+// key: tên trang trong PAGES, hoặc 'route' kèm routeId, 'post' (bài hướng dẫn) kèm mã bài, 'vehicle' kèm mã loại xe
 export function pageUrl(key, lang = DEFAULT_LANG, routeId = '') {
   const f = fieldOf(lang);
-  const slug = key === 'route' ? `${PAGES.routes[f]}/${routeId}` : key === 'post' ? guidePath(routeId) : PAGES[key][f];
+  const slug = key === 'route' ? `${PAGES.routes[f]}/${routeId}` : key === 'post' ? guidePath(routeId) : key === 'vehicle' ? VEHICLES[routeId][f] : PAGES[key][f];
   const prefix = lang === DEFAULT_LANG ? '' : `/${lang}`;
   return slug ? `${prefix}/${slug}/` : `${prefix}/`;
 }

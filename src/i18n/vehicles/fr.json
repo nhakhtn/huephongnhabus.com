@@ -1,0 +1,106 @@
+{
+  "ui": {
+    "kinds": "Type de véhicule",
+    "price": "Prix",
+    "trips": "Départs ce jour-là",
+    "ops": "Compagnies",
+    "dur": "Durée du trajet",
+    "factsNote": "Chiffres de la date choisie, dans les deux sens Hué ⇄ Phong Nha.",
+    "tripsTitle": "Départs en {kind} par date",
+    "dirAll": "Voir tous les types de bus dans ce sens",
+    "opsTitle": "Compagnies proposant des trajets en {kind}",
+    "opTh": [
+      "Compagnie",
+      "Véhicule",
+      "À partir de",
+      "Départs"
+    ],
+    "stopsTitle": "Points de prise en charge et de dépose",
+    "stopsIn": "À {city}",
+    "stopsNote": "Dans la ville de Hué, les compagnies vous prennent et vous déposent à votre hôtel : indiquez l’hôtel ou l’adresse lors de la réservation. La liste ci-dessous reprend les points indiqués par les compagnies pour la date choisie.",
+    "faqTitle": "Questions fréquentes",
+    "moreTitle": "À lire aussi",
+    "noTrips": "Aucun départ de ce type à la date choisie. Essayez une autre date ou écrivez-nous.",
+    "contact": "Nous contacter",
+    "qPrice": "Combien coûte un trajet en {kind} entre Hué et Phong Nha le {date} ?",
+    "aPrice": "Le {date} : {price} par personne, {n} départs de {ops} compagnies, dans les deux sens. Le prix affiché est final, sans frais PayPal.",
+    "aNone": "Pas encore de prix en {kind} pour le {date}. Appelez-nous ou écrivez-nous.",
+    "qTimes": "Quels sont les horaires en {kind} entre Hué et Phong Nha ?",
+    "aTimes": "Le {date}, il y a {n} départs, le premier à {first} et le dernier à {last} (dans les deux sens). Choisissez une autre date en haut de la page pour voir ses horaires.",
+    "qDur": "Combien de temps dure le trajet en {kind} de Hué à Phong Nha ?",
+    "aDur": "Environ {dur}, selon la compagnie et les points de prise en charge et de dépose. La route fait environ 210 km.",
+    "linksTitle": "Choisir par type de véhicule"
+  },
+  "items": {
+    "sleeper": {
+      "short": "bus couchette",
+      "tab": "Bus couchette",
+      "title": "Bus couchette Hué – Phong Nha : cabines, horaires et prix",
+      "desc": "Bus couchette entre Hué et Phong Nha, dans les deux sens : bus à cabines privées, horaires par date, prix de chaque compagnie et points de prise en charge. Réservation en ligne, prise en charge à l’hôtel à Hué.",
+      "crumb": "Bus couchette Hué – Phong Nha",
+      "h1": "Bus couchette Hué ⇄ Phong Nha",
+      "lead": "Tous les bus avec lits entre Hué et Phong Nha sur une seule page : horaires, prix, compagnies et types de cabine pour la date choisie, dans les deux sens.",
+      "kicker": "Par type de véhicule",
+      "card": "Cabines privées avec lit, certains bus avec toilettes. Horaires et prix par date, dans les deux sens.",
+      "aboutTitle": "À quoi ressemble le bus couchette entre Hué et Phong Nha ?",
+      "about": "<p>Sur cette ligne, la plupart des bus couchette sont des <strong>bus à cabines</strong> : chaque passager a un petit compartiment privé avec un lit pour tout le trajet d’environ 210 km. Les compagnies indiquent le nombre de cabines dans le nom du véhicule, par exemple « Limousine 22 phòng » ou « Limousine 24 phòng » (phòng veut dire chambre). C’est pourquoi beaucoup de bus couchette sont aussi vendus comme limousines.</p><h3>Ce qu’il faut regarder pour chaque départ</h3><ul><li><strong>Toilettes :</strong> les bus équipés de toilettes portent en général « WC » dans le nom du véhicule.</li><li><strong>Cabines doubles :</strong> certains bus ont des cabines pour deux personnes, notées « phòng đôi ».</li><li><strong>Heure d’arrivée :</strong> chaque départ indique l’heure de départ, l’heure d’arrivée et le point de dépose, pour comparer les bus.</li></ul><h3>De jour ou de nuit ?</h3><p>Beaucoup de jours, des bus roulent aussi la nuit. Un bus de nuit fait économiser une nuit d’hôtel, mais il arrive à Phong Nha avant le jour : demandez à votre hôtel si vous pouvez arriver tôt. Pour voir les routes de montagne et la campagne de Quang Binh, prenez un bus de jour.</p><p>La comparaison détaillée des véhicules se trouve dans <a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine ou bus couchette</a>, et des conseils pour le trajet dans <a href=\"{guide:sleeper-bus}\">Guide du bus couchette</a>.</p>",
+      "faq": [
+        [
+          "Les bus couchette Hué – Phong Nha ont-ils des toilettes ?",
+          "Certains, oui. Les compagnies ajoutent « WC » au nom du véhicule, par exemple « Limousine 22 phòng (WC) ». Regardez le nom du véhicule sur le départ, ou écrivez-nous avant de réserver si c’est important pour vous."
+        ],
+        [
+          "Qu’est-ce qu’un bus à cabines (giường phòng) ?",
+          "Un bus divisé en compartiments privés, chacun avec un lit pour un passager. Sur cette ligne, un bus compte en général 21 à 24 cabines, d’après les noms donnés par les compagnies. Certains bus ont des cabines doubles pour deux."
+        ],
+        [
+          "Où le bus couchette prend-il les passagers à Hué ?",
+          "Dans la ville de Hué, les compagnies vous prennent à votre hôtel : indiquez l’hôtel ou l’adresse lors de la réservation. À Phong Nha, chaque départ indique ses points de prise en charge et de dépose."
+        ],
+        [
+          "Y a-t-il un bus couchette de nuit entre Hué et Phong Nha ?",
+          "Beaucoup de jours, oui. Choisissez une date en haut de la page pour voir tous les horaires de ce jour, du petit matin à tard le soir."
+        ],
+        [
+          "Comment réserver un bus couchette ?",
+          "Choisissez une date, appuyez sur Réserver pour le départ voulu et indiquez votre nom, téléphone et e-mail. Nous vérifions la place auprès de la compagnie, vous contactons puis envoyons une facture PayPal par e-mail. L’annulation est gratuite avant le paiement."
+        ]
+      ]
+    },
+    "limousine": {
+      "short": "limousine",
+      "tab": "Limousine",
+      "title": "Limousine Hué – Phong Nha : horaires, prix et réservation",
+      "desc": "Limousines entre Hué et Phong Nha, dans les deux sens : limousines à cabines-couchettes et minibus limousine à sièges, horaires par date, prix de chaque compagnie et points de prise en charge. Réservation en ligne.",
+      "crumb": "Limousine Hué – Phong Nha",
+      "h1": "Limousine Hué ⇄ Phong Nha",
+      "lead": "Toutes les limousines entre Hué et Phong Nha sur une seule page : horaires, prix, compagnies et types de véhicule pour la date choisie, dans les deux sens.",
+      "kicker": "Par type de véhicule",
+      "card": "Limousines à cabines-couchettes et minibus limousine à sièges. Horaires et prix par date, dans les deux sens.",
+      "aboutTitle": "Quels types de limousine circulent entre Hué et Phong Nha ?",
+      "about": "<p>Au Vietnam, « limousine » est le nom que les compagnies donnent aux autocars récents, avec des sièges ou des lits plus spacieux. Il ne s’agit pas d’une voiture allongée. Entre Hué et Phong Nha, il en existe deux sortes :</p><ul><li><strong>Limousine à cabines :</strong> un grand autocar d’environ 21 à 24 cabines avec lit, vendu sous le nom « Limousine 22 phòng », « Limousine 24 phòng », etc. C’est aussi un bus couchette, voir <a href=\"{vehicle:sleeper}\">Bus couchette Hué – Phong Nha</a>.</li><li><strong>Minibus limousine à sièges :</strong> un petit véhicule d’environ 9 places assises, vendu sous le nom « Limousine 9 chỗ » (chỗ veut dire place). Le nombre de ces départs varie selon la date : choisissez une date pour les voir.</li></ul><h3>Lequel choisir ?</h3><p>Pour un trajet de nuit ou pour vous allonger, prenez une limousine à cabines. Pour un trajet de jour avec peu de bagages, regardez les minibus à sièges. Chaque départ indique le nom du véhicule, les horaires, les points de prise en charge et de dépose et le prix, pour comparer d’un coup d’œil.</p><p><a href=\"{guide:limousine-vs-sleeper-bus}\">Limousine ou bus couchette</a> compare plus en détail les véhicules de cette ligne.</p>",
+      "faq": [
+        [
+          "Qu’est-ce que la limousine Hué – Phong Nha ?",
+          "Un autocar récent que la compagnie appelle limousine. Sur cette ligne, il y a des limousines à cabines (grand autocar divisé en cabines avec lit) et des minibus limousine d’environ 9 places. Chaque départ indique le nom du véhicule."
+        ],
+        [
+          "Quelle différence entre limousine et bus couchette ?",
+          "Entre Hué et Phong Nha, la plupart des limousines sont des bus à cabines, donc des bus couchette. Le véhicule vraiment différent est le minibus limousine de 9 places, où l’on est assis et non allongé."
+        ],
+        [
+          "Où la limousine prend-elle les passagers à Hué ?",
+          "Dans la ville de Hué, les compagnies vous prennent à votre hôtel : indiquez l’hôtel ou l’adresse lors de la réservation. À Phong Nha, chaque départ indique ses points de prise en charge et de dépose."
+        ],
+        [
+          "Existe-t-il un minibus limousine de 9 places entre Hué et Phong Nha ?",
+          "Certains jours. Choisissez une date en haut de la page : si elle a un minibus à sièges, le départ affiche « Limousine 9 chỗ » ou « Limousine à sièges »."
+        ],
+        [
+          "Comment réserver une limousine ?",
+          "Choisissez une date, appuyez sur Réserver pour le départ voulu et indiquez votre nom, téléphone et e-mail. Nous vérifions la place auprès de la compagnie, vous contactons puis envoyons une facture PayPal par e-mail. L’annulation est gratuite avant le paiement."
+        ]
+      ]
+    }
+  }
+}

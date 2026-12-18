@@ -1,0 +1,178 @@
+---
+// Trang theo loại xe (xe giường nằm, xe limousine), cả hai chiều Huế ⇄ Phong Nha.
+// Bản build dùng dữ liệu JSON làm dự phòng; khi khách mở trang, Worker điền chuyến thật của ngày đang xem
+// đã lọc theo loại xe (worker/live.js, src/shared/vehicles.js). Bấm Đặt chỗ: mở trang chiều xe đúng chuyến, đúng ngày.
+import Base from '../layouts/Base.astro';
+import DateBar from '../components/DateBar.astro';
+import { routes, city, tripsOf, tripView } from '../lib/data';
+import { tripList, routeJsonLd } from '../shared/render.js';
+import { pageUrl, VEHICLES } from '../i18n/langs.js';
+import { cityName, hueSide, ui } from '../i18n/ui.js';
+import { t, fill, guides } from '../i18n/t';
+import { vehicleText } from '../i18n/vehicles.js';
+import site from '../data/site.json';
+import { isKind, vehicleFacts, opsTableHtml, stopsHtml, vehicleQuick, quickHtml, staticFaq, vehicleJsonLd } from '../shared/vehicles.js';
+interface Props { lang: string; kind: string }
+const { lang, kind } = Astro.props;
+const c = t(lang);
+const V = vehicleText(lang);
+const item = V.items[kind];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const cn = (id: string) => cityName(id, city(id).name, lang);
+const names = { hue: cn('hue'), pn: cn('phong-nha') };
+const featured = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
+const dirs = featured.map((r) => ({
+  r, side: hueSide(r.from, r.to), url: pageUrl('route', lang, r.id),
+  list: tripsOf(r.id).map((x) => tripView(x, lang)).filter((x) => isKind(x, kind)),
+}));
+const all = dirs.flatMap((d) => d.list);
+const toPn = dirs.find((d) => d.r.to === 'phong-nha')?.list || [];
+const toHue = dirs.find((d) => d.r.to === 'hue')?.list || [];
+const facts = vehicleFacts(all, lang, ui(lang).contact);
+const quick = vehicleQuick(all, null, lang, V, kind, names);
+const fixed = staticFaq(V, kind);
+const pageAbs = site.url + pageUrl('vehicle', lang, kind);
+const tripLd = dirs.flatMap((d) => routeJsonLd({
+  siteUrl: site.url, homeUrl: '', routesUrl: '', homeLabel: '', routesLabel: '', currency: site.currency,
+  pageUrl: site.url + d.url, routeLabel: '', fromName: cn(d.r.from), toName: cn(d.r.to), trips: d.list.slice(0, 10),
+}).slice(1));
+const jsonLd = vehicleJsonLd({ siteUrl: site.url, homeUrl: pageUrl('home', lang), homeLabel: c.nav.home, pageUrl: pageAbs, label: item.crumb, faq: [...quick, ...fixed], lang, tripLd });
+const G = guides(lang);
+const related = ['limousine-vs-sleeper-bus', 'sleeper-bus', 'hue-to-phong-nha', 'phong-nha-to-hue'].filter((id) => G.items[id]);
+const others = Object.keys(VEHICLES).filter((k) => k !== kind);
+const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
+---
+<Base lang={lang} pageKey="vehicle" routeId={kind} title={item.title} description={item.desc} jsonLd={jsonLd}>
+  <section class="page-head" style="padding-bottom:48px">
+    <div class="wrap">
+      <nav class="crumbs"><a href={pageUrl('home', lang)}>{c.nav.home}</a> › {item.crumb}</nav>
+      <h1>{item.h1}</h1>
+      <p>{item.lead}</p>
+      <nav class="tabs" aria-label={V.ui.kinds}>
+        {Object.keys(VEHICLES).map((k) => <a href={pageUrl('vehicle', lang, k)} aria-current={k === kind ? 'page' : undefined}>{V.items[k].tab}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap" id="vehicle-page" data-kind={kind} data-lang={lang}>
+    <ul class="facts">
+      <li><span class="muted">{V.ui.price}</span><strong data-live="v-price">{facts.price}</strong></li>
+      <li><span class="muted">{V.ui.trips}</span><strong data-live="v-trips">{facts.trips}</strong></li>
+      <li><span class="muted">{V.ui.ops}</span><strong data-live="v-ops">{facts.ops}</strong></li>
+      <li><span class="muted">{V.ui.dur}</span><strong data-live="v-dur">{facts.dur}</strong></li>
+    </ul>
+    <p class="small muted vehicle-note">{V.ui.factsNote}</p>
+
+    <section class="vehicle-trips" id="trips" data-default={defaultDir}>
+      <h2>{cap(fill(V.ui.tripsTitle, lang, { kind: item.short }))}</h2>
+      <DateBar lang={lang} />
+      <div class="dir-switch" role="tablist">
+        {dirs.map((d) => <button type="button" role="tab" class="dir-tab" data-dir={d.r.id} aria-selected={d.r.id === defaultDir ? 'true' : 'false'}>{cn(d.r.from)} → {cn(d.r.to)}</button>)}
+      </div>
+      {dirs.map((d) => (
+        <div class="home-trip-panel" data-dir={d.r.id} data-url={d.url} hidden={d.r.id !== defaultDir}>
+          <div class="trips" data-live="v-list" data-route={d.r.id} set:html={tripList(d.list, lang, d.side, V.ui.noTrips)} />
+          <p class="home-trips-more"><a class="btn btn-outline" href={d.url}>{V.ui.dirAll}</a></p>
+        </div>
+      ))}
+    </section>
+
+    <section class="prose route-about">
+      <h2>{item.aboutTitle}</h2>
+      <Fragment set:html={fill(item.about, lang)} />
+    </section>
+
+    <section class="prose">
+      <h2>{cap(fill(V.ui.opsTitle, lang, { kind: item.short }))}</h2>
+      <div data-live="v-ops-table" set:html={opsTableHtml(all, lang, V)} />
+      <h2>{V.ui.stopsTitle}</h2>
+      <p>{V.ui.stopsNote}</p>
+      <div data-live="v-stops" set:html={stopsHtml(toPn, toHue, V, names)} />
+    </section>
+
+    <section class="route-quick">
+      <h2>{V.ui.faqTitle}</h2>
+      <div class="faq">
+        <div data-live="v-quick" set:html={quickHtml(quick)} />
+        {item.faq.map((f: string[]) => <details><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>{V.ui.moreTitle}</h2>
+      <div class="guide-cards">
+        {others.map((k) => (
+          <a class="guide-card" href={pageUrl('vehicle', lang, k)}>
+            <span class="kicker">{V.items[k].kicker}</span>
+            <strong>{V.items[k].h1}</strong>
+            <span>{V.items[k].card}</span>
+          </a>
+        ))}
+        {dirs.map((d) => (
+          <a class="guide-card" href={d.url}>
+            <span class="kicker">{c.nav.routes}</span>
+            <strong>{cn(d.r.from)} → {cn(d.r.to)}</strong>
+            <span>{V.ui.dirAll}</span>
+          </a>
+        ))}
+        {related.map((id) => (
+          <a class="guide-card" href={pageUrl('post', lang, id)}>
+            <span class="kicker">{G.items[id].kicker}</span>
+            <strong>{G.items[id].title}</strong>
+            <span>{G.items[id].card}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { initDateBar, fetchTrips, setNote } from '../shared/datebar.js';
+  const page = document.getElementById('vehicle-page')!;
+  const sec = document.getElementById('trips')!;
+  const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.dir-tab')];
+  const panels = [...sec.querySelectorAll<HTMLElement>('.home-trip-panel')];
+  const pick = (id: string) => {
+    if (!panels.some((p) => p.dataset.dir === id)) return;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.dir === id)));
+    panels.forEach((p) => (p.hidden = p.dataset.dir !== id));
+  };
+  pick(sec.dataset.default || '');
+  tabs.forEach((t) => t.addEventListener('click', () => pick(t.dataset.dir || '')));
+
+  // Đổi ngày: tải chuyến loại xe này của ngày đó cho cả hai chiều, cập nhật số liệu, bảng nhà xe, điểm đón trả, câu hỏi nhanh
+  const kind = page.dataset.kind || '';
+  const put = (k: string, html: string, asHtml = false) => page.querySelectorAll<HTMLElement>(`[data-live="${k}"]`).forEach((el) => {
+    if (asHtml) el.innerHTML = html; else el.textContent = html;
+  });
+  const dates = initDateBar(sec, async (date) => {
+    const data = await fetchTrips({ date, lang: page.dataset.lang || 'en', routes: panels.map((p) => p.dataset.dir || ''), kind });
+    if (!data || date !== dates.get()) return;
+    panels.forEach((p) => {
+      const part = data.routes[p.dataset.dir || ''];
+      const box = p.querySelector<HTMLElement>('.trips');
+      if (part && box) box.innerHTML = part.html;
+    });
+    const v = data.vehicle;
+    if (v) {
+      put('v-price', v.facts.price);
+      put('v-trips', v.facts.trips);
+      put('v-ops', v.facts.ops);
+      put('v-dur', v.facts.dur);
+      put('v-ops-table', v.opsHtml, true);
+      put('v-stops', v.stopsHtml, true);
+      put('v-quick', v.quickHtml, true);
+    }
+    setNote(sec, data.estimated);
+  });
+
+  // Bấm Đặt chỗ: mở trang chiều xe đúng ngày đang chọn, tự mở hộp đặt chỗ đúng chuyến
+  sec.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
+    if (!btn) return;
+    const panel = btn.closest<HTMLElement>('.home-trip-panel')!;
+    const q = new URLSearchParams({ trip: btn.dataset.trip || '', date: dates.get() });
+    location.href = (panel.dataset.url || '') + '?' + q + '#trips';
+  });
+</script>

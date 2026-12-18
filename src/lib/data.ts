@@ -47,4 +47,5 @@ export const tripView = (t: Trip, lang = 'vi') => ({
   operatorName: operator(t.operatorId).name,
   rating: operator(t.operatorId).rating,
   busTypeName: localName(busType(t.busType).name, busType(t.busType).names, lang),
+  vehicleRaw: busType(t.busType).name,
 });
