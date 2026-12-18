@@ -5,6 +5,7 @@ import { clientIp } from './auth.js';
 import { pageUrl, langInfo, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, formatUsd, formatVnd } from '../src/i18n/ui.js';
 export { formatUsd };
+import { placeLabel } from '../src/shared/places.js';
 
 // Tỷ giá đô la Mỹ quản trị đặt ở Tổng quan (mặc định theo site.json)
 export async function usdRate(env) {
@@ -177,7 +178,7 @@ async function vexereBookingTrip(env, key, date) {
   const curated = op ? await env.DB.prepare(`SELECT id FROM trips WHERE active = 1 AND route_id = ? AND operator_id = ? AND departure = ?`).bind(row.routeId, op.id, row.dep_time).first() : null;
   const fromTo = route ? `${route.from_name} → ${route.to_name}` : row.routeId;
   const info = [fromTo, row.dep_time, row.company_name || op?.name || '', row.vehicle_type || '',
-    row.pickup_name ? `đón: ${row.pickup_name}` : '', row.dropoff_name ? `trả: ${row.dropoff_name}` : '',
+    row.pickup_name ? `đón: ${placeLabel(row.pickup_name, op?.id, op?.name, row.company_name)}` : '', row.dropoff_name ? `trả: ${placeLabel(row.dropoff_name, op?.id, op?.name, row.company_name)}` : '',
     `Vexere${row.estimated ? ` (ước theo lịch ngày ${row.from_date})` : ''}`].filter(Boolean).join(' · ');
   return { id: curated?.id || `vexere-${row.routeId}`, price: row.price || null, info };
 }
