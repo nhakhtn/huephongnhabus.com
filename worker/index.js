@@ -5,11 +5,15 @@
 // - /api/booking  : nhận yêu cầu đặt vé (chờ quản trị duyệt); /api/booking/lookup: khách tra vé
 // - Trang tiếng Anh (mặc định, ở gốc): khách chưa chọn ngôn ngữ thì chuyển sang ngôn ngữ của trình duyệt
 // - Địa chỉ cũ (/en/..., trang tiếng Việt không có /vi/): chuyển hẳn sang địa chỉ mới
+// - /api/trips    : chuyến theo ngày cho ô chọn ngày (?routes=a,b&date=YYYY-MM-DD&lang=xx&limit=8), xem worker/schedule.js
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
 // - Cron mỗi giờ: đọc file chuyến Huế ⇄ Phong Nha (mọi nhà xe) do job trên VPS ghi từ Vexere, lưu vào D1
 //   (worker/vexere.js), xem ở /admin/vexere/. Vexere chặn IP Cloudflare nên trang không gọi Vexere.
-import { loadLive, rewrite } from './live.js';
+import { loadLive, rewrite, langOfPath } from './live.js';
+import { scheduleFor, pickDate, apiPart } from './schedule.js';
+import { hueSide } from '../src/i18n/ui.js';
+import { CODES } from '../src/i18n/langs.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { clientIp } from './auth.js';
@@ -95,6 +99,8 @@ async function handle(request, env, ctx) {
   const redirect = langRedirect(request, url);
   if (redirect) return redirect;
 
+  if (path === '/api/trips') return tripsApi(url, env);
+
   if (path === '/api/health') {
     try {
       const row = await env.DB.prepare('SELECT (SELECT COUNT(*) FROM routes) AS routes, (SELECT COUNT(*) FROM trips WHERE active = 1) AS trips').first();
@@ -121,7 +127,11 @@ async function handle(request, env, ctx) {
   if (request.method !== 'GET' || !type.includes('text/html') || (res.status !== 200 && res.status !== 404)) return res;
   try {
     const live = await loadLive(env.DB);
-    const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude) });
+    // Chuyến theo ngày: trang chủ và trang chiều xe nhận ?date=, trang khác dùng hôm nay (giờ Việt Nam)
+    const { lang, key } = langOfPath(path);
+    const date = pickDate(key === 'home' || key === 'route' ? url.searchParams.get('date') : null);
+    const sched = await scheduleFor(env.DB, live, date, lang);
+    const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude), sched, date });
     const headers = new Headers(out.headers);
     headers.delete('etag');
     headers.set('cache-control', 'no-cache');
@@ -130,5 +140,27 @@ async function handle(request, env, ctx) {
   } catch (e) {
     console.error('Không đọc được D1, trả bản tĩnh', e);
     return env.ASSETS.fetch(request);
+  }
+}
+
+// GET /api/trips: chuyến của ngày khách chọn, trả HTML thẻ chuyến dựng sẵn và số liệu cho từng chiều
+async function tripsApi(url, env) {
+  const lang = CODES.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en';
+  const date = pickDate(url.searchParams.get('date'));
+  const limit = Math.max(0, Math.min(50, Number.parseInt(url.searchParams.get('limit') || '0', 10) || 0));
+  try {
+    const live = await loadLive(env.DB);
+    const asked = (url.searchParams.get('routes') || '').split(',').filter((id) => live.routes.has(id));
+    const ids = asked.length ? asked : [...live.routes.keys()];
+    const sched = await scheduleFor(env.DB, live, date, lang);
+    const routes = Object.fromEntries(ids.map((id) => {
+      const r = live.routes.get(id);
+      return [id, apiPart(sched.get(id), lang, hueSide(r.from_city, r.to_city), limit)];
+    }));
+    return Response.json({ ok: true, date, estimated: Object.values(routes).some((r) => r.estimated), routes },
+      { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  } catch (e) {
+    console.error('Không đọc được chuyến theo ngày', e);
+    return json({ ok: false, error: 'err' }, 500);
   }
 }

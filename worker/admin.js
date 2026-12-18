@@ -90,7 +90,7 @@ async function dashboard(env, url) {
   const rate = await usdRate(env);
   const [routes, counts, notice, noticeEn] = await db.batch([
     db.prepare(`SELECT r.id, f.name AS f, d.name AS t, (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND active = 1) AS on_n,
-                (SELECT COUNT(*) FROM trips WHERE route_id = r.id) AS all_n, (SELECT MIN(price) FROM trips WHERE route_id = r.id AND active = 1) AS min_p
+                (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND id NOT LIKE 'vexere-%') AS all_n, (SELECT MIN(price) FROM trips WHERE route_id = r.id AND active = 1) AS min_p
                 FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
     db.prepare(`SELECT (SELECT COUNT(*) FROM operators WHERE active = 1) AS ops, (SELECT COUNT(*) FROM contact_messages WHERE is_read = 0) AS unread,
                 (SELECT COUNT(*) FROM bookings WHERE status = 'moi') AS pending`),
@@ -136,7 +136,7 @@ async function tripsList(env, url) {
   const routeId = routes.some((r) => r.id === url.searchParams.get('route')) ? url.searchParams.get('route') : routes[0]?.id;
   const rate = await usdRate(env);
   const trips = (await db.prepare(`SELECT t.*, o.name AS op_name, o.active AS op_active, b.name AS bt_name FROM trips t
-      JOIN operators o ON o.id = t.operator_id JOIN bus_types b ON b.id = t.bus_type WHERE t.route_id = ? ORDER BY t.departure`).bind(routeId).all()).results;
+      JOIN operators o ON o.id = t.operator_id JOIN bus_types b ON b.id = t.bus_type WHERE t.route_id = ? AND t.id NOT LIKE 'vexere-%' ORDER BY t.departure`).bind(routeId).all()).results;
   const rows = trips.map((t) => `<tr class="${t.active && t.op_active ? '' : 'off'}">
 <td><b>${esc(t.departure)}</b> → ${esc(t.arrival)}${t.arrives_next_day ? ' <span class="hint">+1 ngày</span>' : ''}<div class="hint">${esc(formatDuration(t.duration_minutes))}</div></td>
 <td>${esc(t.op_name)}${t.op_active ? '' : ' <span class="badge off">nhà xe tắt</span>'}<div class="hint">${esc(t.bt_name)}</div></td>
@@ -159,7 +159,7 @@ async function tripForm(env, url, id, values = null, error = '') {
   const db = env.DB;
   const [routes, ops, types] = await db.batch([
     db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
-    db.prepare('SELECT id, name, active FROM operators ORDER BY name'),
+    db.prepare("SELECT id, name, active FROM operators WHERE id != 'vexere' ORDER BY name"),
     db.prepare('SELECT id, name FROM bus_types ORDER BY name'),
   ]);
   let t = values;
@@ -268,7 +268,7 @@ const KINDS = {
 
 async function kindList(env, url, kind) {
   const k = KINDS[kind];
-  const list = (await env.DB.prepare(`SELECT x.*, (SELECT COUNT(*) FROM trips WHERE ${k.ref} = x.id) AS n FROM ${k.table} x ORDER BY x.name`).all()).results;
+  const list = (await env.DB.prepare(`SELECT x.*, (SELECT COUNT(*) FROM trips WHERE ${k.ref} = x.id) AS n FROM ${k.table} x${k.table === 'operators' ? " WHERE x.id != 'vexere'" : ''} ORDER BY x.name`).all()).results;
   const rows = list.map((x) => `<tr class="${k.hasActive && !x.active ? 'off' : ''}"><td>${x.cover_key ? `<img src="${esc(mediaUrl(x.cover_key))}" alt="" style="width:56px;height:40px;object-fit:cover;border-radius:6px;float:left;margin-right:10px">` : ''}<b>${esc(x.name)}</b>${x.phone ? `<div class="hint">${esc(x.phone)}</div>` : ''}</td>
 <td>${x.n} chuyến</td>${k.hasActive ? `<td>${x.active ? '<span class="badge">Đang bật</span>' : '<span class="badge off">Đang tắt</span>'}</td>` : ''}
 <td><div class="row"><a class="btn" href="/admin/${kind}/${encodeURIComponent(x.id)}">Sửa</a>

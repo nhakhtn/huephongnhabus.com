@@ -1,5 +1,5 @@
 // Chuyến Huế ⇄ Phong Nha của mọi nhà xe trên Vexere, lưu vào D1 (bảng vexere_trips).
-// Chưa hiện trên trang khách; xem và cập nhật bằng tay ở /admin/vexere/.
+// Trang khách hiện các chuyến này theo ngày khách chọn (worker/schedule.js); xem và cập nhật bằng tay ở /admin/vexere/.
 //
 // Vexere chặn IP Cloudflare, nên trang không gọi Vexere. Job trên VPS (scripts/huephongnha.py, chạy
 // trong /root/tao_klook cùng job Klook) lấy chuyến 6 tiếng một lần (ngày gần lấy dày hơn ngày xa) và ghi mỗi ngày một file:
@@ -281,7 +281,7 @@ export async function vexereAdmin(env, url) {
   const error = msg === 'ran' && last && !last.ok ? `Lần cập nhật vừa rồi có lỗi: ${last.message || 'không rõ'}` : (msg === 'busy' ? 'Một lần cập nhật khác đang chạy. Thử lại sau vài phút.' : '');
 
   const body = `<h1>Chuyến từ Vexere</h1>
-<p class="muted">Job trên VPS lấy chuyến mọi nhà xe 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file. Trang đọc các file đó mỗi giờ, ${DAYS} ngày tới, cả hai chiều. Chưa hiện trên trang khách.</p>
+<p class="muted">Job trên VPS lấy chuyến mọi nhà xe 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file. Trang đọc các file đó mỗi giờ, ${DAYS} ngày tới, cả hai chiều. Trang khách hiện các chuyến này theo ngày khách chọn (chuyến hết chỗ và nhà xe đã tắt thì ẩn); ngày nào chiều nào chưa có chuyến Vexere thì trang khách dùng lịch chạy ở mục Chuyến xe.</p>
 <div class="card"><div class="row" style="justify-content:space-between">
 <div>${last ? `Lần gần nhất: <b>${esc(vnTime(last.started_at))}</b> (${esc(howRan(last.trigger))}) · ${last.ok ? '<span class="badge">ổn</span>' : '<span class="badge off" style="color:#b91c1c">lỗi</span>'} · lưu ${last.trips_saved} chuyến` : 'Chưa chạy lần nào.'}</div>
 <form class="inline" method="post" action="/admin/vexere/cap-nhat" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Đang đọc file từ VPS...'"><button class="btn btn-p">Cập nhật ngay</button></form>

@@ -24,6 +24,8 @@ const deadlineText = (b, lang, L) => {
 // Số tiền hóa đơn (cent): ô quản trị nhập; đơn cũ chưa có thì quy theo tổng tiền đồng
 const invoiceCents = (b, rate) => b.invoice_usd || (b.total_price ? toUsd(b.total_price / (b.seats || 1), rate) * (b.seats || 1) * 100 : null);
 import { contactDefaults, effective } from '../src/shared/contact.js';
+import { getVexereTrips } from './vexere.js';
+import { ROUTE_DIR, matchOperator, vnTimeNow } from './schedule.js';
 import { mailConfig, mailReady, sendMail, EMAIL_RE } from './mail.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
@@ -68,10 +70,15 @@ const TRIP_SQL = `SELECT t.id, t.departure, t.price, o.name AS op_name, b.name A
 export const tripLabel = (t, lang) =>
   `${cityName(t.from_city, t.from_name, lang)} → ${cityName(t.to_city, t.to_name, lang)} · ${t.departure} · ${t.op_name} · ${localName(t.bt_name, t.bt_names, lang)}`;
 
+// Đơn đặt chuyến Vexere không khớp chuyến nào trên trang lưu trip_id = 'vexere-<tuyến>' (chuyến giữ chỗ): dùng trip_info
+const realTripId = (b) => (b.trip_id && !String(b.trip_id).startsWith('vexere-') ? b.trip_id : null);
+// Nhãn cho khách của đơn chuyến Vexere: chỉ chiều, giờ, nhà xe, loại xe (bỏ phần ghi cho quản trị)
+const tripInfoForCustomer = (b) => (String(b.trip_id || '').startsWith('vexere-') ? String(b.trip_info || '').split(' · ').slice(0, 4).join(' · ') : b.trip_info || '');
+
 // Nhãn chuyến theo ngôn ngữ khách (dùng cho nội dung hóa đơn PayPal)
 export async function tripLabelFor(env, b, lang) {
-  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
-  return trip ? tripLabel(trip, lang) : b.trip_info || '';
+  const trip = realTripId(b) ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  return trip ? tripLabel(trip, lang) : tripInfoForCustomer(b);
 }
 
 export const formatDate = (iso, lang) => {
@@ -92,13 +99,13 @@ export async function customerMailText(env, b, kind) {
   const lang = pickLangCode(b.lang || 'en');
   const c = CONTENT[lang];
   const m = c.mail, L = c.lookup;
-  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  const trip = realTripId(b) ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
   const status = L.st[STATUS[b.status]] || b.status;
   const sub = (s) => s.replace('{code}', b.code).replace('{status}', status).replace('{name}', b.customer_name);
   const lines = [
     `${L.code}: ${b.code}`,
     `${L.status}: ${status}`,
-    `${L.trip}: ${trip ? tripLabel(trip, lang) : b.trip_info || ''}`,
+    `${L.trip}: ${trip ? tripLabel(trip, lang) : tripInfoForCustomer(b)}`,
     `${L.date}: ${formatDate(b.travel_date, lang)}`,
     `${L.seats}: ${b.seats}`,
   ];
@@ -149,6 +156,32 @@ export async function notifyNewMessage(env, msg) {
   await sendMail(env, cfg, { to: cfg.to, subject: `[Lời nhắn] ${msg.name}`, text, replyTo: msg.email });
 }
 
+// Chuyến Vexere khách chọn (thẻ chuyến có mã "vx:<trip_key>", xem worker/schedule.js) -> dữ liệu để lưu đơn.
+// Bảng bookings cần trip_id có trong bảng trips: chuyến cùng nhà xe, cùng giờ trên trang thì dùng chuyến đó,
+// không có thì dùng chuyến giữ chỗ 'vexere-<tuyến>' (migration 0028, đã tắt, không hiện trên trang).
+// trip_info ghi đủ chuyến Vexere (giờ, nhà xe, loại xe, điểm đón, trả) để quản trị xem.
+async function vexereBookingTrip(env, key, date) {
+  let row = null;
+  for (const id of Object.keys(ROUTE_DIR)) {
+    const v = await getVexereTrips(env.DB, ROUTE_DIR[id], date);
+    const t = v.trips.find((x) => x.trip_key === key);
+    if (t) { row = { ...t, routeId: id }; break; }
+  }
+  if (!row || row.status === 'full' || !row.dep_time) return null;
+  if (date === vnToday() && row.dep_time <= vnTimeNow()) return { departed: true };
+  const route = await env.DB.prepare(`SELECT r.id, r.from_city, r.to_city, f.name AS from_name, d.name AS to_name
+    FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE r.id = ?`).bind(row.routeId).first();
+  const ops = (await env.DB.prepare('SELECT id, name, active FROM operators').all()).results;
+  const op = matchOperator(row.company_name, ops);
+  if (op && !op.active) return null;
+  const curated = op ? await env.DB.prepare(`SELECT id FROM trips WHERE active = 1 AND route_id = ? AND operator_id = ? AND departure = ?`).bind(row.routeId, op.id, row.dep_time).first() : null;
+  const fromTo = route ? `${route.from_name} → ${route.to_name}` : row.routeId;
+  const info = [fromTo, row.dep_time, row.company_name || op?.name || '', row.vehicle_type || '',
+    row.pickup_name ? `đón: ${row.pickup_name}` : '', row.dropoff_name ? `trả: ${row.dropoff_name}` : '',
+    `Vexere${row.estimated ? ` (ước theo lịch ngày ${row.from_date})` : ''}`].filter(Boolean).join(' · ');
+  return { id: curated?.id || `vexere-${row.routeId}`, price: row.price || null, info };
+}
+
 // ---- POST /api/booking ----
 export async function createBooking(request, env, ctx) {
   const bad = sameOriginPost(request);
@@ -170,13 +203,15 @@ export async function createBooking(request, env, ctx) {
   const ip = clientIp(request);
   const recent = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE ip = ? AND created_at > datetime('now', '-1 hour')`).bind(ip).first();
   if ((recent?.n || 0) >= 5) return json({ error: 'tooMany' }, 429);
-  const trip = await env.DB.prepare(TRIP_SQL + ' AND t.active = 1').bind(tripId).first();
+  const trip = tripId.startsWith('vx:') ? await vexereBookingTrip(env, tripId.slice(3), date)
+    : await env.DB.prepare(TRIP_SQL + ' AND t.active = 1').bind(tripId).first();
+  if (trip?.departed) return json({ error: 'badDate' }, 400);
   if (!trip) return json({ error: 'err' }, 400);
   const rate = await usdRate(env);
   const b = {
     trip_id: trip.id, travel_date: date, seats, customer_name: name, customer_phone: phone, customer_email: email || null,
     note: note || null, total_price: trip.price ? trip.price * seats : null, invoice_usd: trip.price ? toUsd(trip.price, rate) * seats * 100 : null, status: 'moi', lang, pickup: pickup || null,
-    phone_norm: phoneNorm(phone), email_norm: email ? email.toLowerCase() : null, trip_info: tripLabel(trip, 'vi'), ip,
+    phone_norm: phoneNorm(phone), email_norm: email ? email.toLowerCase() : null, trip_info: trip.info || tripLabel(trip, 'vi'), ip,
     contact_pref: contactPref, unit_price: trip.price || null, rate,
   };
   for (let i = 0; i < 5; i++) {
@@ -210,12 +245,12 @@ export async function lookupBooking(request, env) {
     ? b.email_norm && b.email_norm === contact.toLowerCase()
     : phoneNorm(contact).length >= 8 && b.phone_norm === phoneNorm(contact));
   if (!match) return json({ error: 'notFound' }, 404);
-  const trip = b.trip_id ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
+  const trip = realTripId(b) ? await env.DB.prepare(TRIP_SQL).bind(b.trip_id).first() : null;
   const rate = await usdRate(env);
   return json({
     booking: {
       code: b.code, status: STATUS[b.status] || 'pending',
-      trip: trip ? tripLabel(trip, lang) : b.trip_info, date: formatDate(b.travel_date, lang), seats: b.seats,
+      trip: trip ? tripLabel(trip, lang) : tripInfoForCustomer(b), date: formatDate(b.travel_date, lang), seats: b.seats,
       pickup: b.pickup || '', total: (() => { const c = invoiceCents(b, rate); return c ? formatUsd(c, lang) : ''; })(), admin_note: b.admin_note || '',
       payBy: deadlineText(b, lang, CONTENT[lang]?.lookup || CONTENT.en.lookup),
     },

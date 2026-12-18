@@ -1,0 +1,155 @@
+// Chuyến theo ngày cho trang khách (trang chủ, trang chiều xe, /api/trips).
+// Nguồn chính: chuyến Vexere của ngày được chọn (bảng vexere_trips, xem worker/vexere.js).
+// Chiều nào ngày đó không có chuyến Vexere (chưa có file, D1 trống) thì dùng lịch chạy hằng ngày nhập ở /admin/ (bảng trips).
+// Hôm nay: chỉ hiện chuyến chưa chạy (giờ đi sau giờ hiện tại ở Việt Nam).
+import { getVexereTrips } from './vexere.js';
+import { toUsd, localName, ui } from '../src/i18n/ui.js';
+import { tripList, filterOptions, priceOrContact } from '../src/shared/render.js';
+
+// Mã tuyến của trang -> chiều trong vexere_trips
+export const ROUTE_DIR = { 'hue-phong-nha': 'hue-phongnha', 'phong-nha-hue': 'phongnha-hue' };
+export const MAX_DAYS = 180; // khớp hạn đặt vé trong worker/booking.js
+
+const vnClock = () => new Date(Date.now() + 7 * 3600 * 1000).toISOString();
+export const vnToday = () => vnClock().slice(0, 10);
+export const vnTimeNow = () => vnClock().slice(11, 16);
+export const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+
+/** Ngày khách chọn (?date=YYYY-MM-DD), hợp lệ trong khoảng hôm nay .. hôm nay + 180 ngày; khác thì hôm nay. */
+export function pickDate(asked) {
+  const today = vnToday();
+  return typeof asked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= today && asked <= addDays(today, MAX_DAYS) ? asked : today;
+}
+
+// Tên gọn để so tên nhà xe Vexere với nhà xe trên trang: bỏ dấu, "nhà xe", "(mẫu)", ký tự lạ
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase()
+  .replace(/\(mau\)/g, '').replace(/^\s*nha xe\s+/, '').replace(/[^a-z0-9]/g, '');
+
+/** Nhà xe trên trang (bảng operators) khớp tên nhà xe Vexere. Bỏ qua nhà xe mẫu. */
+export function matchOperator(name, operators) {
+  const n = norm(name);
+  if (n.length < 3) return null;
+  let best = null;
+  for (const o of operators || []) {
+    if (o.id === 'vexere' || /\(mẫu\)/i.test(o.name || '')) continue;
+    const m = norm(o.name);
+    if (m.length < 3) continue;
+    if (m === n) return o;
+    if (!best && Math.min(m.length, n.length) >= 4 && (n.startsWith(m) || m.startsWith(n))) best = o;
+  }
+  return best;
+}
+
+// Loại xe Vexere (chữ tự do) -> loại xe trên trang để có tên dịch sẵn và lọc được; không đoán được thì giữ chữ gốc
+function busTypeOf(raw, types, lang) {
+  const n = norm(raw);
+  const pick = (id) => { const b = (types || []).find((x) => x.id === id); return b ? { id: b.id, name: localName(b.name, b.names, lang) } : null; };
+  let hit = null;
+  if (n.includes('phong') || n.includes('cabin')) hit = pick(/wc|vesinh|toilet/.test(n) ? 'limo-giuong-phong-wc' : 'limo-giuong-phong');
+  else if (/limo/.test(n) && /ghe|seat/.test(n) && !/giuong/.test(n)) hit = pick('limo-ghe-ngoi');
+  if (hit) return hit;
+  return raw ? { id: `vx-${n.slice(0, 40)}`, name: raw } : { id: 'vx', name: '' };
+}
+
+const photoOf = (o) => (!o?.cover_key ? null : o.cover_key.startsWith('/') ? o.cover_key : `/media/${o.cover_key.split('/').map(encodeURIComponent).join('/')}`);
+const mins = (hhmm) => (hhmm ? Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) : null);
+const hhmmOf = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+/** Một dòng vexere_trips -> chuyến dạng thẻ (giống live.tripsOf). Trả null nếu phải ẩn (hết chỗ, nhà xe đã tắt, thiếu giờ). */
+export function vexereView(t, ctx) {
+  const { operators, busTypes, rate, lang, route, curated } = ctx;
+  if (!t.dep_time || t.status === 'full') return null;
+  const op = matchOperator(t.company_name, operators);
+  if (op && !op.active) return null; // nhà xe đã tắt trong /admin/
+  const bt = busTypeOf(t.vehicle_type, busTypes, lang);
+  const dep = mins(t.dep_time);
+  // Giờ đến: Vexere có thì dùng; không có thì ước theo chuyến cùng nhà xe cùng giờ trên trang, hoặc thời gian tuyến
+  let arrival = t.arr_time, approx = false, duration = null;
+  if (arrival) {
+    duration = (mins(arrival) - dep + 1440) % 1440 || null;
+  } else {
+    const same = op && curated.find((c) => c.operatorId === op.id && c.departure === t.dep_time);
+    duration = same?.durationMinutes || route?.duration_minutes || null;
+    if (duration) { arrival = hhmmOf(dep + duration); approx = true; }
+  }
+  const seats = t.estimated || t.status === 'calling' ? null : t.available_seats;
+  return {
+    id: `vx:${t.trip_key}`,
+    source: 'vexere',
+    date: t.travel_date,
+    operatorId: op ? op.id : `vx-${t.company_id || norm(t.company_name)}`,
+    operatorName: op?.name || t.company_name || '',
+    rating: op?.rating || null,
+    photo: photoOf(op),
+    busType: bt.id,
+    busTypeName: bt.name,
+    departure: t.dep_time,
+    arrival,
+    arrivalApprox: approx,
+    arrivesNextDay: !!arrival && mins(arrival) < dep,
+    durationMinutes: duration,
+    price: toUsd(t.price, rate) || null,
+    priceVnd: t.price || null,
+    pickup: t.pickup_name || '',
+    dropoff: t.dropoff_name || '',
+    seatsLeft: typeof seats === 'number' ? seats : null,
+    estimated: !!t.estimated,
+  };
+}
+
+/**
+ * Chuyến của một chiều trong một ngày.
+ * all: mọi chuyến của ngày (đếm, giá thấp nhất); upcoming: chuyến còn chạy (hôm nay bỏ chuyến đã qua giờ).
+ * source: 'vexere' hoặc 'timetable' (lịch chạy hằng ngày trên trang).
+ */
+export async function tripsForDate(db, live, routeId, date, lang) {
+  const route = live.routes.get(routeId);
+  const curated = live.tripsOf(routeId, lang);
+  let source = 'timetable', estimated = false, all = curated.map((t) => ({ ...t, date }));
+  const dir = ROUTE_DIR[routeId];
+  if (dir) {
+    try {
+      const v = await getVexereTrips(db, dir, date);
+      const ctx = { operators: live.operators, busTypes: live.busTypes, rate: live.usdRate, lang, route, curated };
+      const list = v.trips.map((t) => vexereView(t, ctx)).filter(Boolean);
+      if (list.length) { all = list; source = 'vexere'; estimated = v.estimated; }
+    } catch (err) {
+      console.error('Không đọc được chuyến Vexere, dùng lịch chạy trên trang', err);
+    }
+  }
+  all.sort((a, b) => a.departure.localeCompare(b.departure) || (a.price || 1e9) - (b.price || 1e9));
+  const today = vnToday();
+  const now = vnTimeNow();
+  const upcoming = date === today ? all.filter((t) => t.departure > now) : all;
+  return { routeId, date, source, estimated, all, upcoming, isToday: date === today };
+}
+
+/** Chuyến theo ngày của mọi tuyến (Map routeId -> kết quả tripsForDate). */
+export async function scheduleFor(db, live, date, lang) {
+  const ids = [...live.routes.keys()];
+  const out = await Promise.all(ids.map((id) => tripsForDate(db, live, id, date, lang)));
+  return new Map(out.map((s) => [s.routeId, s]));
+}
+
+/** Chữ khi danh sách trống: hôm nay hết chuyến thì mời chọn ngày khác. */
+export const emptyTextOf = (s, lang) => (s.isToday && s.all.length ? ui(lang).noMoreToday : null);
+
+/** HTML danh sách chuyến cho một chiều (limit: số chuyến tối đa, trang chủ 8). */
+export const listHtml = (s, lang, side, limit = 0) => tripList(limit ? s.upcoming.slice(0, limit) : s.upcoming, lang, side, emptyTextOf(s, lang));
+
+/** Phần trả về của /api/trips cho một chiều. */
+export function apiPart(s, lang, side, limit) {
+  return {
+    date: s.date,
+    source: s.source,
+    estimated: s.estimated,
+    html: listHtml(s, lang, side, limit),
+    count: s.all.length,
+    upcoming: s.upcoming.length,
+    minPrice: priceOrContact(s.all, lang),
+    firstDep: s.all[0]?.departure || '--:--',
+    opCount: new Set(s.all.map((t) => t.operatorId)).size,
+    opOptions: filterOptions(s.upcoming, 'operatorId', 'operatorName', lang),
+    typeOptions: filterOptions(s.upcoming, 'busType', 'busTypeName', lang),
+  };
+}

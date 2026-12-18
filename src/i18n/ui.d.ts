@@ -11,3 +11,4 @@ export function hueSide(fromCity: string, toCity: string): 'pick' | 'drop' | nul
 export function formatDuration(m: number, lang?: string): string;
 export function localName(name: string, names: unknown, lang: string): string;
 export const NO_FEE: Record<string, string>;
+export const DATE_UI: Record<string, any>;

@@ -3,7 +3,8 @@
 import site from '../src/data/site.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
-import { cityName, localName, toUsd, hueSide } from '../src/i18n/ui.js';
+import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
+import { listHtml, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import en from '../src/i18n/content/en.json';
 import vi from '../src/i18n/content/vi.json';
@@ -20,7 +21,7 @@ import ru from '../src/i18n/content/ru.json';
 export const CONTENT = { vi, en, fr, de, es, pt, zh, ja, ko, th, ru };
 
 export async function loadLive(db) {
-  const [settings, trips, routes] = await db.batch([
+  const [settings, trips, routes, operators, busTypes] = await db.batch([
     db.prepare('SELECT key, value FROM settings'),
     db.prepare(`SELECT t.id, t.route_id, t.operator_id, o.name AS op_name, o.rating, o.cover_key, t.bus_type, b.name AS bt_name, b.names AS bt_names,
                        t.departure, t.arrival, t.arrives_next_day, t.duration_minutes, t.price, t.pickup, t.dropoff
@@ -28,6 +29,8 @@ export async function loadLive(db) {
                 WHERE t.active = 1 AND o.active = 1 ORDER BY t.departure`),
     db.prepare(`SELECT r.id, r.distance_km, r.duration_minutes, r.from_city, r.to_city, f.name AS from_name, d.name AS to_name
                 FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city`),
+    db.prepare('SELECT id, name, rating, cover_key, active FROM operators'),
+    db.prepare('SELECT id, name, names FROM bus_types'),
   ]);
   let faqs = null;
   try {
@@ -48,6 +51,8 @@ export async function loadLive(db) {
     contacts: effective({ ...contactDefaults(site), ...saved }),
     faqs,
     routes: new Map(routes.results.map((r) => [r.id, r])),
+    operators: operators.results,
+    busTypes: busTypes.results,
     tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
       id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang),
@@ -83,14 +88,19 @@ export function rewrite(response, live, pathname, opts = {}) {
   const { lang, key, routeId: rid } = langOfPath(pathname);
   const c = CONTENT[lang] || CONTENT.vi;
   const routeId = key === 'route' && live.routes.has(rid) ? rid : null;
-  const trips = routeId ? live.tripsOf(routeId, lang) : [];
+  // Chuyến theo ngày (worker/schedule.js): sched.get(id).all = mọi chuyến trong ngày, .upcoming = chuyến còn chạy
+  const sched = opts.sched || null;
+  const dayOf = (id) => sched?.get(id) || null;
+  const allOf = (id) => dayOf(id)?.all || live.tripsOf(id, lang);
+  const trips = routeId ? allOf(routeId) : [];
+  const shown = routeId ? (dayOf(routeId)?.upcoming || trips) : [];
   const route = routeId ? live.routes.get(routeId) : null;
   const cts = live.contacts;
 
   const perRoute = (fn) => ({
     element(el) {
       const id = el.getAttribute('data-route');
-      if (id && live.routes.has(id)) el.setInnerContent(fn(live.tripsOf(id, lang)));
+      if (id && live.routes.has(id)) el.setInnerContent(fn(allOf(id)));
     },
   });
   const noticeKey = lang === 'vi' ? 'notice' : 'notice_en';
@@ -105,13 +115,23 @@ export function rewrite(response, live, pathname, opts = {}) {
     .on('[data-ct]', { element(el) { const k = el.getAttribute('data-ct'); el.setInnerContent(contactText(k, cts[k])); } })
     .on('[data-cs]', { element(el) { if (cts[el.getAttribute('data-cs')]) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } });
 
+  // Ô chọn ngày: ngày đang xem, từ hôm nay đến 180 ngày tới (giờ Việt Nam)
+  if (sched && opts.date) {
+    const anyEst = [...sched.values()].some((s) => s.estimated && (!routeId || s.routeId === routeId));
+    rw = rw
+      .on('input[data-live="date"]', { element(el) { el.setAttribute('value', opts.date); el.setAttribute('min', vnToday()); el.setAttribute('max', addDays(vnToday(), MAX_DAYS)); } })
+      .on('[data-live="date-note"]', { element(el) { if (anyEst) { el.setInnerContent(ui(lang).estNote); el.removeAttribute('hidden'); } else el.setAttribute('hidden', ''); } });
+  }
+
   if (key === 'home') {
     // Danh sách chuyến trên trang chủ (8 chuyến đầu của mỗi chiều)
     rw = rw.on('[data-live="home-trips"]', {
       element(el) {
         const id = el.getAttribute('data-route');
         const r = live.routes.get(id);
-        if (r) el.setInnerContent(tripList(live.tripsOf(id, lang).slice(0, 8), lang, hueSide(r.from_city, r.to_city)), { html: true });
+        if (!r) return;
+        const side = hueSide(r.from_city, r.to_city);
+        el.setInnerContent(dayOf(id) ? listHtml(dayOf(id), lang, side, 8) : tripList(live.tripsOf(id, lang).slice(0, 8), lang, side), { html: true });
       },
     });
     // Khách ở gần Phong Nha (đoán theo mạng): mở sẵn chiều Phong Nha → Huế
@@ -145,9 +165,9 @@ export function rewrite(response, live, pathname, opts = {}) {
       currency: site.currency, pageUrl: page, routeLabel: label, fromName: from, toName: to, trips,
     });
     rw = rw
-      .on('[data-live="trips"]', { element(el) { el.setInnerContent(tripList(trips, lang, side), { html: true }); } })
-      .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'operatorId', 'operatorName', lang), { html: true }); } })
-      .on('[data-live="type-options"]', { element(el) { el.setInnerContent(filterOptions(trips, 'busType', 'busTypeName', lang), { html: true }); } })
+      .on('[data-live="trips"]', { element(el) { el.setInnerContent(dayOf(routeId) ? listHtml(dayOf(routeId), lang, side) : tripList(trips, lang, side), { html: true }); } })
+      .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(shown, 'operatorId', 'operatorName', lang), { html: true }); } })
+      .on('[data-live="type-options"]', { element(el) { el.setInnerContent(filterOptions(shown, 'busType', 'busTypeName', lang), { html: true }); } })
       .on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(jsonLd), { html: true }); } })
       .on('meta[name="description"], meta[property="og:description"]', { element(el) { el.setAttribute('content', description); } });
   }

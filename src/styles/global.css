@@ -328,3 +328,20 @@ dialog h3 { margin-top: 0; }
 .prose th, .prose td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose thead th { background: var(--brand-soft); color: var(--brand-dark); }
 .prose tbody th { color: var(--ink); white-space: nowrap; }
+
+/* Chọn ngày đi (trang chủ, trang chiều xe) */
+.date-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; margin: 24px 0 6px; }
+.home-trips .date-bar { margin: 0 0 14px; }
+.date-field { display: grid; gap: 4px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.date-field input { font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink); padding: 9px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); min-width: 170px; }
+.date-field input:focus { outline: none; border-color: var(--brand); }
+.date-step { font: inherit; font-size: 1.4rem; line-height: 1; width: 44px; height: 44px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.date-step:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.date-step:disabled { opacity: .35; cursor: default; }
+.date-day { color: var(--ink); font-weight: 600; padding-bottom: 10px; }
+.date-bar.loading ~ .trips, .date-bar.loading ~ .home-trip-panel .trips { opacity: .45; transition: opacity .15s; }
+.date-note { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: var(--radius); padding: 8px 12px; margin: 6px 0 12px; font-size: .9rem; }
+.date-note[hidden] { display: none; }
+.filters { margin-top: 12px; }
+.seats-left { color: var(--muted); font-weight: 600; margin-top: -2px; }
+.seats-left.few { color: #b45309; }

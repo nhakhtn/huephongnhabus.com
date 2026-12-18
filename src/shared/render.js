@@ -14,11 +14,11 @@ export function tripCard(t, lang = 'vi', side = null) {
   const u = ui(lang);
   const door = (s) => (side === s ? `<div class="hue-door small">${esc(s === 'pick' ? u.hotelPick : u.hotelDrop)}</div>` : '');
   const rating = t.rating ? ` <span class="rating">★ ${esc(t.rating)}</span>` : '';
-  return `<article class="trip" data-type="${esc(t.busType)}" data-op="${esc(t.operatorId)}" data-price="${esc(t.price)}" data-dep="${esc(t.departure)}">
+  return `<article class="trip" data-type="${esc(t.busType)}" data-op="${esc(t.operatorId)}" data-price="${esc(t.price || 0)}" data-dep="${esc(t.departure)}"${t.date ? ` data-date="${esc(t.date)}"` : ''}>
   <div class="trip-time">
     <div><strong class="big">${esc(t.departure)}</strong><div class="muted small">${esc(t.pickup)}</div>${door('pick')}</div>
     <div class="trip-dur muted small">${esc(formatDuration(t.durationMinutes, lang))}</div>
-    <div><strong class="big">${esc(t.arrival)}</strong>${t.arrivesNextDay ? `<sup class="next-day"> ${esc(u.nextDay)}</sup>` : ''}<div class="muted small">${esc(t.dropoff)}</div>${door('drop')}</div>
+    <div><strong class="big">${t.arrival ? `${t.arrivalApprox ? '≈' : ''}${esc(t.arrival)}` : '--:--'}</strong>${t.arrivesNextDay ? `<sup class="next-day"> ${esc(u.nextDay)}</sup>` : ''}<div class="muted small">${esc(t.dropoff)}</div>${door('drop')}</div>
   </div>
   <div class="trip-info">
     ${t.photo ? `<a class="trip-photo" href="${esc(t.photo)}" target="_blank" rel="noopener"><img src="${esc(t.photo)}" alt="${esc(t.operatorName)}" loading="lazy" width="96" height="64"></a>` : ''}
@@ -26,17 +26,19 @@ export function tripCard(t, lang = 'vi', side = null) {
     <div class="muted small">${esc(t.busTypeName)}</div></div>
   </div>
   <div class="trip-buy">
-    <div class="price">${esc(formatPrice(t.price, lang))}</div>
+    <div class="price">${esc(t.price ? formatPrice(t.price, lang) : u.contact)}</div>
+    ${t.seatsLeft != null && t.seatsLeft > 0 ? `<div class="seats-left small${t.seatsLeft <= 5 ? ' few' : ''}">${esc(u.seatsLeft(t.seatsLeft))}</div>` : ''}
     <div class="no-fee small">${esc(u.noFee)}</div>
     <button type="button" class="btn btn-primary book" data-trip="${esc(t.id)}">${esc(u.book)}</button>
   </div>
 </article>`;
 }
 
-export function tripList(trips, lang = 'vi', side = null) {
+// emptyText: chữ khi không có chuyến (mặc định: tuyến đang cập nhật lịch chạy)
+export function tripList(trips, lang = 'vi', side = null, emptyText = null) {
   const u = ui(lang);
   return trips.map((t) => tripCard(t, lang, side)).join('\n') + '\n<p class="empty muted"' + (trips.length ? ' hidden' : '') + ` data-nomatch="${esc(u.noMatch)}">` +
-    esc(trips.length ? u.noMatch : u.noTrips) + '</p>';
+    esc(trips.length ? u.noMatch : emptyText || u.noTrips) + '</p>';
 }
 
 // Các ô chọn trong bộ lọc
@@ -46,7 +48,7 @@ export function filterOptions(trips, idKey, nameKey, lang = 'vi') {
   return `<option value="">${esc(ui(lang).all)}</option>` + [...seen].map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('');
 }
 
-export const minPrice = (trips) => (trips.length ? Math.min(...trips.map((t) => t.price)) : null);
+export const minPrice = (trips) => { const p = trips.map((t) => t.price).filter((x) => x > 0); return p.length ? Math.min(...p) : null; };
 export const priceOrContact = (trips, lang) => { const p = minPrice(trips); return p ? formatPrice(p, lang) : ui(lang).contact; };
 
 export function routeJsonLd({ siteUrl, homeUrl, routesUrl, homeLabel, routesLabel, currency, pageUrl, routeLabel, fromName, toName, trips }) {
@@ -65,7 +67,7 @@ export function routeJsonLd({ siteUrl, homeUrl, routesUrl, homeLabel, routesLabe
       departureBusStop: { '@type': 'BusStop', name: t.pickup },
       arrivalBusStop: { '@type': 'BusStop', name: t.dropoff },
       provider: { '@type': 'Organization', name: t.operatorName },
-      offers: { '@type': 'Offer', price: t.price, priceCurrency: currency, url: pageUrl },
+      ...(t.price ? { offers: { '@type': 'Offer', price: t.price, priceCurrency: currency, url: pageUrl } } : {}),
     })),
   ];
 }

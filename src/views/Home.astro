@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import DirCard from '../components/DirCard.astro';
+import DateBar from '../components/DateBar.astro';
 import Icon from '../components/Icon.astro';
 import { routes, city, tripsOf, tripView } from '../lib/data';
 import { tripList } from '../shared/render.js';
@@ -37,9 +38,10 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
     <div class="directions">{featured.map((r) => <DirCard route={r} lang={lang} />)}</div>
   </div>
 
-  <section class="section home-trips" id="home-trips" data-default={defaultDir}>
+  <section class="section home-trips" id="home-trips" data-default={defaultDir} data-lang={lang}>
     <div class="wrap">
       <div class="section-head"><h2>{h.tripsTitle}</h2></div>
+      <DateBar lang={lang} />
       <div class="dir-switch" role="tablist">
         {featured.map((r) => <button type="button" role="tab" class="dir-tab" data-dir={r.id} aria-selected={r.id === defaultDir ? 'true' : 'false'}>{dirName(r)}</button>)}
       </div>
@@ -138,6 +140,7 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
 
 <script>
   import { nearSide } from '../shared/geo.js';
+  import { initDateBar, fetchTrips, setNote } from '../shared/datebar.js';
   // Danh sách chuyến: chọn chiều; đoán chiều theo vị trí chỉ khi khách đã cho phép trình duyệt biết vị trí từ trước (không hỏi)
   const sec = document.getElementById('home-trips');
   if (sec) {
@@ -159,12 +162,29 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
         if (id && !chosen) pick(id);
       }, () => {}, { maximumAge: 600000, timeout: 8000 });
     }).catch(() => {});
-    // Bấm Đặt chỗ: mở trang chiều xe, tự mở hộp đặt chỗ đúng chuyến
+    // Chọn ngày: tải chuyến của ngày đó cho cả hai chiều (8 chuyến đầu), nút "Xem tất cả" mang theo ngày
+    const moreLinks = () => panels.forEach((p) => {
+      const a = p.querySelector<HTMLAnchorElement>('.home-trips-more a');
+      if (a) a.href = (p.dataset.url || '') + (dates.get() !== dates.today ? `?date=${dates.get()}` : '');
+    });
+    const dates = initDateBar(sec, async (date) => {
+      const data = await fetchTrips({ date, lang: sec.dataset.lang || 'en', routes: panels.map((p) => p.dataset.dir || ''), limit: 8 });
+      if (!data || date !== dates.get()) return;
+      panels.forEach((p) => {
+        const part = data.routes[p.dataset.dir || ''];
+        const box = p.querySelector<HTMLElement>('.trips');
+        if (part && box) box.innerHTML = part.html;
+      });
+      setNote(sec, data.estimated);
+      moreLinks();
+    });
+    moreLinks();
+    // Bấm Đặt chỗ: mở trang chiều xe đúng ngày đang chọn, tự mở hộp đặt chỗ đúng chuyến
     sec.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
       if (!btn) return;
       const panel = btn.closest<HTMLElement>('.home-trip-panel')!;
-      const q = new URLSearchParams({ trip: btn.dataset.trip || '' });
+      const q = new URLSearchParams({ trip: btn.dataset.trip || '', date: dates.get() });
       location.href = (panel.dataset.url || '') + '?' + q + '#trips';
     });
   }

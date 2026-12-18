@@ -14,7 +14,7 @@ Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](ht
 - **Nhà xe**, **Loại xe**: thêm, sửa; tắt nhà xe thì mọi chuyến của nhà xe đó ẩn.
 - **Dòng thông báo đầu trang**: sửa ở trang Tổng quan; để trống là ẩn.
 - **Tin nhắn**: lời nhắn khách gửi từ trang Liên hệ.
-- **Vexere**: chuyến Huế ⇄ Phong Nha của mọi nhà xe trên Vexere (15 ngày tới), nút "Cập nhật ngay" và xem dữ liệu gốc. Chưa hiện trên trang khách. Vexere chặn IP Cloudflare, nên VPS (thư mục `/root/tao_klook`, ghi vào `/var/www/klook`) chạy `scripts/huephongnha.py` 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file `huephongnhabus_DD-MM-YYYY.json` vào thư mục https://klook.nicesupport.net/klook/. Worker đọc các file đó mỗi giờ ở phút 20 (cron `20 * * * *`), bỏ qua file chưa đổi. Ngày sau ngày xa nhất đã có thì `getVexereTrips` dùng chuyến của ngày xa nhất (ghế chưa rõ, `estimated: true`). Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026, 0027).
+- **Vexere**: chuyến Huế ⇄ Phong Nha của mọi nhà xe trên Vexere (15 ngày tới), nút "Cập nhật ngay" và xem dữ liệu gốc. Trang khách hiện các chuyến này theo ngày (xem mục Chuyến theo ngày bên dưới). Vexere chặn IP Cloudflare, nên VPS (thư mục `/root/tao_klook`, ghi vào `/var/www/klook`) chạy `scripts/huephongnha.py` 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file `huephongnhabus_DD-MM-YYYY.json` vào thư mục https://klook.nicesupport.net/klook/. Worker đọc các file đó mỗi giờ ở phút 20 (cron `20 * * * *`), bỏ qua file chưa đổi. Ngày sau ngày xa nhất đã có thì `getVexereTrips` dùng chuyến của ngày xa nhất (ghế chưa rõ, `estimated: true`). Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026, 0027).
 
 Đặt mật khẩu: thêm secret `ADMIN_PASSWORD` trong GitHub (Settings → Secrets and variables → Actions), rồi chạy lại Action deploy. Action chuyển mật khẩu sang Worker. Đổi mật khẩu thì mọi phiên đăng nhập cũ hết hiệu lực. Sai mật khẩu 10 lần trong 15 phút sẽ bị chặn 15 phút.
 
@@ -30,6 +30,15 @@ npm run dev:worker        # trang + Worker + D1 trên máy, http://localhost:878
 Muốn thử trang quản trị trên máy, tạo file `.dev.vars` (không đưa lên Git) với dòng `ADMIN_PASSWORD="mật khẩu thử"`.
 
 Cần Node 22.23.4 trở lên.
+
+## Chuyến theo ngày (trang chủ, trang chiều xe)
+
+- Khách chọn ngày đi (mặc định hôm nay, giờ Việt Nam; tối đa 180 ngày tới). Đổi ngày thì trang gọi `/api/trips` và thay danh sách, địa chỉ thêm `?date=YYYY-MM-DD`.
+- Nguồn: chuyến Vexere của ngày đó (`vexere_trips`). Chiều nào ngày đó chưa có chuyến Vexere thì dùng lịch chạy hằng ngày ở mục **Chuyến xe**.
+- Hôm nay chỉ hiện chuyến chưa chạy. Chuyến hết chỗ, chuyến của nhà xe đã tắt trong **Nhà xe** thì ẩn. Ngày sau 15 ngày VPS lấy: dùng lịch ngày xa nhất, không hiện số chỗ, có dòng ghi chú.
+- Tên nhà xe Vexere trùng tên nhà xe trên trang thì thẻ chuyến dùng ảnh, điểm đánh giá của nhà xe đó.
+- Khách đặt chuyến Vexere: đơn lưu chuyến trên trang cùng nhà xe cùng giờ nếu có, không thì chuyến giữ chỗ `vexere-<tuyến>` (migration 0028); chi tiết chuyến ở dòng Chuyến của đơn.
+- Code: `worker/schedule.js`, `src/components/DateBar.astro`, `src/shared/datebar.js`.
 
 ## Thông tin trang (`src/data/site.json`)
 

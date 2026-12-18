@@ -2,6 +2,7 @@
 // Trang một chiều xe. Bản build dùng dữ liệu JSON làm dự phòng;
 // khi khách mở trang, Worker thay danh sách chuyến bằng dữ liệu D1 (xem worker/live.js).
 import Base from '../layouts/Base.astro';
+import DateBar from '../components/DateBar.astro';
 import { routes, city, tripsOf, tripView, type Route } from '../lib/data';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, formatDuration, jsonForScript } from '../shared/render.js';
 import { pageUrl } from '../i18n/langs.js';
@@ -41,13 +42,15 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
     </div>
   </section>
 
-  <div class="wrap" data-route-page={route.id}>
+  <div class="wrap" data-route-page={route.id} data-lang={lang} id="route-page">
     <ul class="facts">
       <li><span class="muted">{r.distance}</span><strong>{route.distanceKm} km</strong></li>
       <li><span class="muted">{r.time}</span><strong>{fill(r.timeVal, lang, vars)}</strong></li>
       <li><span class="muted">{r.priceFrom}</span><strong data-live="min-price" data-route={route.id}>{priceOrContact(list, lang)}</strong></li>
       <li><span class="muted">{r.trips}</span><strong><span data-live="trip-count" data-route={route.id}>{list.length}</span> {r.tripsVal}</strong></li>
     </ul>
+
+    <DateBar lang={lang} />
 
     <div class="filters" id="filters">
       <label>{r.operator}<select name="op" data-live="op-options" set:html={filterOptions(list, 'operatorId', 'operatorName', lang)} /></label>
@@ -77,7 +80,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
         <input type="hidden" name="trip" />
         <input type="hidden" name="lang" value={lang} />
         <div class="form-row">
-          <label>{b.date}<input type="date" name="date" required /></label>
+          <label>{b.date}<input type="date" name="date" required readonly /></label>
           <label>{b.seats}<input type="number" name="seats" min="1" max="20" value="1" required inputmode="numeric" /></label>
         </div>
         <label>{b.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
@@ -115,12 +118,15 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
 </Base>
 
 <script>
+  import { initDateBar, fetchTrips, setNote } from '../shared/datebar.js';
+  const page = document.getElementById('route-page')!;
   const box = document.getElementById('trips')!;
   const filters = document.getElementById('filters')!;
-  const cards = [...box.querySelectorAll<HTMLElement>('.trip')];
-  const empty = box.querySelector<HTMLElement>('.empty')!;
   const get = (n: string) => (filters.querySelector(`[name=${n}]`) as HTMLSelectElement).value;
   function apply() {
+    const cards = [...box.querySelectorAll<HTMLElement>('.trip')];
+    const empty = box.querySelector<HTMLElement>('.empty');
+    if (!empty) return;
     const op = get('op'), type = get('type'), sort = get('sort');
     let shown = 0;
     cards.forEach((c) => {
@@ -138,6 +144,28 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   }
   filters.addEventListener('change', apply);
 
+  // Chọn ngày: tải chuyến của ngày đó (hôm nay chỉ còn chuyến chưa chạy), giữ bộ lọc nếu còn khớp
+  const routeId = page.dataset.routePage || '';
+  const dates = initDateBar(page, async (date) => {
+    const data = await fetchTrips({ date, lang: page.dataset.lang || 'en', routes: [routeId] });
+    const part = data?.routes?.[routeId];
+    if (!part || date !== dates.get()) return;
+    box.innerHTML = part.html;
+    const keep = (name: string, html: string) => {
+      const sel = filters.querySelector(`[name=${name}]`) as HTMLSelectElement;
+      const old = sel.value;
+      sel.innerHTML = html;
+      sel.value = [...sel.options].some((o) => o.value === old) ? old : '';
+    };
+    keep('op', part.opOptions);
+    keep('type', part.typeOptions);
+    const fact = (k: string, v: string) => page.querySelectorAll<HTMLElement>(`.facts [data-live="${k}"]`).forEach((el) => (el.textContent = v));
+    fact('min-price', part.minPrice);
+    fact('trip-count', String(part.count));
+    setNote(page, data.estimated);
+    apply();
+  });
+
   // Hộp đặt vé
   const S = JSON.parse(document.getElementById('book-i18n')!.textContent || '{}');
   const dialog = document.getElementById('book-dialog') as HTMLDialogElement;
@@ -150,10 +178,8 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   dateInput.min = today;
   const max = new Date(Date.now() + 180 * 864e5);
   dateInput.max = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(max);
-  // Ngày và số khách mang sang từ thanh tìm nhanh ở trang chủ
+  // Số khách mang sang từ trang chủ (ngày đi lấy từ ô chọn ngày, ô đó đọc ?date=)
   const qs = new URLSearchParams(location.search);
-  const qd = qs.get('date') || '';
-  if (/^\d{4}-\d{2}-\d{2}$/.test(qd) && qd >= dateInput.min && qd <= dateInput.max) dateInput.value = qd;
   const qn = Number(qs.get('seats'));
   if (Number.isInteger(qn) && qn >= 1 && qn <= 20) (form.elements.namedItem('seats') as HTMLInputElement).value = String(qn);
 
@@ -162,9 +188,10 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
     if (!btn) return;
     const card = btn.closest<HTMLElement>('.trip')!;
     (form.elements.namedItem('trip') as HTMLInputElement).value = btn.dataset.trip || '';
-    const label = [card.dataset.dep, card.querySelector('.op')?.firstChild?.textContent, card.querySelector('.price')?.textContent].filter(Boolean).join(' · ');
+    const day = page.querySelector('.date-day')?.textContent;
+    const label = [day, card.dataset.dep, card.querySelector('.op')?.firstChild?.textContent, card.querySelector('.price')?.textContent].filter(Boolean).join(' · ');
     document.getElementById('book-trip-label')!.textContent = label;
-    if (!dateInput.value) dateInput.value = today;
+    dateInput.value = card.dataset.date || dates.get();
     msg.hidden = true;
     show('form');
     dialog.showModal();

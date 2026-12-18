@@ -1,8 +1,8 @@
 export function esc(v: unknown): string;
 export function formatPrice(n: number, lang?: string): string;
 export function formatDuration(m: number, lang?: string): string;
-export function tripCard(t: any, lang?: string): string;
-export function tripList(trips: any[], lang?: string): string;
+export function tripCard(t: any, lang?: string, side?: string | null): string;
+export function tripList(trips: any[], lang?: string, side?: string | null, emptyText?: string | null): string;
 export function filterOptions(trips: any[], idKey: string, nameKey: string, lang?: string): string;
 export function minPrice(trips: { price: number }[]): number | null;
 export function priceOrContact(trips: { price: number }[], lang: string): string;
