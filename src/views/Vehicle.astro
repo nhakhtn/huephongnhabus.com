@@ -38,7 +38,7 @@ const tripLd = dirs.flatMap((d) => routeJsonLd({
 }).slice(1));
 const jsonLd = vehicleJsonLd({ siteUrl: site.url, homeUrl: pageUrl('home', lang), homeLabel: c.nav.home, pageUrl: pageAbs, label: item.crumb, faq: [...quick, ...fixed], lang, tripLd });
 const G = guides(lang);
-const related = ['limousine-vs-sleeper-bus', 'sleeper-bus', 'hue-to-phong-nha', 'phong-nha-to-hue'].filter((id) => G.items[id]);
+const related = ['limousine-vs-sleeper-bus', 'sleeper-bus', 'hue-to-phong-nha', 'phong-nha-to-hue', 'hue-phong-nha-distance'].filter((id) => G.items[id]);
 const others = Object.keys(VEHICLES).filter((k) => k !== kind);
 const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
 ---

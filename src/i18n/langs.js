@@ -41,7 +41,9 @@ export const PAGES = {
 export const GUIDES = ['sleeper-bus', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hue', 'phong-nha',
   'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days',
   'paradise-cave', 'phong-nha-cave-boat-trip', 'dark-cave', 'son-doong-cave', 'best-time-to-visit',
-  'hue-imperial-city', 'hue-royal-tombs', 'dmz-between-hue-and-phong-nha'];
+  'hue-imperial-city', 'hue-royal-tombs', 'dmz-between-hue-and-phong-nha',
+  'hue-phong-nha-distance', 'hue-to-phong-nha-by-train', 'hue-to-phong-nha-by-motorbike', 'dong-hoi-to-phong-nha',
+  'where-to-stay-in-phong-nha', 'things-to-do-in-phong-nha', 'mooc-spring-and-botanic-garden'];
 // Bài đã gỡ (không thuộc tuyến Huế – Phong Nha): chuyển hẳn (301) sang bài gần nhất, '' = trang mục lục Cẩm nang.
 const REMOVED_GUIDES = { hanoi: 'phong-nha', 'ninh-binh': 'phong-nha', 'da-nang-hoi-an': 'hue', 'hai-van-pass': 'hue',
   'nha-trang-da-lat': '', 'vietnam-by-bus-north-to-south': '' };

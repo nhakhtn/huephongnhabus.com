@@ -26,6 +26,16 @@
         ]
       },
       {
+        "title": "Weitere Reisewege",
+        "desc": "Wie weit Hue von Phong Nha entfernt ist, die Anreise mit dem Zug oder dem Motorrad und die Anreise über Dong Hoi.",
+        "items": [
+          "hue-phong-nha-distance",
+          "hue-to-phong-nha-by-train",
+          "hue-to-phong-nha-by-motorbike",
+          "dong-hoi-to-phong-nha"
+        ]
+      },
+      {
         "title": "Den richtigen Bus wählen",
         "desc": "Die Bustypen auf dieser Strecke, wie die Fahrt abläuft, und praktische Tipps für Ihren Reisetag.",
         "items": [
@@ -39,7 +49,10 @@
         "desc": "Was Sie in Hue und in Phong Nha sehen, essen und unternehmen können.",
         "items": [
           "hue",
-          "phong-nha"
+          "phong-nha",
+          "where-to-stay-in-phong-nha",
+          "things-to-do-in-phong-nha",
+          "mooc-spring-and-botanic-garden"
         ]
       },
       {
@@ -238,7 +251,8 @@
         "hue-imperial-city",
         "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha"
+        "hue-to-phong-nha",
+        "hue-phong-nha-distance"
       ]
     },
     "phong-nha": {
@@ -280,7 +294,9 @@
         "paradise-cave",
         "phong-nha-cave-boat-trip",
         "dark-cave",
-        "phong-nha-2-days"
+        "phong-nha-2-days",
+        "where-to-stay-in-phong-nha",
+        "things-to-do-in-phong-nha"
       ]
     },
     "hue-to-phong-nha": {
@@ -307,7 +323,7 @@
           "Nach unserer Bestätigung"
         ]
       ],
-      "body": "<h2>Gehen Sie von Ihrer Ankunftszeit aus</h2><p>Am besten wählen Sie, indem Sie von dem Zeitpunkt zurückrechnen, zu dem Sie in Phong Nha sein möchten. Die meisten wollen einen Nachmittag für die Bootsfahrt zur Phong-Nha-Höhle haben und fahren deshalb morgens in Hue ab. Wenn Sie lieber gleich mit einem ganzen Tag in den Höhlen beginnen, bringt Sie ein Nachtbus noch vor dem Morgengrauen hin.</p><div class='table-wrap'><table><thead><tr><th></th><th>Bus</th><th>Touristenzug</th><th>Privatwagen</th></tr></thead><tbody><tr><th>Fahrzeit</th><td>Etwa 4 Std.</td><td>Etwa 4 Std. 40 Min.</td><td>Etwa 4 Std.</td></tr><tr><th>Abfahrt</th><td>Ihr Hotel in Hue</td><td>Bahnhof Hue</td><td>Ihr Hotel</td></tr><tr><th>Ankunft</th><td>Ort Phong Nha</td><td>Bahnhof Tho Loc, außerhalb des Ortes</td><td>Ihr Gästehaus</td></tr><tr><th>Wie oft</th><td>Viele Male am Tag und in der Nacht</td><td>Ein Zug pro Tag</td><td>Wann Sie möchten</td></tr><tr><th>Preis</th><td><a href='{route:hue-phong-nha}'>Aktuelle Preise</a></td><td>Ab etwa 260.000 VND</td><td>Am teuersten</td></tr></tbody></table></div><h2>Der Bus: die Wahl der meisten Reisenden</h2><p>Auf dieser Strecke wählen Sie zwischen drei Fahrzeugtypen: einem Limousinen-Van mit großen Sitzen, einer Limousine mit eigenen Schlafkabinen und denselben Kabinen mit Bordtoilette. Die Unterschiede lesen Sie unter <a href='{guide:limousine-vs-sleeper-bus}'>Limousine oder Schlafbus</a>.</p><ul><li><strong>Busse am Morgen und zur Mittagszeit</strong> bringen Sie rechtzeitig zum Mittagessen oder für einen Nachmittag auf dem Fluss nach Phong Nha.</li><li><strong>Abendbusse</strong> passen, wenn Sie noch einen Tag in Hue verbringen und dann eine ruhige Nacht in Phong Nha haben möchten.</li><li><strong>Busse nach Mitternacht</strong> kommen am frühen Morgen an, sodass Sie ohne verlorenen Tag mit den Höhlen beginnen.</li></ul><p>Egal, welchen Sie wählen: Das Busunternehmen holt Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab und setzt Sie im Ort Phong Nha ab. Tragen Sie Ihr Hotel im Buchungsformular ein, und wir bestätigen Ihnen die Abholung, bevor Sie bezahlen.</p><h2>Der Touristenzug</h2><p>Der Touristenzug „Phong Nha – Hue: World Heritage Journey“ fährt um 07:15 Uhr in Hue ab (Zug HQ2) und erreicht den Bahnhof Tho Loc um 11:55 Uhr, über Dong Ha, My Trach und Dong Hoi. Ein Polstersitz kostet ab etwa 260.000 VND (Stand: November 2026). Es ist eine langsame, landschaftlich schöne Fahrt, doch Tho Loc liegt außerhalb des Ortes Phong Nha, Sie brauchen für das letzte Stück also ein Taxi oder die Abholung durch Ihr Gästehaus. Prüfen Sie den Fahrplan vor der Reise, denn Touristenzüge können sich je nach Saison ändern.</p><h2>Ein Privatwagen</h2><p>Ein Auto mit Fahrer braucht etwa so lange wie der Bus und hält, wo Sie möchten. Für ein oder zwei Personen kostet es weit mehr als der Bus; für eine Familie oder eine kleine Gruppe, die es sich teilt, ist der Unterschied kleiner.</p><h2>Unser Rat</h2><ul><li><strong>Die meisten Reisenden:</strong> ein Morgenbus mit Abholung am Hotel, dann nachmittags das Boot zur Phong-Nha-Höhle.</li><li><strong>Bahnfans mit Zeit:</strong> der Touristenzug plus ein Taxi ab Tho Loc.</li><li><strong>Familien, die unterwegs anhalten möchten:</strong> ein Privatwagen.</li></ul><p>Sobald Sie wissen, wann Sie ankommen, planen Sie den Rest mit unserem <a href='{guide:phong-nha-2-days}'>2-Tage-Plan für Phong Nha</a>.</p>",
+      "body": "<h2>Gehen Sie von Ihrer Ankunftszeit aus</h2><p>Am besten wählen Sie, indem Sie von dem Zeitpunkt zurückrechnen, zu dem Sie in Phong Nha sein möchten. Die meisten wollen einen Nachmittag für die Bootsfahrt zur Phong-Nha-Höhle haben und fahren deshalb morgens in Hue ab. Wenn Sie lieber gleich mit einem ganzen Tag in den Höhlen beginnen, bringt Sie ein Nachtbus noch vor dem Morgengrauen hin.</p><div class='table-wrap'><table><thead><tr><th></th><th>Bus</th><th>Touristenzug</th><th>Privatwagen</th></tr></thead><tbody><tr><th>Fahrzeit</th><td>Etwa 4 Std.</td><td>Etwa 4 Std. 40 Min.</td><td>Etwa 4 Std.</td></tr><tr><th>Abfahrt</th><td>Ihr Hotel in Hue</td><td>Bahnhof Hue</td><td>Ihr Hotel</td></tr><tr><th>Ankunft</th><td>Ort Phong Nha</td><td>Bahnhof Phong Nha, außerhalb des Ortes</td><td>Ihr Gästehaus</td></tr><tr><th>Wie oft</th><td>Viele Male am Tag und in der Nacht</td><td>Ein Zug pro Tag</td><td>Wann Sie möchten</td></tr><tr><th>Preis</th><td><a href='{route:hue-phong-nha}'>Aktuelle Preise</a></td><td>Ab etwa 260.000 VND</td><td>Am teuersten</td></tr></tbody></table></div><h2>Der Bus: die Wahl der meisten Reisenden</h2><p>Auf dieser Strecke wählen Sie zwischen drei Fahrzeugtypen: einem Limousinen-Van mit großen Sitzen, einer Limousine mit eigenen Schlafkabinen und denselben Kabinen mit Bordtoilette. Die Unterschiede lesen Sie unter <a href='{guide:limousine-vs-sleeper-bus}'>Limousine oder Schlafbus</a>.</p><ul><li><strong>Busse am Morgen und zur Mittagszeit</strong> bringen Sie rechtzeitig zum Mittagessen oder für einen Nachmittag auf dem Fluss nach Phong Nha.</li><li><strong>Abendbusse</strong> passen, wenn Sie noch einen Tag in Hue verbringen und dann eine ruhige Nacht in Phong Nha haben möchten.</li><li><strong>Busse nach Mitternacht</strong> kommen am frühen Morgen an, sodass Sie ohne verlorenen Tag mit den Höhlen beginnen.</li></ul><p>Egal, welchen Sie wählen: Das Busunternehmen holt Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab und setzt Sie im Ort Phong Nha ab. Tragen Sie Ihr Hotel im Buchungsformular ein, und wir bestätigen Ihnen die Abholung, bevor Sie bezahlen.</p><h2>Der Touristenzug</h2><p>Der Touristenzug „Phong Nha – Hue: World Heritage Journey“ fährt um 07:15 Uhr in Hue ab (Zug HQ2) und erreicht den Bahnhof Phong Nha (bis November 2026 Tho Loc genannt) um 11:55 Uhr, über Dong Ha, My Trach und Dong Hoi. Ein Polstersitz kostet ab etwa 260.000 VND (Stand: November 2026). Es ist eine langsame, landschaftlich schöne Fahrt, doch der Bahnhof liegt etwa 20 km außerhalb des Ortes Phong Nha, Sie brauchen für das letzte Stück also ein Taxi oder die Abholung durch Ihr Gästehaus. Prüfen Sie den Fahrplan vor der Reise, denn Touristenzüge können sich je nach Saison ändern. Unser <a href='{guide:hue-to-phong-nha-by-train}'>Ratgeber zur Zugreise</a> hat die Details.</p><h2>Ein Privatwagen</h2><p>Ein Auto mit Fahrer braucht etwa so lange wie der Bus und hält, wo Sie möchten. Für ein oder zwei Personen kostet es weit mehr als der Bus; für eine Familie oder eine kleine Gruppe, die es sich teilt, ist der Unterschied kleiner.</p><h2>Unser Rat</h2><ul><li><strong>Die meisten Reisenden:</strong> ein Morgenbus mit Abholung am Hotel, dann nachmittags das Boot zur Phong-Nha-Höhle.</li><li><strong>Bahnfans mit Zeit:</strong> der Touristenzug plus ein Taxi ab dem Bahnhof Phong Nha.</li><li><strong>Familien, die unterwegs anhalten möchten:</strong> ein Privatwagen.</li></ul><p>Sobald Sie wissen, wann Sie ankommen, planen Sie den Rest mit unserem <a href='{guide:phong-nha-2-days}'>2-Tage-Plan für Phong Nha</a>.</p>",
       "faq": [
         [
           "Holt mich der Bus an meinem Hotel in Hue ab?",
@@ -319,14 +335,16 @@
         ],
         [
           "Kann ich mit dem Zug nach Phong Nha fahren?",
-          "Ja, mit dem Touristenzug, einmal täglich. Er hält am Bahnhof Tho Loc außerhalb des Ortes, planen Sie dort also ein Taxi oder eine Abholung ein."
+          "Ja, mit dem Touristenzug, einmal täglich. Er hält am Bahnhof Phong Nha, etwa 20 km außerhalb des Ortes, planen Sie dort also ein Taxi oder eine Abholung ein."
         ]
       ],
       "related": [
         "phong-nha-to-hue",
         "limousine-vs-sleeper-bus",
         "phong-nha-2-days",
-        "phong-nha"
+        "phong-nha",
+        "hue-to-phong-nha-by-train",
+        "hue-to-phong-nha-by-motorbike"
       ]
     },
     "phong-nha-to-hue": {
@@ -464,7 +482,8 @@
         "paradise-cave",
         "dark-cave",
         "phong-nha-cave-boat-trip",
-        "best-time-to-visit"
+        "best-time-to-visit",
+        "where-to-stay-in-phong-nha"
       ]
     },
     "paradise-cave": {
@@ -825,6 +844,328 @@
         "hue-to-phong-nha",
         "hue",
         "phong-nha-day-trip-from-hue"
+      ]
+    },
+    "hue-phong-nha-distance": {
+      "metaTitle": "Wie weit ist Hue von Phong Nha? Entfernung und Fahrzeit",
+      "kicker": "Die Reise Hue – Phong Nha",
+      "title": "Wie weit ist Hue von Phong Nha entfernt?",
+      "lead": "Etwa 210 km auf der Straße, mit dem Bus rund vier Stunden. So sieht diese Zeit aus, und so ändert sie sich je nach Verkehrsmittel und Tageszeit.",
+      "card": "210 km und etwa 4 Stunden: die Straße, die Halte unterwegs und wie die einzelnen Reisewege im Vergleich abschneiden.",
+      "facts": [
+        [
+          "Auf der Straße",
+          "Etwa 210 km"
+        ],
+        [
+          "Mit dem Bus",
+          "Etwa 4 Stunden"
+        ],
+        [
+          "Zug + Straße",
+          "Etwa 3 Std. + 1 Std."
+        ],
+        [
+          "Abfahrten",
+          "Tag und Nacht"
+        ]
+      ],
+      "body": "<h2>Die kurze Antwort</h2><p>Der Ort Phong Nha liegt auf der Straße etwa 210 km nördlich von Hue. Ein Bus braucht etwa vier Stunden von der Tür bis in den Ort, weil er Sie an Ihrem Hotel in Hue abholt, bevor er die Stadt verlässt. Ein Privatwagen ist etwas schneller, und der Zug ist langsamer, sobald Sie das letzte Stück auf der Straße dazurechnen.</p><div class='table-wrap'><table><thead><tr><th></th><th>Entfernung</th><th>Fahrzeit</th><th>Wo Sie ankommen</th></tr></thead><tbody><tr><th>Bus</th><td>Etwa 210 km</td><td>Etwa 4 Std.</td><td>Ort Phong Nha</td></tr><tr><th>Privatwagen</th><td>Etwa 210 km</td><td>Knapp 4 Std.</td><td>Ihr Gästehaus</td></tr><tr><th>Zug nach Dong Hoi, dann Straße</th><td>Etwa 170 km mit der Bahn, dann 45 km</td><td>Etwa 3 Std., dann etwa 1 Std.</td><td>Ort Phong Nha</td></tr><tr><th>Touristenzug</th><td>Etwa 190 km mit der Bahn</td><td>Etwa 4 Std. 40 Min.</td><td>Bahnhof Phong Nha, etwa 20 km vom Ort</td></tr></tbody></table></div><h2>Wie die vier Stunden aussehen</h2><p>Der größte Teil der Fahrt folgt der großen Nord-Süd-Straße durch die Küstenebene, über Dong Ha und durch die Landschaft von Quang Tri, der Provinz, zu der heute auch das frühere Quang Binh gehört. Gegen Ende biegt der Bus ins Landesinnere ab, und die flachen Reisfelder weichen den Kalksteinbergen rund um den Son-Fluss. Dieser letzte Abschnitt ist der schönste, ein Bus bei Tag lohnt sich also, wenn Sie gern aus dem Fenster schauen.</p><ul><li><strong>Abfahrt in Hue:</strong> Bis alle an ihren Hotels abgeholt sind, vergeht etwas Zeit, bevor der Bus die Stadt verlässt.</li><li><strong>Unterwegs:</strong> Die Busse legen eine kurze Pause für die Toilette und ein Getränk ein, außer der Bus hat eine Bordtoilette.</li><li><strong>Ankunft:</strong> Der Bus hält im Ort Phong Nha, von den meisten Gästehäusern nur ein kurzer Fußweg oder eine kurze Fahrt entfernt.</li></ul><h2>Was die Fahrt verlängern kann</h2><ul><li><strong>Regen und Hochwasser:</strong> In der Regenzeit, etwa im Oktober und November, können tief gelegene Straßen nahe den Flüssen überflutet werden und alles verlangsamen.</li><li><strong>Feiertage:</strong> Rund um Tet und an langen Wochenenden sind die Straßen voller, und die Plätze sind früh ausverkauft.</li><li><strong>Reihenfolge der Abholung:</strong> Ist Ihr Hotel der erste Halt, sitzen Sie etwas länger im Bus, während die anderen abgeholt werden.</li></ul><h2>Zu welcher Tageszeit Sie losfahren</h2><p>Da die Fahrt nur etwa vier Stunden dauert, bestimmt Ihre Abfahrtszeit, wann Sie ankommen. Ein Morgenbus bringt Sie für einen Nachmittag auf dem Fluss nach Phong Nha. Ein Abendbus passt zu einer späten Ankunft und einer frühen Nachtruhe. Ein Bus nach Mitternacht bringt Sie noch vor dem Morgengrauen hin, für einen ganzen ersten Tag in den Höhlen. Unser <a href='{guide:hue-to-phong-nha}'>Ratgeber von Hue nach Phong Nha</a> erklärt jede Möglichkeit, und die aktuellen Fahrpläne zeigen die heutigen Abfahrten: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> und <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p><h2>Reicht das für einen Tagesausflug?</h2><p>Acht Stunden auf der Straße an einem Tag lassen wenig Zeit für die Höhlen. Machbar ist es, aber die meisten Reisenden haben viel mehr davon, wenn sie eine Nacht in Phong Nha bleiben. Unsere ehrliche Einschätzung lesen Sie unter <a href='{guide:phong-nha-day-trip-from-hue}'>Tagesausflug von Hue nach Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Wie viele Kilometer sind es von Hue nach Phong Nha?",
+          "Etwa 210 km auf der Straße, von der Stadt Hue bis in den Ort Phong Nha."
+        ],
+        [
+          "Wie lange fährt der Bus von Hue nach Phong Nha?",
+          "Etwa vier Stunden, einschließlich der Abholung an den Hotels in Hue und einer kurzen Pause unterwegs."
+        ],
+        [
+          "Ist Phong Nha weit von Dong Hoi entfernt?",
+          "Nein. Der Ort Phong Nha liegt etwa 45 km von Dong Hoi entfernt, rund eine Stunde auf der Straße."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "phong-nha-to-hue",
+        "phong-nha-day-trip-from-hue",
+        "dong-hoi-to-phong-nha"
+      ]
+    },
+    "hue-to-phong-nha-by-train": {
+      "metaTitle": "Mit dem Zug von Hue nach Phong Nha: Touristenzug und Dong Hoi",
+      "kicker": "Weitere Reisewege",
+      "title": "Mit dem Zug von Hue nach Phong Nha",
+      "lead": "Im Ort Phong Nha gibt es keinen Bahnhof, aber zwei Arten von Zügen bringen Sie in die Nähe. So funktioniert jede davon, und so legen Sie das letzte Stück zurück.",
+      "card": "Der tägliche Touristenzug zum Bahnhof Phong Nha, reguläre Züge nach Dong Hoi und wie Sie von dort jeweils in den Ort kommen.",
+      "facts": [
+        [
+          "Touristenzug",
+          "Einmal täglich pro Richtung"
+        ],
+        [
+          "Hue → Dong Hoi",
+          "Etwa 3 Stunden"
+        ],
+        [
+          "Letztes Stück",
+          "20–45 km auf der Straße"
+        ],
+        [
+          "Abholung am Hotel",
+          "Nein, ab Bahnhof Hue"
+        ]
+      ],
+      "body": "<h2>Zwei Wege mit der Bahn</h2><p>Der Ort Phong Nha hat keinen eigenen Bahnhof. Mit dem Zug nehmen Sie entweder den Touristenzug zum Bahnhof Phong Nha, etwa 20 km vom Ort entfernt, oder einen regulären Nord-Süd-Zug nach Dong Hoi, etwa 45 km entfernt. In beiden Fällen legen Sie den Rest der Reise auf der Straße zurück.</p><div class='table-wrap'><table><thead><tr><th></th><th>Touristenzug</th><th>Regulärer Zug nach Dong Hoi</th></tr></thead><tbody><tr><th>Züge pro Tag</th><td>Einer pro Richtung</td><td>Mehrere, tagsüber und nachts</td></tr><tr><th>Zeit im Zug</th><td>Etwa 4 Std. 40 Min. (nach Phong Nha), 4 Std. 10 Min. (zurück)</td><td>Etwa 3 Stunden</td></tr><tr><th>Sie steigen aus in</th><td>Bahnhof Phong Nha</td><td>Bahnhof Dong Hoi</td></tr><tr><th>Dann in den Ort</th><td>Etwa 20 km mit Taxi oder Abholung</td><td>Etwa 45 km mit Bus, Taxi oder Abholung</td></tr></tbody></table></div><h2>Der Touristenzug</h2><p>Der Touristenzug „Phong Nha – Hue: World Heritage Journey“ fährt seit 2026. Zug HQ2 fährt um 07:15 Uhr in Hue ab und kommt um 11:55 Uhr an; Zug HQ1 fährt um 13:15 Uhr am Bahnhof Phong Nha ab und erreicht Hue um 17:25 Uhr. Unterwegs hält er in Dong Ha und in My Trach, dem Bahnhof für die Tunnel von Vinh Moc. Er hat acht Wagen, darunter Wagen mit Sitzen, die sich zum Fenster drehen lassen, einen VIP-Wagen und einen Wagen für Essen und Unterhaltung.</p><p>Der Bahnhof, an dem er endet, hieß früher Tho Loc. Im November 2026 wurde er in Bahnhof Phong Nha umbenannt, ältere Fahrpläne und manche Buchungsseiten verwenden daher eventuell noch den alten Namen. Er liegt außerhalb des Ortes, organisieren Sie also ein Taxi oder bitten Sie Ihr Gästehaus, Sie abzuholen.</p><h2>Reguläre Züge nach Dong Hoi</h2><p>Die Züge zwischen Hanoi und Ho-Chi-Minh-Stadt halten sowohl in Hue als auch in Dong Hoi, und die Fahrt dauert etwa drei Stunden. Mit mehreren Abfahrten am Tag ist das die flexiblere Bahnvariante. Von Dong Hoi haben Sie noch etwa eine Stunde auf der Straße bis Phong Nha: mit dem Linienbus B4, einem Taxi oder einer Abholung durch Ihr Gästehaus. Unser <a href='{guide:dong-hoi-to-phong-nha}'>Ratgeber von Dong Hoi nach Phong Nha</a> erklärt jede Möglichkeit.</p><h2>Zug oder Bus?</h2><ul><li><strong>Wählen Sie den Zug,</strong> wenn die Fahrt für Sie Teil der Reise ist: große Fenster, Platz zum Herumgehen und beim Touristenzug ein Halt nahe den Tunneln von Vinh Moc.</li><li><strong>Wählen Sie den Bus,</strong> wenn Sie die einfachste Anreise möchten. Er holt Sie an Ihrem Hotel in Hue ab, setzt Sie im Ort Phong Nha ab und fährt viele Male am Tag und in der Nacht, sodass am Ende kein Umsteigen nötig ist.</li></ul><p>Vergleichen Sie die heutigen Busse im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>, oder lesen Sie <a href='{guide:hue-to-phong-nha}'>Bus, Zug oder Auto</a> für den vollständigen Vergleich.</p><h2>Tipps für die Zugfahrt</h2><ul><li>Kaufen Sie die Fahrkarten am Bahnhof oder über die offiziellen Verkaufskanäle der Vietnamesischen Eisenbahn, und prüfen Sie den Fahrplan einige Tage vorher, denn Touristenzüge können sich je nach Saison ändern.</li><li>Seien Sie 30 Minuten früher mit Ihrem Reisepass am Bahnhof Hue.</li><li>Organisieren Sie das letzte Stück vor der Reise, besonders wenn Sie in Dong Hoi nach dem letzten Linienbus am späten Nachmittag ankommen.</li></ul>",
+      "faq": [
+        [
+          "Gibt es in Phong Nha einen Bahnhof?",
+          "Nicht im Ort. Der Touristenzug endet am Bahnhof Phong Nha, etwa 20 km entfernt, und reguläre Züge halten in Dong Hoi, etwa 45 km entfernt."
+        ],
+        [
+          "Wie heißt der Bahnhof Tho Loc heute?",
+          "Bahnhof Phong Nha. Der Name hat sich im November 2026 geändert, ältere Fahrpläne nennen eventuell noch Tho Loc."
+        ],
+        [
+          "Ist der Zug schneller als der Bus?",
+          "Nein. Mit der Fahrt auf der Straße am Ende dauert der Zug genauso lange wie der Bus oder länger. Der Bus holt Sie außerdem an Ihrem Hotel in Hue ab."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "dong-hoi-to-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-phong-nha-distance"
+      ]
+    },
+    "hue-to-phong-nha-by-motorbike": {
+      "metaTitle": "Mit dem Motorrad von Hue nach Phong Nha: Routen und Sicherheit",
+      "kicker": "Weitere Reisewege",
+      "title": "Mit dem Motorrad von Hue nach Phong Nha",
+      "lead": "Die Fahrt nach Norden zu den Höhlen ist eine der klassischen Touren in Zentralvietnam. Hier sind die drei wichtigsten Routen, wie jede davon ist und wann der Bus die bessere Idee ist.",
+      "card": "Die Küstenstraße, die ruhigen Nebenstraßen vorbei an Vinh Moc und die Ho-Chi-Minh-Straße im Westen: Entfernungen und was Sie erwartet.",
+      "facts": [
+        [
+          "Schnellste Route",
+          "Etwa 210 km"
+        ],
+        [
+          "Nebenstraßen an der Küste",
+          "Etwa 240 km"
+        ],
+        [
+          "Ho-Chi-Minh-Straße West",
+          "Etwa 300 km"
+        ],
+        [
+          "Führerschein",
+          "Muss in Vietnam gültig sein"
+        ]
+      ],
+      "body": "<h2>Drei Wege nach Norden</h2><p>Zwischen Hue und Phong Nha haben Motorradfahrer drei Hauptrouten. Sie unterscheiden sich viel mehr im Fahrgefühl als in der Entfernung.</p><div class='table-wrap'><table><thead><tr><th></th><th>Hauptstraße</th><th>Nebenstraßen an der Küste</th><th>Ho-Chi-Minh-Straße West</th></tr></thead><tbody><tr><th>Entfernung</th><td>Etwa 210 km</td><td>Etwa 240 km</td><td>Etwa 300 km</td></tr><tr><th>Fahrzeit</th><td>Ein halber Tag</td><td>Ein ganzer Tag mit Pausen</td><td>Ein langer Tag oder zwei</td></tr><tr><th>Verkehr</th><td>Dicht, mit Lastwagen und Bussen</td><td>Wenig</td><td>Sehr wenig</td></tr><tr><th>Unterwegs</th><td>Ortschaften und Tankstellen</td><td>Zitadelle von Quang Tri, Tunnel von Vinh Moc, Strände</td><td>Dschungel, Berge, wenige Dörfer</td></tr></tbody></table></div><h2>Die Hauptstraße</h2><p>Der schnellste Weg folgt der Nationalstraße durch die Küstenebene über Dong Ha. Die Orientierung ist einfach, und es gibt überall Benzin und Essen, aber Sie teilen die Straße mit Lastwagen und Fernbussen, und die Landschaft besteht meist aus Ortschaften und Feldern. Nur wenige Fahrer wählen sie zum Vergnügen.</p><h2>Die Nebenstraßen an der Küste</h2><p>Entspannter ist es abseits der Nationalstraße auf kleineren Straßen nahe dem Meer. Sie können an der alten Zitadelle von Quang Tri, an den Tunneln von Vinh Moc an der Küste und in ruhigen Fischerdörfern halten und dann für das letzte Stück zum Son-Fluss ins Landesinnere abbiegen. Das ergibt einen schönen ganzen Tag. Unser <a href='{guide:dmz-between-hue-and-phong-nha}'>Ratgeber zur DMZ</a> beschreibt die Sehenswürdigkeiten am Weg.</p><h2>Die Ho-Chi-Minh-Straße im Westen</h2><p>Die landschaftlich schönste und die abgelegenste Route. Der Westzweig der Ho-Chi-Minh-Straße führt durch Berge und Wald nahe der Grenze zu Laos, mit langen Abschnitten fast ohne Verkehr. Fahrer, die sie kennen, warnen, dass die Tankstellen weit auseinanderliegen, der Handyempfang stellenweise wegfällt und Unterkünfte selten sind. Fahren Sie also früh los, mit vollem Tank und genug Zeitreserve. Loser Schotter in Kurven und Tiere auf der Straße sind häufige Gefahren.</p><h2>Bevor Sie losfahren</h2><ul><li><strong>Führerschein und Versicherung:</strong> Sie brauchen einen Führerschein, der in Vietnam für das Motorrad gilt, das Sie fahren. Viele Reiseversicherungen decken Fahrten ohne einen solchen Führerschein nicht ab.</li><li><strong>Wetter:</strong> In der Regenzeit, etwa im Oktober und November, macht starker Regen die Bergstraßen rutschig, und tief gelegene Straßen können überflutet werden. Prüfen Sie am Vortag die Wettervorhersage.</li><li><strong>Tageslicht:</strong> Planen Sie, vor Einbruch der Dunkelheit anzukommen, besonders auf der westlichen Route.</li><li><strong>Ein einfacherer Weg:</strong> Viele Reisende nehmen einen einheimischen Fahrer, der fährt, während sie hinten sitzen, und genießen so die Landschaft ohne den Stress.</li></ul><h2>Oder mit dem Bus hin und vor Ort fahren</h2><p>Wenn Sie vor allem im Höhlengebiet fahren möchten, nehmen Sie den Bus ab Hue, der Sie an Ihrem Hotel abholt, und mieten Sie in Phong Nha ein Motorrad oder ein Fahrrad. Die Runden um den Ort, durch das Bong-Lai-Tal und am Fluss entlang, gehören zu den schönsten kurzen Touren der Region. Siehe <a href='{guide:things-to-do-in-phong-nha}'>Sehenswürdigkeiten und Aktivitäten in Phong Nha</a> und die heutigen Busse im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Wie lange fährt man mit dem Motorrad von Hue nach Phong Nha?",
+          "Einen halben Tag auf der Hauptstraße (etwa 210 km), einen ganzen Tag mit Pausen auf den Nebenstraßen an der Küste und einen langen Tag oder zwei auf der Ho-Chi-Minh-Straße im Westen (etwa 300 km)."
+        ],
+        [
+          "Welche Route ist landschaftlich am schönsten?",
+          "Der Westzweig der Ho-Chi-Minh-Straße, durch Berge und Wald. Sie ist auch die abgelegenste, mit wenigen Tankstellen."
+        ],
+        [
+          "Kann ich in Phong Nha Motorrad fahren, ohne von Hue aus zu fahren?",
+          "Ja. Viele Reisende nehmen den Bus nach Phong Nha und mieten dort ein Motorrad oder Fahrrad für die Runden um den Ort."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-to-phong-nha",
+        "best-time-to-visit"
+      ]
+    },
+    "dong-hoi-to-phong-nha": {
+      "metaTitle": "Von Dong Hoi nach Phong Nha: Flughafen, Bahnhof, Bus und Taxi",
+      "kicker": "Weitere Reisewege",
+      "title": "Von Dong Hoi nach Phong Nha: Flughafen, Bahnhof und Bus",
+      "lead": "Dong Hoi hat den nächstgelegenen Flughafen und den wichtigsten Bahnhof für Phong Nha, etwa 45 km entfernt. So legen Sie diese letzte Stunde zurück.",
+      "card": "Der Linienbus B4, Taxis und Abholungen ab Flughafen und Bahnhof Dong Hoi, und der einfachere Weg ab Hue.",
+      "facts": [
+        [
+          "Entfernung",
+          "Etwa 45 km"
+        ],
+        [
+          "Auf der Straße",
+          "Etwa 1 Stunde"
+        ],
+        [
+          "Linienbus",
+          "B4, etwa stündlich"
+        ],
+        [
+          "Flughafen",
+          "Inlandsflüge"
+        ]
+      ],
+      "body": "<h2>Welche Rolle Dong Hoi spielt</h2><p>Dong Hoi ist die Küstenstadt, die Phong Nha am nächsten liegt. Sie hat einen Flughafen etwa 6 km nördlich des Zentrums, mit Inlandsflügen aus Hanoi und Ho-Chi-Minh-Stadt, und einen Bahnhof an der Nord-Süd-Strecke. Der Ort Phong Nha liegt etwa 45 km landeinwärts, rund eine Stunde auf der Straße.</p><h2>Ihre Möglichkeiten im Überblick</h2><div class='table-wrap'><table><thead><tr><th></th><th>Fahrzeit</th><th>Gut für</th><th>Achten Sie auf</th></tr></thead><tbody><tr><th>Linienbus B4</th><td>Etwa 1 bis 1,5 Stunden</td><td>Wenig Gepäck, kleines Budget</td><td>Fährt nur tagsüber, wenig Platz für Taschen</td></tr><tr><th>Taxi</th><td>Etwa 1 Stunde</td><td>Jede Tageszeit, Gruppen</td><td>Vorher Preis vereinbaren oder Taxameter nutzen</td></tr><tr><th>Abholung durch das Gästehaus</th><td>Etwa 1 Stunde</td><td>Späte Ankunft, Familien</td><td>Einen Tag vorher buchen</td></tr><tr><th>Fahrdienst-Apps</th><td>Etwa 1 Stunde</td><td>Fester Preis, vorher angezeigt</td><td>Wenige Autos, lange Wartezeiten zu Stoßzeiten</td></tr></tbody></table></div><h2>Der Linienbus B4</h2><p>Der B4 fährt etwa stündlich vom frühen Morgen bis zum späten Nachmittag zwischen Dong Hoi und Phong Nha, und der Fahrpreis beträgt einige Zehntausend Dong, die Sie im Bus bezahlen. Er hält überall, wo Fahrgäste ihn heranwinken, kann also langsam sein, und es gibt wenig Platz für große Taschen. Wenn Sie nach dem letzten Bus ankommen, planen Sie ein Taxi oder eine Abholung ein.</p><ul><li><strong>Vom Bahnhof:</strong> Der B4 fährt in der Nähe des Busbahnhofs von Dong Hoi ab, der vom Bahnhof zu Fuß erreichbar ist; fragen Sie am Bahnhof oder in Ihrem Gästehaus nach der genauen Haltestelle.</li><li><strong>Vom Flughafen:</strong> Die meisten Besucher nehmen ein Taxi oder eine vorab gebuchte Abholung, besonders mit Gepäck.</li></ul><h2>Taxis und Abholung</h2><p>Am Flughafen und am Bahnhof warten Taxis. Nehmen Sie ein Taxi mit Taxameter oder vereinbaren Sie vor der Abfahrt den Gesamtpreis bis Phong Nha, denn Fahrer am Ausgang verlangen manchmal weit mehr als den üblichen Fahrpreis. Viele Gästehäuser in Phong Nha organisieren ein Auto, wenn Sie einen Tag vorher fragen. Das ist die einfachste Wahl bei einem späten Flug oder Zug.</p><h2>Sie kommen aus Hue? Lassen Sie Dong Hoi aus</h2><p>Wenn Sie in Hue starten, fährt der Bus direkt in den Ort Phong Nha und holt Sie vorher an Ihrem Hotel ab, sodass Sie unterwegs nicht umsteigen müssen. Vergleichen Sie die Abfahrten im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>. In der Gegenrichtung setzt Sie der <a href='{route:phong-nha-hue}'>Bus von Phong Nha nach Hue</a> an Ihrem Hotel in Hue ab, ein gutes nächstes Ziel nach einem Flug nach Dong Hoi.</p><h2>Von Phong Nha zum Flug oder Zug</h2><p>Rechnen Sie mindestens eine Stunde für die Straße und planen Sie einen großzügigen Puffer vor Ihrem Flug oder Zug ein, denn Verkehr und Regen können die Fahrt verlangsamen. Der letzte B4 zurück nach Dong Hoi fährt am späten Nachmittag.</p>",
+      "faq": [
+        [
+          "Wie weit ist Phong Nha vom Flughafen Dong Hoi entfernt?",
+          "Etwa 45 km, rund eine Stunde mit dem Auto. Der Flughafen liegt etwa 6 km nördlich der Stadt Dong Hoi."
+        ],
+        [
+          "Gibt es einen Bus von Dong Hoi nach Phong Nha?",
+          "Ja, der Linienbus B4 fährt tagsüber etwa stündlich. Er ist günstig, aber langsam, mit wenig Platz für große Taschen."
+        ],
+        [
+          "Muss ich von Hue aus über Dong Hoi fahren?",
+          "Nein. Die Busse aus Hue fahren direkt in den Ort Phong Nha und holen Sie an Ihrem Hotel in Hue ab."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha-by-train",
+        "hue-phong-nha-distance",
+        "where-to-stay-in-phong-nha",
+        "phong-nha-to-hue"
+      ]
+    },
+    "where-to-stay-in-phong-nha": {
+      "metaTitle": "Unterkunft in Phong Nha: Wo übernachten? Ort, Fluss, Bong Lai",
+      "kicker": "Phong Nha",
+      "title": "Wo übernachten in Phong Nha?",
+      "lead": "Phong Nha ist klein, aber wo Sie schlafen, prägt Ihren Aufenthalt: die lebhafte Hauptstraße, das ruhige Flussufer oder Reisfelder auf dem Land. So treffen Sie die Wahl.",
+      "card": "Ortszentrum, Flussufer, Bong-Lai-Tal oder das Land: für wen sich jede Gegend eignet und wie Sie sich fortbewegen.",
+      "facts": [
+        [
+          "Größte Auswahl",
+          "Ort und Flussufer"
+        ],
+        [
+          "Am ruhigsten",
+          "Bong Lai und Reisfelder"
+        ],
+        [
+          "Der Bus hält im",
+          "Ort Phong Nha"
+        ],
+        [
+          "Aufenthalt",
+          "2–3 Nächte"
+        ]
+      ],
+      "body": "<h2>Die Gegenden im Überblick</h2><div class='table-wrap'><table><thead><tr><th></th><th>Wo</th><th>Geeignet für</th><th>Bedenken Sie</th></tr></thead><tbody><tr><th>Ortszentrum</th><td>Die Hauptstraße, etwa 1 km vom Bootsanleger</td><td>Backpacker, kurze Aufenthalte, ohne eigenes Fahrzeug</td><td>Belebter und abends lauter</td></tr><tr><th>Flussufer</th><td>Am Son-Fluss, nahe am Ort</td><td>Paare und Familien</td><td>Weiter verstreut</td></tr><tr><th>Bong-Lai-Tal</th><td>Etwa 8 km vom Ort</td><td>Längere Aufenthalte, Natur, Farmstays</td><td>Sie brauchen ein Rad oder ein Fahrzeug</td></tr><tr><th>Reisfelder auf dem Land</th><td>Dörfer östlich des Ortes</td><td>Ruhe, Aussicht, gutes Preis-Leistungs-Verhältnis</td><td>Die wenigsten Läden und Restaurants</td></tr><tr><th>Dong Hoi</th><td>Etwa 45 km entfernt, an der Küste</td><td>Strandhotels, ein kurzer Besuch</td><td>Weit weg von den Höhlen</td></tr></tbody></table></div><h2>Ortszentrum</h2><p>An der Hauptstraße von Phong Nha liegen die meisten Hostels, Gästehäuser, Cafés und Tourbüros, und der Anleger für das Boot zur Phong-Nha-Höhle ist ganz in der Nähe. Wenn Sie ein oder zwei Nächte bleiben, mit dem Bus ankommen und Touren im Ort buchen, ist das der einfachste Ausgangspunkt: Sie erreichen fast alles zu Fuß.</p><h2>Flussufer</h2><p>Gästehäuser am Son-Fluss nahe dem Ort bieten Blick auf den Fluss, Schwimmen und Kajakfahren direkt vom Ufer und ruhigere Nächte, und die Restaurants sind trotzdem nah. Ein guter Mittelweg für Paare und Familien.</p><h2>Bong-Lai-Tal und das Land</h2><p>Farmstays und Homestays zwischen den Reisfeldern, ein paar Kilometer außerhalb des Ortes, sind der Grund, warum sich viele Reisende in Phong Nha verlieben. Die Morgen sind still, der Blick ist weit, und Sie erleben das Dorfleben aus der Nähe. Der Nachteil ist die Entfernung: Für Essen und Touren sind Sie auf ein Fahrrad, ein Motorrad oder den Fahrdienst des Gästehauses angewiesen. Viele Unterkünfte leihen ihren Gästen Fahrräder.</p><h2>An der Parkstraße und der Ho-Chi-Minh-Straße</h2><p>Am ruhigen Ende des Ortes, nahe der Straße in den Nationalpark, und an der Ho-Chi-Minh-Straße östlich des Ortes finden Sie ruhigere Lodges, manche mit Pool oder Blick auf einen See. Sie passen zu Reisenden, die mehr Zeit in ihrer Unterkunft verbringen möchten.</p><h2>Vom Bus zur Unterkunft</h2><p>Die Busse aus Hue halten im Ort Phong Nha. Wenn Sie im Zentrum oder am Flussufer wohnen, können Sie meist zu Fuß gehen oder eine kurze Fahrt nehmen. Wenn Sie auf dem Land wohnen, nennen Sie Ihrem Gästehaus die Ankunftszeit Ihres Busses und fragen Sie, ob man Sie abholen kann, denn Taxis und Autos von Fahrdienst-Apps sind in der Gegend selten. Die Ankunftszeit Ihres Busses finden Sie im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>.</p><h2>Wie lange Sie bleiben sollten</h2><p>Zwei oder drei Nächte passen für die meisten Besucher: ein Tag für die Phong-Nha-Höhle und die Paradieshöhle, einer für die Dark Cave, eine Wanderung oder das Land. Unser <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a> legt diese Nächte passend zu den Busabfahrten an.</p>",
+      "faq": [
+        [
+          "Welche Gegend ist zum Übernachten in Phong Nha am besten?",
+          "Für einen kurzen Aufenthalt ohne eigenes Fahrzeug das Ortszentrum oder das nahe Flussufer. Für einen ruhigeren Aufenthalt mit Aussicht ein Farmstay im Bong-Lai-Tal oder in den Reisfeldern östlich des Ortes."
+        ],
+        [
+          "Lohnt es sich, stattdessen in Dong Hoi zu übernachten?",
+          "Nur wenn Sie den Strand oder ein großes Hotel möchten. Dong Hoi liegt etwa 45 km von den Höhlen entfernt, jeder Besuch bedeutet also eine Stunde pro Richtung."
+        ],
+        [
+          "Wo setzt mich der Bus aus Hue ab?",
+          "Im Ort Phong Nha. Wenn Sie außerhalb des Ortes wohnen, bitten Sie Ihr Gästehaus, Sie dort abzuholen."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "phong-nha-2-days",
+        "phong-nha",
+        "hue-to-phong-nha"
+      ]
+    },
+    "things-to-do-in-phong-nha": {
+      "metaTitle": "Phong Nha Sehenswürdigkeiten: Höhlen, Radtouren, Quellen & mehr",
+      "kicker": "Phong Nha",
+      "title": "Sehenswürdigkeiten und Aktivitäten in Phong Nha",
+      "lead": "Die Höhlen stehen an erster Stelle, aber Phong Nha bietet auch Flüsse, Reisfelder, Quellen und Dschungel. Das lässt sich rund um die Höhlen einplanen.",
+      "card": "Die schönsten Höhlen, Radfahren im Bong-Lai-Tal, die Mooc-Quelle, der Botanische Garten, Kajakfahren und längere Touren.",
+      "facts": [
+        [
+          "Nicht verpassen",
+          "Paradieshöhle"
+        ],
+        [
+          "Am einfachsten",
+          "Phong-Nha-Höhle mit dem Boot"
+        ],
+        [
+          "Freier Tag",
+          "Radtour über Land"
+        ],
+        [
+          "Beste Monate",
+          "Frühling bis Spätsommer"
+        ]
+      ],
+      "body": "<h2>Die Höhlen</h2><p>Die meisten kommen wegen der Höhlen, und jede ist ein anderes Erlebnis. Wählen Sie zwei oder drei aus:</p><ul><li><strong>Paradieshöhle:</strong> eine riesige trockene Höhle entlang eines langen Holzstegs. Wenn Sie nur eine sehen, dann diese. Lesen Sie <a href='{guide:paradise-cave}'>unseren Ratgeber zur Paradieshöhle</a>.</li><li><strong>Phong-Nha-Höhle:</strong> eine ruhige Bootsfahrt den Son-Fluss hinauf und in die Höhle hinein. Einfach für jedes Alter. Siehe <a href='{guide:phong-nha-cave-boat-trip}'>Phong-Nha-Höhle mit dem Boot</a>.</li><li><strong>Dark Cave:</strong> Seilrutsche, Schwimmen und ein Schlammbad im Dunkeln. Die aktive Wahl. Siehe <a href='{guide:dark-cave}'>Dark Cave</a>.</li><li><strong>Expeditionen:</strong> Höhlentouren mit Übernachtung und Son Doong, lange im Voraus gebucht. Siehe <a href='{guide:son-doong-cave}'>Son Doong und Höhlenexpeditionen</a>.</li></ul><h2>Radtour durch das Bong-Lai-Tal</h2><p>Leihen oder mieten Sie an einem freien Vormittag ein Fahrrad und fahren Sie durch die Reisfelder und Dörfer des Bong-Lai-Tals, eine Runde von etwa 15 km. Einfache Lokale und Badestellen am Fluss entlang des Weges machen sie zur gemütlichsten Art, das Land zu erleben. Mit dem Motorrad verbinden längere Runden von 40 bis 50 km die Höhlen, Brücken und Nebenstraßen rund um den Ort.</p><h2>Mooc-Quelle und Botanischer Garten</h2><p>An der Straße westlich des Ortes liegen zwei leicht erreichbare Naturziele. Im Botanischen Garten führen markierte Wege durch den Wald zum Gio-Wasserfall. Weiter entfernt bietet die Mooc-Quelle klares Wasser zum Schwimmen und Kajakfahren in den warmen Monaten. Eintrittspreise, Öffnungszeiten und wie Sie beides verbinden, lesen Sie unter <a href='{guide:mooc-spring-and-botanic-garden}'>Mooc-Quelle und Botanischer Garten</a>.</p><h2>Auf dem Fluss</h2><p>Der Son-Fluss fließt direkt am Ort vorbei. Mehrere Gästehäuser am Ufer haben Kajaks oder eine Badestelle, und ein Abend am Wasser gehört zum Reiz eines Aufenthalts hier.</p><h2>Längere Touren und Tagesausflüge</h2><ul><li><strong>Die Ho-Chi-Minh-Straße im Westen:</strong> eine Runde von einem oder zwei Tagen durch Berge und Wald für sichere Fahrer.</li><li><strong>Die Strände von Dong Hoi:</strong> Die Küste liegt etwa 45 km entfernt, wenn Sie einen Tag am Meer verbringen möchten.</li><li><strong>Die DMZ:</strong> Die Tunnel von Vinh Moc und die frühere Grenze liegen zwischen Phong Nha und Hue. Siehe <a href='{guide:dmz-between-hue-and-phong-nha}'>den Ratgeber zur DMZ</a>.</li></ul><h2>Ihre Tage planen</h2><p>Mit zwei vollen Tagen sehen Sie am ersten die Phong-Nha-Höhle und die Paradieshöhle, am zweiten die Dark Cave, eine Wanderung oder das Land. Unser <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a> legt das passend zu den Busabfahrten an. In der Regenzeit, etwa von September bis Dezember, können bei Hochwasser Bootstouren und einige Höhlen geschlossen sein, lesen Sie also vor der Buchung <a href='{guide:best-time-to-visit}'>die beste Reisezeit</a>. Wenn Sie so weit sind, zeigt der <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a> die heutigen Busse.</p>",
+      "faq": [
+        [
+          "Was kann man in Phong Nha außer Höhlen unternehmen?",
+          "Radfahren im Bong-Lai-Tal, Schwimmen an der Mooc-Quelle, die Wanderung im Botanischen Garten zum Gio-Wasserfall, Kajakfahren auf dem Son-Fluss und längere Motorradrunden."
+        ],
+        [
+          "Welche Höhle sollte ich sehen, wenn ich nur einen Tag habe?",
+          "Die Paradieshöhle, und die Phong-Nha-Höhle mit dem Boot, wenn Sie Zeit für zwei haben. Beide lassen sich ohne Tour leicht besuchen."
+        ],
+        [
+          "Wie viele Tage brauche ich in Phong Nha?",
+          "Zwei oder drei Nächte, damit haben Sie zwei volle Tage für die Höhlen und das Land."
+        ]
+      ],
+      "related": [
+        "where-to-stay-in-phong-nha",
+        "mooc-spring-and-botanic-garden",
+        "phong-nha-2-days",
+        "paradise-cave"
+      ]
+    },
+    "mooc-spring-and-botanic-garden": {
+      "metaTitle": "Mooc-Quelle und Botanischer Garten Phong Nha: Eintritt & Zeiten",
+      "kicker": "Phong Nha",
+      "title": "Die Mooc-Quelle und der Botanische Garten von Phong Nha",
+      "lead": "Zwei leicht erreichbare Naturziele an derselben Straße westlich von Phong Nha: eine Waldwanderung zu einem Wasserfall und eine klare Quelle zum Schwimmen und Kajakfahren.",
+      "card": "Eintrittspreise, Öffnungszeiten, Wanderwege und die beste Jahreszeit für den Botanischen Garten und die Mooc-Quelle.",
+      "facts": [
+        [
+          "Botanischer Garten",
+          "80.000 VND"
+        ],
+        [
+          "Mooc-Quelle",
+          "Ab 80.000 VND"
+        ],
+        [
+          "Vom Ort",
+          "Etwa 12 und 24 km"
+        ],
+        [
+          "Schwimmen",
+          "April bis September"
+        ]
+      ],
+      "body": "<h2>Warum sich der Besuch lohnt</h2><p>Nach einem Tag unter der Erde zeigen diese beiden Orte die andere Seite des Nationalparks: hohen Wald, Bäche und Wasserfälle. Sie liegen an derselben Strecke westlich des Ortes, sodass Sie beide an einem Tag mit dem Motorrad, dem Taxi oder mit einem Fahrer besuchen können.</p><h2>Der Botanische Garten und der Gio-Wasserfall</h2><p>Der Botanische Garten von Phong Nha liegt bei Km 9 an der Straße 20 Quyet Thang, etwa 12 km vom Zentrum von Phong Nha. Markierte Wege beginnen am Ausstellungshaus und führen durch den Wald zum etwa 30 m hohen Gio-Wasserfall, wo Sie sich im Becken darunter abkühlen können. Die Felsen sind rutschig, tragen Sie also Schuhe mit gutem Profil.</p><div class='table-wrap'><table><thead><tr><th>Route</th><th>Ziel</th><th>Dauer</th></tr></thead><tbody><tr><td>Kurz</td><td>Gio-Wasserfall</td><td>30–60 Min.</td></tr><tr><td>Mittel</td><td>Vang-Anh-See und Gio-Wasserfall</td><td>70–90 Min.</td></tr><tr><td>Lang</td><td>See, Aussichtshügel und Gio-Wasserfall</td><td>2–3 Stunden</td></tr></tbody></table></div><ul><li><strong>Eintritt:</strong> 80.000 VND pro Person; Kinder unter 1,3 m frei. Eine längere geführte Route von etwa 5 km kostet 120.000 VND zuzüglich Guide und muss im Voraus gebucht werden.</li><li><strong>Öffnungszeiten:</strong> 7:00 bis 17:00 Uhr. Gehen Sie am Vormittag, wenn es kühler und ruhiger ist.</li></ul><h2>Die Mooc-Quelle</h2><p>An der Mooc-Quelle (Suoi Nuoc Mooc) tritt unterirdisches Wasser zutage und bildet einen klaren, kühlen Bach im Wald. Der Weg dorthin folgt der Straße 20 und dann dem Westzweig der Ho-Chi-Minh-Straße, etwa 24 km vom touristischen Zentrum von Phong Nha, und führt unterwegs am Botanischen Garten vorbei. Sie können schwimmen, Kajak fahren, in die tieferen Becken springen und im Restaurant vor Ort essen.</p><div class='table-wrap'><table><thead><tr><th>Paket (pro Person)</th><th>April–September</th><th>Oktober–März</th></tr></thead><tbody><tr><td>Nur Besichtigung</td><td>80.000 VND</td><td>Am Eingang erfragen</td></tr><tr><td>Ghenh Mooc oder Ghenh Chum</td><td>160.000 VND</td><td>130.000 VND</td></tr><tr><td>Ghenh Mooc und Ghenh Chum</td><td>220.000 VND</td><td>180.000 VND</td></tr></tbody></table></div><ul><li><strong>Öffnungszeiten:</strong> täglich, im Sommer 7:45 bis 16:30 Uhr und im Winter 8:00 bis 15:30 Uhr. Planen Sie etwa vier Stunden ein.</li><li><strong>Saison:</strong> April bis August ist am besten zum Schwimmen. Etwa von Dezember bis Februar ist das Wasser meist zu kalt zum Schwimmen, Kajakfahren ist aber weiterhin möglich.</li><li><strong>Blüten:</strong> Im zeitigen Frühjahr blühen gelbe Vang-Anh-Blüten am Bach entlang.</li></ul><p>Die Preise sind die vom Nationalpark veröffentlichten; fragen Sie am Eingang nach, denn sie können sich ändern.</p><h2>Ein Tag, der beides verbindet</h2><ol><li>Fahren Sie am Vormittag in Phong Nha los und gehen Sie im Botanischen Garten die kurze oder mittlere Route.</li><li>Fahren Sie weiter zur Mooc-Quelle, zum Schwimmen und zum Mittagessen im Restaurant.</li><li>Am späten Nachmittag sind Sie zurück im Ort, rechtzeitig zum Abendessen am Fluss.</li></ol><p>Für den Rest Ihres Aufenthalts lesen Sie <a href='{guide:things-to-do-in-phong-nha}'>Sehenswürdigkeiten und Aktivitäten in Phong Nha</a> und <a href='{guide:where-to-stay-in-phong-nha}'>wo Sie übernachten</a>. Busse aus Hue kommen mehrmals täglich im Ort an: <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Was kostet der Eintritt an der Mooc-Quelle?",
+          "Ab 80.000 VND nur für die Besichtigung. Pakete mit Schwimmen und Kajakfahren an Ghenh Mooc oder Ghenh Chum kosten von April bis September 160.000 VND und von Oktober bis März 130.000 VND, für beide 220.000 / 180.000 VND."
+        ],
+        [
+          "Kann man im Winter an der Mooc-Quelle schwimmen?",
+          "Meist nicht angenehm: Etwa von Dezember bis Februar ist das Wasser kalt. Kajakfahren ist weiterhin möglich."
+        ],
+        [
+          "Wie weit ist der Botanische Garten vom Ort Phong Nha entfernt?",
+          "Etwa 12 km, bei Km 9 an der Straße 20 Quyet Thang. Die Mooc-Quelle liegt weiter auf demselben Weg, etwa 24 km vom Ort."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "paradise-cave",
+        "where-to-stay-in-phong-nha",
+        "best-time-to-visit"
       ]
     }
   }

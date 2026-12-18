@@ -26,6 +26,16 @@
         ]
       },
       {
+        "title": "Outras formas de viajar",
+        "desc": "A distância entre Hue e Phong Nha, como ir de trem ou de moto e como chegar a partir de Dong Hoi.",
+        "items": [
+          "hue-phong-nha-distance",
+          "hue-to-phong-nha-by-train",
+          "hue-to-phong-nha-by-motorbike",
+          "dong-hoi-to-phong-nha"
+        ]
+      },
+      {
         "title": "Escolhendo o seu ônibus",
         "desc": "Os tipos de ônibus desta rota, como é a viagem e dicas práticas para o dia em que você viaja.",
         "items": [
@@ -39,7 +49,10 @@
         "desc": "O que ver, comer e fazer em Hue e em Phong Nha.",
         "items": [
           "hue",
-          "phong-nha"
+          "phong-nha",
+          "where-to-stay-in-phong-nha",
+          "things-to-do-in-phong-nha",
+          "mooc-spring-and-botanic-garden"
         ]
       },
       {
@@ -238,7 +251,8 @@
         "hue-imperial-city",
         "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha"
+        "hue-to-phong-nha",
+        "hue-phong-nha-distance"
       ]
     },
     "phong-nha": {
@@ -280,7 +294,9 @@
         "paradise-cave",
         "phong-nha-cave-boat-trip",
         "dark-cave",
-        "phong-nha-2-days"
+        "phong-nha-2-days",
+        "where-to-stay-in-phong-nha",
+        "things-to-do-in-phong-nha"
       ]
     },
     "hue-to-phong-nha": {
@@ -307,7 +323,7 @@
           "Depois da confirmação"
         ]
       ],
-      "body": "<h2>Comece pelo horário de chegada</h2><p>O melhor jeito de escolher é partir da hora em que você quer estar em Phong Nha. A maioria das pessoas quer uma tarde livre para o passeio de barco até a caverna de Phong Nha, então sai de Hue de manhã. Se você prefere começar com um dia inteiro nas cavernas, um ônibus noturno leva você até lá antes do amanhecer.</p><div class='table-wrap'><table><thead><tr><th></th><th>Ônibus</th><th>Trem do patrimônio</th><th>Carro particular</th></tr></thead><tbody><tr><th>Duração</th><td>Cerca de 4 h</td><td>Cerca de 4 h 40 min</td><td>Cerca de 4 h</td></tr><tr><th>Saída</th><td>Seu hotel em Hue</td><td>Estação de Hue</td><td>Seu hotel</td></tr><tr><th>Chegada</th><td>Cidade de Phong Nha</td><td>Estação Tho Loc, fora da cidade</td><td>Sua pousada</td></tr><tr><th>Frequência</th><td>Várias vezes por dia e por noite</td><td>Um trem por dia</td><td>Quando você quiser</td></tr><tr><th>Preço</th><td><a href='{route:hue-phong-nha}'>Preços atualizados</a></td><td>A partir de cerca de 260.000 VND</td><td>A opção mais cara</td></tr></tbody></table></div><h2>O ônibus: o que a maioria dos viajantes escolhe</h2><p>Nesta rota você escolhe entre três tipos de veículo: uma van limusine com poltronas grandes, uma limusine com cabines-leito individuais e as mesmas cabines com banheiro a bordo. As diferenças estão em <a href='{guide:limousine-vs-sleeper-bus}'>limusine ou ônibus leito</a>.</p><ul><li><strong>Os ônibus da manhã e do meio-dia</strong> chegam a Phong Nha a tempo do almoço ou de uma tarde no rio.</li><li><strong>Os ônibus do início da noite</strong> são para quem quer mais um dia em Hue e uma noite tranquila em Phong Nha.</li><li><strong>Os ônibus depois da meia-noite</strong> chegam de manhã cedo, e você começa as cavernas sem perder um dia.</li></ul><p>Seja qual for a sua escolha, a empresa de ônibus busca você no hotel ou endereço em Hue e deixa você na cidade de Phong Nha. Informe o seu hotel no formulário de reserva, e confirmamos a busca com você antes de você pagar.</p><h2>O trem do patrimônio</h2><p>O trem turístico “Phong Nha – Hue: Jornada pelo Patrimônio Mundial” sai de Hue às 07:15 (trem HQ2) e chega à estação Tho Loc às 11:55, passando por Dong Ha, My Trach e Dong Hoi. O assento macio custa a partir de cerca de 260.000 VND (novembro de 2026). É uma viagem lenta e bonita, mas Tho Loc fica fora da cidade de Phong Nha, então você vai precisar de um táxi ou da busca da sua pousada para o último trecho. Confira os horários antes de ir, pois os trens turísticos podem mudar conforme a temporada.</p><h2>Carro particular</h2><p>Um carro com motorista leva mais ou menos o mesmo tempo que o ônibus e permite parar onde você quiser. Para uma ou duas pessoas sai bem mais caro que o ônibus; para uma família ou um grupo pequeno que divida o carro, a diferença é menor.</p><h2>A nossa dica</h2><ul><li><strong>A maioria dos viajantes:</strong> um ônibus da manhã com busca no hotel e, à tarde, o barco até a caverna de Phong Nha.</li><li><strong>Quem adora trem e tem tempo:</strong> o trem do patrimônio, mais um táxi a partir de Tho Loc.</li><li><strong>Famílias que querem fazer paradas no caminho:</strong> um carro particular.</li></ul><p>Depois de saber a hora em que você chega, planeje o resto com o nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias em Phong Nha</a>.</p>",
+      "body": "<h2>Comece pelo horário de chegada</h2><p>O melhor jeito de escolher é partir da hora em que você quer estar em Phong Nha. A maioria das pessoas quer uma tarde livre para o passeio de barco até a caverna de Phong Nha, então sai de Hue de manhã. Se você prefere começar com um dia inteiro nas cavernas, um ônibus noturno leva você até lá antes do amanhecer.</p><div class='table-wrap'><table><thead><tr><th></th><th>Ônibus</th><th>Trem do patrimônio</th><th>Carro particular</th></tr></thead><tbody><tr><th>Duração</th><td>Cerca de 4 h</td><td>Cerca de 4 h 40 min</td><td>Cerca de 4 h</td></tr><tr><th>Saída</th><td>Seu hotel em Hue</td><td>Estação de Hue</td><td>Seu hotel</td></tr><tr><th>Chegada</th><td>Cidade de Phong Nha</td><td>Estação Phong Nha, fora da cidade</td><td>Sua pousada</td></tr><tr><th>Frequência</th><td>Várias vezes por dia e por noite</td><td>Um trem por dia</td><td>Quando você quiser</td></tr><tr><th>Preço</th><td><a href='{route:hue-phong-nha}'>Preços atualizados</a></td><td>A partir de cerca de 260.000 VND</td><td>A opção mais cara</td></tr></tbody></table></div><h2>O ônibus: o que a maioria dos viajantes escolhe</h2><p>Nesta rota você escolhe entre três tipos de veículo: uma van limusine com poltronas grandes, uma limusine com cabines-leito individuais e as mesmas cabines com banheiro a bordo. As diferenças estão em <a href='{guide:limousine-vs-sleeper-bus}'>limusine ou ônibus leito</a>.</p><ul><li><strong>Os ônibus da manhã e do meio-dia</strong> chegam a Phong Nha a tempo do almoço ou de uma tarde no rio.</li><li><strong>Os ônibus do início da noite</strong> são para quem quer mais um dia em Hue e uma noite tranquila em Phong Nha.</li><li><strong>Os ônibus depois da meia-noite</strong> chegam de manhã cedo, e você começa as cavernas sem perder um dia.</li></ul><p>Seja qual for a sua escolha, a empresa de ônibus busca você no hotel ou endereço em Hue e deixa você na cidade de Phong Nha. Informe o seu hotel no formulário de reserva, e confirmamos a busca com você antes de você pagar.</p><h2>O trem do patrimônio</h2><p>O trem turístico “Phong Nha – Hue: Jornada pelo Patrimônio Mundial” sai de Hue às 07:15 (trem HQ2) e chega à estação Phong Nha (chamada Tho Loc até novembro de 2026) às 11:55, passando por Dong Ha, My Trach e Dong Hoi. O assento macio custa a partir de cerca de 260.000 VND (novembro de 2026). É uma viagem lenta e bonita, mas a estação fica a cerca de 20 km da cidade de Phong Nha, então você vai precisar de um táxi ou da busca da sua pousada para o último trecho. Confira os horários antes de ir, pois os trens turísticos podem mudar conforme a temporada. O nosso <a href='{guide:hue-to-phong-nha-by-train}'>guia do trem</a> traz os detalhes.</p><h2>Carro particular</h2><p>Um carro com motorista leva mais ou menos o mesmo tempo que o ônibus e permite parar onde você quiser. Para uma ou duas pessoas sai bem mais caro que o ônibus; para uma família ou um grupo pequeno que divida o carro, a diferença é menor.</p><h2>A nossa dica</h2><ul><li><strong>A maioria dos viajantes:</strong> um ônibus da manhã com busca no hotel e, à tarde, o barco até a caverna de Phong Nha.</li><li><strong>Quem adora trem e tem tempo:</strong> o trem do patrimônio, mais um táxi a partir da estação Phong Nha.</li><li><strong>Famílias que querem fazer paradas no caminho:</strong> um carro particular.</li></ul><p>Depois de saber a hora em que você chega, planeje o resto com o nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias em Phong Nha</a>.</p>",
       "faq": [
         [
           "O ônibus me busca no hotel em Hue?",
@@ -319,14 +335,16 @@
         ],
         [
           "Dá para ir a Phong Nha de trem?",
-          "Sim, no trem do patrimônio, uma vez por dia. Ele para na estação Tho Loc, fora da cidade, então combine um táxi ou uma busca a partir de lá."
+          "Sim, no trem do patrimônio, uma vez por dia. Ele para na estação Phong Nha, a cerca de 20 km da cidade, então combine um táxi ou uma busca a partir de lá."
         ]
       ],
       "related": [
         "phong-nha-to-hue",
         "limousine-vs-sleeper-bus",
         "phong-nha-2-days",
-        "phong-nha"
+        "phong-nha",
+        "hue-to-phong-nha-by-train",
+        "hue-to-phong-nha-by-motorbike"
       ]
     },
     "phong-nha-to-hue": {
@@ -464,7 +482,8 @@
         "paradise-cave",
         "dark-cave",
         "phong-nha-cave-boat-trip",
-        "best-time-to-visit"
+        "best-time-to-visit",
+        "where-to-stay-in-phong-nha"
       ]
     },
     "paradise-cave": {
@@ -825,6 +844,328 @@
         "hue-to-phong-nha",
         "hue",
         "phong-nha-day-trip-from-hue"
+      ]
+    },
+    "hue-phong-nha-distance": {
+      "metaTitle": "Distância de Hue a Phong Nha: quantos km e tempo de viagem",
+      "kicker": "A viagem Hue – Phong Nha",
+      "title": "Qual a distância de Hue a Phong Nha?",
+      "lead": "Cerca de 210 km por estrada, ou umas quatro horas de ônibus. Veja como é esse tempo de viagem e como ele muda conforme o veículo e a hora do dia.",
+      "card": "210 km e cerca de 4 horas: a estrada, as paradas no caminho e como cada forma de viajar se compara.",
+      "facts": [
+        [
+          "Por estrada",
+          "Cerca de 210 km"
+        ],
+        [
+          "De ônibus",
+          "Cerca de 4 horas"
+        ],
+        [
+          "Trem + estrada",
+          "Cerca de 3 h + 1 h"
+        ],
+        [
+          "Saídas",
+          "De dia e de noite"
+        ]
+      ],
+      "body": "<h2>A resposta curta</h2><p>A cidade de Phong Nha fica cerca de 210 km ao norte de Hue por estrada. O ônibus leva umas quatro horas, da porta até a cidade, porque busca você no hotel em Hue antes de sair da cidade. Um carro particular é um pouco mais rápido, e o trem é mais lento quando se soma o último trecho por estrada.</p><div class='table-wrap'><table><thead><tr><th></th><th>Distância</th><th>Tempo</th><th>Onde você chega</th></tr></thead><tbody><tr><th>Ônibus</th><td>Cerca de 210 km</td><td>Cerca de 4 h</td><td>Cidade de Phong Nha</td></tr><tr><th>Carro particular</th><td>Cerca de 210 km</td><td>Um pouco menos de 4 h</td><td>A sua pousada</td></tr><tr><th>Trem até Dong Hoi, depois estrada</th><td>Cerca de 170 km de trem, depois 45 km</td><td>Cerca de 3 h, depois cerca de 1 h</td><td>Cidade de Phong Nha</td></tr><tr><th>Trem do patrimônio</th><td>Cerca de 190 km de trem</td><td>Cerca de 4 h 40 min</td><td>Estação Phong Nha, a cerca de 20 km da cidade</td></tr></tbody></table></div><h2>Como são as quatro horas</h2><p>A maior parte da viagem segue a principal estrada norte–sul pela planície costeira, passando por Dong Ha e pelo interior de Quang Tri, a província que agora também inclui a antiga Quang Binh. Perto do fim, o ônibus entra rumo ao interior, e os arrozais planos dão lugar às montanhas de calcário em volta do rio Son. Esse último trecho é o mais bonito, então vale a pena pegar um ônibus de dia se você gosta de olhar pela janela.</p><ul><li><strong>Saindo de Hue:</strong> buscar todos os passageiros nos hotéis leva um tempinho antes de o ônibus deixar a cidade.</li><li><strong>Na estrada:</strong> os ônibus fazem uma parada rápida para banheiro e uma bebida no caminho, a menos que tenham banheiro a bordo.</li><li><strong>Na chegada:</strong> o ônibus para na cidade de Phong Nha, a uma curta caminhada ou corrida da maioria das pousadas.</li></ul><h2>O que pode deixar a viagem mais longa</h2><ul><li><strong>Chuva e enchentes:</strong> na estação das chuvas, mais ou menos em outubro e novembro, as estradas baixas perto dos rios podem alagar e deixar tudo mais lento.</li><li><strong>Feriados:</strong> perto do Tet e em feriados prolongados, as estradas ficam mais cheias e os lugares se esgotam cedo.</li><li><strong>Ordem das buscas:</strong> se o seu hotel é a primeira parada, você passa um pouco mais de tempo no ônibus enquanto os outros são buscados.</li></ul><h2>Que hora do dia sair</h2><p>Como a viagem leva só umas quatro horas, a hora em que você sai define a hora em que chega. Um ônibus da manhã leva você a Phong Nha a tempo de uma tarde no rio. Um ônibus do início da noite combina com uma chegada tarde e uma noite de sono cedo. Um ônibus depois da meia-noite chega antes do amanhecer, para um primeiro dia inteiro nas cavernas. O nosso <a href='{guide:hue-to-phong-nha}'>guia de Hue a Phong Nha</a> explica cada opção, e as tabelas de horários atualizadas mostram as saídas de hoje: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> e <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p><h2>Dá para fazer um bate-volta?</h2><p>Oito horas de estrada em um só dia deixam pouco tempo para as cavernas. É possível, mas a maioria dos viajantes aproveita muito mais com uma noite em Phong Nha. Leia a nossa opinião sincera em <a href='{guide:phong-nha-day-trip-from-hue}'>bate-volta a Phong Nha saindo de Hue</a>.</p>",
+      "faq": [
+        [
+          "Quantos km são de Hue a Phong Nha?",
+          "Cerca de 210 km por estrada, da cidade de Hue até a cidade de Phong Nha."
+        ],
+        [
+          "Quanto tempo leva o ônibus de Hue a Phong Nha?",
+          "Cerca de quatro horas, incluindo as buscas nos hotéis em Hue e uma parada rápida no caminho."
+        ],
+        [
+          "Phong Nha fica longe de Dong Hoi?",
+          "Não. A cidade de Phong Nha fica a cerca de 45 km de Dong Hoi, mais ou menos uma hora por estrada."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "phong-nha-to-hue",
+        "phong-nha-day-trip-from-hue",
+        "dong-hoi-to-phong-nha"
+      ]
+    },
+    "hue-to-phong-nha-by-train": {
+      "metaTitle": "De Hue a Phong Nha de trem: trem do patrimônio e Dong Hoi",
+      "kicker": "Outras formas de viajar",
+      "title": "De Hue a Phong Nha de trem",
+      "lead": "Não há estação de trem na cidade de Phong Nha, mas dois tipos de trem deixam você perto. Veja como funciona cada um e como fazer o último trecho.",
+      "card": "O trem do patrimônio diário até a estação Phong Nha, os trens regulares até Dong Hoi e como chegar à cidade a partir de cada um.",
+      "facts": [
+        [
+          "Trem do patrimônio",
+          "Uma vez por dia em cada sentido"
+        ],
+        [
+          "Hue → Dong Hoi",
+          "Cerca de 3 horas"
+        ],
+        [
+          "Último trecho",
+          "20–45 km por estrada"
+        ],
+        [
+          "Busca no hotel",
+          "Não, sai da estação de Hue"
+        ]
+      ],
+      "body": "<h2>Duas formas de ir de trem</h2><p>A cidade de Phong Nha não tem estação ferroviária própria. De trem, você pega o trem turístico do patrimônio até a estação Phong Nha, a cerca de 20 km da cidade, ou um trem regular norte–sul até Dong Hoi, a cerca de 45 km. Nos dois casos, você termina a viagem por estrada.</p><div class='table-wrap'><table><thead><tr><th></th><th>Trem do patrimônio</th><th>Trem regular até Dong Hoi</th></tr></thead><tbody><tr><th>Trens por dia</th><td>Um em cada sentido</td><td>Vários, de dia e de noite</td></tr><tr><th>Tempo no trem</th><td>Cerca de 4 h 40 min (ida a Phong Nha), 4 h 10 min (volta)</td><td>Cerca de 3 horas</td></tr><tr><th>Você desce em</th><td>Estação Phong Nha</td><td>Estação de Dong Hoi</td></tr><tr><th>Depois até a cidade</th><td>Cerca de 20 km de táxi ou com busca</td><td>Cerca de 45 km de ônibus, táxi ou com busca</td></tr></tbody></table></div><h2>O trem do patrimônio</h2><p>O trem turístico “Phong Nha – Hue: Jornada pelo Patrimônio Mundial” começou a circular em 2026. O trem HQ2 sai de Hue às 07:15 e chega às 11:55; o trem HQ1 sai da estação Phong Nha às 13:15 e chega a Hue às 17:25. No caminho, ele para em Dong Ha e em My Trach, a estação dos túneis de Vinh Moc. Tem oito vagões, entre eles vagões com assentos que giram para ficar de frente para a janela, um vagão VIP e um vagão de comida e entretenimento.</p><p>A estação onde ele termina se chamava Tho Loc. Em novembro de 2026 ela passou a se chamar estação Phong Nha, por isso horários antigos e alguns sites de reserva ainda podem usar o nome antigo. Ela fica fora da cidade, então combine um táxi ou peça à sua pousada que vá buscar você.</p><h2>Trens regulares até Dong Hoi</h2><p>Os trens entre Hanói e a Cidade de Ho Chi Minh param em Hue e em Dong Hoi, e a viagem leva cerca de três horas. Com várias saídas por dia, é a opção de trem mais flexível. De Dong Hoi, ainda falta cerca de uma hora por estrada até Phong Nha: o ônibus local B4, um táxi ou uma busca combinada pela sua pousada. O nosso <a href='{guide:dong-hoi-to-phong-nha}'>guia de Dong Hoi a Phong Nha</a> explica cada um.</p><h2>Trem ou ônibus?</h2><ul><li><strong>Escolha o trem</strong> se a viagem em si faz parte do passeio para você: janelas largas, espaço para andar e, no trem do patrimônio, uma parada perto dos túneis de Vinh Moc.</li><li><strong>Escolha o ônibus</strong> se você quer a viagem mais simples. Ele busca você no hotel em Hue, deixa você na cidade de Phong Nha e sai muitas vezes por dia e por noite, então não há baldeação no fim.</li></ul><p>Compare os ônibus de hoje na <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a> ou leia <a href='{guide:hue-to-phong-nha}'>ônibus, trem ou carro</a> para a comparação completa.</p><h2>Dicas para o trem</h2><ul><li>Compre as passagens na estação ou nos canais oficiais de venda da Ferrovia do Vietnã e confira os horários alguns dias antes, pois os trens turísticos podem mudar conforme a temporada.</li><li>Chegue à estação de Hue 30 minutos antes, com o passaporte.</li><li>Combine o último trecho antes de viajar, principalmente se você chegar a Dong Hoi depois do último ônibus local, no fim da tarde.</li></ul>",
+      "faq": [
+        [
+          "Tem estação de trem em Phong Nha?",
+          "Não na cidade. O trem do patrimônio termina na estação Phong Nha, a cerca de 20 km, e os trens regulares param em Dong Hoi, a cerca de 45 km."
+        ],
+        [
+          "Qual é o novo nome da estação Tho Loc?",
+          "Estação Phong Nha. O nome mudou em novembro de 2026, por isso horários antigos ainda podem dizer Tho Loc."
+        ],
+        [
+          "O trem é mais rápido que o ônibus?",
+          "Não. Somando o traslado por estrada no fim, o trem leva o mesmo tempo que o ônibus ou mais. Além disso, o ônibus busca você no hotel em Hue."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "dong-hoi-to-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-phong-nha-distance"
+      ]
+    },
+    "hue-to-phong-nha-by-motorbike": {
+      "metaTitle": "De Hue a Phong Nha de moto: três rotas, distâncias e segurança",
+      "kicker": "Outras formas de viajar",
+      "title": "De Hue a Phong Nha de moto",
+      "lead": "Subir de moto até as cavernas é uma das viagens clássicas do centro do Vietnã. Veja as três rotas principais, como é cada uma e quando o ônibus é a melhor ideia.",
+      "card": "A estrada do litoral, as estradas secundárias tranquilas por Vinh Moc e a estrada Ho Chi Minh pelo oeste: distâncias e o que esperar.",
+      "facts": [
+        [
+          "Rota mais rápida",
+          "Cerca de 210 km"
+        ],
+        [
+          "Estradas secundárias do litoral",
+          "Cerca de 240 km"
+        ],
+        [
+          "Estrada Ho Chi Minh oeste",
+          "Cerca de 300 km"
+        ],
+        [
+          "Habilitação",
+          "Precisa ser válida no Vietnã"
+        ]
+      ],
+      "body": "<h2>Três caminhos rumo ao norte</h2><p>Quem vai de moto tem três opções principais entre Hue e Phong Nha. Elas diferem muito mais no clima da viagem do que na distância.</p><div class='table-wrap'><table><thead><tr><th></th><th>Estrada principal</th><th>Estradas secundárias do litoral</th><th>Estrada Ho Chi Minh oeste</th></tr></thead><tbody><tr><th>Distância</th><td>Cerca de 210 km</td><td>Cerca de 240 km</td><td>Cerca de 300 km</td></tr><tr><th>Pilotando</th><td>Meio dia</td><td>Um dia inteiro com paradas</td><td>Um dia longo, ou dois</td></tr><tr><th>Trânsito</th><td>Pesado, com caminhões e ônibus</td><td>Leve</td><td>Muito leve</td></tr><tr><th>No caminho</th><td>Cidades e postos de gasolina</td><td>Cidadela de Quang Tri, túneis de Vinh Moc, praias</td><td>Selva, montanhas, poucas vilas</td></tr></tbody></table></div><h2>A estrada principal</h2><p>O caminho mais rápido segue a rodovia nacional pela planície costeira, passando por Dong Ha. É fácil de seguir e tem combustível e comida por toda parte, mas você divide a pista com caminhões e ônibus de longa distância, e a paisagem é quase só cidades e campos. Poucos motociclistas a escolhem por prazer.</p><h2>As estradas secundárias do litoral</h2><p>Uma opção mais tranquila evita a rodovia e segue por estradas menores perto do mar. Dá para parar na antiga Cidadela de Quang Tri, nos túneis de Vinh Moc, no litoral, e em vilas de pescadores tranquilas, e depois entrar rumo ao interior no último trecho até o rio Son. É um bom dia inteiro. O nosso <a href='{guide:dmz-between-hue-and-phong-nha}'>guia da DMZ</a> fala das atrações no caminho.</p><h2>A estrada Ho Chi Minh pelo oeste</h2><p>A mais bonita e a mais isolada. O ramal oeste da estrada Ho Chi Minh sobe por montanhas e florestas perto da fronteira com o Laos, com longos trechos e quase nenhum trânsito. Quem conhece a rota avisa que os postos de gasolina ficam distantes uns dos outros, o sinal de celular some em alguns pontos e há poucos lugares para dormir, então saia cedo, com o tanque cheio e tempo de sobra. Cascalho solto nas curvas e animais na pista são perigos comuns.</p><h2>Antes de pegar a estrada</h2><ul><li><strong>Habilitação e seguro:</strong> você precisa de uma habilitação válida no Vietnã para a moto que vai pilotar. Muitos seguros-viagem não cobrem quem pilota sem ela.</li><li><strong>Clima:</strong> na estação das chuvas, mais ou menos em outubro e novembro, a chuva forte deixa as estradas de montanha escorregadias e as estradas baixas podem alagar. Confira a previsão do tempo no dia anterior.</li><li><strong>Luz do dia:</strong> planeje chegar antes de escurecer, principalmente na rota do oeste.</li><li><strong>Um jeito mais fácil:</strong> muitos viajantes contratam um motorista local que pilota enquanto eles vão na garupa, e aproveitam a paisagem sem o estresse.</li></ul><h2>Ou vá de ônibus e pilote lá</h2><p>Se você quer mesmo é pilotar na região das cavernas, pegue o ônibus em Hue, que busca você no hotel, e alugue uma moto ou bicicleta em Phong Nha. Os circuitos em volta da cidade, pelo vale de Bong Lai e ao longo do rio, estão entre os melhores passeios curtos da região. Veja <a href='{guide:things-to-do-in-phong-nha}'>o que fazer em Phong Nha</a> e os ônibus de hoje na <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Quanto tempo leva de moto de Hue a Phong Nha?",
+          "Meio dia pela estrada principal (cerca de 210 km), um dia inteiro pelas estradas secundárias do litoral com paradas, e um dia longo ou dois pela estrada Ho Chi Minh oeste (cerca de 300 km)."
+        ],
+        [
+          "Qual é a rota mais bonita?",
+          "O ramal oeste da estrada Ho Chi Minh, por montanhas e florestas. Também é a mais isolada, com poucos postos de gasolina."
+        ],
+        [
+          "Posso andar de moto em Phong Nha sem ir pilotando desde Hue?",
+          "Sim. Muitos viajantes pegam o ônibus até Phong Nha e alugam lá uma moto ou bicicleta para os circuitos em volta da cidade."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-to-phong-nha",
+        "best-time-to-visit"
+      ]
+    },
+    "dong-hoi-to-phong-nha": {
+      "metaTitle": "De Dong Hoi a Phong Nha: aeroporto, estação, ônibus e táxi",
+      "kicker": "Outras formas de viajar",
+      "title": "De Dong Hoi a Phong Nha: aeroporto, estação de trem e ônibus",
+      "lead": "Dong Hoi tem o aeroporto mais próximo e a principal estação de trem para Phong Nha, a cerca de 45 km. Veja como fazer essa última hora de viagem.",
+      "card": "O ônibus local B4, táxis e buscas a partir do aeroporto e da estação de Dong Hoi, e o jeito mais fácil de seguir viagem saindo de Hue.",
+      "facts": [
+        [
+          "Distância",
+          "Cerca de 45 km"
+        ],
+        [
+          "Por estrada",
+          "Cerca de 1 hora"
+        ],
+        [
+          "Ônibus local",
+          "B4, mais ou menos de hora em hora"
+        ],
+        [
+          "Aeroporto",
+          "Voos domésticos"
+        ]
+      ],
+      "body": "<h2>Onde Dong Hoi entra na viagem</h2><p>Dong Hoi é a cidade litorânea mais próxima de Phong Nha. Tem um aeroporto a cerca de 6 km ao norte do centro, com voos domésticos de Hanói e da Cidade de Ho Chi Minh, e uma estação na ferrovia norte–sul. A cidade de Phong Nha fica cerca de 45 km para o interior, mais ou menos uma hora por estrada.</p><h2>As suas opções num relance</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tempo</th><th>Bom para</th><th>Atenção</th></tr></thead><tbody><tr><th>Ônibus local B4</th><td>Cerca de 1 a 1,5 hora</td><td>Pouca bagagem, orçamento apertado</td><td>Só circula de dia, pouco espaço para malas</td></tr><tr><th>Táxi</th><td>Cerca de 1 hora</td><td>Qualquer hora do dia, grupos</td><td>Combine o preço ou use o taxímetro antes</td></tr><tr><th>Busca da pousada</th><td>Cerca de 1 hora</td><td>Chegadas tarde, famílias</td><td>Reserve com um dia de antecedência</td></tr><tr><th>Aplicativos de transporte</th><td>Cerca de 1 hora</td><td>Preço fixo mostrado antes</td><td>Poucos carros, longas esperas nos horários de pico</td></tr></tbody></table></div><h2>O ônibus local B4</h2><p>O B4 circula entre Dong Hoi e Phong Nha mais ou menos de hora em hora, do início da manhã até o fim da tarde, e a passagem custa algumas dezenas de milhares de dong, pagas a bordo. Ele para onde os passageiros fazem sinal, então pode ser lento, e há pouco espaço para malas grandes. Se você chegar depois do último ônibus, conte com um táxi ou uma busca.</p><ul><li><strong>Da estação de trem:</strong> o B4 sai de perto da rodoviária de Dong Hoi, a uma distância que dá para ir a pé da estação de trem; pergunte na estação ou na sua pousada qual é o ponto exato.</li><li><strong>Do aeroporto:</strong> a maioria dos visitantes pega um táxi ou uma busca reservada com antecedência, principalmente com bagagem.</li></ul><h2>Táxis e buscas</h2><p>Há táxis esperando no aeroporto e na estação. Use um táxi com taxímetro ou combine o preço total até Phong Nha antes de sair, pois os motoristas nas portas de desembarque podem cobrar bem mais que a tarifa habitual. Muitas pousadas em Phong Nha providenciam um carro se você pedir com um dia de antecedência, a opção mais fácil para um voo ou trem que chega tarde.</p><h2>Vindo de Hue? Pule Dong Hoi</h2><p>Se você parte de Hue, o ônibus vai direto até a cidade de Phong Nha e busca você no hotel antes, então não há troca de veículo no caminho. Compare as saídas na <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a>. No sentido contrário, o <a href='{route:phong-nha-hue}'>ônibus Phong Nha → Hue</a> deixa você no hotel em Hue, uma boa próxima parada depois de um voo até Dong Hoi.</p><h2>Saindo de Phong Nha para pegar um voo ou trem</h2><p>Reserve pelo menos uma hora para a estrada e deixe uma boa margem antes do voo ou do trem, pois o trânsito e a chuva podem atrasar a viagem. O último B4 de volta a Dong Hoi sai no fim da tarde.</p>",
+      "faq": [
+        [
+          "Qual a distância de Phong Nha ao aeroporto de Dong Hoi?",
+          "Cerca de 45 km, mais ou menos uma hora de carro. O aeroporto fica a cerca de 6 km ao norte da cidade de Dong Hoi."
+        ],
+        [
+          "Tem ônibus de Dong Hoi para Phong Nha?",
+          "Sim, o ônibus local B4 circula mais ou menos de hora em hora durante o dia. É barato, mas lento, com pouco espaço para malas grandes."
+        ],
+        [
+          "Preciso passar por Dong Hoi saindo de Hue?",
+          "Não. Os ônibus de Hue vão direto até a cidade de Phong Nha e buscam você no hotel em Hue."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha-by-train",
+        "hue-phong-nha-distance",
+        "where-to-stay-in-phong-nha",
+        "phong-nha-to-hue"
+      ]
+    },
+    "where-to-stay-in-phong-nha": {
+      "metaTitle": "Onde ficar em Phong Nha: cidade, beira-rio ou vale de Bong Lai",
+      "kicker": "Phong Nha",
+      "title": "Onde ficar em Phong Nha",
+      "lead": "Phong Nha é pequena, mas onde você dorme muda a sua estadia: rua principal animada, beira-rio tranquila ou arrozais no interior. Veja como escolher.",
+      "card": "Centro da cidade, beira-rio, vale de Bong Lai ou interior: para quem serve cada área e como se locomover.",
+      "facts": [
+        [
+          "Mais opções",
+          "Cidade e beira-rio"
+        ],
+        [
+          "Mais tranquilo",
+          "Bong Lai e arrozais"
+        ],
+        [
+          "O ônibus para na",
+          "Cidade de Phong Nha"
+        ],
+        [
+          "Estadia",
+          "2–3 noites"
+        ]
+      ],
+      "body": "<h2>As áreas num relance</h2><div class='table-wrap'><table><thead><tr><th></th><th>Onde</th><th>Para quem</th><th>Leve em conta</th></tr></thead><tbody><tr><th>Centro da cidade</th><td>A rua principal, a cerca de 1 km do píer dos barcos</td><td>Mochileiros, estadias curtas, sem transporte próprio</td><td>Mais movimentado e barulhento à noite</td></tr><tr><th>Beira-rio</th><td>Ao longo do rio Son, perto da cidade</td><td>Casais e famílias</td><td>Mais espalhado</td></tr><tr><th>Vale de Bong Lai</th><td>A cerca de 8 km da cidade</td><td>Estadias mais longas, natureza, hospedagens em fazendas</td><td>Você precisa de bicicleta ou transporte</td></tr><tr><th>Interior entre arrozais</th><td>Vilas a leste da cidade</td><td>Tranquilidade, vista, bom custo-benefício</td><td>Menos lojas e restaurantes</td></tr><tr><th>Dong Hoi</th><td>A cerca de 45 km, no litoral</td><td>Hotéis de praia, uma visita rápida</td><td>Longe das cavernas</td></tr></tbody></table></div><h2>Centro da cidade</h2><p>A rua principal de Phong Nha concentra a maioria dos hostels, pousadas, cafés e agências de passeios, e o píer do barco para a caverna de Phong Nha fica perto. Se você vai ficar uma ou duas noites, chega de ônibus e reserva os passeios na cidade, esta é a base mais fácil: dá para ir a pé a quase tudo.</p><h2>Beira-rio</h2><p>As pousadas ao longo do rio Son, perto da cidade, oferecem vista para o rio, banho e caiaque a partir da margem e noites mais tranquilas, sem ficar longe dos restaurantes. É um bom meio-termo para casais e famílias.</p><h2>Vale de Bong Lai e o interior</h2><p>As hospedagens em fazendas e casas de família no meio dos arrozais, a poucos quilômetros da cidade, são o motivo pelo qual muitos viajantes se apaixonam por Phong Nha. As manhãs são silenciosas, a vista é ampla e você vê de perto a vida nas vilas. A desvantagem é a distância: você vai depender de uma bicicleta, de uma moto ou do transporte da pousada para as refeições e os passeios. Muitos lugares emprestam bicicletas aos hóspedes.</p><h2>Perto da estrada do parque e da estrada Ho Chi Minh</h2><p>No lado tranquilo da cidade, perto da estrada que entra no parque nacional, e ao longo da estrada Ho Chi Minh a leste da cidade, há hospedagens mais sossegadas, algumas com piscina ou vista para um lago. Servem para quem pretende passar mais tempo na hospedagem.</p><h2>Do ônibus até a hospedagem</h2><p>Os ônibus de Hue param na cidade de Phong Nha. Se você fica no centro ou na beira-rio, em geral dá para ir a pé ou fazer uma corrida curta. Se você fica no interior, informe à pousada o horário do seu ônibus e pergunte se podem ir buscar você, pois táxis e carros de aplicativo são raros na região. Confira o horário de chegada do seu ônibus na <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a>.</p><h2>Quanto tempo ficar</h2><p>Duas ou três noites é o ideal para a maioria dos visitantes: um dia para a caverna de Phong Nha e a caverna do Paraíso, outro para a Dark Cave, uma trilha ou o interior. O nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a> encaixa essas noites nos horários dos ônibus.</p>",
+      "faq": [
+        [
+          "Qual é a melhor área para ficar em Phong Nha?",
+          "Para uma estadia curta sem transporte próprio, o centro da cidade ou a beira-rio ali perto. Para uma estadia mais calma e com vista, uma hospedagem em fazenda no vale de Bong Lai ou nos arrozais a leste da cidade."
+        ],
+        [
+          "Vale a pena ficar em Dong Hoi?",
+          "Só se você quer praia ou um hotel grande. Dong Hoi fica a cerca de 45 km das cavernas, então cada visita significa uma hora para ir e outra para voltar."
+        ],
+        [
+          "Onde o ônibus de Hue me deixa?",
+          "Na cidade de Phong Nha. Se você fica fora da cidade, peça à sua pousada que vá buscar você lá."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "phong-nha-2-days",
+        "phong-nha",
+        "hue-to-phong-nha"
+      ]
+    },
+    "things-to-do-in-phong-nha": {
+      "metaTitle": "O que fazer em Phong Nha: cavernas, bicicleta, fontes e mais",
+      "kicker": "Phong Nha",
+      "title": "O que fazer em Phong Nha",
+      "lead": "As cavernas vêm primeiro, mas Phong Nha também é rios, arrozais, fontes e selva. Veja o que encaixar em volta delas.",
+      "card": "As melhores cavernas, bicicleta pelo vale de Bong Lai, Mooc Spring, o jardim botânico, caiaque e passeios mais longos.",
+      "facts": [
+        [
+          "Imperdível",
+          "Caverna do Paraíso"
+        ],
+        [
+          "Mais fácil",
+          "Caverna de Phong Nha de barco"
+        ],
+        [
+          "Dia livre",
+          "Pedalar pelo interior"
+        ],
+        [
+          "Melhores meses",
+          "Da primavera ao fim do verão"
+        ]
+      ],
+      "body": "<h2>As cavernas</h2><p>A maioria das pessoas vem pelas cavernas, e cada uma é uma experiência diferente. Escolha duas ou três:</p><ul><li><strong>Caverna do Paraíso:</strong> uma imensa caverna seca, percorrida por uma longa passarela de madeira. Se você for ver só uma, que seja esta. Leia <a href='{guide:paradise-cave}'>o nosso guia da caverna do Paraíso</a>.</li><li><strong>Caverna de Phong Nha:</strong> um passeio de barco tranquilo subindo o rio Son e entrando na caverna. Fácil para todas as idades. Veja <a href='{guide:phong-nha-cave-boat-trip}'>a caverna de Phong Nha de barco</a>.</li><li><strong>Dark Cave:</strong> tirolesa, natação e banho de lama no escuro. A opção de aventura. Veja <a href='{guide:dark-cave}'>Dark Cave</a>.</li><li><strong>Expedições:</strong> trilhas em cavernas com pernoite e Son Doong, reservadas com muita antecedência. Veja <a href='{guide:son-doong-cave}'>Son Doong e expedições em cavernas</a>.</li></ul><h2>Pedalar pelo vale de Bong Lai</h2><p>Numa manhã livre, pegue emprestada ou alugue uma bicicleta e pedale pelos arrozais e vilas do vale de Bong Lai, um circuito de cerca de 15 km. Os restaurantes locais e os pontos para nadar no rio pelo caminho fazem dele o jeito mais tranquilo de conhecer o interior. De moto, circuitos mais longos, de 40 a 50 km, ligam as cavernas, as pontes e as estradas secundárias em volta da cidade.</p><h2>Mooc Spring e o Jardim Botânico</h2><p>Duas paradas fáceis na natureza ficam na estrada a oeste da cidade. No Jardim Botânico, trilhas sinalizadas atravessam a floresta até a cachoeira Gio. Mais adiante, Mooc Spring (Suoi Mooc, uma nascente) tem água cristalina para nadar e andar de caiaque nos meses quentes. Ingressos, horários e como combinar os dois estão em <a href='{guide:mooc-spring-and-botanic-garden}'>Mooc Spring e o Jardim Botânico</a>.</p><h2>No rio</h2><p>O rio Son passa bem ao lado da cidade. Várias pousadas às suas margens têm caiaques ou um lugar para nadar, e um fim de tarde à beira da água faz parte do charme de se hospedar aqui.</p><h2>Passeios mais longos e bate-voltas</h2><ul><li><strong>A estrada Ho Chi Minh pelo oeste:</strong> um circuito de um ou dois dias por montanhas e florestas, para quem pilota com confiança.</li><li><strong>As praias de Dong Hoi:</strong> o litoral fica a cerca de 45 km, se você quiser um dia à beira-mar.</li><li><strong>A DMZ:</strong> os túneis de Vinh Moc e a antiga fronteira ficam entre Phong Nha e Hue. Veja <a href='{guide:dmz-between-hue-and-phong-nha}'>o guia da DMZ</a>.</li></ul><h2>Planejando os seus dias</h2><p>Com dois dias inteiros, dá para ver a caverna de Phong Nha e a caverna do Paraíso no primeiro e, no segundo, a Dark Cave, uma trilha ou o interior. O nosso <a href='{guide:phong-nha-2-days}'>roteiro de 2 dias</a> organiza tudo em torno dos horários dos ônibus. A estação das chuvas, mais ou menos de setembro a dezembro, pode fechar os passeios de rio e algumas cavernas quando a água sobe, então leia <a href='{guide:best-time-to-visit}'>a melhor época para visitar</a> antes de reservar. Quando estiver pronto, a <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a> mostra os ônibus de hoje.</p>",
+      "faq": [
+        [
+          "O que fazer em Phong Nha além das cavernas?",
+          "Pedalar pelo vale de Bong Lai, nadar em Mooc Spring, a caminhada no Jardim Botânico até a cachoeira Gio, caiaque no rio Son e circuitos de moto mais longos."
+        ],
+        [
+          "Qual caverna devo ver se só tenho um dia?",
+          "A caverna do Paraíso e, se der tempo para duas, a caverna de Phong Nha de barco. As duas são fáceis de visitar sem passeio organizado."
+        ],
+        [
+          "Quantos dias preciso em Phong Nha?",
+          "Duas ou três noites, o que dá dois dias inteiros para as cavernas e o interior."
+        ]
+      ],
+      "related": [
+        "where-to-stay-in-phong-nha",
+        "mooc-spring-and-botanic-garden",
+        "phong-nha-2-days",
+        "paradise-cave"
+      ]
+    },
+    "mooc-spring-and-botanic-garden": {
+      "metaTitle": "Mooc Spring e Jardim Botânico de Phong Nha: ingressos e horários",
+      "kicker": "Phong Nha",
+      "title": "Mooc Spring e o Jardim Botânico de Phong Nha",
+      "lead": "Duas paradas fáceis na natureza na mesma estrada a oeste de Phong Nha: uma caminhada pela floresta até uma cachoeira e uma nascente cristalina para nadar e andar de caiaque.",
+      "card": "Ingressos, horários de funcionamento, trilhas e a melhor época para o Jardim Botânico e Mooc Spring.",
+      "facts": [
+        [
+          "Jardim Botânico",
+          "80.000 VND"
+        ],
+        [
+          "Mooc Spring",
+          "A partir de 80.000 VND"
+        ],
+        [
+          "Da cidade",
+          "Cerca de 12 e 24 km"
+        ],
+        [
+          "Banho",
+          "De abril a setembro"
+        ]
+      ],
+      "body": "<h2>Por que ir</h2><p>Depois de um dia debaixo da terra, estes dois lugares mostram o outro lado do parque nacional: floresta alta, riachos e cachoeiras. Eles ficam na mesma rota a oeste da cidade, então dá para ver os dois em um dia, de moto, de táxi ou com motorista.</p><h2>O Jardim Botânico e a cachoeira Gio</h2><p>O Jardim Botânico de Phong Nha fica no Km 9 da estrada 20 Quyet Thang, a cerca de 12 km do centro de Phong Nha. Trilhas sinalizadas começam no centro de exposições e atravessam a floresta até a cachoeira Gio, com cerca de 30 m de altura, onde você pode se refrescar no poço lá embaixo. As pedras são escorregadias, então use calçado com boa aderência.</p><div class='table-wrap'><table><thead><tr><th>Trilha</th><th>Vai até</th><th>Tempo</th></tr></thead><tbody><tr><td>Curta</td><td>Cachoeira Gio</td><td>30–60 min</td></tr><tr><td>Média</td><td>Lago Vang Anh e cachoeira Gio</td><td>70–90 min</td></tr><tr><td>Longa</td><td>Lago, morro com mirante e cachoeira Gio</td><td>2–3 horas</td></tr></tbody></table></div><ul><li><strong>Ingressos:</strong> 80.000 VND por pessoa; crianças com menos de 1,3 m não pagam. Uma trilha guiada mais longa, de cerca de 5 km, custa 120.000 VND, mais o guia, e precisa ser reservada com antecedência.</li><li><strong>Horário:</strong> das 7:00 às 17:00. Vá de manhã, quando está mais fresco e mais tranquilo.</li></ul><h2>Mooc Spring</h2><p>Mooc Spring (Suoi Mooc, ou nascente Mooc) é o lugar onde a água subterrânea brota e forma um riacho cristalino e fresco no meio da floresta. O caminho segue a estrada 20 e depois a estrada Ho Chi Minh pelo oeste, a cerca de 24 km do centro turístico de Phong Nha, passando pelo Jardim Botânico. Dá para nadar, andar de caiaque, pular nos poços mais fundos e comer no restaurante do local.</p><div class='table-wrap'><table><thead><tr><th>Pacote (por pessoa)</th><th>Abril–setembro</th><th>Outubro–março</th></tr></thead><tbody><tr><td>Só visita</td><td>80.000 VND</td><td>Pergunte na entrada</td></tr><tr><td>Ghenh Mooc ou Ghenh Chum</td><td>160.000 VND</td><td>130.000 VND</td></tr><tr><td>Ghenh Mooc e Ghenh Chum</td><td>220.000 VND</td><td>180.000 VND</td></tr></tbody></table></div><ul><li><strong>Horário:</strong> todos os dias, das 7:45 às 16:30 no verão e das 8:00 às 15:30 no inverno. Reserve cerca de quatro horas.</li><li><strong>Época:</strong> de abril a agosto é a melhor época para nadar. Mais ou menos de dezembro a fevereiro, a água costuma estar fria demais para nadar, mas ainda dá para andar de caiaque.</li><li><strong>Flores:</strong> as flores amarelas de Vang Anh florescem ao longo do riacho no início da primavera.</li></ul><p>Os preços são os divulgados pelo parque nacional; confira na entrada, pois podem mudar.</p><h2>Um dia que combina os dois</h2><ol><li>Saia de Phong Nha de manhã e faça a trilha curta ou a média no Jardim Botânico.</li><li>Siga até Mooc Spring para nadar e almoçar no restaurante.</li><li>Volte à cidade no fim da tarde, a tempo de jantar à beira do rio.</li></ol><p>Para o resto da sua estadia, veja <a href='{guide:things-to-do-in-phong-nha}'>o que fazer em Phong Nha</a> e <a href='{guide:where-to-stay-in-phong-nha}'>onde ficar</a>. Os ônibus de Hue chegam à cidade várias vezes por dia: <a href='{route:hue-phong-nha}'>tabela de horários Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Quanto custa o ingresso de Mooc Spring?",
+          "A partir de 80.000 VND, só para visitar. Os pacotes com banho e caiaque em Ghenh Mooc ou Ghenh Chum custam 160.000 VND de abril a setembro e 130.000 VND de outubro a março, ou 220.000 / 180.000 VND para os dois."
+        ],
+        [
+          "Dá para nadar em Mooc Spring no inverno?",
+          "Em geral não com conforto: mais ou menos de dezembro a fevereiro a água fica fria. Ainda dá para andar de caiaque."
+        ],
+        [
+          "Qual a distância do Jardim Botânico até a cidade de Phong Nha?",
+          "Cerca de 12 km, no Km 9 da estrada 20 Quyet Thang. Mooc Spring fica mais adiante no mesmo caminho, a cerca de 24 km da cidade."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "paradise-cave",
+        "where-to-stay-in-phong-nha",
+        "best-time-to-visit"
       ]
     }
   }

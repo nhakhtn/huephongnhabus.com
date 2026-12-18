@@ -8,7 +8,7 @@ import { routes, city, tripsOf, tripView, type Route } from '../lib/data';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, formatDuration, jsonForScript } from '../shared/render.js';
 import { pageUrl } from '../i18n/langs.js';
 import { cityName, hueSide } from '../i18n/ui.js';
-import { t, fill, fillText, contacts } from '../i18n/t';
+import { t, fill, fillText, contacts, guides } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import site from '../data/site.json';
 import { quickFaq, quickFaqHtml, faqJsonLd } from '../shared/quickfacts.js';
@@ -33,6 +33,13 @@ const jsonLd = routeJsonLd({
 const quick = quickFaq({ trips: [], route, fromName: from, toName: to, date: null, lang });
 if (quick.length) jsonLd.push(faqJsonLd(quick, lang));
 const b = c.book;
+// Bài hướng dẫn liên quan tới chiều đi này
+const G = guides(lang);
+const RELATED: Record<string, string[]> = {
+  'hue-phong-nha': ['hue-to-phong-nha', 'hue-phong-nha-distance', 'hue-to-phong-nha-by-train', 'where-to-stay-in-phong-nha'],
+  'phong-nha-hue': ['phong-nha-to-hue', 'hue-phong-nha-distance', 'hue', 'hue-imperial-city'],
+};
+const relatedGuides = (RELATED[route.id] || []).filter((id) => G.items[id]);
 const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
 ---
 <Base lang={lang} pageKey="route" routeId={route.id} title={title} description={description} jsonLd={jsonLd}>
@@ -80,6 +87,20 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
       <p set:html={fill(r.note, lang)} />
     </section>
     <VehicleLinks lang={lang} />
+    {relatedGuides.length > 0 && (
+      <section class="guide-section">
+        <h2>{G.ui.more}</h2>
+        <div class="guide-cards">
+          {relatedGuides.map((id) => (
+            <a class="guide-card" href={pageUrl('post', lang, id)}>
+              <span class="kicker">{G.items[id].kicker}</span>
+              <strong>{G.items[id].title}</strong>
+              <span>{G.items[id].card}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 
   <dialog id="book-dialog" class="book-dialog">

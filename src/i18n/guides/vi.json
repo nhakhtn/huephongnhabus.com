@@ -26,6 +26,16 @@
         ]
       },
       {
+        "title": "Những cách đi khác",
+        "desc": "Huế cách Phong Nha bao xa, đi tàu hỏa, đi xe máy, và đi từ Đồng Hới.",
+        "items": [
+          "hue-phong-nha-distance",
+          "hue-to-phong-nha-by-train",
+          "hue-to-phong-nha-by-motorbike",
+          "dong-hoi-to-phong-nha"
+        ]
+      },
+      {
         "title": "Chọn xe",
         "desc": "Các loại xe trên tuyến này, đi xe cảm giác ra sao, và mẹo thiết thực cho ngày lên đường.",
         "items": [
@@ -39,7 +49,10 @@
         "desc": "Nên xem gì, ăn gì và làm gì ở Huế và ở Phong Nha.",
         "items": [
           "hue",
-          "phong-nha"
+          "phong-nha",
+          "where-to-stay-in-phong-nha",
+          "things-to-do-in-phong-nha",
+          "mooc-spring-and-botanic-garden"
         ]
       },
       {
@@ -238,7 +251,8 @@
         "hue-imperial-city",
         "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha"
+        "hue-to-phong-nha",
+        "hue-phong-nha-distance"
       ]
     },
     "phong-nha": {
@@ -280,7 +294,9 @@
         "paradise-cave",
         "phong-nha-cave-boat-trip",
         "dark-cave",
-        "phong-nha-2-days"
+        "phong-nha-2-days",
+        "where-to-stay-in-phong-nha",
+        "things-to-do-in-phong-nha"
       ]
     },
     "hue-to-phong-nha": {
@@ -307,7 +323,7 @@
           "Sau khi chúng tôi xác nhận"
         ]
       ],
-      "body": "<h2>Bắt đầu từ giờ bạn muốn đến nơi</h2><p>Cách chọn hay nhất là tính ngược từ lúc bạn muốn có mặt ở Phong Nha. Đa số mọi người muốn có một buổi chiều để đi thuyền vào động Phong Nha, nên họ rời Huế vào buổi sáng. Nếu bạn muốn bắt đầu bằng trọn một ngày trong hang, xe đêm sẽ đưa bạn đến nơi trước bình minh.</p><div class='table-wrap'><table><thead><tr><th></th><th>Xe khách</th><th>Tàu di sản</th><th>Ô tô riêng</th></tr></thead><tbody><tr><th>Thời gian</th><td>Khoảng 4 tiếng</td><td>Khoảng 4 tiếng 40 phút</td><td>Khoảng 4 tiếng</td></tr><tr><th>Đi từ</th><td>Khách sạn của bạn ở Huế</td><td>Ga Huế</td><td>Khách sạn của bạn</td></tr><tr><th>Đến</th><td>Thị trấn Phong Nha</td><td>Ga Thọ Lộc, ngoài thị trấn</td><td>Nhà nghỉ của bạn</td></tr><tr><th>Số chuyến</th><td>Nhiều chuyến cả ngày lẫn đêm</td><td>Mỗi ngày một chuyến</td><td>Bất cứ lúc nào bạn muốn</td></tr><tr><th>Giá</th><td><a href='{route:hue-phong-nha}'>Giá vé hiện tại</a></td><td>Từ khoảng 260.000 đồng</td><td>Đắt nhất</td></tr></tbody></table></div><h2>Xe khách: lựa chọn của đa số du khách</h2><p>Trên tuyến này, bạn chọn giữa ba loại xe: limousine ghế ngồi, limousine giường phòng có cabin riêng, và cabin như vậy nhưng có nhà vệ sinh trên xe. Bạn có thể đọc sự khác biệt trong bài <a href='{guide:limousine-vs-sleeper-bus}'>limousine hay xe giường nằm</a>.</p><ul><li><strong>Xe buổi sáng và buổi trưa</strong> đưa bạn đến Phong Nha kịp bữa trưa hoặc một buổi chiều trên sông.</li><li><strong>Xe buổi tối</strong> hợp với bạn nếu muốn ở Huế thêm một ngày và có một đêm yên tĩnh ở Phong Nha.</li><li><strong>Xe sau nửa đêm</strong> đến nơi vào sáng sớm, nên bạn bắt đầu khám phá hang động mà không mất ngày nào.</li></ul><p>Dù chọn chuyến nào, nhà xe cũng đón bạn tại khách sạn hoặc địa chỉ của bạn ở Huế và trả bạn ở thị trấn Phong Nha. Bạn ghi khách sạn vào mẫu đặt vé, và chúng tôi xác nhận điểm đón với bạn trước khi bạn thanh toán.</p><h2>Tàu di sản</h2><p>Đoàn tàu du lịch “Phong Nha – Huế: Hành trình Di sản thế giới” rời Huế lúc 07:15 (tàu HQ2) và đến ga Thọ Lộc lúc 11:55, đi qua Đông Hà, Mỹ Trạch và Đồng Hới. Ghế mềm giá từ khoảng 260.000 đồng (tháng 11 năm 2026). Đây là chuyến đi chậm rãi, nhiều cảnh đẹp, nhưng ga Thọ Lộc nằm ngoài thị trấn Phong Nha, nên bạn cần taxi hoặc nhờ nhà nghỉ đón cho đoạn cuối. Hãy kiểm tra lịch tàu trước khi đi, vì tàu du lịch có thể thay đổi theo mùa.</p><h2>Ô tô riêng</h2><p>Thuê ô tô có tài xế mất thời gian gần như đi xe khách và cho phép bạn dừng ở bất cứ đâu bạn muốn. Với một hai người thì đắt hơn xe khách rất nhiều; với gia đình hoặc nhóm nhỏ đi chung xe, chênh lệch sẽ ít hơn.</p><h2>Lời khuyên của chúng tôi</h2><ul><li><strong>Đa số du khách:</strong> đi xe buổi sáng có đón tận khách sạn, rồi đi thuyền vào động Phong Nha vào buổi chiều.</li><li><strong>Người mê tàu hỏa và có thời gian:</strong> tàu di sản, cộng thêm taxi từ ga Thọ Lộc.</li><li><strong>Gia đình muốn dừng dọc đường:</strong> ô tô riêng.</li></ul><p>Khi đã biết giờ đến nơi, bạn lên kế hoạch cho phần còn lại với <a href='{guide:phong-nha-2-days}'>lịch trình Phong Nha 2 ngày</a>.</p>",
+      "body": "<h2>Bắt đầu từ giờ bạn muốn đến nơi</h2><p>Cách chọn hay nhất là tính ngược từ lúc bạn muốn có mặt ở Phong Nha. Đa số mọi người muốn có một buổi chiều để đi thuyền vào động Phong Nha, nên họ rời Huế vào buổi sáng. Nếu bạn muốn bắt đầu bằng trọn một ngày trong hang, xe đêm sẽ đưa bạn đến nơi trước bình minh.</p><div class='table-wrap'><table><thead><tr><th></th><th>Xe khách</th><th>Tàu di sản</th><th>Ô tô riêng</th></tr></thead><tbody><tr><th>Thời gian</th><td>Khoảng 4 tiếng</td><td>Khoảng 4 tiếng 40 phút</td><td>Khoảng 4 tiếng</td></tr><tr><th>Đi từ</th><td>Khách sạn của bạn ở Huế</td><td>Ga Huế</td><td>Khách sạn của bạn</td></tr><tr><th>Đến</th><td>Thị trấn Phong Nha</td><td>Ga Phong Nha, ngoài thị trấn</td><td>Nhà nghỉ của bạn</td></tr><tr><th>Số chuyến</th><td>Nhiều chuyến cả ngày lẫn đêm</td><td>Mỗi ngày một chuyến</td><td>Bất cứ lúc nào bạn muốn</td></tr><tr><th>Giá</th><td><a href='{route:hue-phong-nha}'>Giá vé hiện tại</a></td><td>Từ khoảng 260.000 đồng</td><td>Đắt nhất</td></tr></tbody></table></div><h2>Xe khách: lựa chọn của đa số du khách</h2><p>Trên tuyến này, bạn chọn giữa ba loại xe: limousine ghế ngồi, limousine giường phòng có cabin riêng, và cabin như vậy nhưng có nhà vệ sinh trên xe. Bạn có thể đọc sự khác biệt trong bài <a href='{guide:limousine-vs-sleeper-bus}'>limousine hay xe giường nằm</a>.</p><ul><li><strong>Xe buổi sáng và buổi trưa</strong> đưa bạn đến Phong Nha kịp bữa trưa hoặc một buổi chiều trên sông.</li><li><strong>Xe buổi tối</strong> hợp với bạn nếu muốn ở Huế thêm một ngày và có một đêm yên tĩnh ở Phong Nha.</li><li><strong>Xe sau nửa đêm</strong> đến nơi vào sáng sớm, nên bạn bắt đầu khám phá hang động mà không mất ngày nào.</li></ul><p>Dù chọn chuyến nào, nhà xe cũng đón bạn tại khách sạn hoặc địa chỉ của bạn ở Huế và trả bạn ở thị trấn Phong Nha. Bạn ghi khách sạn vào mẫu đặt vé, và chúng tôi xác nhận điểm đón với bạn trước khi bạn thanh toán.</p><h2>Tàu di sản</h2><p>Đoàn tàu du lịch “Phong Nha – Huế: Hành trình Di sản thế giới” rời Huế lúc 07:15 (tàu HQ2) và đến ga Phong Nha (tên cũ là ga Thọ Lộc, đổi tên tháng 11 năm 2026) lúc 11:55, đi qua Đông Hà, Mỹ Trạch và Đồng Hới. Ghế mềm giá từ khoảng 260.000 đồng (tháng 11 năm 2026). Đây là chuyến đi chậm rãi, nhiều cảnh đẹp, nhưng ga nằm cách thị trấn Phong Nha khoảng 20 km, nên bạn cần taxi hoặc nhờ nhà nghỉ đón cho đoạn cuối. Hãy kiểm tra lịch tàu trước khi đi, vì tàu du lịch có thể thay đổi theo mùa. Bài <a href='{guide:hue-to-phong-nha-by-train}'>đi tàu hỏa Huế – Phong Nha</a> có đủ chi tiết.</p><h2>Ô tô riêng</h2><p>Thuê ô tô có tài xế mất thời gian gần như đi xe khách và cho phép bạn dừng ở bất cứ đâu bạn muốn. Với một hai người thì đắt hơn xe khách rất nhiều; với gia đình hoặc nhóm nhỏ đi chung xe, chênh lệch sẽ ít hơn.</p><h2>Lời khuyên của chúng tôi</h2><ul><li><strong>Đa số du khách:</strong> đi xe buổi sáng có đón tận khách sạn, rồi đi thuyền vào động Phong Nha vào buổi chiều.</li><li><strong>Người mê tàu hỏa và có thời gian:</strong> tàu di sản, cộng thêm taxi từ ga Phong Nha.</li><li><strong>Gia đình muốn dừng dọc đường:</strong> ô tô riêng.</li></ul><p>Khi đã biết giờ đến nơi, bạn lên kế hoạch cho phần còn lại với <a href='{guide:phong-nha-2-days}'>lịch trình Phong Nha 2 ngày</a>.</p>",
       "faq": [
         [
           "Xe có đón tôi tại khách sạn ở Huế không?",
@@ -319,14 +335,16 @@
         ],
         [
           "Tôi có thể đi Phong Nha bằng tàu hỏa không?",
-          "Có, bằng tàu di sản mỗi ngày một chuyến. Tàu dừng ở ga Thọ Lộc ngoài thị trấn, nên bạn cần sắp xếp taxi hoặc xe đón từ đó."
+          "Có, bằng tàu di sản mỗi ngày một chuyến. Tàu dừng ở ga Phong Nha, cách thị trấn khoảng 20 km, nên bạn cần sắp xếp taxi hoặc xe đón từ đó."
         ]
       ],
       "related": [
         "phong-nha-to-hue",
         "limousine-vs-sleeper-bus",
         "phong-nha-2-days",
-        "phong-nha"
+        "phong-nha",
+        "hue-to-phong-nha-by-train",
+        "hue-to-phong-nha-by-motorbike"
       ]
     },
     "phong-nha-to-hue": {
@@ -464,7 +482,8 @@
         "paradise-cave",
         "dark-cave",
         "phong-nha-cave-boat-trip",
-        "best-time-to-visit"
+        "best-time-to-visit",
+        "where-to-stay-in-phong-nha"
       ]
     },
     "paradise-cave": {
@@ -825,6 +844,328 @@
         "hue-to-phong-nha",
         "hue",
         "phong-nha-day-trip-from-hue"
+      ]
+    },
+    "hue-phong-nha-distance": {
+      "metaTitle": "Huế đi Phong Nha bao nhiêu km, mấy tiếng? Quãng đường và thời gian",
+      "kicker": "Chuyến đi Huế – Phong Nha",
+      "title": "Huế đi Phong Nha bao nhiêu km, mất mấy tiếng?",
+      "lead": "Khoảng 210 km đường bộ, đi xe khách mất chừng 4 tiếng. Bài này nói rõ 4 tiếng đó gồm những gì và thay đổi ra sao theo loại xe, giờ đi.",
+      "card": "210 km, khoảng 4 tiếng: cung đường, chỗ dừng giữa chừng và so sánh các cách đi.",
+      "facts": [
+        [
+          "Đường bộ",
+          "Khoảng 210 km"
+        ],
+        [
+          "Xe khách",
+          "Khoảng 4 tiếng"
+        ],
+        [
+          "Tàu + đường bộ",
+          "Khoảng 3 tiếng + 1 tiếng"
+        ],
+        [
+          "Giờ chạy",
+          "Cả ngày lẫn đêm"
+        ]
+      ],
+      "body": "<h2>Trả lời nhanh</h2><p>Phong Nha cách Huế khoảng 210 km đường bộ về phía bắc. Xe khách đi mất khoảng 4 tiếng tính từ lúc đón ở khách sạn tại Huế đến khi xuống xe ở trung tâm Phong Nha. Ô tô riêng nhanh hơn một chút, còn tàu hỏa thì chậm hơn khi cộng thêm đoạn đường bộ cuối cùng.</p><div class='table-wrap'><table><thead><tr><th></th><th>Quãng đường</th><th>Thời gian</th><th>Nơi đến</th></tr></thead><tbody><tr><th>Xe khách</th><td>Khoảng 210 km</td><td>Khoảng 4 tiếng</td><td>Trung tâm Phong Nha</td></tr><tr><th>Ô tô riêng</th><td>Khoảng 210 km</td><td>Dưới 4 tiếng một chút</td><td>Nơi bạn nghỉ</td></tr><tr><th>Tàu ra Đồng Hới rồi đi đường bộ</th><td>Khoảng 170 km đường sắt, thêm 45 km</td><td>Khoảng 3 tiếng, thêm khoảng 1 tiếng</td><td>Trung tâm Phong Nha</td></tr><tr><th>Tàu di sản</th><td>Khoảng 190 km đường sắt</td><td>Khoảng 4 tiếng 40 phút</td><td>Ga Phong Nha, cách trung tâm khoảng 20 km</td></tr></tbody></table></div><h2>4 tiếng trên xe trông thế nào</h2><p>Phần lớn chặng đường chạy theo trục bắc – nam qua đồng bằng ven biển, qua Đông Hà và vùng quê Quảng Trị (tỉnh mới nay gồm cả Quảng Bình cũ). Gần cuối, xe rẽ vào phía trong, đồng lúa bằng phẳng nhường chỗ cho những dãy núi đá vôi quanh sông Son. Đoạn này đẹp nhất, nên nếu thích ngắm cảnh thì đi xe ban ngày rất đáng.</p><ul><li><strong>Rời Huế:</strong> xe đón khách ở các khách sạn trong thành phố mất một lúc trước khi ra khỏi Huế.</li><li><strong>Trên đường:</strong> xe dừng nghỉ ngắn để đi vệ sinh, uống nước, trừ khi xe có nhà vệ sinh trên xe.</li><li><strong>Đến nơi:</strong> xe dừng ở trung tâm Phong Nha, từ đó đi bộ hoặc đi một quãng ngắn là tới phần lớn nhà nghỉ.</li></ul><h2>Khi nào đi lâu hơn</h2><ul><li><strong>Mưa lũ:</strong> mùa mưa, khoảng tháng 10 và 11, đoạn đường thấp gần sông có thể ngập, xe đi chậm hơn.</li><li><strong>Lễ Tết:</strong> dịp Tết và nghỉ lễ dài đường đông hơn, vé hết sớm.</li><li><strong>Thứ tự đón:</strong> nếu khách sạn của bạn được đón đầu tiên, bạn ngồi trên xe lâu hơn một chút trong lúc xe đón người khác.</li></ul><h2>Nên đi giờ nào</h2><p>Chặng đường chỉ khoảng 4 tiếng, nên giờ đi quyết định giờ đến. Xe buổi sáng đưa bạn đến Phong Nha kịp một buổi chiều đi thuyền trên sông. Xe buổi tối hợp nếu bạn muốn đến muộn rồi nghỉ sớm. Xe sau nửa đêm đến trước bình minh, để bạn có trọn ngày đầu trong hang. Bài <a href='{guide:hue-to-phong-nha}'>Huế đi Phong Nha</a> giải thích từng lựa chọn, còn lịch chạy trực tiếp cho biết các chuyến hôm nay: <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a> và <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</p><h2>Có đủ gần để đi về trong ngày?</h2><p>Tám tiếng trên đường trong một ngày thì còn rất ít thời gian cho hang động. Vẫn đi được, nhưng ở lại Phong Nha một đêm sẽ thoải mái hơn nhiều. Xem nhận xét thật lòng của chúng tôi trong bài <a href='{guide:phong-nha-day-trip-from-hue}'>đi Phong Nha trong ngày từ Huế</a>.</p>",
+      "faq": [
+        [
+          "Huế đi Phong Nha bao nhiêu km?",
+          "Khoảng 210 km đường bộ, từ thành phố Huế đến trung tâm Phong Nha."
+        ],
+        [
+          "Xe khách Huế đi Phong Nha mất mấy tiếng?",
+          "Khoảng 4 tiếng, đã tính thời gian đón khách ở khách sạn tại Huế và một lần dừng nghỉ ngắn."
+        ],
+        [
+          "Phong Nha cách Đồng Hới bao xa?",
+          "Khoảng 45 km, đi đường bộ mất chừng 1 tiếng."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "phong-nha-to-hue",
+        "phong-nha-day-trip-from-hue",
+        "dong-hoi-to-phong-nha"
+      ]
+    },
+    "hue-to-phong-nha-by-train": {
+      "metaTitle": "Huế đi Phong Nha bằng tàu hỏa: tàu di sản, ga Đồng Hới và chặng cuối",
+      "kicker": "Những cách đi khác",
+      "title": "Huế đi Phong Nha bằng tàu hỏa",
+      "lead": "Trung tâm Phong Nha không có ga tàu, nhưng có hai loại tàu đưa bạn đến gần. Bài này nói cách đi từng loại và cách đi nốt chặng cuối.",
+      "card": "Tàu di sản mỗi ngày một chuyến tới ga Phong Nha, tàu thường ra Đồng Hới, và cách vào trung tâm từ mỗi ga.",
+      "facts": [
+        [
+          "Tàu di sản",
+          "Mỗi chiều một chuyến/ngày"
+        ],
+        [
+          "Huế → Đồng Hới",
+          "Khoảng 3 tiếng"
+        ],
+        [
+          "Chặng cuối",
+          "20–45 km đường bộ"
+        ],
+        [
+          "Đón tại khách sạn",
+          "Không, lên tàu ở ga Huế"
+        ]
+      ],
+      "body": "<h2>Hai cách đi bằng đường sắt</h2><p>Trung tâm Phong Nha không có ga riêng. Đi tàu, bạn hoặc đi tàu du lịch di sản đến ga Phong Nha, cách trung tâm khoảng 20 km, hoặc đi tàu Bắc – Nam thường đến ga Đồng Hới, cách khoảng 45 km. Cách nào cũng phải đi nốt một đoạn bằng đường bộ.</p><div class='table-wrap'><table><thead><tr><th></th><th>Tàu di sản</th><th>Tàu thường ra Đồng Hới</th></tr></thead><tbody><tr><th>Số chuyến mỗi ngày</th><td>Mỗi chiều một chuyến</td><td>Nhiều chuyến, cả ngày lẫn đêm</td></tr><tr><th>Thời gian trên tàu</th><td>Khoảng 4 tiếng 40 phút (đi), 4 tiếng 10 phút (về)</td><td>Khoảng 3 tiếng</td></tr><tr><th>Xuống ga</th><td>Ga Phong Nha</td><td>Ga Đồng Hới</td></tr><tr><th>Vào trung tâm</th><td>Khoảng 20 km bằng taxi hoặc xe đón</td><td>Khoảng 45 km bằng xe buýt, taxi hoặc xe đón</td></tr></tbody></table></div><h2>Tàu di sản</h2><p>Đoàn tàu du lịch “Phong Nha – Cố đô Huế: Hành trình Di sản thế giới” chạy từ năm 2026. Tàu HQ2 rời Huế lúc 07:15 và đến nơi lúc 11:55; tàu HQ1 rời ga Phong Nha lúc 13:15 và về Huế lúc 17:25. Dọc đường tàu dừng ở Đông Hà và Mỹ Trạch, ga gần địa đạo Vịnh Mốc. Đoàn tàu có tám toa, gồm các toa ghế xoay nhìn ra cửa sổ, một toa VIP và một toa ăn uống, giải trí.</p><p>Ga cuối trước đây tên là ga Thọ Lộc. Tháng 11/2026 ga được đổi tên thành ga Phong Nha, nên lịch tàu cũ và một số trang đặt vé có thể vẫn ghi tên cũ. Ga nằm ngoài trung tâm, bạn nên đặt taxi hoặc nhờ nơi lưu trú ra đón.</p><h2>Tàu thường ra Đồng Hới</h2><p>Các đoàn tàu Hà Nội – TP.HCM đều dừng ở ga Huế và ga Đồng Hới, đi mất khoảng 3 tiếng. Có nhiều chuyến mỗi ngày nên đây là cách đi tàu linh hoạt hơn. Từ Đồng Hới còn khoảng 1 tiếng đường bộ vào Phong Nha: xe buýt B4, taxi hoặc xe do nơi lưu trú bố trí. Bài <a href='{guide:dong-hoi-to-phong-nha}'>Đồng Hới đi Phong Nha</a> nói rõ từng cách.</p><h2>Đi tàu hay đi xe khách?</h2><ul><li><strong>Chọn tàu</strong> nếu bạn coi chuyến đi là một phần trải nghiệm: cửa sổ rộng, đi lại thoải mái và, với tàu di sản, có điểm dừng gần địa đạo Vịnh Mốc.</li><li><strong>Chọn xe khách</strong> nếu bạn muốn đơn giản nhất. Xe đón tận khách sạn ở Huế, trả ở trung tâm Phong Nha và chạy nhiều chuyến cả ngày lẫn đêm, không phải đổi xe ở cuối chặng.</li></ul><p>Xem các chuyến xe hôm nay ở <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a>, hoặc đọc bài <a href='{guide:hue-to-phong-nha}'>xe khách, tàu hỏa hay ô tô</a> để so sánh đầy đủ.</p><h2>Mẹo khi đi tàu</h2><ul><li>Mua vé ở ga hoặc qua kênh bán vé chính thức của Đường sắt Việt Nam, và xem lại giờ tàu vài ngày trước khi đi vì tàu du lịch có thể đổi lịch theo mùa.</li><li>Có mặt ở ga Huế sớm 30 phút, mang theo giấy tờ tùy thân.</li><li>Sắp xếp chặng cuối trước khi đi, nhất là khi tàu đến Đồng Hới sau chuyến xe buýt cuối buổi chiều.</li></ul>",
+      "faq": [
+        [
+          "Phong Nha có ga tàu không?",
+          "Trong trung tâm thì không. Tàu di sản dừng ở ga Phong Nha, cách khoảng 20 km, còn tàu thường dừng ở ga Đồng Hới, cách khoảng 45 km."
+        ],
+        [
+          "Ga Thọ Lộc đổi tên thành gì?",
+          "Ga Phong Nha. Ga đổi tên vào tháng 11/2026, nên lịch tàu cũ có thể vẫn ghi Thọ Lộc."
+        ],
+        [
+          "Đi tàu có nhanh hơn xe khách không?",
+          "Không. Cộng cả đoạn đường bộ ở cuối, đi tàu mất bằng hoặc lâu hơn xe khách. Xe khách còn đón bạn tận khách sạn ở Huế."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "dong-hoi-to-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-phong-nha-distance"
+      ]
+    },
+    "hue-to-phong-nha-by-motorbike": {
+      "metaTitle": "Phượt Huế – Phong Nha bằng xe máy: 3 cung đường, quãng đường và lưu ý",
+      "kicker": "Những cách đi khác",
+      "title": "Đi xe máy từ Huế ra Phong Nha",
+      "lead": "Chạy xe máy ra vùng hang động là một cung phượt kinh điển của miền Trung. Bài này giới thiệu ba cung đường chính, mỗi đường ra sao, và khi nào đi xe khách hợp lý hơn.",
+      "card": "Quốc lộ 1, đường ven biển qua Vịnh Mốc và đường Hồ Chí Minh nhánh tây: quãng đường và những điều cần biết.",
+      "facts": [
+        [
+          "Đường nhanh nhất",
+          "Khoảng 210 km"
+        ],
+        [
+          "Đường ven biển",
+          "Khoảng 240 km"
+        ],
+        [
+          "Hồ Chí Minh nhánh tây",
+          "Khoảng 300 km"
+        ],
+        [
+          "Bằng lái",
+          "Phải hợp lệ"
+        ]
+      ],
+      "body": "<h2>Ba cách ra Bắc</h2><p>Giữa Huế và Phong Nha có ba cung đường chính cho xe máy. Chúng khác nhau về cảm giác nhiều hơn là về quãng đường.</p><div class='table-wrap'><table><thead><tr><th></th><th>Quốc lộ 1</th><th>Đường nhỏ ven biển</th><th>Hồ Chí Minh nhánh tây</th></tr></thead><tbody><tr><th>Quãng đường</th><td>Khoảng 210 km</td><td>Khoảng 240 km</td><td>Khoảng 300 km</td></tr><tr><th>Thời gian chạy</th><td>Nửa ngày</td><td>Cả ngày nếu dừng chơi</td><td>Một ngày dài, hoặc hai ngày</td></tr><tr><th>Xe cộ</th><td>Đông, nhiều xe tải và xe khách</td><td>Vắng</td><td>Rất vắng</td></tr><tr><th>Dọc đường</th><td>Thị trấn, cây xăng</td><td>Thành cổ Quảng Trị, địa đạo Vịnh Mốc, biển</td><td>Rừng núi, ít làng bản</td></tr></tbody></table></div><h2>Quốc lộ 1</h2><p>Đường nhanh nhất chạy theo quốc lộ qua đồng bằng ven biển, qua Đông Hà. Dễ đi, xăng và quán ăn có ở khắp nơi, nhưng phải chạy cùng xe tải, xe khách đường dài, và cảnh chủ yếu là phố xá, đồng ruộng. Ít người chọn đường này để đi chơi.</p><h2>Đường nhỏ ven biển</h2><p>Cách thư thả hơn là tránh quốc lộ, đi các đường nhỏ gần biển. Bạn có thể ghé thành cổ Quảng Trị, địa đạo Vịnh Mốc và các làng chài yên bình, rồi rẽ vào trong đi nốt đoạn cuối tới sông Son. Đi trọn một ngày là đẹp. Bài <a href='{guide:dmz-between-hue-and-phong-nha}'>khu phi quân sự (DMZ)</a> giới thiệu các điểm dọc đường.</p><h2>Đường Hồ Chí Minh nhánh tây</h2><p>Đẹp nhất và cũng hẻo lánh nhất. Nhánh tây đường Hồ Chí Minh vượt qua núi rừng sát biên giới Lào, có những đoạn rất dài gần như không gặp xe. Người đã đi cảnh báo cây xăng cách nhau xa, có đoạn mất sóng điện thoại và rất ít chỗ ngủ, nên hãy đi sớm, đổ đầy bình và dư thời gian. Sỏi trên khúc cua và gia súc trên đường là những nguy hiểm hay gặp.</p><h2>Trước khi lên đường</h2><ul><li><strong>Bằng lái và bảo hiểm:</strong> bạn cần bằng lái hợp lệ cho loại xe mình chạy. Khách nước ngoài lưu ý nhiều gói bảo hiểm du lịch không chi trả khi lái xe không có bằng hợp lệ.</li><li><strong>Thời tiết:</strong> mùa mưa, khoảng tháng 10 và 11, mưa lớn làm đường núi trơn và đường thấp có thể ngập. Xem dự báo thời tiết hôm trước.</li><li><strong>Ánh sáng:</strong> tính để đến nơi trước khi trời tối, nhất là đường phía tây.</li><li><strong>Cách nhẹ nhàng hơn:</strong> nhiều người thuê tài xế địa phương chở, ngồi sau ngắm cảnh mà không phải lo lái.</li></ul><h2>Hoặc đi xe khách rồi chạy xe ở Phong Nha</h2><p>Nếu chủ yếu muốn chạy xe ở vùng hang động, bạn có thể đi xe khách từ Huế (xe đón tận khách sạn) rồi thuê xe máy hoặc xe đạp ở Phong Nha. Các vòng quanh thị trấn, qua thung lũng Bồng Lai và dọc sông là những cung đường ngắn đẹp nhất vùng. Xem bài <a href='{guide:things-to-do-in-phong-nha}'>Phong Nha có gì chơi</a> và các chuyến xe hôm nay ở <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Đi xe máy từ Huế ra Phong Nha mất bao lâu?",
+          "Nửa ngày nếu đi quốc lộ 1 (khoảng 210 km), cả ngày nếu đi đường nhỏ ven biển và dừng chơi, và một ngày dài hoặc hai ngày nếu đi đường Hồ Chí Minh nhánh tây (khoảng 300 km)."
+        ],
+        [
+          "Cung đường nào đẹp nhất?",
+          "Đường Hồ Chí Minh nhánh tây, xuyên qua núi rừng. Đây cũng là đường hẻo lánh nhất, ít cây xăng."
+        ],
+        [
+          "Có thể chỉ chạy xe ở Phong Nha mà không chạy từ Huế không?",
+          "Được. Nhiều người đi xe khách ra Phong Nha rồi thuê xe máy hoặc xe đạp ở đó để chạy các vòng quanh thị trấn."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "dmz-between-hue-and-phong-nha",
+        "hue-to-phong-nha",
+        "best-time-to-visit"
+      ]
+    },
+    "dong-hoi-to-phong-nha": {
+      "metaTitle": "Đồng Hới đi Phong Nha: từ sân bay, ga tàu bằng xe buýt hay taxi",
+      "kicker": "Những cách đi khác",
+      "title": "Đồng Hới đi Phong Nha: sân bay, ga tàu và xe buýt",
+      "lead": "Đồng Hới có sân bay và ga tàu gần Phong Nha nhất, cách khoảng 45 km. Đây là cách đi nốt quãng đường chừng một tiếng đó.",
+      "card": "Xe buýt B4, taxi và xe đón từ sân bay, ga Đồng Hới, và cách đi thẳng từ Huế cho tiện.",
+      "facts": [
+        [
+          "Quãng đường",
+          "Khoảng 45 km"
+        ],
+        [
+          "Đường bộ",
+          "Khoảng 1 tiếng"
+        ],
+        [
+          "Xe buýt",
+          "B4, khoảng 1 tiếng/chuyến"
+        ],
+        [
+          "Sân bay",
+          "Bay nội địa"
+        ]
+      ],
+      "body": "<h2>Đồng Hới ở đâu trong chuyến đi</h2><p>Đồng Hới là thành phố ven biển gần Phong Nha nhất. Sân bay Đồng Hới cách trung tâm khoảng 6 km về phía bắc, có chuyến bay nội địa từ Hà Nội và TP.HCM, và ga Đồng Hới nằm trên tuyến đường sắt Bắc – Nam. Phong Nha cách khoảng 45 km vào phía trong, đi đường bộ mất chừng một tiếng.</p><h2>Các cách đi</h2><div class='table-wrap'><table><thead><tr><th></th><th>Thời gian</th><th>Hợp với</th><th>Lưu ý</th></tr></thead><tbody><tr><th>Xe buýt B4</th><td>Khoảng 1–1,5 tiếng</td><td>Ít hành lý, tiết kiệm</td><td>Chỉ chạy ban ngày, ít chỗ để hành lý</td></tr><tr><th>Taxi</th><td>Khoảng 1 tiếng</td><td>Mọi giờ, đi nhóm</td><td>Thỏa thuận giá hoặc bật đồng hồ trước</td></tr><tr><th>Nơi lưu trú ra đón</th><td>Khoảng 1 tiếng</td><td>Đến muộn, đi gia đình</td><td>Đặt trước một ngày</td></tr><tr><th>Ứng dụng gọi xe</th><td>Khoảng 1 tiếng</td><td>Biết giá trước</td><td>Ít xe, giờ cao điểm chờ lâu</td></tr></tbody></table></div><h2>Xe buýt B4</h2><p>Xe buýt B4 chạy giữa Đồng Hới và Phong Nha khoảng một tiếng một chuyến, từ sáng sớm đến chiều muộn, giá vé vài chục nghìn đồng, trả trên xe. Xe đón trả dọc đường nên đi khá chậm, và ít chỗ cho hành lý lớn. Nếu đến sau chuyến cuối, bạn nên tính taxi hoặc xe đón.</p><ul><li><strong>Từ ga tàu:</strong> xe B4 đi từ khu vực bến xe Đồng Hới, có thể đi bộ từ ga tàu; hỏi ở ga hoặc nơi lưu trú để biết điểm đón chính xác.</li><li><strong>Từ sân bay:</strong> đa số khách đi taxi hoặc xe đặt trước, nhất là khi mang nhiều hành lý.</li></ul><h2>Taxi và xe đón</h2><p>Taxi có sẵn ở sân bay và ga tàu. Hãy đi taxi có đồng hồ hoặc thỏa thuận trọn giá vào Phong Nha trước khi đi, vì tài xế đứng chờ ở cửa ra có thể hét giá cao hơn nhiều so với bình thường. Nhiều nhà nghỉ ở Phong Nha bố trí xe đón nếu bạn báo trước một ngày, đây là cách dễ nhất khi đến bằng chuyến bay hoặc chuyến tàu muộn.</p><h2>Đi từ Huế? Không cần qua Đồng Hới</h2><p>Nếu xuất phát từ Huế, xe khách chạy thẳng tới trung tâm Phong Nha và đón bạn tận khách sạn, không phải đổi xe giữa đường. Xem các chuyến ở <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a>. Chiều ngược lại, <a href='{route:phong-nha-hue}'>xe Phong Nha → Huế</a> trả bạn tận khách sạn ở Huế, rất tiện cho chặng tiếp theo sau khi bay vào Đồng Hới.</p><h2>Rời Phong Nha để ra sân bay hoặc ga tàu</h2><p>Dành ít nhất một tiếng cho đường đi và để dư thời gian trước giờ bay hoặc giờ tàu, vì xe cộ và mưa có thể làm chậm. Chuyến B4 cuối từ Phong Nha về Đồng Hới chạy vào cuối buổi chiều.</p>",
+      "faq": [
+        [
+          "Sân bay Đồng Hới cách Phong Nha bao xa?",
+          "Khoảng 45 km, đi ô tô mất chừng một tiếng. Sân bay cách trung tâm thành phố Đồng Hới khoảng 6 km về phía bắc."
+        ],
+        [
+          "Có xe buýt từ Đồng Hới đi Phong Nha không?",
+          "Có, xe buýt B4 chạy khoảng một tiếng một chuyến vào ban ngày. Rẻ nhưng chậm, ít chỗ cho hành lý lớn."
+        ],
+        [
+          "Từ Huế đi Phong Nha có phải qua Đồng Hới không?",
+          "Không. Xe khách từ Huế chạy thẳng tới trung tâm Phong Nha và đón bạn tận khách sạn ở Huế."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha-by-train",
+        "hue-phong-nha-distance",
+        "where-to-stay-in-phong-nha",
+        "phong-nha-to-hue"
+      ]
+    },
+    "where-to-stay-in-phong-nha": {
+      "metaTitle": "Nên ở đâu khi đi Phong Nha: trung tâm, ven sông hay thung lũng Bồng Lai",
+      "kicker": "Phong Nha",
+      "title": "Nên ở đâu khi đi Phong Nha",
+      "lead": "Phong Nha nhỏ, nhưng ở đâu sẽ làm chuyến đi khác hẳn: phố chính nhộn nhịp, ven sông yên tĩnh hay homestay giữa đồng lúa. Đây là cách chọn.",
+      "card": "Trung tâm, ven sông, thung lũng Bồng Lai hay vùng quê: mỗi khu hợp với ai và đi lại thế nào.",
+      "facts": [
+        [
+          "Nhiều lựa chọn nhất",
+          "Trung tâm và ven sông"
+        ],
+        [
+          "Yên tĩnh nhất",
+          "Bồng Lai và đồng lúa"
+        ],
+        [
+          "Xe khách dừng ở",
+          "Trung tâm Phong Nha"
+        ],
+        [
+          "Nên ở",
+          "2–3 đêm"
+        ]
+      ],
+      "body": "<h2>Các khu nhìn nhanh</h2><div class='table-wrap'><table><thead><tr><th></th><th>Ở đâu</th><th>Hợp với</th><th>Lưu ý</th></tr></thead><tbody><tr><th>Trung tâm</th><td>Phố chính, cách bến thuyền khoảng 1 km</td><td>Khách ba lô, ở ngắn, không có xe</td><td>Đông và ồn hơn vào buổi tối</td></tr><tr><th>Ven sông</th><td>Dọc sông Son, gần trung tâm</td><td>Cặp đôi, gia đình</td><td>Trải dài hơn</td></tr><tr><th>Thung lũng Bồng Lai</th><td>Cách trung tâm khoảng 8 km</td><td>Ở dài, thích thiên nhiên, farmstay</td><td>Cần xe đạp hoặc phương tiện</td></tr><tr><th>Vùng quê đồng lúa</th><td>Các làng phía đông trung tâm</td><td>Yên tĩnh, view đẹp, giá tốt</td><td>Ít quán xá nhất</td></tr><tr><th>Đồng Hới</th><td>Cách khoảng 45 km, ven biển</td><td>Khách sạn biển, chỉ đi hang một lần</td><td>Xa hang động</td></tr></tbody></table></div><h2>Trung tâm</h2><p>Phố chính Phong Nha tập trung phần lớn hostel, nhà nghỉ, quán cà phê và văn phòng tour, bến thuyền vào động Phong Nha ở ngay gần. Nếu ở một hai đêm, đến bằng xe khách và đặt tour ngay tại chỗ, đây là nơi tiện nhất: đi đâu cũng gần như đi bộ được.</p><h2>Ven sông</h2><p>Các nhà nghỉ dọc sông Son gần trung tâm có view sông, có thể bơi hoặc chèo kayak ngay bờ, buổi tối yên tĩnh hơn mà vẫn gần quán ăn. Đây là lựa chọn cân bằng cho cặp đôi và gia đình.</p><h2>Thung lũng Bồng Lai và vùng quê</h2><p>Farmstay, homestay giữa đồng lúa cách trung tâm vài cây số là lý do nhiều người mê Phong Nha. Buổi sáng yên ả, tầm nhìn rộng, được thấy cuộc sống làng quê gần gũi. Đổi lại là khoảng cách: bạn sẽ cần xe đạp, xe máy hoặc xe của chủ nhà để đi ăn và đi tour. Nhiều nơi cho khách mượn xe đạp.</p><h2>Gần đường vào vườn quốc gia và đường Hồ Chí Minh</h2><p>Ở phía yên tĩnh của trung tâm, gần đường vào vườn quốc gia, và dọc đường Hồ Chí Minh phía đông thị trấn có những khu nghỉ yên bình hơn, có nơi có hồ bơi hoặc view hồ. Hợp với người muốn dành nhiều thời gian ở chỗ nghỉ.</p><h2>Từ chỗ xuống xe về chỗ nghỉ</h2><p>Xe khách từ Huế dừng ở trung tâm Phong Nha. Nếu ở trung tâm hoặc ven sông, thường đi bộ hoặc đi một quãng ngắn là tới. Nếu ở vùng quê, hãy báo giờ xe cho chủ nhà và hỏi họ có ra đón được không, vì taxi và xe công nghệ ở khu này rất ít. Xem giờ xe đến ở <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a>.</p><h2>Nên ở mấy đêm</h2><p>Hai hoặc ba đêm là vừa với đa số du khách: một ngày cho động Phong Nha và động Thiên Đường, một ngày cho Hang Tối, trekking hoặc dạo vùng quê. Bài <a href='{guide:phong-nha-2-days}'>lịch trình Phong Nha 2 ngày</a> sắp xếp những đêm đó theo giờ xe chạy.</p>",
+      "faq": [
+        [
+          "Ở khu nào tại Phong Nha là tốt nhất?",
+          "Ở ngắn và không có xe riêng thì chọn trung tâm hoặc ven sông gần đó. Muốn chậm rãi, ngắm cảnh thì chọn farmstay ở thung lũng Bồng Lai hoặc đồng lúa phía đông thị trấn."
+        ],
+        [
+          "Có nên ở Đồng Hới thay vì Phong Nha?",
+          "Chỉ khi bạn muốn đi biển hoặc ở khách sạn lớn. Đồng Hới cách hang động khoảng 45 km, mỗi lần đi là một tiếng mỗi chiều."
+        ],
+        [
+          "Xe khách từ Huế trả khách ở đâu?",
+          "Ở trung tâm Phong Nha. Nếu ở ngoài trung tâm, hãy nhờ chủ nhà ra đón."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "phong-nha-2-days",
+        "phong-nha",
+        "hue-to-phong-nha"
+      ]
+    },
+    "things-to-do-in-phong-nha": {
+      "metaTitle": "Phong Nha có gì chơi: hang động, đạp xe vùng quê, suối Moọc và hơn thế",
+      "kicker": "Phong Nha",
+      "title": "Phong Nha có gì chơi?",
+      "lead": "Hang động là số một, nhưng Phong Nha còn có sông, đồng lúa, suối và rừng. Đây là những gì nên xếp xen giữa các hang.",
+      "card": "Những hang đẹp nhất, đạp xe thung lũng Bồng Lai, suối Moọc, vườn thực vật, chèo kayak và các cung đường dài.",
+      "facts": [
+        [
+          "Không thể bỏ qua",
+          "Động Thiên Đường"
+        ],
+        [
+          "Dễ đi nhất",
+          "Động Phong Nha bằng thuyền"
+        ],
+        [
+          "Ngày rảnh",
+          "Đạp xe vùng quê"
+        ],
+        [
+          "Tháng đẹp",
+          "Xuân đến cuối hè"
+        ]
+      ],
+      "body": "<h2>Hang động</h2><p>Phần lớn khách đến vì hang động, và mỗi hang một trải nghiệm khác nhau. Hãy chọn hai, ba hang:</p><ul><li><strong>Động Thiên Đường:</strong> hang khô rộng mênh mông với lối đi gỗ dài. Nếu chỉ xem một hang, hãy chọn hang này. Xem <a href='{guide:paradise-cave}'>cẩm nang động Thiên Đường</a>.</li><li><strong>Động Phong Nha:</strong> đi thuyền êm đềm ngược sông Son vào trong động. Hợp với mọi lứa tuổi. Xem <a href='{guide:phong-nha-cave-boat-trip}'>động Phong Nha đi thuyền</a>.</li><li><strong>Hang Tối:</strong> đu dây, bơi và tắm bùn trong bóng tối. Lựa chọn cho người thích vận động. Xem <a href='{guide:dark-cave}'>Hang Tối</a>.</li><li><strong>Thám hiểm:</strong> các tour hang qua đêm và Sơn Đoòng, cần đặt rất sớm. Xem <a href='{guide:son-doong-cave}'>Sơn Đoòng và các tour thám hiểm</a>.</li></ul><h2>Đạp xe thung lũng Bồng Lai</h2><p>Một buổi sáng rảnh, hãy mượn hoặc thuê xe đạp đi vòng qua đồng lúa, làng mạc của thung lũng Bồng Lai, vòng khoảng 15 km. Quán ăn quê và chỗ tắm sông dọc đường khiến đây là cách nhẹ nhàng nhất để ngắm vùng quê. Có xe máy thì có các vòng dài 40–50 km nối hang động, những cây cầu và đường làng quanh thị trấn.</p><h2>Suối Moọc và vườn thực vật</h2><p>Hai điểm thiên nhiên dễ đi nằm trên con đường phía tây thị trấn. Ở vườn thực vật, các lối mòn có biển chỉ dẫn xuyên rừng đến thác Gió. Đi tiếp là suối Nước Moọc, nước trong để bơi và chèo kayak vào mùa nóng. Giá vé, giờ mở cửa và cách kết hợp hai nơi có trong bài <a href='{guide:mooc-spring-and-botanic-garden}'>suối Moọc và vườn thực vật Phong Nha</a>.</p><h2>Trên sông</h2><p>Sông Son chảy ngay cạnh thị trấn. Nhiều nhà nghỉ ven sông có kayak hoặc chỗ bơi, và một buổi tối bên bờ sông là một phần cái duyên của Phong Nha.</p><h2>Cung đường dài và đi trong ngày</h2><ul><li><strong>Đường Hồ Chí Minh nhánh tây:</strong> vòng một hoặc hai ngày qua núi rừng cho người lái xe máy vững tay.</li><li><strong>Biển Đồng Hới:</strong> bờ biển cách khoảng 45 km nếu bạn muốn một ngày tắm biển.</li><li><strong>Khu phi quân sự:</strong> địa đạo Vịnh Mốc và vĩ tuyến 17 nằm giữa Phong Nha và Huế. Xem <a href='{guide:dmz-between-hue-and-phong-nha}'>cẩm nang DMZ</a>.</li></ul><h2>Sắp xếp ngày đi</h2><p>Với hai ngày trọn, ngày đầu xem động Phong Nha và động Thiên Đường, ngày thứ hai đi Hang Tối, trekking hoặc dạo vùng quê. Bài <a href='{guide:phong-nha-2-days}'>lịch trình Phong Nha 2 ngày</a> sắp xếp theo giờ xe chạy. Mùa mưa, khoảng tháng 9 đến tháng 12, khi nước lên có thể tạm dừng đi thuyền và đóng một số hang, nên hãy đọc <a href='{guide:best-time-to-visit}'>thời điểm đẹp nhất</a> trước khi đặt. Khi đã sẵn sàng, <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a> có các chuyến xe hôm nay.</p>",
+      "faq": [
+        [
+          "Ngoài hang động, Phong Nha có gì chơi?",
+          "Đạp xe thung lũng Bồng Lai, tắm suối Nước Moọc, đi bộ trong vườn thực vật tới thác Gió, chèo kayak trên sông Son và chạy xe máy các vòng dài."
+        ],
+        [
+          "Chỉ có một ngày thì nên xem hang nào?",
+          "Động Thiên Đường, thêm động Phong Nha đi thuyền nếu đủ thời gian cho hai hang. Cả hai đều đi được mà không cần tour."
+        ],
+        [
+          "Đi Phong Nha mấy ngày là đủ?",
+          "Hai hoặc ba đêm, để có hai ngày trọn cho hang động và vùng quê."
+        ]
+      ],
+      "related": [
+        "where-to-stay-in-phong-nha",
+        "mooc-spring-and-botanic-garden",
+        "phong-nha-2-days",
+        "paradise-cave"
+      ]
+    },
+    "mooc-spring-and-botanic-garden": {
+      "metaTitle": "Suối Nước Moọc và vườn thực vật Phong Nha: giá vé, giờ mở cửa, kinh nghiệm",
+      "kicker": "Phong Nha",
+      "title": "Suối Nước Moọc và vườn thực vật Phong Nha",
+      "lead": "Hai điểm thiên nhiên dễ đi trên cùng một con đường phía tây Phong Nha: đi bộ xuyên rừng tới thác, và dòng suối trong để bơi, chèo kayak.",
+      "card": "Giá vé, giờ mở cửa, các tuyến đi bộ và mùa đẹp nhất của vườn thực vật và suối Nước Moọc.",
+      "facts": [
+        [
+          "Vườn thực vật",
+          "80.000 đồng"
+        ],
+        [
+          "Suối Nước Moọc",
+          "Từ 80.000 đồng"
+        ],
+        [
+          "Cách trung tâm",
+          "Khoảng 12 và 24 km"
+        ],
+        [
+          "Tắm suối",
+          "Tháng 4 đến tháng 9"
+        ]
+      ],
+      "body": "<h2>Vì sao nên đi</h2><p>Sau một ngày trong hang, hai nơi này cho bạn thấy mặt khác của vườn quốc gia: rừng cây cao, suối và thác. Cả hai nằm trên cùng một tuyến đường phía tây thị trấn, nên có thể đi cả hai trong một ngày bằng xe máy, taxi hoặc thuê xe có tài xế.</p><h2>Vườn thực vật và thác Gió</h2><p>Vườn thực vật Phong Nha ở Km 9 đường 20 Quyết Thắng, cách trung tâm Phong Nha khoảng 12 km. Các lối mòn có biển chỉ dẫn bắt đầu từ nhà trưng bày, xuyên rừng tới thác Gió cao khoảng 30 m, có thể ngâm mình ở hồ dưới chân thác. Đá rất trơn, nên đi giày bám tốt.</p><div class='table-wrap'><table><thead><tr><th>Tuyến</th><th>Đi tới</th><th>Thời gian</th></tr></thead><tbody><tr><td>Ngắn</td><td>Thác Gió</td><td>30–60 phút</td></tr><tr><td>Vừa</td><td>Hồ Vàng Anh và thác Gió</td><td>70–90 phút</td></tr><tr><td>Dài</td><td>Hồ, đồi Vọng Cảnh và thác Gió</td><td>2–3 tiếng</td></tr></tbody></table></div><ul><li><strong>Giá vé:</strong> 80.000 đồng/người; trẻ em dưới 1,3 m miễn phí. Tuyến chuyên sâu có hướng dẫn dài khoảng 5 km giá 120.000 đồng, chưa gồm phí hướng dẫn viên, phải đặt trước.</li><li><strong>Giờ mở cửa:</strong> 7:00 đến 17:00. Nên đi buổi sáng cho mát và vắng.</li></ul><h2>Suối Nước Moọc</h2><p>Suối Nước Moọc là nơi mạch nước ngầm trồi lên thành dòng suối trong mát giữa rừng. Đường đến đi theo đường 20 rồi đường Hồ Chí Minh nhánh tây, cách trung tâm du lịch Phong Nha khoảng 24 km, đi ngang vườn thực vật. Ở đây bạn có thể bơi, chèo kayak, nhảy xuống các vực sâu và ăn ở nhà hàng ngay trong khu.</p><div class='table-wrap'><table><thead><tr><th>Gói (mỗi người)</th><th>Tháng 4–9</th><th>Tháng 10–3</th></tr></thead><tbody><tr><td>Chỉ tham quan</td><td>80.000 đồng</td><td>Hỏi tại cổng</td></tr><tr><td>Ghềnh Mooc hoặc Ghềnh Chum</td><td>160.000 đồng</td><td>130.000 đồng</td></tr><tr><td>Ghềnh Mooc và Ghềnh Chum</td><td>220.000 đồng</td><td>180.000 đồng</td></tr></tbody></table></div><ul><li><strong>Giờ mở cửa:</strong> hằng ngày, 7:45 đến 16:30 vào mùa hè và 8:00 đến 15:30 vào mùa đông. Nên dành khoảng bốn tiếng.</li><li><strong>Mùa đẹp:</strong> tháng 4 đến tháng 8 là đẹp nhất để tắm. Khoảng tháng 12 đến tháng 2 nước thường quá lạnh để bơi, nhưng vẫn chèo kayak được.</li><li><strong>Hoa:</strong> hoa vàng anh nở vàng dọc suối vào đầu xuân.</li></ul><p>Giá trên là giá vườn quốc gia công bố; hãy hỏi lại ở cổng vì có thể thay đổi.</p><h2>Một ngày đi cả hai nơi</h2><ol><li>Rời Phong Nha buổi sáng, đi tuyến ngắn hoặc tuyến vừa ở vườn thực vật.</li><li>Đi tiếp tới suối Nước Moọc tắm suối và ăn trưa ở nhà hàng.</li><li>Về thị trấn lúc chiều muộn, kịp bữa tối bên sông.</li></ol><p>Cho những ngày còn lại, xem <a href='{guide:things-to-do-in-phong-nha}'>Phong Nha có gì chơi</a> và <a href='{guide:where-to-stay-in-phong-nha}'>nên ở đâu</a>. Xe khách từ Huế đến thị trấn nhiều chuyến mỗi ngày: <a href='{route:hue-phong-nha}'>lịch chạy Huế → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Vé suối Nước Moọc bao nhiêu tiền?",
+          "Từ 80.000 đồng nếu chỉ tham quan. Gói có bơi và chèo kayak ở Ghềnh Mooc hoặc Ghềnh Chum giá 160.000 đồng từ tháng 4 đến tháng 9 và 130.000 đồng từ tháng 10 đến tháng 3, hoặc 220.000 / 180.000 đồng cho cả hai."
+        ],
+        [
+          "Mùa đông có tắm suối Nước Moọc được không?",
+          "Thường là không thoải mái: khoảng tháng 12 đến tháng 2 nước lạnh. Vẫn có thể chèo kayak."
+        ],
+        [
+          "Vườn thực vật cách trung tâm Phong Nha bao xa?",
+          "Khoảng 12 km, ở Km 9 đường 20 Quyết Thắng. Suối Nước Moọc nằm xa hơn trên cùng hướng đi, cách trung tâm khoảng 24 km."
+        ]
+      ],
+      "related": [
+        "things-to-do-in-phong-nha",
+        "paradise-cave",
+        "where-to-stay-in-phong-nha",
+        "best-time-to-visit"
       ]
     }
   }
