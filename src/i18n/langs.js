@@ -39,7 +39,9 @@ export const PAGES = {
 // Bài hướng dẫn (src/i18n/guides/<mã>.json): địa chỉ giống nhau ở mọi ngôn ngữ, giữ đúng địa chỉ cũ của trang.
 // Hầu hết nằm dưới /guides/<bài>/; riêng Huế và Phong Nha nằm ở gốc (/hue/, /phong-nha/).
 export const GUIDES = ['sleeper-bus', 'limousine-vs-sleeper-bus', 'bus-travel-tips', 'hue', 'phong-nha',
-  'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days'];
+  'hue-to-phong-nha', 'phong-nha-to-hue', 'phong-nha-day-trip-from-hue', 'phong-nha-2-days',
+  'paradise-cave', 'phong-nha-cave-boat-trip', 'dark-cave', 'son-doong-cave', 'best-time-to-visit',
+  'hue-imperial-city', 'hue-royal-tombs', 'dmz-between-hue-and-phong-nha'];
 // Bài đã gỡ (không thuộc tuyến Huế – Phong Nha): chuyển hẳn (301) sang bài gần nhất, '' = trang mục lục Cẩm nang.
 const REMOVED_GUIDES = { hanoi: 'phong-nha', 'ninh-binh': 'phong-nha', 'da-nang-hoi-an': 'hue', 'hai-van-pass': 'hue',
   'nha-trang-da-lat': '', 'vietnam-by-bus-north-to-south': '' };

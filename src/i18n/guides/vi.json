@@ -21,7 +21,8 @@
           "hue-to-phong-nha",
           "phong-nha-to-hue",
           "phong-nha-day-trip-from-hue",
-          "phong-nha-2-days"
+          "phong-nha-2-days",
+          "best-time-to-visit"
         ]
       },
       {
@@ -39,6 +40,25 @@
         "items": [
           "hue",
           "phong-nha"
+        ]
+      },
+      {
+        "title": "Hang động Phong Nha",
+        "desc": "Hang nào là hang nào, cách đi từ thị trấn đến từng hang, và các chuyến thám hiểm nhiều ngày.",
+        "items": [
+          "paradise-cave",
+          "phong-nha-cave-boat-trip",
+          "dark-cave",
+          "son-doong-cave"
+        ]
+      },
+      {
+        "title": "Tham quan ở Huế và dọc đường",
+        "desc": "Đại Nội, lăng tẩm các vua và khu phi quân sự cũ trên đường ra Bắc.",
+        "items": [
+          "hue-imperial-city",
+          "hue-royal-tombs",
+          "dmz-between-hue-and-phong-nha"
         ]
       }
     ]
@@ -215,9 +235,10 @@
         ]
       ],
       "related": [
+        "hue-imperial-city",
+        "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha",
-        "phong-nha-to-hue"
+        "hue-to-phong-nha"
       ]
     },
     "phong-nha": {
@@ -256,9 +277,10 @@
         ]
       ],
       "related": [
-        "phong-nha-2-days",
-        "phong-nha-day-trip-from-hue",
-        "hue"
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
       ]
     },
     "hue-to-phong-nha": {
@@ -439,9 +461,370 @@
         ]
       ],
       "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha-cave-boat-trip",
+        "best-time-to-visit"
+      ]
+    },
+    "paradise-cave": {
+      "metaTitle": "Động Thiên Đường, Phong Nha: vé, cách đi và mẹo hay",
+      "kicker": "Hang động Phong Nha",
+      "title": "Động Thiên Đường: cẩm nang thực tế từ thị trấn Phong Nha",
+      "lead": "Hang động mà phần lớn du khách gọi là điểm nhấn của Phong Nha: cách đến, những gì bạn thấy trên lối đi gỗ, và cách sắp xếp quanh giờ xe.",
+      "card": "Giá vé, lối đi gỗ, cách đi từ thị trấn và thời điểm đẹp nhất trong ngày.",
+      "facts": [
+        [
+          "Cách thị trấn",
+          "Khoảng 25 km"
+        ],
+        [
+          "Tham quan",
+          "Khoảng 2 tiếng"
+        ],
+        [
+          "Giá vé",
+          "Khoảng 250.000 VND"
+        ],
+        [
+          "Giờ đẹp nhất",
+          "Sáng sớm"
+        ]
+      ],
+      "body": "<h2>Vì sao đáng để đi</h2><p>Động Thiên Đường (tên tiếng Anh là Paradise Cave) là hang khô, nên không có thuyền và cũng không phải lội nước. Bạn đi bộ trên lối đi gỗ qua những khoang hang cao đến mức ánh đèn gần như không chạm tới trần, ngang qua các khối nhũ đá và măng đá to như những tòa nhà. Hệ thống hang dài hơn 30 km, nhưng du khách thông thường chỉ tham quan khoảng một cây số đầu tiên, và với phần lớn mọi người như vậy là quá đủ.</p><h2>Đi từ thị trấn Phong Nha</h2><p>Động cách thị trấn khoảng 25 km, nằm sâu hơn trong vườn quốc gia. Không có xe công cộng chạy thường xuyên, nên bạn có ba lựa chọn:</p><ul><li><strong>Taxi hoặc Grab:</strong> tiện nhất cho nhóm hai đến bốn người. Bạn nhờ tài xế chờ, hoặc hẹn giờ quay lại đón.</li><li><strong>Xe máy:</strong> cung đường trong vườn quốc gia rất đẹp, nhưng chỉ nên đi nếu bạn đã quen lái. Đường lên dốc và có nhiều khúc cua.</li><li><strong>Tour ghép nhóm nhỏ:</strong> phần lớn tour từ thị trấn kết hợp Động Thiên Đường với Hang Tối hoặc Động Phong Nha trong một ngày, đã gồm xe đưa đón và bữa trưa.</li></ul><h2>Từ bãi đỗ xe vào động</h2><ol><li>Mua vé ở cổng. Xe điện có thể chở bạn một đoạn về phía chân đồi; nếu không thì đó là một quãng đi bộ bằng phẳng.</li><li>Leo các bậc đá trên sườn đồi lên đến cửa động. Đường khá dốc, nên bạn đi chậm khi trời nóng.</li><li>Đi xuống cầu thang gỗ vào khoang hang đầu tiên, theo lối đi gỗ đến cuối rồi quay lại theo đường cũ.</li></ol><h2>Giá vé</h2><p>Vé người lớn khoảng 250.000 VND, trẻ nhỏ được giảm giá (giá năm 2026 theo các trang du lịch; bạn xem bảng giá ở cổng vì giá có thể thay đổi). Với khu vực sâu hơn lối đi gỗ, có tour trekking 7 km có hướng dẫn viên, ăn trưa ngay trong hang. Tour này đắt hơn nhiều và phải đặt trước.</p><h2>Mẹo hay</h2><ul><li><strong>Đi sớm.</strong> Các đoàn tour thường đến vào cuối buổi sáng; lúc mở cửa, hang còn vắng và đường leo mát hơn.</li><li><strong>Mang giày bám tốt.</strong> Lối đi gỗ có thể ẩm ướt.</li><li><strong>Mang theo nước.</strong> Đường leo khá nóng, còn trong hang lại mát, nên một chiếc áo mỏng sẽ có ích.</li><li><strong>Đi đúng lối đi gỗ</strong> và không chạm vào các khối thạch nhũ.</li></ul><h2>Sắp xếp quanh giờ xe</h2><p>Nếu bạn từ Huế đến bằng <a href='{route:hue-phong-nha}'>chuyến đêm hoặc chuyến sáng sớm</a>, Động Thiên Đường là điểm dừng đầu tiên rất hợp ngay sáng hôm đó. Nếu bạn sắp rời đi, hãy tham quan vào buổi sáng rồi bắt chuyến chiều hoặc tối trên <a href='{route:phong-nha-hue}'>bảng giờ chạy Phong Nha → Huế</a>. <a href='{guide:phong-nha-2-days}'>Lịch trình 2 ngày</a> của chúng tôi xếp động vào sáng ngày thứ hai.</p>",
+      "faq": [
+        [
+          "Động Thiên Đường cách thị trấn Phong Nha bao xa?",
+          "Khoảng 25 km, sâu hơn trong vườn quốc gia. Phần lớn mọi người đi taxi, xe máy hoặc theo tour ghép nhóm nhỏ; không có xe buýt công cộng chạy thường xuyên."
+        ],
+        [
+          "Tham quan Động Thiên Đường mất bao lâu?",
+          "Khoảng 2 tiếng tính từ bãi đỗ xe đến lúc quay lại, gồm cả đường leo lên cửa động và quãng đi trên lối đi gỗ."
+        ],
+        [
+          "Tôi có thể tham quan Động Thiên Đường ngay ngày đến từ Huế không?",
+          "Có, nếu bạn đi chuyến đêm hoặc chuyến sáng sớm. Bạn đến Phong Nha vào buổi sáng và có thể vào động trước các đoàn tour. Xem <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>."
+        ]
+      ],
+      "related": [
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
+      ]
+    },
+    "phong-nha-cave-boat-trip": {
+      "metaTitle": "Đi thuyền vào Động Phong Nha: giá vé, thời gian, Động Tiên Sơn",
+      "kicker": "Hang động Phong Nha",
+      "title": "Đi thuyền vào Động Phong Nha, và Động Tiên Sơn phía trên",
+      "lead": "Chuyến đi trên sông đã đặt tên cho cả vườn quốc gia: thuyền hoạt động ra sao, bạn được xem gì, và có nên leo thêm lên Động Tiên Sơn.",
+      "card": "Cách đi thuyền, vé gồm những gì, và hang dễ đi nhất ngay ngày bạn đến.",
+      "facts": [
+        [
+          "Xuất phát",
+          "Bến thuyền trong thị trấn"
+        ],
+        [
+          "Thời gian",
+          "Khoảng 2–3 tiếng"
+        ],
+        [
+          "Vé vào động",
+          "Khoảng 150.000 VND"
+        ],
+        [
+          "Phù hợp",
+          "Mọi người"
+        ]
+      ],
+      "body": "<h2>Hang dễ đi nhất ở Phong Nha</h2><p>Động Phong Nha là hang duy nhất bạn có thể tham quan mà không cần xe: thuyền xuất phát từ bến trong thị trấn Phong Nha, ngay chỗ xe khách dừng. Thuyền ngược sông Son giữa đồng lúa và núi đá vôi, rồi tắt máy lướt vào cửa động. Bên trong, thuyền trôi qua những khối đá theo dòng sông ngầm, sau đó bạn lên bờ đi bộ một đoạn trên nền khô rồi quay ra bằng thuyền.</p><h2>Cách đi</h2><ol><li><strong>Mua vé ở bến thuyền</strong> bên sông trong thị trấn. Có hai khoản: vé vào động, và tiền thuyền trả riêng, đi ghép với khách khác hoặc thuê nguyên thuyền cho nhóm bạn.</li><li><strong>Ngược sông</strong> đến cửa động, khoảng nửa tiếng mỗi chiều.</li><li><strong>Tham quan động</strong> bằng thuyền và đi bộ, thường khoảng một tiếng bên trong.</li><li><strong>Quay về bến.</strong> Tính cả thời gian chờ, cả chuyến mất khoảng 2 đến 3 tiếng.</li></ol><p>Vé vào động khoảng 150.000 VND mỗi người lớn (giá năm 2026 theo các trang du lịch); tiền thuyền tính thêm. Giá được niêm yết ở bến, nên bạn xem ở đó trước khi trả tiền.</p><h2>Động Tiên Sơn</h2><p>Tiên Sơn là hang khô trên cùng ngọn núi, nằm cao hơn trên vách đá. Động có vé riêng và đi lên bằng một dãy bậc thang dài từ gần lối ra của Động Phong Nha. Động vắng hơn và ngắn hơn Động Thiên Đường. Nếu chỉ xem một hang khô ở Phong Nha, hãy chọn Động Thiên Đường; nếu sau chuyến thuyền bạn còn thời gian và sức, Tiên Sơn là điểm cộng thêm dễ chịu.</p><h2>Khi nào nên đi</h2><ul><li><strong>Buổi chiều ngày bạn đến:</strong> kế hoạch kinh điển. Bắt chuyến xe sáng từ Huế, ăn trưa rồi đi bộ ra bến thuyền.</li><li><strong>Vào mùa mưa</strong> (khoảng tháng 9 đến tháng 12), nước lên cao có thể khiến thuyền không vào được động trong nhiều ngày liền. Bạn hỏi ở bến hoặc ở nhà nghỉ từ hôm trước.</li></ul><h2>Mẹo hay</h2><ul><li>Mang theo áo khoác mỏng: bên trong động mát và ẩm.</li><li>Thuyền có mái nhưng không có vách, nên mũ và kem chống nắng sẽ có ích trên sông.</li><li>Giày bám tốt hợp hơn dép xỏ ngón trên các lối đi ướt.</li></ul><p>Đi từ Huế? Chọn một chuyến buổi sáng trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a> và bạn sẽ có mặt ở bến thuyền vào đầu giờ chiều.</p>",
+      "faq": [
+        [
+          "Thuyền vào Động Phong Nha xuất phát từ đâu?",
+          "Từ bến thuyền bên sông Son trong thị trấn Phong Nha, cách chỗ xe khách từ Huế dừng vài bước chân."
+        ],
+        [
+          "Chuyến thuyền vào Động Phong Nha mất bao lâu?",
+          "Tổng cộng khoảng 2 đến 3 tiếng: khoảng nửa tiếng trên sông mỗi chiều và khoảng một tiếng bên trong động."
+        ],
+        [
+          "Vé Động Phong Nha đã gồm tiền thuyền chưa?",
+          "Chưa. Bạn trả vé vào động và tiền thuyền riêng ở bến thuyền. Thuyền đi ghép với du khách khác hoặc thuê riêng cho nhóm bạn."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha"
+      ]
+    },
+    "dark-cave": {
+      "metaTitle": "Hang Tối, Phong Nha: zipline, tắm bùn và nên mang gì",
+      "kicker": "Hang động Phong Nha",
+      "title": "Hang Tối: zipline, chèo kayak và tắm bùn trong lòng hang",
+      "lead": "Hang động dành cho người thích vận động ở Phong Nha: chuyến tham quan gồm những gì, hợp với ai, và nên chuẩn bị gì để tận hưởng lớp bùn thay vì lo lắng về nó.",
+      "card": "Ở Hang Tối có gì, giới hạn chiều cao và yêu cầu biết bơi, cùng những thứ nên mang.",
+      "facts": [
+        [
+          "Cách thị trấn",
+          "Khoảng 15 km"
+        ],
+        [
+          "Tham quan",
+          "Khoảng 3 tiếng"
+        ],
+        [
+          "Cần có",
+          "Đồ bơi"
+        ],
+        [
+          "Không hợp với",
+          "Người không biết bơi"
+        ]
+      ],
+      "body": "<h2>Hang Tối là gì</h2><p>Hang Tối (tên tiếng Anh là Dark Cave) không có đèn và không có lối đi gỗ. Đó chính là điểm đặc biệt: bạn khám phá hang bằng đèn đội đầu, mặc đồ bơi, và chuyến đi là một hoạt động trải nghiệm chứ không phải đi dạo ngắm cảnh. Hang nằm bên sông Chày, cách thị trấn Phong Nha khoảng 15 km, trên đường đến Động Thiên Đường, nên nhiều người kết hợp cả hai trong một ngày.</p><h2>Chuyến tham quan gồm những gì</h2><ol><li><strong>Đu zipline</strong> qua sông đến cửa hang.</li><li><strong>Bơi</strong> một đoạn ngắn vào cửa hang.</li><li><strong>Đi bộ</strong> vào trong hang với mũ bảo hiểm và đèn đội đầu, qua những lối hẹp và trèo qua đá.</li><li><strong>Nổi trong hồ bùn</strong>, một hồ đất sét mềm nằm sâu bên trong, nơi bạn không thể chìm.</li><li><strong>Chèo kayak trở ra</strong> theo dòng sông, rồi kết thúc bằng các trò chơi dưới nước và bơi lội.</li></ol><p>Cả chuyến mất khoảng 3 tiếng, tính cả thời gian thay đồ. Có nhiều loại vé: vé trọn gói gồm zipline và hang, và vé rẻ hơn chỉ gồm chèo kayak và trò chơi trên sông. Bạn hỏi giá hiện tại ở cổng hoặc với tour của mình.</p><h2>Hợp với ai</h2><ul><li><strong>Hợp:</strong> bất kỳ ai có thể lực tương đối, biết bơi và không ngại lấm lem bùn đất.</li><li><strong>Không hợp lắm:</strong> người không biết bơi, người có vấn đề về lưng hoặc đầu gối, và trẻ nhỏ. Có giới hạn chiều cao để vào hang và giới hạn cân nặng cho zipline, nên gia đình nên hỏi trước khi đi.</li></ul><h2>Nên mang gì</h2><ul><li>Đồ bơi, mặc sẵn bên trong quần áo</li><li>Khăn tắm và một bộ quần áo thay đầy đủ</li><li>Dép quai hậu cũ hoặc giày lội nước có quai</li><li>Túi chống nước cho điện thoại; tốt hơn nữa là để đồ quý giá trong tủ gửi đồ</li><li>Đừng mặc đồ trắng mà bạn muốn giữ trắng</li></ul><h2>Khi nào hang đóng cửa</h2><p>Vào mùa mưa, khoảng tháng 9 đến tháng 12, nước sông Chày lên cao có thể khiến hang hoặc zipline phải đóng cửa. Nếu chuyến đi của bạn rơi vào những tháng này, hãy hỏi nhà nghỉ từ tối hôm trước.</p><h2>Sắp xếp vào chuyến đi</h2><p>Hang Tối hợp nhất vào buổi chiều, sau khi tham quan Động Thiên Đường buổi sáng: bạn kết thúc trong tình trạng ướt sũng và lấm bùn, nên tốt nhất là về thẳng nhà nghỉ để tắm. <a href='{guide:phong-nha-2-days}'>Lịch trình 2 ngày</a> của chúng tôi sắp xếp đúng như vậy. Rời đi ngay trong ngày? Một chuyến muộn trên <a href='{route:phong-nha-hue}'>bảng giờ chạy Phong Nha → Huế</a> cho bạn thời gian tắm rửa trước.</p>",
+      "faq": [
+        [
+          "Ở Hang Tối có cần biết bơi không?",
+          "Có. Bạn bơi một đoạn ngắn vào hang và sau đó chèo kayak trở ra, có mặc áo phao. Người không biết bơi nên chọn Động Thiên Đường hoặc Động Phong Nha."
+        ],
+        [
+          "Trẻ em có đi Hang Tối được không?",
+          "Trẻ lớn thường đi được, nhưng có giới hạn chiều cao để vào hang và giới hạn cân nặng cho zipline. Trẻ nhỏ hơn có thể chỉ được chèo kayak và chơi trên sông, nên bạn hỏi trước khi đi."
+        ],
+        [
+          "Hang Tối cách thị trấn Phong Nha bao xa?",
+          "Khoảng 15 km, trên đường đến Động Thiên Đường, nên rất dễ kết hợp cả hai trong một ngày."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "phong-nha-2-days"
+      ]
+    },
+    "son-doong-cave": {
+      "metaTitle": "Sơn Đoòng và các tour thám hiểm hang Phong Nha: đặt chỗ, chi phí",
+      "kicker": "Hang động Phong Nha",
+      "title": "Sơn Đoòng và các tour thám hiểm hang động khác ở Phong Nha",
+      "lead": "Hang động lớn nhất thế giới từng được biết là có thật và bạn có thể đến thăm, nhưng không thể đi theo hứng. Cần những gì, và những tour thám hiểm bạn vẫn còn đặt được trong năm nay.",
+      "card": "Chi phí, mùa và yêu cầu thể lực của Sơn Đoòng, cùng các tour ngắn hơn đến Hang Én và Tú Làn.",
+      "facts": [
+        [
+          "Sơn Đoòng",
+          "6 ngày 5 đêm"
+        ],
+        [
+          "Mùa",
+          "Tháng 1–tháng 8"
+        ],
+        [
+          "Chi phí",
+          "Khoảng US$3.000"
+        ],
+        [
+          "Đặt chỗ",
+          "Trước nhiều năm"
+        ]
+      ],
+      "body": "<h2>Sơn Đoòng trong vài dòng</h2><p>Sơn Đoòng có lòng hang lớn nhất thế giới từng được biết, rộng đến mức rừng cây mọc được bên trong, dưới hai đoạn trần hang đã sụp. Hang nằm sâu trong Vườn quốc gia Phong Nha – Kẻ Bàng và chỉ tham quan được qua chuyến thám hiểm có giấy phép do Oxalis Adventure tổ chức. Mỗi năm số chỗ có hạn, và chính trang của đơn vị tổ chức cho biết mùa 2027 và 2028 đã kín chỗ.</p><h2>Chuyến thám hiểm gồm những gì</h2><ul><li><strong>Thời gian:</strong> 6 ngày 5 đêm, ngủ trong rừng và ngay trong hang.</li><li><strong>Đoàn:</strong> tối đa 10 khách, cùng một đội đông đảo gồm hướng dẫn viên, nhân viên an toàn, đầu bếp và porter.</li><li><strong>Mùa:</strong> chỉ từ tháng 1 đến hết tháng 8. Các hang đóng cửa vào mùa mưa.</li><li><strong>Giá:</strong> US$3.000 mỗi người theo trang của đơn vị tổ chức (tháng 12 năm 2026), đã gồm giấy phép, ăn uống, cắm trại và đón ở Đồng Hới.</li><li><strong>Tuổi và thể lực:</strong> khách phải từ 18 đến 70 tuổi, và đơn vị tổ chức yêu cầu chứng minh bạn đã trekking nhiều ngày gần đây cùng một bài kiểm tra thể lực cơ bản. Bạn đọc kỹ điều kiện trước khi thanh toán.</li></ul><h2>Nếu Sơn Đoòng đã kín chỗ</h2><p>Cùng công ty này và các đơn vị khác có những tour thám hiểm ngắn hơn vào các hang gần như ngoạn mục không kém, và đặt chỗ dễ hơn nhiều:</p><ul><li><strong>Hang Én:</strong> một trong những hang lớn nhất thế giới, nằm trên đường đến Sơn Đoòng, đi theo tour trekking qua đêm với một đêm cắm trại ngay trong hang.</li><li><strong>Hệ thống hang Tú Làn:</strong> các chuyến từ hai đến năm ngày, bơi qua những hang có sông ngầm và cắm trại trong rừng.</li></ul><p>Những tour này vẫn cần đặt trước, nhất là vào mùa xuân và mùa hè, và phần lớn không chạy vào mùa mưa.</p><h2>Đi đến bằng xe khách</h2><p>Các tour thám hiểm thường xuất phát từ Phong Nha hoặc Đồng Hới, nên xe khách từ Huế rất thuận tiện. Bạn nên đến trước một ngày: bắt chuyến ban ngày trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>, ngủ lại thị trấn và nghỉ ngơi đầy đủ trước buổi phổ biến thông tin. Sau chuyến trekking nhiều ngày, một <a href='{route:phong-nha-hue}'>chuyến xe về Huế</a> trả bạn tận khách sạn là cách kết thúc nhẹ nhàng.</p>",
+      "faq": [
+        [
+          "Tôi có thể tham quan Sơn Đoòng mà không đi tour không?",
+          "Không. Sơn Đoòng chỉ tham quan được qua chuyến thám hiểm nhiều ngày có giấy phép, và mỗi năm số chỗ có hạn."
+        ],
+        [
+          "Sơn Đoòng mở cửa khi nào?",
+          "Các chuyến thám hiểm chạy từ tháng 1 đến hết tháng 8. Hang đóng cửa với du khách từ tháng 9 đến tháng 12 vì mùa mưa."
+        ],
+        [
+          "Nếu Sơn Đoòng đã kín chỗ thì tôi làm gì?",
+          "Bạn đặt một tour ngắn hơn như trekking qua đêm Hang Én hoặc chuyến đi hang Tú Làn. Các tour này đòi hỏi ít thể lực hơn, không cần đặt quá sớm, mà vẫn cho bạn thấy những hang động hoang sơ."
+        ]
+      ],
+      "related": [
         "phong-nha",
-        "phong-nha-day-trip-from-hue",
+        "paradise-cave",
+        "best-time-to-visit"
+      ]
+    },
+    "best-time-to-visit": {
+      "metaTitle": "Thời điểm đẹp nhất đi Huế và Phong Nha: thời tiết theo mùa",
+      "kicker": "Lên kế hoạch",
+      "title": "Thời điểm đẹp nhất để đi Huế và Phong Nha",
+      "lead": "Miền Trung có mùa khô và mùa mưa, và chính hai mùa này quyết định hang nào mở cửa. Một năm ở đây diễn ra thế nào, và điều đó ảnh hưởng gì đến chuyến xe của bạn.",
+      "card": "Mùa khô, mùa mưa và các dịp lễ: khi nào nên đi và hang động, xe khách thay đổi ra sao.",
+      "facts": [
+        [
+          "Khô ráo nhất",
+          "Khoảng tháng 2–tháng 8"
+        ],
+        [
+          "Nóng nhất",
+          "Tháng 6–tháng 8"
+        ],
+        [
+          "Mưa nhiều nhất",
+          "Tháng 10–tháng 11"
+        ],
+        [
+          "Đông khách nhất",
+          "Tết và mùa hè"
+        ]
+      ],
+      "body": "<h2>Câu trả lời ngắn gọn</h2><p>Với Phong Nha, những tháng dễ đi nhất là khoảng từ tháng 2 đến tháng 8, khi hang động, thuyền và các tour trekking đều hoạt động. Mùa xuân dễ chịu ở cả hai nơi; mùa hè nóng nhưng thời tiết ổn định. Khoảng từ tháng 9 đến tháng 12, mưa bắt đầu, Huế vào những tuần mưa nhiều nhất và một số hang đóng cửa khi nước sông lên. Xe khách giữa Huế và Phong Nha chạy quanh năm.</p><h2>Một năm chia bốn giai đoạn</h2><h3>Tháng 1 đến tháng 3: mát mẻ và xanh tươi</h3><p>Ngày dịu nhẹ, đêm se lạnh và có mưa phùn vào đầu năm. Thời điểm tốt để tham quan Huế. Các chuyến thám hiểm Sơn Đoòng bắt đầu mùa vào tháng 1. Bạn lưu ý dịp Tết Nguyên đán, rơi vào tháng 1 hoặc tháng 2 dương lịch: xe và khách sạn kín chỗ, nhiều cửa hàng đóng cửa vài ngày.</p><h3>Tháng 4 đến tháng 5: thời điểm lý tưởng</h3><p>Ấm hơn và phần lớn khô ráo, ít đông đúc hơn mùa hè. Tất cả hang động đều mở cửa và đồng quê xanh nhất trong năm. Có lẽ đây là thời điểm đẹp nhất cho một chuyến kết hợp Huế và Phong Nha.</p><h3>Tháng 6 đến tháng 8: nóng và đông</h3><p>Những tháng nóng nhất, cũng là đông nhất vì các gia đình Việt Nam đi nghỉ hè. Hang động là nơi trốn nóng lý tưởng, và các chuyến đi trên sông đẹp nhất trong năm. Ở Huế, bạn nên tham quan Đại Nội vào sáng sớm. Đặt xe và phòng trước vài ngày.</p><h3>Tháng 9 đến tháng 12: mùa mưa</h3><p>Mưa lớn và bão, thường nặng nhất vào tháng 10 và tháng 11. Ở Phong Nha, Hang Tối và thuyền vào Động Phong Nha có thể đóng cửa nhiều ngày khi nước lên cao, và các chuyến thám hiểm nhiều ngày tạm dừng. Ở Huế, những khu vực trũng có thể bị ngập. Bạn vẫn đi được, nhưng nên dự phòng một ngày và mỗi sáng kiểm tra xem điểm nào còn mở cửa.</p><h2>Điều đó có ý nghĩa gì với chuyến xe của bạn</h2><ul><li><strong>Mùa khô:</strong> chuyến nào cũng được. Đi xe buổi sáng, bạn có một buổi chiều trên sông ở Phong Nha.</li><li><strong>Mùa mưa:</strong> nên đi ban ngày nếu có thể, và giữ kế hoạch linh hoạt. Nếu mưa lớn ảnh hưởng đến đường đi, nhà xe có thể đổi giờ chạy, và chúng tôi sẽ liên hệ với bạn.</li><li><strong>Tết và cuối tuần mùa hè:</strong> đặt sớm trên bảng giờ chạy <a href='{route:hue-phong-nha}'>Huế → Phong Nha</a> và <a href='{route:phong-nha-hue}'>Phong Nha → Huế</a>.</li></ul>",
+      "faq": [
+        [
+          "Tháng nào đi Phong Nha đẹp nhất?",
+          "Tháng 4 và tháng 5 thường dễ chịu nhất: ấm áp, phần lớn khô ráo và ít đông hơn mùa hè, với tất cả hang động đều mở cửa. Nhìn chung, từ tháng 2 đến tháng 8 là khoảng thời gian an toàn nhất."
+        ],
+        [
+          "Có nên đi Phong Nha vào mùa mưa không?",
+          "Có thể, nhưng một số hang và chuyến thuyền đóng cửa khi nước sông lên cao, chủ yếu từ tháng 10 đến tháng 11. Bạn nên dự phòng một ngày và mỗi sáng kiểm tra xem điểm nào còn mở cửa."
+        ],
+        [
+          "Xe khách giữa Huế và Phong Nha có chạy quanh năm không?",
+          "Có. Xe chạy tất cả các ngày trong năm. Dịp Tết và mùa hè vé hết nhanh hơn, nên bạn đặt trước vài ngày."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue",
         "hue-to-phong-nha"
+      ]
+    },
+    "hue-imperial-city": {
+      "metaTitle": "Đại Nội Huế: giá vé, giờ mở cửa và lộ trình tham quan",
+      "kicker": "Tham quan Huế",
+      "title": "Đại Nội Huế: giá vé, giờ mở cửa và cách tham quan",
+      "lead": "Hoàng cung có tường thành bao quanh của các vua nhà Nguyễn là điểm tham quan chính của Huế. Cách mua vé, nên đi theo lộ trình nào, và nên dành bao lâu trước giờ xe.",
+      "card": "Giá vé, giờ mở cửa, lộ trình đi bộ và cách canh giờ với chuyến xe đi Phong Nha.",
+      "facts": [
+        [
+          "Vé người lớn",
+          "200.000 VND"
+        ],
+        [
+          "Trẻ 7–12 tuổi",
+          "40.000 VND"
+        ],
+        [
+          "Tham quan",
+          "Khoảng 3 tiếng"
+        ],
+        [
+          "Nên đi",
+          "Sáng sớm"
+        ]
+      ],
+      "body": "<h2>Bạn sẽ tham quan những gì</h2><p>Bên trong Kinh thành Huế rộng lớn là Đại Nội (Hoàng thành), nơi các vua nhà Nguyễn trị vì từ năm 1802 đến 1945. Phần lớn công trình bị tàn phá trong chiến tranh và việc trùng tu vẫn đang tiếp tục, nên bạn sẽ thấy sự đan xen giữa những cung điện được phục dựng nguy nga, những phế tích tĩnh lặng và vườn cây. Đây là trung tâm của Quần thể di tích Cố đô Huế, được UNESCO công nhận năm 1993.</p><h2>Giá vé</h2><ul><li><strong>Người lớn:</strong> 200.000 VND</li><li><strong>Trẻ em từ 7 đến 12 tuổi:</strong> 40.000 VND</li><li><strong>Dưới 7 tuổi:</strong> miễn phí</li></ul><p>Nếu bạn còn định tham quan lăng tẩm, vé liên tuyến sẽ rẻ hơn: ví dụ Đại Nội cùng lăng Minh Mạng và lăng Khải Định là 420.000 VND, thêm lăng Tự Đức là 530.000 VND. Vé liên tuyến có giá trị hơn một ngày. Đây là giá năm 2026 do các trang du lịch công bố; quầy vé ở cổng có bảng giá hiện hành. Xem <a href='{guide:hue-royal-tombs}'>cẩm nang lăng tẩm các vua</a> của chúng tôi để chọn.</p><h2>Giờ mở cửa</h2><p>Đại Nội mở cửa sớm, khoảng 6:30 đến 7:00, và bán vé cuối cùng vào cuối buổi chiều, mùa hè muộn hơn mùa đông một chút. Đại Nội chỉ mở cửa buổi tối vào các dịp lễ hội và sự kiện.</p><h2>Lộ trình đi bộ đơn giản</h2><ol><li><strong>Ngọ Môn:</strong> cổng chính, phía trên là lầu Ngũ Phụng.</li><li><strong>Điện Thái Hòa:</strong> nơi đặt ngai vàng, đi qua cây cầu bắc ngang hồ sen.</li><li><strong>Tử Cấm Thành:</strong> xưa là nơi ở riêng của nhà vua, nay phần lớn là khoảng đất trống với các điện được phục dựng.</li><li><strong>Thế Miếu và Cửu Đỉnh</strong> ở phía tây.</li><li><strong>Cung Diên Thọ</strong>, nơi ở của hoàng thái hậu, và các khu vườn trên đường ra.</li></ol><p>Hai tiếng đủ để đi hết trục chính; ba tiếng cho bạn thong thả dạo quanh. Một số ngày có biểu diễn nhã nhạc cung đình; bạn hỏi ở cổng.</p><h2>Mẹo hay</h2><ul><li><strong>Đến lúc mở cửa.</strong> Từ cuối xuân đến mùa hè, các sân rộng trở nên rất nóng từ cuối buổi sáng.</li><li><strong>Mặc đồ che vai và đầu gối</strong> khi vào các miếu thờ.</li><li><strong>Mang mũ và nước</strong>; ở đây rất ít bóng mát.</li></ul><h2>Trước hoặc sau chuyến xe</h2><p>Đến từ Phong Nha bằng <a href='{route:phong-nha-hue}'>chuyến trước bình minh</a>? Bạn đến Huế vào buổi sáng và xe trả bạn tận khách sạn; gửi hành lý rồi đến thẳng Đại Nội khi trời còn mát. Sắp đi Phong Nha? Tham quan vào buổi sáng, rồi bắt chuyến chiều trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Vé vào Đại Nội Huế giá bao nhiêu?",
+          "200.000 VND cho người lớn và 40.000 VND cho trẻ em từ 7 đến 12 tuổi; trẻ dưới 7 tuổi miễn phí (giá năm 2026). Vé liên tuyến kèm lăng tẩm rẻ hơn mua lẻ từng vé."
+        ],
+        [
+          "Tham quan Đại Nội mất bao lâu?",
+          "Khoảng 3 tiếng để xem thoải mái, hoặc 2 tiếng cho các công trình chính."
+        ],
+        [
+          "Tôi có thể tham quan Đại Nội ngay buổi sáng đến từ Phong Nha không?",
+          "Có. Các chuyến trước bình minh từ Phong Nha đến Huế vào buổi sáng và trả bạn tận khách sạn, nên bạn có thể gửi hành lý và bắt đầu tham quan sớm."
+        ]
+      ],
+      "related": [
+        "hue-royal-tombs",
+        "hue",
+        "phong-nha-to-hue"
+      ]
+    },
+    "hue-royal-tombs": {
+      "metaTitle": "Lăng tẩm Huế: nên đi lăng nào, giá vé và cách đi",
+      "kicker": "Tham quan Huế",
+      "title": "Lăng tẩm các vua ở Huế: nên xem lăng nào",
+      "lead": "Ba lăng nổi bật nhất, mỗi lăng xây theo một phong cách rất khác nhau. Cách chọn, giá vé bao nhiêu, và cách tham quan trong nửa ngày hay trọn một ngày.",
+      "card": "So sánh lăng Tự Đức, Minh Mạng và Khải Định, vé liên tuyến và cách di chuyển.",
+      "facts": [
+        [
+          "Ba lăng nổi bật",
+          "Tự Đức, Minh Mạng, Khải Định"
+        ],
+        [
+          "Vé mỗi lăng",
+          "150.000 VND"
+        ],
+        [
+          "Tham quan",
+          "Nửa ngày đến cả ngày"
+        ],
+        [
+          "Vị trí",
+          "Phía nam thành phố"
+        ]
+      ],
+      "body": "<h2>Vì sao lăng tẩm đặc biệt</h2><p>Các vua nhà Nguyễn cho xây lăng ngay khi còn sống, như những công viên cảnh quan có hồ nước, đình tạ và miếu thờ, nơi họ có thể nghỉ ngơi, làm thơ và sau này được thờ phụng. Các lăng rải rác dọc sông Hương ở phía nam thành phố và thuộc Quần thể di tích Cố đô Huế được UNESCO công nhận.</p><h2>Ba lăng để chọn</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tự Đức</th><th>Minh Mạng</th><th>Khải Định</th></tr></thead><tbody><tr><th>Phong cách</th><td>Công viên thơ mộng với hồ nước và đình tạ</td><td>Trang nghiêm, đối xứng, dọc một trục dài</td><td>Bê tông xám trên sườn đồi, khảm sành sứ bên trong</td></tr><tr><th>Cảm giác như</th><td>Một khu vườn ẩn dật</td><td>Một đoàn rước của nhà vua</td><td>Một cung điện nhỏ, cầu kỳ</td></tr><tr><th>Hợp với</th><td>Đi dạo thong thả</td><td>Kiến trúc và sự tĩnh lặng</td><td>Chụp ảnh và ngắm chi tiết</td></tr></tbody></table></div><p><strong>Nếu chỉ có thời gian cho một lăng:</strong> Khải Định để xem nội thất, Tự Đức để cảm nhận không khí. <strong>Hai lăng:</strong> Tự Đức và Khải Định. <strong>Ba lăng:</strong> thêm Minh Mạng, lăng mất nhiều thời gian di chuyển nhất.</p><h2>Giá vé</h2><ul><li>Mỗi lăng trong ba lăng: 150.000 VND cho người lớn, 30.000 VND cho trẻ em từ 7 đến 12 tuổi.</li><li>Vé liên tuyến kèm Đại Nội: ba điểm giá 420.000 VND, hoặc Đại Nội cùng cả ba lăng giá 530.000 VND. Vé có giá trị trong hai ngày, nên bạn có thể chia ra tham quan.</li></ul><p>Đây là giá năm 2026 do các trang du lịch công bố; bạn kiểm tra lại ở quầy vé đầu tiên. <a href='{guide:hue-imperial-city}'>Cẩm nang Đại Nội</a> của chúng tôi nói về phần Kinh thành.</p><h2>Di chuyển</h2><ul><li><strong>Taxi hoặc Grab:</strong> đơn giản nhất. Thỏa thuận giá nửa ngày hoặc cả ngày, hoặc đặt xe chờ bạn ở từng lăng.</li><li><strong>Xe máy hoặc xe đạp:</strong> ổn với người tự tin khi lái; các lăng nằm cách xa nhau và mùa hè trời nóng.</li><li><strong>Thuyền rồng trên sông Hương:</strong> lựa chọn chậm rãi, dễ chịu, thường kết hợp chùa Thiên Mụ với một lăng; từ bờ sông đến phần lớn các lăng bạn cần đi thêm một đoạn ngắn bằng taxi hoặc xe ôm.</li></ul><h2>Mẹo hay</h2><ul><li>Đi vào sáng sớm hoặc chiều muộn: các lăng là khu ngoài trời với nhiều bậc thang.</li><li>Mang nước và mũ, mặc đồ che vai và đầu gối ở các điện thờ.</li><li>Dành 45 phút đến một tiếng cho mỗi lăng.</li></ul><h2>Sắp xếp quanh chuyến xe</h2><p>Tham quan lăng tẩm mất trọn một ngày, nên bạn dành cho Huế ít nhất hai ngày nếu muốn xem cả Kinh thành lẫn lăng tẩm. Sau đó lên đường ra Bắc với một chuyến trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>; xe đón bạn tận khách sạn. <a href='{guide:hue}'>Cẩm nang Huế</a> của chúng tôi có lịch trình 2 ngày.</p>",
+      "faq": [
+        [
+          "Lăng nào ở Huế đẹp nhất?",
+          "Tùy sở thích. Tự Đức là công viên yên bình có hồ nước, Minh Mạng uy nghi và đối xứng, còn Khải Định nhỏ nhưng trang trí bên trong rất công phu. Nếu chỉ có thời gian cho một lăng, phần lớn mọi người chọn Khải Định hoặc Tự Đức."
+        ],
+        [
+          "Tham quan lăng tẩm Huế tốn bao nhiêu?",
+          "Mỗi lăng chính giá 150.000 VND cho người lớn (giá năm 2026). Vé liên tuyến gồm Đại Nội và cả ba lăng chính giá 530.000 VND, có giá trị trong hai ngày."
+        ],
+        [
+          "Một ngày tôi xem được bao nhiêu lăng?",
+          "Ba lăng thoải mái nếu đi ô tô hoặc taxi. Đi xe đạp hay xe máy thì hai lăng là hợp lý hơn, nhất là khi trời nóng."
+        ]
+      ],
+      "related": [
+        "hue-imperial-city",
+        "hue",
+        "best-time-to-visit"
+      ]
+    },
+    "dmz-between-hue-and-phong-nha": {
+      "metaTitle": "DMZ giữa Huế và Phong Nha: địa đạo Vịnh Mốc và vĩ tuyến 17",
+      "kicker": "Dọc đường",
+      "title": "Khu phi quân sự (DMZ) giữa Huế và Phong Nha: xem gì và đi thế nào",
+      "lead": "Con đường từ Huế đi Phong Nha cắt ngang khu phi quân sự cũ. Xe khách không dừng ở đó, nên đây là cách để bạn tham quan nếu muốn.",
+      "card": "Địa đạo Vịnh Mốc, cầu Hiền Lương và Khe Sanh, cùng ba cách sắp xếp vào chuyến đi.",
+      "facts": [
+        [
+          "Vị trí",
+          "Tỉnh Quảng Trị"
+        ],
+        [
+          "Điểm chính",
+          "Vịnh Mốc, Hiền Lương"
+        ],
+        [
+          "Xe có dừng không?",
+          "Không"
+        ],
+        [
+          "Cách tốt nhất",
+          "Tour trong ngày từ Huế"
+        ]
+      ],
+      "body": "<h2>Con đường bạn đi qua</h2><p>Từ năm 1954 đến 1975, Việt Nam bị chia cắt ở vĩ tuyến 17, dọc theo sông Bến Hải. Dải đất hai bên bờ trở thành khu phi quân sự, hay DMZ, và là nơi diễn ra một số trận chiến ác liệt nhất của cuộc chiến. Xe khách từ Huế đi Phong Nha chạy thẳng qua vùng này trên đường ra Bắc, nhưng đây là chuyến chạy thẳng và không dừng ở các di tích chiến tranh.</p><h2>Có gì để xem</h2><ul><li><strong>Địa đạo Vịnh Mốc:</strong> một ngôi làng được chính người dân đào xuống lòng đất, với gần 2 km đường hầm trên ba tầng, nơi hàng trăm người đã sống nhiều năm, có cả phòng cho từng gia đình và phòng hộ sinh. Đây là di tích xúc động nhất trong vùng. Bạn dành khoảng một tiếng rưỡi.</li><li><strong>Cầu Hiền Lương</strong> trên sông Bến Hải, ranh giới chia cắt hai miền Nam Bắc xưa, cùng bảo tàng và kỳ đài.</li><li><strong>Khe Sanh</strong>, căn cứ quân sự cũ sâu trong đất liền, và các đoạn đường mòn Hồ Chí Minh. Những nơi này phải đi vòng xa về phía tây và thường cần tour cả ngày.</li><li><strong>Thành cổ Quảng Trị</strong> và các nghĩa trang liệt sĩ trên đường đi.</li></ul><h2>Ba cách tham quan</h2><h3>1. Tour DMZ trong ngày từ Huế</h3><p>Lựa chọn dễ nhất. Tour rời Huế từ sáng sớm và về vào buổi tối, thường gồm Vịnh Mốc, cầu Hiền Lương và đôi khi cả Khe Sanh. Bạn đi vào một ngày rảnh ở Huế, rồi hôm sau bắt xe khách ra Bắc.</p><h3>2. Thuê xe riêng từ Huế đi Phong Nha, dừng dọc đường</h3><p>Đặt xe có tài xế, dừng ở Vịnh Mốc và Hiền Lương trên đường, và đến Phong Nha vào buổi tối. Chặng di chuyển 4 tiếng sẽ thành cả ngày, và tốn hơn nhiều so với xe khách, nhưng hợp với gia đình và nhóm nhỏ.</p><h3>3. Bỏ qua</h3><p>Nếu thời gian ít, chẳng có gì phải tiếc. Hang động Phong Nha và di tích Huế tự chúng đã đủ cho một chuyến đi trọn vẹn, và xe khách đưa bạn giữa hai nơi trong khoảng 4 tiếng.</p><h2>Đặt xe quanh ngày đi DMZ</h2><p>Bạn đi tour DMZ khi đang lưu trú ở Huế, rồi bắt chuyến sáng trên <a href='{route:hue-phong-nha}'>bảng giờ chạy Huế → Phong Nha</a>. Nếu bạn đi từ Phong Nha, hãy đến Huế bằng <a href='{route:phong-nha-hue}'>chuyến trước bình minh</a> và để tour sang hôm sau; tour khởi hành quá sớm để bạn tham gia ngay khi vừa xuống xe. So sánh các lựa chọn trong <a href='{guide:hue-to-phong-nha}'>Huế đi Phong Nha: xe khách, tàu hỏa hay ô tô</a>.</p>",
+      "faq": [
+        [
+          "Xe khách từ Huế đi Phong Nha có dừng ở DMZ không?",
+          "Không. Đây là chuyến chạy thẳng, chỉ dừng nghỉ ngắn. Để tham quan địa đạo Vịnh Mốc hay cầu Hiền Lương, bạn đi tour trong ngày từ Huế hoặc thuê xe riêng dừng dọc đường."
+        ],
+        [
+          "Tham quan DMZ cần bao lâu?",
+          "Một ngày trọn vẹn từ Huế đủ để xem địa đạo Vịnh Mốc và cầu Hiền Lương, đôi khi cả Khe Sanh. Riêng Vịnh Mốc bạn nên dành khoảng một tiếng rưỡi."
+        ],
+        [
+          "Tôi có thể kết hợp DMZ với chuyến đi Phong Nha không?",
+          "Có, nếu thuê xe riêng dừng dọc đường, nhưng đó sẽ là một ngày dài. Nếu đi xe khách, bạn đi tour DMZ từ Huế một ngày và hôm sau lên đường đi Phong Nha."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "phong-nha-day-trip-from-hue"
       ]
     }
   }

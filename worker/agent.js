@@ -9,7 +9,8 @@ import site from '../src/data/site.json';
 import { loadLive, faqFor, plainFaq, CONTENT } from './live.js';
 import { scheduleFor, pickDate, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { createBooking, CONTACT_PREFS } from './booking.js';
-import { pageUrl, CODES, LANGS } from '../src/i18n/langs.js';
+import { pageUrl, CODES, LANGS, GUIDES } from '../src/i18n/langs.js';
+import guidesEn from '../src/i18n/guides/en.json';
 import { cityName, formatVnd } from '../src/i18n/ui.js';
 import { routeStats } from '../src/shared/quickfacts.js';
 
@@ -219,6 +220,10 @@ export async function llmsTxt(env) {
   if (phone) L.push(`- Phone / WhatsApp / Zalo: ${phone}`);
   if (cts.email) L.push(`- Email: ${cts.email}`);
   L.push(`- Contact form: ${url('contact')}`, '');
+
+  L.push('## Travel guides', '');
+  for (const id of GUIDES) { const g = guidesEn.items[id]; if (g) L.push(`- [${g.title}](${url('post', id)}): ${g.card}`); }
+  L.push('');
 
   L.push('## Pages', '');
   for (const [key, label] of [['home', 'Home'], ['routes', 'All directions'], ['guide', 'How to book'], ['payment', 'Payment'], ['cancel', 'Changes and cancellations'], ['faq', 'FAQ'], ['guides', 'Travel guides (Hue, Phong Nha, sleeper buses)'], ['about', 'About us']]) L.push(`- [${label}](${url(key)})`);

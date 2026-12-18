@@ -21,7 +21,8 @@
           "hue-to-phong-nha",
           "phong-nha-to-hue",
           "phong-nha-day-trip-from-hue",
-          "phong-nha-2-days"
+          "phong-nha-2-days",
+          "best-time-to-visit"
         ]
       },
       {
@@ -39,6 +40,25 @@
         "items": [
           "hue",
           "phong-nha"
+        ]
+      },
+      {
+        "title": "Les grottes de Phong Nha",
+        "desc": "Quelle grotte est laquelle, comment rejoindre chacune depuis la ville, et les expéditions de plusieurs jours.",
+        "items": [
+          "paradise-cave",
+          "phong-nha-cave-boat-trip",
+          "dark-cave",
+          "son-doong-cave"
+        ]
+      },
+      {
+        "title": "À voir à Hué et en chemin",
+        "desc": "La cité impériale, les tombeaux royaux et l'ancienne DMZ sur la route du nord.",
+        "items": [
+          "hue-imperial-city",
+          "hue-royal-tombs",
+          "dmz-between-hue-and-phong-nha"
         ]
       }
     ]
@@ -215,9 +235,10 @@
         ]
       ],
       "related": [
+        "hue-imperial-city",
+        "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha",
-        "phong-nha-to-hue"
+        "hue-to-phong-nha"
       ]
     },
     "phong-nha": {
@@ -256,9 +277,10 @@
         ]
       ],
       "related": [
-        "phong-nha-2-days",
-        "phong-nha-day-trip-from-hue",
-        "hue"
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
       ]
     },
     "hue-to-phong-nha": {
@@ -439,9 +461,370 @@
         ]
       ],
       "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha-cave-boat-trip",
+        "best-time-to-visit"
+      ]
+    },
+    "paradise-cave": {
+      "metaTitle": "Grotte du Paradis, Phong Nha : billets, accès et conseils",
+      "kicker": "Les grottes de Phong Nha",
+      "title": "La grotte du Paradis : guide pratique depuis la ville de Phong Nha",
+      "lead": "La grotte que la plupart des visiteurs considèrent comme le clou de Phong Nha : comment s'y rendre, ce que l'on voit depuis la passerelle et comment la caser autour de votre bus.",
+      "card": "Billets, passerelle, accès depuis la ville et meilleur moment de la journée.",
+      "facts": [
+        [
+          "Depuis la ville",
+          "Environ 25 km"
+        ],
+        [
+          "Visite",
+          "Environ 2 heures"
+        ],
+        [
+          "Billet",
+          "Environ 250 000 VND"
+        ],
+        [
+          "Meilleur moment",
+          "Tôt le matin"
+        ]
+      ],
+      "body": "<h2>Pourquoi elle vaut le déplacement</h2><p>La grotte du Paradis (Thien Duong en vietnamien) est une grotte sèche : pas de bateau, pas d'eau à traverser. On avance sur une passerelle en bois à travers des salles si hautes que les projecteurs atteignent à peine la voûte, au milieu de stalactites et de stalagmites grandes comme des immeubles. Le réseau dépasse 30 km, mais les visiteurs ordinaires en découvrent le premier kilomètre environ, ce qui suffit largement à la plupart des gens.</p><h2>Y aller depuis la ville de Phong Nha</h2><p>La grotte se trouve à environ 25 km de la ville, plus loin à l'intérieur du parc national. Il n'y a pas de transport public régulier, vous avez donc trois possibilités :</p><ul><li><strong>Taxi ou Grab :</strong> le plus simple à deux, trois ou quatre. Demandez au chauffeur de vous attendre, ou convenez d'une heure de retour.</li><li><strong>Scooter :</strong> une belle balade sur la route du parc, mais seulement si vous êtes un conducteur expérimenté. La route grimpe et compte des virages.</li><li><strong>Une excursion en petit groupe :</strong> la plupart des excursions au départ de la ville associent la grotte du Paradis à la grotte Sombre ou à la grotte de Phong Nha dans la même journée, transport et déjeuner compris.</li></ul><h2>Du parking à la grotte</h2><ol><li>Achetez votre billet à l'entrée. Une navette électrique peut vous rapprocher du pied de la colline ; sinon, le chemin est plat.</li><li>Montez les marches de pierre à flanc de colline jusqu'à l'entrée de la grotte. C'est raide : allez-y doucement par la chaleur.</li><li>Descendez l'escalier en bois dans la première salle et suivez la passerelle jusqu'au bout, puis revenez par le même chemin.</li></ol><h2>Billets</h2><p>Le billet adulte coûte environ 250 000 VND, avec un tarif réduit pour les jeunes enfants (prix 2026 relevés sur des sites de voyage ; vérifiez le panneau à l'entrée, les prix peuvent changer). Pour la partie au-delà de la passerelle, il existe une randonnée guidée de 7 km avec pique-nique dans la grotte. Elle coûte bien plus cher et doit être réservée à l'avance.</p><h2>Conseils</h2><ul><li><strong>Venez tôt.</strong> Les groupes arrivent en fin de matinée ; à l'ouverture, la grotte est calme et la montée plus fraîche.</li><li><strong>Portez des chaussures qui accrochent.</strong> La passerelle peut être humide.</li><li><strong>Prenez de l'eau.</strong> La montée est chaude et il fait frais dans la grotte : une petite couche en plus est utile.</li><li><strong>Restez sur la passerelle</strong> et ne touchez pas aux concrétions.</li></ul><h2>La caser autour de votre bus</h2><p>Si vous arrivez de Hué en <a href='{route:hue-phong-nha}'>bus de nuit ou du petit matin</a>, la grotte du Paradis est une bonne première étape le matin même. Si vous partez, visitez-la le matin et prenez un bus de l'après-midi ou du soir dans les <a href='{route:phong-nha-hue}'>horaires Phong Nha → Hué</a>. Notre <a href='{guide:phong-nha-2-days}'>programme sur 2 jours</a> la place le deuxième matin.</p>",
+      "faq": [
+        [
+          "À quelle distance de la ville de Phong Nha se trouve la grotte du Paradis ?",
+          "Environ 25 km, plus loin dans le parc national. La plupart des gens y vont en taxi, en scooter ou en excursion en petit groupe ; il n'y a pas de bus public régulier."
+        ],
+        [
+          "Combien de temps prévoir à la grotte du Paradis ?",
+          "Environ 2 heures aller-retour depuis le parking, montée jusqu'à l'entrée et parcours de la passerelle compris."
+        ],
+        [
+          "Puis-je visiter la grotte du Paradis le jour de mon arrivée de Hué ?",
+          "Oui, si vous prenez un bus de nuit ou du petit matin. Vous arrivez à Phong Nha dans la matinée et pouvez être à la grotte avant les groupes. Voir les <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a>."
+        ]
+      ],
+      "related": [
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
+      ]
+    },
+    "phong-nha-cave-boat-trip": {
+      "metaTitle": "Grotte de Phong Nha en bateau : billets, durée et grotte Tien Son",
+      "kicker": "Les grottes de Phong Nha",
+      "title": "La grotte de Phong Nha en bateau, et la grotte Tien Son juste au-dessus",
+      "lead": "La balade sur la rivière qui a donné son nom au parc national : comment fonctionnent les bateaux, ce que l'on voit et s'il vaut la peine d'ajouter la montée à Tien Son.",
+      "card": "Le fonctionnement du bateau, ce que couvre le billet et la grotte la plus facile à voir le jour de votre arrivée.",
+      "facts": [
+        [
+          "Départ",
+          "Embarcadère en ville"
+        ],
+        [
+          "Sortie",
+          "Environ 2 à 3 heures"
+        ],
+        [
+          "Billet grotte",
+          "Environ 150 000 VND"
+        ],
+        [
+          "Pour",
+          "Tout le monde"
+        ]
+      ],
+      "body": "<h2>La grotte la plus facile de Phong Nha</h2><p>La grotte de Phong Nha est la seule que l'on peut visiter sans voiture : les bateaux partent de l'embarcadère de la ville de Phong Nha, juste là où s'arrêtent les bus. Le bateau remonte la rivière Son entre rizières et collines calcaires, puis le moteur se coupe et l'embarcation glisse jusque dans l'entrée de la grotte. À l'intérieur, vous flottez devant des concrétions le long d'une rivière souterraine, puis vous descendez pour marcher un moment sur la terre ferme avant de repartir en bateau.</p><h2>Comment ça marche</h2><ol><li><strong>Achetez les billets à la gare fluviale</strong>, au bord de la rivière en ville. Il y a deux parties : le billet d'entrée de la grotte, et le bateau, payé à part et partagé avec d'autres passagers ou loué pour votre groupe.</li><li><strong>Remontez la rivière</strong> jusqu'à l'entrée de la grotte, environ une demi-heure dans chaque sens.</li><li><strong>Visitez la grotte</strong> en bateau et à pied, en général environ une heure à l'intérieur.</li><li><strong>Revenez à l'embarcadère.</strong> Avec l'attente, la sortie complète dure environ 2 à 3 heures.</li></ol><p>Le billet de la grotte coûte environ 150 000 VND par adulte (prix 2026 relevés sur des sites de voyage) ; le bateau est en supplément. Les prix sont affichés à la gare fluviale : vérifiez-les avant de payer.</p><h2>La grotte Tien Son</h2><p>Tien Son est une grotte sèche située dans la même montagne, plus haut sur la falaise. Elle a son propre billet et on y accède par un long escalier qui part près de la sortie de la grotte de Phong Nha. Elle est plus calme et plus courte que la grotte du Paradis. Si vous ne voyez qu'une seule grotte sèche à Phong Nha, choisissez la grotte du Paradis ; s'il vous reste du temps et de l'énergie après le bateau, Tien Son est un complément agréable.</p><h2>Quand y aller</h2><ul><li><strong>L'après-midi de votre arrivée :</strong> le programme classique. Prenez un bus du matin depuis Hué, déjeunez, puis rejoignez l'embarcadère à pied.</li><li><strong>À la saison des pluies</strong> (environ de septembre à décembre), les hautes eaux peuvent fermer la grotte aux bateaux plusieurs jours d'affilée. Renseignez-vous la veille à l'embarcadère ou à votre maison d'hôtes.</li></ul><h2>Conseils</h2><ul><li>Prenez une veste légère : il fait frais et humide à l'intérieur.</li><li>Le bateau a un toit mais pas de côtés : chapeau et crème solaire sont utiles sur la rivière.</li><li>Des chaussures qui accrochent valent mieux que des tongs sur les passages mouillés.</li></ul><p>Vous venez de Hué ? Choisissez un départ du matin dans les <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a> et vous serez à l'embarcadère en début d'après-midi.</p>",
+      "faq": [
+        [
+          "D'où partent les bateaux pour la grotte de Phong Nha ?",
+          "De la gare fluviale au bord de la rivière Son, dans la ville de Phong Nha, à quelques minutes à pied de l'arrêt des bus venant de Hué."
+        ],
+        [
+          "Combien de temps dure la sortie en bateau à la grotte de Phong Nha ?",
+          "Environ 2 à 3 heures au total : une demi-heure environ sur la rivière dans chaque sens, et environ une heure dans la grotte."
+        ],
+        [
+          "Le bateau est-il compris dans le billet de la grotte de Phong Nha ?",
+          "Non. Vous payez séparément le billet d'entrée de la grotte et le bateau à la gare fluviale. Le bateau est partagé avec d'autres visiteurs ou loué pour votre groupe."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha"
+      ]
+    },
+    "dark-cave": {
+      "metaTitle": "Grotte Sombre, Phong Nha : tyrolienne, boue et quoi emporter",
+      "kicker": "Les grottes de Phong Nha",
+      "title": "La grotte Sombre : tyrolienne, kayak et bain de boue sous terre",
+      "lead": "La grotte sportive de Phong Nha : en quoi consiste la visite, à qui elle convient et quoi emporter pour profiter de la boue au lieu de vous en inquiéter.",
+      "card": "Le déroulé à la grotte Sombre, les limites de taille et de natation, et quoi emporter.",
+      "facts": [
+        [
+          "Depuis la ville",
+          "Environ 15 km"
+        ],
+        [
+          "Visite",
+          "Environ 3 heures"
+        ],
+        [
+          "Indispensable",
+          "Maillot de bain"
+        ],
+        [
+          "Déconseillé",
+          "Aux non-nageurs"
+        ]
+      ],
+      "body": "<h2>Ce qu'est la grotte Sombre</h2><p>La grotte Sombre (Hang Toi) n'a ni éclairage ni passerelle. C'est tout l'intérêt : on l'explore à la lampe frontale, en maillot de bain, et la visite est une activité plutôt qu'une promenade touristique. Elle se trouve sur la rivière Chay, à environ 15 km de la ville de Phong Nha, sur la route de la grotte du Paradis : beaucoup de visiteurs combinent donc les deux dans la journée.</p><h2>Le déroulé de la visite</h2><ol><li><strong>Tyrolienne</strong> au-dessus de la rivière jusqu'à l'entrée de la grotte.</li><li><strong>Nage</strong> sur une courte distance pour entrer dans la grotte.</li><li><strong>Marche</strong> dans la grotte avec casque et lampe frontale, par des passages étroits et sur des rochers.</li><li><strong>Bain de boue</strong> dans un bassin d'argile molle, tout au fond, où l'on ne peut pas couler.</li><li><strong>Retour en kayak</strong> sur la rivière, puis jeux d'eau et baignade pour finir.</li></ol><p>La visite complète dure environ 3 heures, vestiaire compris. Il existe plusieurs billets : un billet complet avec tyrolienne et grotte, et des billets moins chers pour le kayak et les jeux sur la rivière seulement. Vérifiez les prix en vigueur à l'entrée ou auprès de votre excursion.</p><h2>À qui elle convient</h2><ul><li><strong>Oui :</strong> toute personne en assez bonne forme, qui sait nager et ne craint pas de se salir copieusement.</li><li><strong>Pas vraiment :</strong> les non-nageurs, les personnes souffrant du dos ou des genoux, et les jeunes enfants. Il y a des limites de taille pour la grotte et de poids pour la tyrolienne : les familles doivent se renseigner avant d'y aller.</li></ul><h2>Quoi emporter</h2><ul><li>Un maillot de bain, porté sous vos vêtements</li><li>Une serviette et des vêtements de rechange complets</li><li>De vieilles sandales ou des chaussures aquatiques qui tiennent au pied</li><li>Une pochette étanche pour votre téléphone ; mieux encore, laissez vos objets de valeur dans un casier</li><li>Rien de blanc que vous tenez à garder blanc</li></ul><h2>Quand elle ferme</h2><p>À la saison des pluies, en gros de septembre à décembre, les hautes eaux de la rivière Chay peuvent fermer la grotte ou la tyrolienne. Si votre voyage tombe pendant ces mois, renseignez-vous la veille au soir auprès de votre maison d'hôtes.</p><h2>L'intégrer à votre voyage</h2><p>La grotte Sombre se fait idéalement l'après-midi, après la grotte du Paradis le matin : vous en ressortez mouillé et couvert de boue, et mieux vaut rentrer directement prendre une douche à votre maison d'hôtes. Notre <a href='{guide:phong-nha-2-days}'>programme sur 2 jours</a> fait exactement cela. Vous partez le jour même ? Un bus tardif dans les <a href='{route:phong-nha-hue}'>horaires Phong Nha → Hué</a> vous laisse le temps de vous laver avant.</p>",
+      "faq": [
+        [
+          "Faut-il savoir nager pour la grotte Sombre ?",
+          "Oui. Vous nagez sur une courte distance pour entrer dans la grotte, puis revenez en kayak, avec un gilet de sauvetage. Les non-nageurs choisiront plutôt la grotte du Paradis ou la grotte de Phong Nha."
+        ],
+        [
+          "Les enfants peuvent-ils faire la grotte Sombre ?",
+          "Les plus grands, souvent, mais il y a des limites de taille pour la grotte et de poids pour la tyrolienne. Les plus jeunes ne pourront parfois faire que le kayak et les jeux sur la rivière : renseignez-vous avant d'y aller."
+        ],
+        [
+          "À quelle distance de la ville de Phong Nha se trouve la grotte Sombre ?",
+          "Environ 15 km, sur la route de la grotte du Paradis : les deux se combinent donc facilement dans la journée."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "phong-nha-2-days"
+      ]
+    },
+    "son-doong-cave": {
+      "metaTitle": "Son Doong et expéditions à Phong Nha : réserver, prix, forme",
+      "kicker": "Les grottes de Phong Nha",
+      "title": "Son Doong et les autres expéditions spéléo de Phong Nha",
+      "lead": "La plus grande grotte connue au monde existe bel et bien et se visite, mais pas sur un coup de tête. Ce qu'il faut pour y aller, et les expéditions que vous pouvez encore réserver cette année.",
+      "card": "Le prix, la saison et les conditions physiques de Son Doong, et les expéditions plus courtes à Hang En et Tu Lan.",
+      "facts": [
+        [
+          "Son Doong",
+          "6 jours, 5 nuits"
+        ],
+        [
+          "Saison",
+          "Janvier à août"
+        ],
+        [
+          "Prix",
+          "Environ 3 000 US$"
+        ],
+        [
+          "Réserver",
+          "Des années à l'avance"
+        ]
+      ],
+      "body": "<h2>Son Doong en quelques lignes</h2><p>Son Doong abrite la plus grande galerie souterraine connue au monde, assez vaste pour qu'une jungle pousse à l'intérieur sous deux effondrements de la voûte. Elle se trouve au cœur du parc national de Phong Nha – Ke Bang et ne se visite qu'avec une expédition agréée, organisée par Oxalis Adventure. Les places sont limitées chaque année, et le site de l'organisateur indique que les saisons 2027 et 2028 sont déjà complètes.</p><h2>En quoi consiste l'expédition</h2><ul><li><strong>Durée :</strong> 6 jours et 5 nuits, avec des nuits dans la jungle et à l'intérieur des grottes.</li><li><strong>Groupe :</strong> jusqu'à 10 participants, encadrés par une grande équipe de guides, de secouristes, de cuisiniers et de porteurs.</li><li><strong>Saison :</strong> de janvier à fin août uniquement. Les grottes ferment pendant la saison des pluies.</li><li><strong>Prix :</strong> 3 000 US$ par personne sur le site de l'organisateur (décembre 2026), permis, repas, bivouacs et prise en charge à Dong Hoi compris.</li><li><strong>Âge et condition physique :</strong> les participants doivent avoir entre 18 et 70 ans, et l'organisateur demande la preuve d'un trek de plusieurs jours récent ainsi qu'un test physique de base. Lisez attentivement les conditions avant de payer.</li></ul><h2>Si Son Doong est complet</h2><p>La même entreprise et d'autres proposent des expéditions plus courtes dans des grottes presque aussi spectaculaires, bien plus faciles à réserver :</p><ul><li><strong>Hang En :</strong> l'une des plus grandes grottes du monde, sur la route de Son Doong, visitée lors d'un trek de deux jours avec une nuit de bivouac dans la grotte.</li><li><strong>Le réseau de Tu Lan :</strong> des sorties de deux à cinq jours, avec de la nage dans des grottes traversées par des rivières et des bivouacs dans la jungle.</li></ul><p>Elles se réservent tout de même à l'avance, surtout au printemps et en été, et la plupart ne partent pas pendant la saison des pluies.</p><h2>Y aller en bus</h2><p>Les expéditions partent généralement de Phong Nha ou de Dong Hoi, et le bus depuis Hué convient donc très bien. Arrivez la veille : prenez un bus de jour dans les <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a>, dormez en ville et soyez reposé pour le briefing. Après un trek de plusieurs jours, un <a href='{route:phong-nha-hue}'>bus de retour vers Hué</a> qui vous dépose à votre hôtel est une manière simple de finir.</p>",
+      "faq": [
+        [
+          "Peut-on visiter Son Doong sans passer par une agence ?",
+          "Non. Son Doong ne se visite qu'avec une expédition agréée de plusieurs jours, et les places sont limitées chaque année."
+        ],
+        [
+          "Quand Son Doong est-elle ouverte ?",
+          "Les expéditions ont lieu de janvier à fin août. La grotte est fermée aux visiteurs de septembre à décembre en raison de la saison des pluies."
+        ],
+        [
+          "Que faire si Son Doong est complet ?",
+          "Réservez une expédition plus courte, comme le trek de deux jours à Hang En ou une sortie dans les grottes de Tu Lan. Elles demandent moins de condition physique et moins d'anticipation, et vous font quand même découvrir des grottes sauvages."
+        ]
+      ],
+      "related": [
         "phong-nha",
-        "phong-nha-day-trip-from-hue",
+        "paradise-cave",
+        "best-time-to-visit"
+      ]
+    },
+    "best-time-to-visit": {
+      "metaTitle": "Quand partir à Hué et Phong Nha : la météo saison par saison",
+      "kicker": "Préparer votre voyage",
+      "title": "Quand partir à Hué et à Phong Nha",
+      "lead": "Le centre du Vietnam connaît une saison sèche et une saison humide, et ce sont elles qui décident quelles grottes sont ouvertes. Comment se déroule l'année, et ce que cela change pour votre trajet en bus.",
+      "card": "Saison sèche, saison des pluies et jours fériés : quand partir et ce qui change pour les grottes et les bus.",
+      "facts": [
+        [
+          "Le plus sec",
+          "Environ février à août"
+        ],
+        [
+          "Le plus chaud",
+          "Juin à août"
+        ],
+        [
+          "Le plus pluvieux",
+          "Octobre et novembre"
+        ],
+        [
+          "Le plus fréquenté",
+          "Têt et été"
+        ]
+      ],
+      "body": "<h2>La réponse courte</h2><p>Pour Phong Nha, les mois les plus faciles vont environ de février à août : grottes, bateaux et treks fonctionnent tous. Le printemps est agréable aux deux endroits ; l'été est chaud mais fiable. De septembre à décembre environ arrivent les pluies : Hué connaît ses semaines les plus humides et certaines grottes ferment quand les rivières montent. Les bus entre Hué et Phong Nha circulent toute l'année.</p><h2>L'année en quatre temps</h2><h3>De janvier à mars : frais et verdoyant</h3><p>Des journées douces, des nuits fraîches et un peu de bruine en début d'année. Une bonne période pour visiter Hué. Les expéditions à Son Doong commencent leur saison en janvier. Attention au Têt, le Nouvel An lunaire, qui tombe en janvier ou en février : bus et hôtels se remplissent et beaucoup de commerces ferment quelques jours.</p><h3>Avril et mai : la période idéale</h3><p>Plus chaud et surtout sec, avec moins de monde qu'en été. Toutes les grottes sont ouvertes et la campagne est au plus vert. Sans doute le meilleur moment pour un voyage combinant Hué et Phong Nha.</p><h3>De juin à août : chaud et animé</h3><p>Les mois les plus chauds, et les plus fréquentés, avec les familles vietnamiennes en vacances. Les grottes offrent un répit face à la chaleur, et les sorties sur la rivière sont à leur meilleur. À Hué, visitez la cité impériale tôt le matin. Réservez bus et chambres quelques jours à l'avance.</p><h3>De septembre à décembre : la saison des pluies</h3><p>Fortes pluies et tempêtes, avec le pire en général en octobre et novembre. À Phong Nha, la grotte Sombre et les bateaux pour la grotte de Phong Nha peuvent fermer plusieurs jours quand l'eau est haute, et les expéditions de plusieurs jours s'arrêtent. À Hué, les quartiers bas peuvent être inondés. On peut toujours voyager, mais gardez une journée de marge et vérifiez chaque matin ce qui est ouvert.</p><h2>Ce que cela change pour votre bus</h2><ul><li><strong>Saison sèche :</strong> tous les départs conviennent. Un bus du matin vous laisse un après-midi sur la rivière à Phong Nha.</li><li><strong>Saison des pluies :</strong> voyagez de jour si possible et restez flexible. Si de fortes pluies perturbent la route, la compagnie peut modifier les horaires, et nous vous contacterons.</li><li><strong>Têt et week-ends d'été :</strong> réservez tôt dans les horaires <a href='{route:hue-phong-nha}'>Hué → Phong Nha</a> et <a href='{route:phong-nha-hue}'>Phong Nha → Hué</a>.</li></ul>",
+      "faq": [
+        [
+          "Quel est le meilleur mois pour visiter Phong Nha ?",
+          "Avril et mai sont en général les plus agréables : chauds, plutôt secs et moins fréquentés que l'été, avec toutes les grottes ouvertes. Dans l'ensemble, février à août est la période la plus sûre."
+        ],
+        [
+          "Vaut-il la peine de visiter Phong Nha à la saison des pluies ?",
+          "Cela peut valoir le coup, mais certaines grottes et sorties en bateau ferment quand les rivières sont hautes, surtout d'octobre à novembre. Gardez une journée de marge et vérifiez chaque matin ce qui est ouvert."
+        ],
+        [
+          "Les bus entre Hué et Phong Nha circulent-ils toute l'année ?",
+          "Oui. Il y a des départs tous les jours de l'année. Pendant le Têt et en été, ils se remplissent plus vite : réservez quelques jours à l'avance."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue",
         "hue-to-phong-nha"
+      ]
+    },
+    "hue-imperial-city": {
+      "metaTitle": "Cité impériale de Hué : billets, horaires et itinéraire à pied",
+      "kicker": "À voir à Hué",
+      "title": "La cité impériale de Hué : billets, horaires et comment la visiter",
+      "lead": "Le palais fortifié des empereurs Nguyen est le grand site de Hué. Comment acheter vos billets, quel parcours suivre et combien de temps lui accorder avant votre bus.",
+      "card": "Prix des billets, horaires d'ouverture, itinéraire à pied et organisation avec votre bus pour Phong Nha.",
+      "facts": [
+        [
+          "Billet adulte",
+          "200 000 VND"
+        ],
+        [
+          "Enfant 7–12 ans",
+          "40 000 VND"
+        ],
+        [
+          "Visite",
+          "Environ 3 heures"
+        ],
+        [
+          "Quand",
+          "Tôt le matin"
+        ]
+      ],
+      "body": "<h2>Ce que vous visitez</h2><p>Au cœur de la grande citadelle de Hué se trouve la cité impériale, d'où les empereurs Nguyen ont régné de 1802 à 1945. Une grande partie a été endommagée par la guerre et la restauration se poursuit : vous découvrez donc un mélange de grandes salles reconstruites, de ruines paisibles et de jardins. C'est la pièce maîtresse de l'ensemble de monuments de Hué, inscrit par l'UNESCO en 1993.</p><h2>Billets</h2><ul><li><strong>Adultes :</strong> 200 000 VND</li><li><strong>Enfants de 7 à 12 ans :</strong> 40 000 VND</li><li><strong>Moins de 7 ans :</strong> gratuit</li></ul><p>Si vous comptez aussi voir les tombeaux royaux, un billet combiné revient moins cher : par exemple, la cité impériale avec les tombeaux de Minh Mang et de Khai Dinh coûte 420 000 VND, et avec celui de Tu Duc en plus, 530 000 VND. Les billets combinés sont valables plus d'un jour. Ce sont les prix 2026 publiés par des sites de voyage ; la billetterie à l'entrée affiche la liste en vigueur. Consultez notre <a href='{guide:hue-royal-tombs}'>guide des tombeaux royaux</a> pour choisir.</p><h2>Horaires d'ouverture</h2><p>La cité impériale ouvre tôt, vers 6 h 30 à 7 h, et vend ses derniers billets en fin d'après-midi, un peu plus tard en été qu'en hiver. Les ouvertures en soirée n'ont lieu que lors de festivals et d'événements.</p><h2>Un itinéraire simple à pied</h2><ol><li><strong>La porte Ngo Mon :</strong> l'entrée principale, surmontée du pavillon des Cinq Phénix.</li><li><strong>Le palais Thai Hoa :</strong> la salle du trône, après un pont au-dessus des bassins de lotus.</li><li><strong>La Cité pourpre interdite :</strong> autrefois les appartements privés de l'empereur, aujourd'hui surtout un vaste terrain avec des salles reconstruites.</li><li><strong>Le temple Mieu et les neuf urnes dynastiques</strong>, côté ouest.</li><li><strong>La résidence Dien Tho</strong>, les appartements de la reine mère, et les jardins en sortant.</li></ol><p>Deux heures suffisent pour l'axe principal ; trois permettent de flâner. Des spectacles de musique de cour ont lieu certains jours ; renseignez-vous à l'entrée.</p><h2>Conseils</h2><ul><li><strong>Venez à l'ouverture.</strong> De la fin du printemps à l'été, les cours deviennent très chaudes dès la fin de matinée.</li><li><strong>Couvrez épaules et genoux</strong> pour les temples.</li><li><strong>Prenez un chapeau et de l'eau</strong> : il y a peu d'ombre.</li></ul><h2>Avant ou après votre bus</h2><p>Vous arrivez de Phong Nha en <a href='{route:phong-nha-hue}'>bus avant l'aube</a> ? Vous êtes à Hué dans la matinée et le bus vous dépose à votre hôtel : laissez votre sac et filez à la cité impériale tant qu'il fait frais. Vous partez pour Phong Nha ? Visitez-la le matin, puis prenez un bus de l'après-midi dans les <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Combien coûte le billet pour la cité impériale de Hué ?",
+          "200 000 VND pour les adultes et 40 000 VND pour les enfants de 7 à 12 ans ; gratuit pour les moins de 7 ans (prix 2026). Les billets combinés avec les tombeaux royaux reviennent moins cher que des billets séparés."
+        ],
+        [
+          "Combien de temps prévoir à la cité impériale ?",
+          "Environ 3 heures pour la visiter tranquillement, ou 2 heures pour les principaux bâtiments."
+        ],
+        [
+          "Puis-je visiter la cité impériale le matin de mon arrivée de Phong Nha ?",
+          "Oui. Les bus avant l'aube depuis Phong Nha arrivent à Hué dans la matinée et vous déposent à votre hôtel : vous pouvez laisser votre sac et commencer la visite tôt."
+        ]
+      ],
+      "related": [
+        "hue-royal-tombs",
+        "hue",
+        "phong-nha-to-hue"
+      ]
+    },
+    "hue-royal-tombs": {
+      "metaTitle": "Tombeaux royaux de Hué : lesquels voir, billets et accès",
+      "kicker": "À voir à Hué",
+      "title": "Les tombeaux royaux de Hué : lesquels visiter",
+      "lead": "Trois tombeaux se distinguent, chacun dans un style très différent. Comment choisir, combien coûtent les billets et comment les voir en une demi-journée ou une journée entière.",
+      "card": "Tu Duc, Minh Mang et Khai Dinh comparés, billets combinés et déplacements.",
+      "facts": [
+        [
+          "Les trois incontournables",
+          "Tu Duc, Minh Mang, Khai Dinh"
+        ],
+        [
+          "Billet par tombeau",
+          "150 000 VND"
+        ],
+        [
+          "Durée",
+          "Une demi-journée à une journée"
+        ],
+        [
+          "Où",
+          "Au sud de la ville"
+        ]
+      ],
+      "body": "<h2>Pourquoi les tombeaux sont uniques</h2><p>Les empereurs Nguyen concevaient leur tombeau de leur vivant, sous la forme de parcs paysagers avec lacs, pavillons et temples où ils pouvaient se reposer, écrire de la poésie, puis être vénérés après leur mort. Ils s'étendent le long de la rivière des Parfums, au sud de la ville, et font partie de l'ensemble de monuments de Hué inscrit par l'UNESCO.</p><h2>Les trois entre lesquels choisir</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tu Duc</th><th>Minh Mang</th><th>Khai Dinh</th></tr></thead><tbody><tr><th>Style</th><td>Parc romantique avec lac et pavillons</td><td>Solennel et symétrique, le long d'un grand axe</td><td>Béton gris à flanc de colline, mosaïques à l'intérieur</td></tr><tr><th>Ambiance</th><td>Une retraite au jardin</td><td>Une procession royale</td><td>Un petit palais richement orné</td></tr><tr><th>Idéal pour</th><td>Une promenade tranquille</td><td>L'architecture et le calme</td><td>Les photos et les détails</td></tr></tbody></table></div><p><strong>Si vous n'avez le temps que pour un seul :</strong> Khai Dinh pour l'intérieur, Tu Duc pour l'atmosphère. <strong>Deux :</strong> Tu Duc et Khai Dinh. <strong>Trois :</strong> ajoutez Minh Mang, le plus long à rejoindre.</p><h2>Billets</h2><ul><li>Chacun des trois tombeaux : 150 000 VND par adulte, 30 000 VND pour les enfants de 7 à 12 ans.</li><li>Billets combinés avec la cité impériale : trois sites pour 420 000 VND, ou la cité impériale et les trois tombeaux pour 530 000 VND. Ils sont valables deux jours, ce qui permet d'étaler les visites.</li></ul><p>Ce sont les prix 2026 publiés par des sites de voyage ; vérifiez à la première billetterie. Notre <a href='{guide:hue-imperial-city}'>guide de la cité impériale</a> couvre le côté citadelle.</p><h2>Se déplacer</h2><ul><li><strong>Taxi ou Grab :</strong> le plus simple. Négociez un prix à la demi-journée ou à la journée, ou réservez une voiture qui vous attend à chaque tombeau.</li><li><strong>Scooter ou vélo :</strong> très bien pour les conducteurs à l'aise ; les tombeaux sont éloignés les uns des autres et il fait chaud en été.</li><li><strong>Bateau-dragon sur la rivière des Parfums :</strong> une option lente et agréable, qui combine souvent la pagode Thien Mu et un tombeau ; il faut un court trajet en taxi ou à moto entre la rivière et la plupart des tombeaux.</li></ul><h2>Conseils</h2><ul><li>Partez tôt ou en fin de journée : les tombeaux sont des sites à ciel ouvert avec beaucoup de marches.</li><li>Prenez de l'eau et un chapeau, et couvrez épaules et genoux devant les autels.</li><li>Comptez 45 minutes à une heure par tombeau.</li></ul><h2>S'organiser avec le bus</h2><p>Les tombeaux occupent une journée entière : accordez donc au moins deux jours à Hué si vous voulez voir à la fois la citadelle et les tombeaux. Remontez ensuite vers le nord avec un bus des <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a> ; il vient vous chercher à votre hôtel. Notre <a href='{guide:hue}'>guide de Hué</a> propose un programme sur 2 jours.</p>",
+      "faq": [
+        [
+          "Quel est le plus beau tombeau royal de Hué ?",
+          "Tout dépend des goûts. Tu Duc est un parc paisible avec un lac, Minh Mang est grandiose et symétrique, et Khai Dinh est petit mais richement décoré à l'intérieur. Avec le temps pour un seul, la plupart des visiteurs choisissent Khai Dinh ou Tu Duc."
+        ],
+        [
+          "Combien coûte la visite des tombeaux de Hué ?",
+          "Chacun des principaux tombeaux coûte 150 000 VND par adulte (prix 2026). Un billet combiné avec la cité impériale et les trois principaux tombeaux coûte 530 000 VND et reste valable deux jours."
+        ],
+        [
+          "Combien de tombeaux peut-on voir en une journée ?",
+          "Trois sans se presser, en voiture ou en taxi. À vélo ou en scooter, deux est plus réaliste, surtout par la chaleur."
+        ]
+      ],
+      "related": [
+        "hue-imperial-city",
+        "hue",
+        "best-time-to-visit"
+      ]
+    },
+    "dmz-between-hue-and-phong-nha": {
+      "metaTitle": "DMZ entre Hué et Phong Nha : tunnels de Vinh Moc, 17e parallèle",
+      "kicker": "En chemin",
+      "title": "La DMZ entre Hué et Phong Nha : que voir et comment",
+      "lead": "La route de Hué à Phong Nha traverse l'ancienne zone démilitarisée. Le bus ne s'y arrête pas : voici comment la visiter si vous le souhaitez.",
+      "card": "Les tunnels de Vinh Moc, le pont de Hien Luong et Khe Sanh, et trois façons de les intégrer.",
+      "facts": [
+        [
+          "Où",
+          "Province de Quang Tri"
+        ],
+        [
+          "Sites principaux",
+          "Vinh Moc, Hien Luong"
+        ],
+        [
+          "Le bus s'y arrête ?",
+          "Non"
+        ],
+        [
+          "Le plus simple",
+          "Excursion d'une journée depuis Hué"
+        ]
+      ],
+      "body": "<h2>La route que vous empruntez</h2><p>De 1954 à 1975, le Vietnam était coupé en deux au niveau du 17e parallèle, le long de la rivière Ben Hai. La bande de terre de part et d'autre est devenue la zone démilitarisée, ou DMZ, et a connu certains des combats les plus violents de la guerre. Le bus de Hué à Phong Nha traverse directement cette zone en remontant vers le nord, mais c'est une liaison directe qui ne s'arrête pas sur les sites de guerre.</p><h2>Ce qu'il y a à voir</h2><ul><li><strong>Les tunnels de Vinh Moc :</strong> un village creusé sous terre par ses habitants, avec près de 2 km de galeries sur trois niveaux, où des centaines de personnes ont vécu pendant des années, avec des pièces familiales et une salle d'accouchement. Le site le plus émouvant de la région. Comptez environ une heure et demie.</li><li><strong>Le pont de Hien Luong</strong> sur la rivière Ben Hai, l'ancienne ligne de partage entre le Nord et le Sud, avec son musée et sa tour du drapeau.</li><li><strong>Khe Sanh</strong>, l'ancienne base militaire dans l'arrière-pays, et des tronçons de la piste Ho Chi Minh. C'est un long détour vers l'ouest, qui demande en général une excursion d'une journée complète.</li><li><strong>La citadelle de Quang Tri</strong> et les cimetières militaires en chemin.</li></ul><h2>Trois façons de la visiter</h2><h3>1. Une excursion DMZ d'une journée depuis Hué</h3><p>La solution la plus simple. Les excursions quittent Hué tôt le matin et reviennent le soir, avec en général Vinh Moc, le pont de Hien Luong et parfois Khe Sanh. Faites-la lors d'une journée libre à Hué, puis prenez le bus vers le nord le lendemain.</p><h3>2. Une voiture privée de Hué à Phong Nha avec des arrêts</h3><p>Réservez une voiture avec chauffeur, arrêtez-vous à Vinh Moc et à Hien Luong en chemin, et arrivez à Phong Nha le soir. Le transfert de 4 heures devient une journée entière et coûte bien plus cher que le bus, mais cela convient aux familles et aux petits groupes.</p><h3>3. Faire l'impasse</h3><p>Si vous manquez de temps, il n'y a aucune honte à cela. Les grottes de Phong Nha et les monuments de Hué suffisent à remplir un voyage, et le bus vous emmène de l'un à l'autre en environ 4 heures.</p><h2>Réserver le bus autour d'une journée DMZ</h2><p>Passez la journée DMZ en logeant à Hué, puis prenez un bus du matin dans les <a href='{route:hue-phong-nha}'>horaires Hué → Phong Nha</a>. Si vous venez de Phong Nha, arrivez à Hué en <a href='{route:phong-nha-hue}'>bus avant l'aube</a> et gardez l'excursion pour le lendemain : les excursions partent trop tôt pour les rejoindre à la descente du bus. Comparez les options dans <a href='{guide:hue-to-phong-nha}'>De Hué à Phong Nha : bus, train ou voiture</a>.</p>",
+      "faq": [
+        [
+          "Le bus de Hué à Phong Nha s'arrête-t-il dans la DMZ ?",
+          "Non. C'est une liaison directe avec seulement de courtes pauses. Pour voir les tunnels de Vinh Moc ou le pont de Hien Luong, faites une excursion d'une journée depuis Hué ou louez une voiture privée avec des arrêts."
+        ],
+        [
+          "Combien de temps prévoir pour la DMZ ?",
+          "Une journée entière depuis Hué permet de voir les tunnels de Vinh Moc et le pont de Hien Luong, et parfois Khe Sanh. Comptez environ une heure et demie à Vinh Moc même."
+        ],
+        [
+          "Peut-on combiner la DMZ avec le trajet vers Phong Nha ?",
+          "Oui, avec une voiture privée qui s'arrête en chemin, ce qui fait une longue journée. En bus, faites une excursion DMZ depuis Hué un jour et rejoignez Phong Nha le lendemain."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "phong-nha-day-trip-from-hue"
       ]
     }
   }

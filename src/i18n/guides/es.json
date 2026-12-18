@@ -21,7 +21,8 @@
           "hue-to-phong-nha",
           "phong-nha-to-hue",
           "phong-nha-day-trip-from-hue",
-          "phong-nha-2-days"
+          "phong-nha-2-days",
+          "best-time-to-visit"
         ]
       },
       {
@@ -39,6 +40,25 @@
         "items": [
           "hue",
           "phong-nha"
+        ]
+      },
+      {
+        "title": "Las cuevas de Phong Nha",
+        "desc": "Qué cueva es cuál, cómo llegar a cada una desde el pueblo y las expediciones de varios días.",
+        "items": [
+          "paradise-cave",
+          "phong-nha-cave-boat-trip",
+          "dark-cave",
+          "son-doong-cave"
+        ]
+      },
+      {
+        "title": "Qué ver en Hue y por el camino",
+        "desc": "La Ciudad Imperial, las tumbas reales y la antigua DMZ en la carretera hacia el norte.",
+        "items": [
+          "hue-imperial-city",
+          "hue-royal-tombs",
+          "dmz-between-hue-and-phong-nha"
         ]
       }
     ]
@@ -215,9 +235,10 @@
         ]
       ],
       "related": [
+        "hue-imperial-city",
+        "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha",
-        "phong-nha-to-hue"
+        "hue-to-phong-nha"
       ]
     },
     "phong-nha": {
@@ -256,9 +277,10 @@
         ]
       ],
       "related": [
-        "phong-nha-2-days",
-        "phong-nha-day-trip-from-hue",
-        "hue"
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
       ]
     },
     "hue-to-phong-nha": {
@@ -439,9 +461,370 @@
         ]
       ],
       "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha-cave-boat-trip",
+        "best-time-to-visit"
+      ]
+    },
+    "paradise-cave": {
+      "metaTitle": "Cueva del Paraíso, Phong Nha: entradas, cómo llegar y consejos",
+      "kicker": "Cuevas de Phong Nha",
+      "title": "Cueva del Paraíso: guía práctica desde el pueblo de Phong Nha",
+      "lead": "La cueva que la mayoría de los visitantes considera lo mejor de Phong Nha: cómo llegar, qué verás desde la pasarela y cómo encajarla con tu autobús.",
+      "card": "Entradas, la pasarela, cómo llegar desde el pueblo y la mejor hora del día.",
+      "facts": [
+        [
+          "Desde el pueblo",
+          "Unos 25 km"
+        ],
+        [
+          "Visita",
+          "Unas 2 horas"
+        ],
+        [
+          "Entrada",
+          "Unos 250.000 VND"
+        ],
+        [
+          "Mejor hora",
+          "A primera hora"
+        ]
+      ],
+      "body": "<h2>Por qué merece la pena</h2><p>La cueva del Paraíso (Thien Duong en vietnamita) es una cueva seca: no hay barca ni agua que cruzar. Caminas por una pasarela de madera a través de salas tan altas que la luz apenas llega al techo, entre estalactitas y estalagmitas del tamaño de edificios. El sistema de cuevas se extiende más de 30 km, pero los visitantes normales ven aproximadamente el primer kilómetro, que para la mayoría es más que suficiente.</p><h2>Cómo llegar desde el pueblo de Phong Nha</h2><p>La cueva está a unos 25 km del pueblo, en el interior del parque nacional. No hay transporte público regular, así que tienes tres opciones:</p><ul><li><strong>Taxi o Grab:</strong> lo más fácil para dos a cuatro personas. Pide al conductor que te espere o acordad una hora de vuelta.</li><li><strong>Moto:</strong> un recorrido precioso por la carretera del parque, pero solo si tienes experiencia. La carretera sube y tiene curvas.</li><li><strong>Una excursión en grupo reducido:</strong> la mayoría de las excursiones desde el pueblo combinan la cueva del Paraíso con la Cueva Oscura o la cueva de Phong Nha en un día, con transporte y comida incluidos.</li></ul><h2>Del aparcamiento a la cueva</h2><ol><li>Compra la entrada en la puerta. Un carrito eléctrico puede llevarte parte del camino hasta el pie de la colina; si no, es un paseo llano.</li><li>Sube los escalones de piedra por la ladera hasta la boca de la cueva. Es empinado, así que tómatelo con calma si hace calor.</li><li>Baja por la escalera de madera hasta la primera sala y sigue la pasarela hasta el final; luego vuelves por el mismo camino.</li></ol><h2>Entradas</h2><p>La entrada de adulto cuesta unos 250.000 VND, con precio reducido para niños pequeños (precios de 2026 según webs de viajes; consulta el cartel de la entrada, porque pueden cambiar). Para la zona que queda más allá de la pasarela hay una caminata guiada de 7 km con pícnic dentro de la cueva. Cuesta mucho más y hay que reservarla con antelación.</p><h2>Consejos</h2><ul><li><strong>Ve temprano.</strong> Los grupos llegan a media mañana; a la hora de apertura la cueva está tranquila y la subida es más fresca.</li><li><strong>Lleva calzado que agarre.</strong> La pasarela puede estar húmeda.</li><li><strong>Lleva agua.</strong> La subida da calor y dentro de la cueva hace fresco, así que conviene una capa ligera.</li><li><strong>No salgas de la pasarela</strong> ni toques las formaciones.</li></ul><h2>Cómo encajarla con tu autobús</h2><p>Si llegas desde Hue en un <a href='{route:hue-phong-nha}'>autobús nocturno o de madrugada</a>, la cueva del Paraíso es una buena primera parada esa misma mañana. Si te vas, visítala por la mañana y toma un autobús de la tarde o de la noche del <a href='{route:phong-nha-hue}'>horario Phong Nha → Hue</a>. Nuestro <a href='{guide:phong-nha-2-days}'>plan de 2 días</a> la sitúa en la segunda mañana.</p>",
+      "faq": [
+        [
+          "¿A qué distancia está la cueva del Paraíso del pueblo de Phong Nha?",
+          "A unos 25 km, en el interior del parque nacional. La mayoría va en taxi, en moto o en una excursión en grupo reducido; no hay autobús público regular."
+        ],
+        [
+          "¿Cuánto tiempo necesito en la cueva del Paraíso?",
+          "Unas 2 horas desde el aparcamiento y de vuelta, contando la subida hasta la entrada y el paseo por la pasarela."
+        ],
+        [
+          "¿Puedo visitar la cueva del Paraíso el mismo día que llego desde Hue?",
+          "Sí, si tomas un autobús nocturno o de madrugada. Llegas a Phong Nha por la mañana y puedes estar en la cueva antes que los grupos. Consulta el <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a>."
+        ]
+      ],
+      "related": [
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
+      ]
+    },
+    "phong-nha-cave-boat-trip": {
+      "metaTitle": "Cueva de Phong Nha en barca: entradas, horarios y cueva Tien Son",
+      "kicker": "Cuevas de Phong Nha",
+      "title": "La cueva de Phong Nha en barca, y la cueva Tien Son sobre ella",
+      "lead": "El paseo por el río que dio nombre al parque nacional: cómo funcionan las barcas, qué se ve y si vale la pena añadir la subida a Tien Son.",
+      "card": "Cómo funciona la barca, qué incluye la entrada y la cueva más fácil de ver el día de llegada.",
+      "facts": [
+        [
+          "Salida",
+          "Embarcadero del pueblo"
+        ],
+        [
+          "Excursión",
+          "Unas 2–3 horas"
+        ],
+        [
+          "Entrada a la cueva",
+          "Unos 150.000 VND"
+        ],
+        [
+          "Ideal para",
+          "Todo el mundo"
+        ]
+      ],
+      "body": "<h2>La cueva más fácil de Phong Nha</h2><p>La cueva de Phong Nha es la única que puedes visitar sin coche: las barcas salen del embarcadero del pueblo de Phong Nha, justo donde paran los autobuses. La barca remonta el río Son entre arrozales y colinas de piedra caliza; luego se apaga el motor y se desliza hasta la boca de la cueva. Dentro, navegas junto a formaciones rocosas por un río subterráneo y después bajas para recorrer a pie un tramo en terreno seco antes de volver en barca.</p><h2>Cómo funciona</h2><ol><li><strong>Compra los billetes en la estación de barcas</strong>, junto al río, en el pueblo. Hay dos partes: la entrada a la cueva y la barca, que se paga aparte y se comparte con otros pasajeros o se alquila para tu grupo.</li><li><strong>Remonta el río</strong> hasta la boca de la cueva, una media hora en cada sentido.</li><li><strong>Visita la cueva</strong> en barca y a pie, normalmente alrededor de una hora dentro.</li><li><strong>Vuelve al embarcadero.</strong> Con las esperas, la excursión completa dura unas 2 o 3 horas.</li></ol><p>La entrada a la cueva cuesta unos 150.000 VND por adulto (precios de 2026 según webs de viajes); la barca se paga aparte. Los precios están expuestos en la estación, así que compruébalos allí antes de pagar.</p><h2>La cueva Tien Son</h2><p>Tien Son es una cueva seca en la misma montaña, más arriba en el acantilado. Tiene su propia entrada y se llega por una larga escalinata que sale cerca de la salida de la cueva de Phong Nha. Es más tranquila y más corta que la cueva del Paraíso. Si solo vas a ver una cueva seca en Phong Nha, elige la del Paraíso; si después de la barca te quedan tiempo y energía, Tien Son es un buen complemento.</p><h2>Cuándo ir</h2><ul><li><strong>La tarde del día de llegada:</strong> el plan clásico. Toma un autobús de la mañana desde Hue, come y luego ve andando al embarcadero.</li><li><strong>En la temporada de lluvias</strong> (aproximadamente de septiembre a diciembre), la crecida puede cerrar la cueva a las barcas durante varios días seguidos. Pregunta en el embarcadero o en tu casa de huéspedes el día anterior.</li></ul><h2>Consejos</h2><ul><li>Lleva una chaqueta ligera: dentro hace fresco y hay humedad.</li><li>La barca tiene techo pero no laterales, así que un sombrero y protector solar vienen bien en el río.</li><li>Para las pasarelas mojadas es mejor un calzado que agarre que unas chanclas.</li></ul><p>¿Vienes de Hue? Elige una salida de la mañana en el <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a> y estarás en el embarcadero a primera hora de la tarde.</p>",
+      "faq": [
+        [
+          "¿De dónde salen las barcas a la cueva de Phong Nha?",
+          "De la estación de barcas junto al río Son, en el pueblo de Phong Nha, a poca distancia a pie de donde paran los autobuses desde Hue."
+        ],
+        [
+          "¿Cuánto dura la excursión en barca a la cueva de Phong Nha?",
+          "Unas 2 o 3 horas en total: alrededor de media hora por el río en cada sentido y una hora aproximadamente dentro de la cueva."
+        ],
+        [
+          "¿La barca está incluida en la entrada a la cueva de Phong Nha?",
+          "No. La entrada a la cueva y la barca se pagan por separado en la estación de barcas. La barca se comparte con otros visitantes o se alquila para tu grupo."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha"
+      ]
+    },
+    "dark-cave": {
+      "metaTitle": "Cueva Oscura, Phong Nha: tirolina, baño de barro y qué llevar",
+      "kicker": "Cuevas de Phong Nha",
+      "title": "Cueva Oscura: tirolina, kayak y un baño de barro bajo tierra",
+      "lead": "La cueva más activa de Phong Nha: en qué consiste la visita, para quién es y qué llevar para disfrutar del barro en lugar de preocuparte por él.",
+      "card": "Qué se hace en la Cueva Oscura, límites de altura y de natación, y qué llevar.",
+      "facts": [
+        [
+          "Desde el pueblo",
+          "Unos 15 km"
+        ],
+        [
+          "Visita",
+          "Unas 3 horas"
+        ],
+        [
+          "Necesitas",
+          "Bañador"
+        ],
+        [
+          "No apta para",
+          "Quien no sepa nadar"
+        ]
+      ],
+      "body": "<h2>Qué es la Cueva Oscura</h2><p>La Cueva Oscura (Hang Toi) no tiene luces ni pasarela. De eso se trata: la exploras con una linterna frontal y en bañador, y la visita es más una actividad que un paseo turístico. Está junto al río Chay, a unos 15 km del pueblo de Phong Nha, de camino a la cueva del Paraíso, así que mucha gente combina las dos en un día.</p><h2>En qué consiste la visita</h2><ol><li><strong>Tirolina</strong> sobre el río hasta la boca de la cueva.</li><li><strong>Nadas</strong> un tramo corto para entrar en la cueva.</li><li><strong>Caminas</strong> por el interior con casco y linterna frontal, por pasadizos estrechos y entre rocas.</li><li><strong>Flotas en el baño de barro</strong>, una poza de arcilla blanda en lo más hondo, donde es imposible hundirse.</li><li><strong>Vuelves en kayak</strong> por el río y terminas con juegos en el agua y un baño.</li></ol><p>La visita completa dura unas 3 horas, contando el tiempo para cambiarse. Hay distintas entradas: una completa con tirolina y cueva, y otras más baratas solo con kayak y juegos en el río. Consulta los precios actuales en la entrada o con tu excursión.</p><h2>Para quién es</h2><ul><li><strong>Sí:</strong> cualquiera en buena forma razonable que sepa nadar y no le importe acabar lleno de barro.</li><li><strong>No tanto:</strong> quien no sepa nadar, personas con problemas de espalda o de rodillas, y niños pequeños. Hay límites de altura para la cueva y de peso para la tirolina, así que las familias deben informarse antes de ir.</li></ul><h2>Qué llevar</h2><ul><li>El bañador, puesto debajo de la ropa</li><li>Una toalla y una muda completa</li><li>Sandalias viejas o escarpines que se sujeten bien</li><li>Una bolsa estanca para el móvil; mejor aún, deja los objetos de valor en una taquilla</li><li>Nada blanco que quieras que siga siendo blanco</li></ul><h2>Cuándo cierra</h2><p>En la temporada de lluvias, aproximadamente de septiembre a diciembre, la crecida del río Chay puede cerrar la cueva o la tirolina. Si tu viaje cae en esos meses, pregunta en tu casa de huéspedes la noche anterior.</p><h2>Cómo encajarla en tu viaje</h2><p>La Cueva Oscura es mejor por la tarde, después de la cueva del Paraíso por la mañana: terminas mojado y lleno de barro, y lo mejor es volver directamente a tu casa de huéspedes para ducharte. Nuestro <a href='{guide:phong-nha-2-days}'>plan de 2 días</a> hace exactamente eso. ¿Te vas ese mismo día? Un autobús tardío del <a href='{route:phong-nha-hue}'>horario Phong Nha → Hue</a> te da tiempo para asearte antes.</p>",
+      "faq": [
+        [
+          "¿Hay que nadar en la Cueva Oscura?",
+          "Sí. Nadas un tramo corto para entrar en la cueva y luego vuelves en kayak, con chaleco salvavidas. Si no sabes nadar, elige mejor la cueva del Paraíso o la cueva de Phong Nha."
+        ],
+        [
+          "¿Pueden hacer los niños la Cueva Oscura?",
+          "Los niños mayores a menudo sí, pero hay límites de altura para la cueva y de peso para la tirolina. Los más pequeños puede que solo hagan el kayak y los juegos en el río, así que infórmate antes de ir."
+        ],
+        [
+          "¿A qué distancia está la Cueva Oscura del pueblo de Phong Nha?",
+          "A unos 15 km, en la carretera hacia la cueva del Paraíso, así que es fácil combinar las dos en un día."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "phong-nha-2-days"
+      ]
+    },
+    "son-doong-cave": {
+      "metaTitle": "Son Doong y otras expediciones: reserva, precio y forma física",
+      "kicker": "Cuevas de Phong Nha",
+      "title": "Son Doong y las demás expediciones a cuevas de Phong Nha",
+      "lead": "La mayor cueva conocida del mundo existe y se puede visitar, pero no por capricho. Lo que hace falta, y las expediciones que todavía puedes reservar este año.",
+      "card": "Precio, temporada y requisitos físicos de Son Doong, y las expediciones más cortas a Hang En y Tu Lan.",
+      "facts": [
+        [
+          "Son Doong",
+          "6 días, 5 noches"
+        ],
+        [
+          "Temporada",
+          "Enero–agosto"
+        ],
+        [
+          "Precio",
+          "Unos 3.000 US$"
+        ],
+        [
+          "Reserva",
+          "Con años de antelación"
+        ]
+      ],
+      "body": "<h2>Son Doong en pocas líneas</h2><p>Son Doong alberga la mayor galería de cueva conocida del mundo, tan grande que dentro crece la selva bajo dos tramos de techo derrumbado. Se encuentra en lo más profundo del Parque Nacional de Phong Nha – Ke Bang y solo se puede visitar en una expedición autorizada, organizada por Oxalis Adventure. Las plazas son limitadas cada año, y la propia web de la empresa indica que las temporadas de 2027 y 2028 ya están completas.</p><h2>En qué consiste la expedición</h2><ul><li><strong>Duración:</strong> 6 días y 5 noches, durmiendo en la selva y dentro de las cuevas.</li><li><strong>Grupo:</strong> hasta 10 participantes, con un gran equipo de guías, personal de seguridad, cocineros y porteadores.</li><li><strong>Temporada:</strong> solo de enero a finales de agosto. Las cuevas cierran durante la temporada de lluvias.</li><li><strong>Precio:</strong> 3.000 US$ por persona según la web de la empresa (diciembre de 2026), con permisos, comidas, acampada y recogida en Dong Hoi incluidos.</li><li><strong>Edad y forma física:</strong> hay que tener entre 18 y 70 años, y la empresa pide pruebas de caminatas recientes de varios días y una prueba física básica. Lee las condiciones con atención antes de pagar.</li></ul><h2>Si Son Doong está completo</h2><p>La misma empresa y otras organizan expediciones más cortas a cuevas casi igual de espectaculares, mucho más fáciles de reservar:</p><ul><li><strong>Hang En:</strong> una de las cuevas más grandes del mundo, en el camino a Son Doong, que se visita en una caminata de dos días con una noche de acampada dentro de la cueva.</li><li><strong>Sistema de cuevas de Tu Lan:</strong> salidas de dos a cinco días, nadando por cuevas con río y acampando en la selva.</li></ul><p>También hay que reservarlas con antelación, sobre todo en primavera y verano, y la mayoría no se hacen en la temporada de lluvias.</p><h2>Cómo llegar en autobús</h2><p>Las expediciones suelen empezar en Phong Nha o en Dong Hoi, así que el autobús desde Hue encaja bien. Llega el día anterior: toma un autobús de día del <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a>, duerme en el pueblo y llega descansado a la reunión informativa. Después de varios días de caminata, un <a href='{route:phong-nha-hue}'>autobús de vuelta a Hue</a> que te deja en tu hotel es una forma cómoda de terminar.</p>",
+      "faq": [
+        [
+          "¿Puedo visitar Son Doong sin una excursión organizada?",
+          "No. Son Doong solo se puede visitar en una expedición autorizada de varios días, y las plazas son limitadas cada año."
+        ],
+        [
+          "¿Cuándo está abierta Son Doong?",
+          "Las expediciones se hacen de enero a finales de agosto. La cueva está cerrada a los visitantes de septiembre a diciembre por la temporada de lluvias."
+        ],
+        [
+          "¿Qué puedo hacer si Son Doong está completo?",
+          "Reservar una expedición más corta, como la caminata de dos días a Hang En o una salida a las cuevas de Tu Lan. Exigen menos forma física y menos antelación, y aun así te muestran cuevas salvajes."
+        ]
+      ],
+      "related": [
         "phong-nha",
-        "phong-nha-day-trip-from-hue",
+        "paradise-cave",
+        "best-time-to-visit"
+      ]
+    },
+    "best-time-to-visit": {
+      "metaTitle": "Mejor época para visitar Hue y Phong Nha: el clima por temporadas",
+      "kicker": "Planifica tu viaje",
+      "title": "La mejor época para visitar Hue y Phong Nha",
+      "lead": "El centro de Vietnam tiene una estación seca y otra húmeda, y de ellas depende qué cuevas están abiertas. Cómo es el año y qué significa para tu viaje en autobús.",
+      "card": "Estación seca, temporada de lluvias y festivos: cuándo ir y qué cambia en las cuevas y los autobuses.",
+      "facts": [
+        [
+          "Más seco",
+          "Aprox. febrero–agosto"
+        ],
+        [
+          "Más calor",
+          "Junio–agosto"
+        ],
+        [
+          "Más lluvia",
+          "Octubre–noviembre"
+        ],
+        [
+          "Más gente",
+          "Tet y verano"
+        ]
+      ],
+      "body": "<h2>La respuesta corta</h2><p>Para Phong Nha, los meses más fáciles van aproximadamente de febrero a agosto, cuando funcionan todas las cuevas, las barcas y las caminatas. La primavera es agradable en los dos sitios; el verano es caluroso pero fiable. Aproximadamente de septiembre a diciembre llegan las lluvias: Hue vive sus semanas más húmedas y algunas cuevas cierran cuando suben los ríos. Los autobuses entre Hue y Phong Nha funcionan todo el año.</p><h2>El año en cuatro partes</h2><h3>De enero a marzo: fresco y verde</h3><p>Días suaves, noches frescas y algo de llovizna a principios de año. Buena época para visitar Hue. Las expediciones a Son Doong empiezan su temporada en enero. Ojo con el Tet, el Año Nuevo lunar, que cae en enero o febrero: los autobuses y los hoteles se llenan y muchas tiendas cierran unos días.</p><h3>De abril a mayo: el momento ideal</h3><p>Más calor y en general seco, con menos gente que en verano. Todas las cuevas están abiertas y el campo luce su verde más intenso. Probablemente la mejor época para un viaje que combine Hue y Phong Nha.</p><h3>De junio a agosto: calor y mucha gente</h3><p>Los meses más calurosos y los más concurridos, con las familias vietnamitas de vacaciones. Las cuevas son un alivio contra el calor y las excursiones por el río están en su mejor momento. En Hue, visita la Ciudad Imperial a primera hora de la mañana. Reserva autobuses y habitaciones con unos días de antelación.</p><h3>De septiembre a diciembre: temporada de lluvias</h3><p>Lluvias fuertes y tormentas, normalmente peores en octubre y noviembre. En Phong Nha, la Cueva Oscura y las barcas a la cueva de Phong Nha pueden cerrar varios días cuando el agua está alta, y las expediciones de varios días se suspenden. En Hue, las zonas bajas de la ciudad pueden inundarse. Se puede viajar igualmente, pero deja un día de margen y comprueba cada mañana qué está abierto.</p><h2>Qué significa para tu autobús</h2><ul><li><strong>Estación seca:</strong> cualquier salida sirve. Un autobús de la mañana te deja la tarde libre para el río en Phong Nha.</li><li><strong>Temporada de lluvias:</strong> viaja de día si puedes y mantén planes flexibles. Si las lluvias fuertes afectan a la carretera, la compañía puede cambiar los horarios y nos pondremos en contacto contigo.</li><li><strong>Tet y fines de semana de verano:</strong> reserva pronto en los horarios <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> y <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</li></ul>",
+      "faq": [
+        [
+          "¿Cuál es el mejor mes para visitar Phong Nha?",
+          "Abril y mayo suelen ser los más cómodos: calor, poca lluvia y menos gente que en verano, con todas las cuevas abiertas. En conjunto, de febrero a agosto es la ventana más segura."
+        ],
+        [
+          "¿Merece la pena visitar Phong Nha en la temporada de lluvias?",
+          "Puede merecerla, pero algunas cuevas y excursiones en barca cierran cuando los ríos crecen, sobre todo de octubre a noviembre. Deja un día de margen y comprueba cada mañana qué está abierto."
+        ],
+        [
+          "¿Funcionan todo el año los autobuses entre Hue y Phong Nha?",
+          "Sí. Hay salidas todos los días del año. En el Tet y en verano se llenan antes, así que reserva con unos días de antelación."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue",
         "hue-to-phong-nha"
+      ]
+    },
+    "hue-imperial-city": {
+      "metaTitle": "Ciudad Imperial de Hue: entradas, horario y ruta a pie",
+      "kicker": "Lugares de Hue",
+      "title": "Ciudad Imperial de Hue: entradas, horario y cómo visitarla",
+      "lead": "El palacio amurallado de los emperadores Nguyen es lo más importante de Hue. Cómo comprar las entradas, qué recorrido seguir y cuánto tiempo dedicarle antes de tu autobús.",
+      "card": "Precios, horario, una ruta a pie y cómo cuadrarla con tu autobús a Phong Nha.",
+      "facts": [
+        [
+          "Entrada adulto",
+          "200.000 VND"
+        ],
+        [
+          "Niños 7–12",
+          "40.000 VND"
+        ],
+        [
+          "Visita",
+          "Unas 3 horas"
+        ],
+        [
+          "Cuándo",
+          "A primera hora"
+        ]
+      ],
+      "body": "<h2>Qué vas a visitar</h2><p>Dentro de la gran ciudadela de Hue se encuentra la Ciudad Imperial, desde donde gobernaron los emperadores Nguyen de 1802 a 1945. Gran parte sufrió daños en la guerra y la restauración sigue en marcha, así que verás una mezcla de grandes salas reconstruidas, ruinas tranquilas y jardines. Es la pieza central del conjunto de monumentos de Hue, inscrito por la UNESCO en 1993.</p><h2>Entradas</h2><ul><li><strong>Adultos:</strong> 200.000 VND</li><li><strong>Niños de 7 a 12 años:</strong> 40.000 VND</li><li><strong>Menores de 7:</strong> gratis</li></ul><p>Si también quieres ver las tumbas reales, una entrada combinada sale más barata: por ejemplo, la Ciudad Imperial con las tumbas de Minh Mang y Khai Dinh cuesta 420.000 VND, y añadiendo Tu Duc, 530.000 VND. Las entradas combinadas valen para más de un día. Son precios de 2026 publicados por webs de viajes; la taquilla de la entrada tiene la lista actual. Consulta nuestra <a href='{guide:hue-royal-tombs}'>guía de las tumbas reales</a> para elegir.</p><h2>Horario</h2><p>La Ciudad Imperial abre temprano, hacia las 6:30 o las 7:00, y vende las últimas entradas a última hora de la tarde, algo más tarde en verano que en invierno. Solo abre por la noche con motivo de festivales y eventos.</p><h2>Una ruta sencilla a pie</h2><ol><li><strong>Puerta Ngo Mon:</strong> la entrada principal, con el pabellón de los Cinco Fénix en lo alto.</li><li><strong>Palacio Thai Hoa:</strong> la sala del trono, tras cruzar un puente sobre los estanques de lotos.</li><li><strong>La Ciudad Púrpura Prohibida:</strong> antiguas estancias privadas del emperador, hoy sobre todo explanadas abiertas con salas reconstruidas.</li><li><strong>El templo Mieu y las Nueve Urnas Dinásticas</strong>, en el lado oeste.</li><li><strong>La residencia Dien Tho</strong>, las estancias de la reina madre, y los jardines camino de la salida.</li></ol><p>Con dos horas recorres el eje principal; con tres puedes pasear sin prisa. Algunos días hay actuaciones de música de la corte; pregunta en la entrada.</p><h2>Consejos</h2><ul><li><strong>Ve a la hora de apertura.</strong> Desde finales de la primavera hasta el verano, los patios se vuelven muy calurosos a media mañana.</li><li><strong>Cubre hombros y rodillas</strong> para los templos.</li><li><strong>Lleva sombrero y agua</strong>; hay poca sombra.</li></ul><h2>Antes o después de tu autobús</h2><p>¿Llegas desde Phong Nha en un <a href='{route:phong-nha-hue}'>autobús de madrugada</a>? Llegas a Hue por la mañana y el autobús te deja en tu hotel; deja la maleta y ve directamente a la Ciudad Imperial mientras hace fresco. ¿Te vas a Phong Nha? Visítala por la mañana y toma un autobús de la tarde del <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "¿Cuánto cuesta la entrada a la Ciudad Imperial de Hue?",
+          "200.000 VND para adultos y 40.000 VND para niños de 7 a 12 años; los menores de 7 entran gratis (precios de 2026). Las entradas combinadas con las tumbas reales cuestan menos que comprarlas por separado."
+        ],
+        [
+          "¿Cuánto tiempo necesito en la Ciudad Imperial?",
+          "Unas 3 horas para verla con calma, o 2 horas para los edificios principales."
+        ],
+        [
+          "¿Puedo visitar la Ciudad Imperial la mañana que llego desde Phong Nha?",
+          "Sí. Los autobuses de madrugada desde Phong Nha llegan a Hue por la mañana y te dejan en tu hotel, así que puedes dejar la maleta y empezar la visita temprano."
+        ]
+      ],
+      "related": [
+        "hue-royal-tombs",
+        "hue",
+        "phong-nha-to-hue"
+      ]
+    },
+    "hue-royal-tombs": {
+      "metaTitle": "Tumbas reales de Hue: cuáles visitar, entradas y cómo llegar",
+      "kicker": "Lugares de Hue",
+      "title": "Las tumbas reales de Hue: cuáles ver",
+      "lead": "Tres tumbas destacan, cada una con un estilo muy distinto. Cómo elegir, cuánto cuestan las entradas y cómo verlas en medio día o en un día entero.",
+      "card": "Tu Duc, Minh Mang y Khai Dinh comparadas, entradas combinadas y cómo moverse.",
+      "facts": [
+        [
+          "Las tres mejores",
+          "Tu Duc, Minh Mang, Khai Dinh"
+        ],
+        [
+          "Entrada por tumba",
+          "150.000 VND"
+        ],
+        [
+          "Tiempo",
+          "De medio día a un día"
+        ],
+        [
+          "Dónde",
+          "Al sur de la ciudad"
+        ]
+      ],
+      "body": "<h2>Por qué las tumbas son especiales</h2><p>Los emperadores Nguyen diseñaron sus tumbas en vida, como parques ajardinados con lagos, pabellones y templos donde podían descansar, escribir poesía y, más tarde, recibir culto. Se reparten a lo largo del río de los Perfumes, al sur de la ciudad, y forman parte del conjunto de monumentos de Hue inscrito por la UNESCO.</p><h2>Las tres entre las que elegir</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tu Duc</th><th>Minh Mang</th><th>Khai Dinh</th></tr></thead><tbody><tr><th>Estilo</th><td>Parque romántico con un lago y pabellones</td><td>Formal y simétrica, a lo largo de un eje largo</td><td>Hormigón gris en una ladera, con mosaicos dentro</td></tr><tr><th>Sensación</th><td>Un refugio ajardinado</td><td>Una procesión real</td><td>Un pequeño palacio recargado</td></tr><tr><th>Ideal para</th><td>Un paseo tranquilo</td><td>Arquitectura y calma</td><td>Fotos y detalles</td></tr></tbody></table></div><p><strong>Si solo tienes tiempo para una:</strong> Khai Dinh por el interior, Tu Duc por el ambiente. <strong>Dos:</strong> Tu Duc y Khai Dinh. <strong>Tres:</strong> añade Minh Mang, que es la que más se tarda en alcanzar.</p><h2>Entradas</h2><ul><li>Cada una de las tres tumbas: 150.000 VND por adulto y 30.000 VND para niños de 7 a 12 años.</li><li>Entradas combinadas con la Ciudad Imperial: tres lugares por 420.000 VND, o la Ciudad Imperial y las tres tumbas por 530.000 VND. Valen para dos días, así que puedes repartir las visitas.</li></ul><p>Son precios de 2026 publicados por webs de viajes; compruébalos en la primera taquilla. Nuestra <a href='{guide:hue-imperial-city}'>guía de la Ciudad Imperial</a> cubre la parte de la ciudadela.</p><h2>Cómo moverse</h2><ul><li><strong>Taxi o Grab:</strong> lo más sencillo. Acuerda un precio por medio día o por día entero, o reserva un coche que te espere en cada tumba.</li><li><strong>Moto o bicicleta:</strong> bien si tienes soltura; las tumbas están dispersas y en verano hace calor.</li><li><strong>Barca dragón por el río de los Perfumes:</strong> una opción lenta y agradable que suele combinar la pagoda de Thien Mu con una tumba; desde el río necesitas un trayecto corto en taxi o moto hasta la mayoría de las tumbas.</li></ul><h2>Consejos</h2><ul><li>Empieza temprano o a última hora del día: las tumbas son recintos al aire libre con muchas escaleras.</li><li>Lleva agua y sombrero, y cubre hombros y rodillas ante los altares.</li><li>Calcula de 45 minutos a una hora por tumba.</li></ul><h2>Organízate en torno al autobús</h2><p>Las tumbas ocupan un día entero, así que dedica a Hue al menos dos días si quieres ver la ciudadela y las tumbas. Después sube al norte con un autobús del <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a>, que te recoge en tu hotel. Nuestra <a href='{guide:hue}'>guía de Hue</a> incluye un plan de 2 días.</p>",
+      "faq": [
+        [
+          "¿Cuál es la mejor tumba real de Hue?",
+          "Depende del gusto. Tu Duc es un parque apacible con un lago, Minh Mang es grandiosa y simétrica, y Khai Dinh es pequeña pero con un interior muy decorado. Si solo hay tiempo para una, la mayoría elige Khai Dinh o Tu Duc."
+        ],
+        [
+          "¿Cuánto cuesta visitar las tumbas de Hue?",
+          "Cada una de las tumbas principales cuesta 150.000 VND por adulto (precios de 2026). Una entrada combinada con la Ciudad Imperial y las tres tumbas principales cuesta 530.000 VND y vale para dos días."
+        ],
+        [
+          "¿Cuántas tumbas puedo ver en un día?",
+          "Tres con comodidad, en coche o taxi. En bicicleta o moto, dos es más realista, sobre todo con calor."
+        ]
+      ],
+      "related": [
+        "hue-imperial-city",
+        "hue",
+        "best-time-to-visit"
+      ]
+    },
+    "dmz-between-hue-and-phong-nha": {
+      "metaTitle": "La DMZ entre Hue y Phong Nha: túneles de Vinh Moc y paralelo 17",
+      "kicker": "Por el camino",
+      "title": "La DMZ entre Hue y Phong Nha: qué ver y cómo",
+      "lead": "La carretera de Hue a Phong Nha cruza la antigua Zona Desmilitarizada. El autobús no para allí, así que te contamos cómo verla si te interesa.",
+      "card": "Los túneles de Vinh Moc, el puente de Hien Luong y Khe Sanh, y tres formas de incluirlos.",
+      "facts": [
+        [
+          "Dónde",
+          "Provincia de Quang Tri"
+        ],
+        [
+          "Lo principal",
+          "Vinh Moc, Hien Luong"
+        ],
+        [
+          "¿Para el autobús?",
+          "No"
+        ],
+        [
+          "Mejor opción",
+          "Excursión de un día desde Hue"
+        ]
+      ],
+      "body": "<h2>La carretera por la que viajas</h2><p>Entre 1954 y 1975, Vietnam estuvo dividido por el paralelo 17, a lo largo del río Ben Hai. La franja de tierra a ambos lados se convirtió en la Zona Desmilitarizada, o DMZ, y vivió algunos de los combates más duros de la guerra. El autobús de Hue a Phong Nha atraviesa directamente esta zona en su camino al norte, pero es un servicio directo y no para en los lugares de la guerra.</p><h2>Qué se puede ver</h2><ul><li><strong>Túneles de Vinh Moc:</strong> una aldea excavada bajo tierra por sus propios habitantes, con casi 2 km de túneles en tres niveles, donde cientos de personas vivieron durante años, con habitaciones familiares y una sala de partos. El lugar más conmovedor de la zona. Calcula una hora y media.</li><li><strong>El puente de Hien Luong</strong>, sobre el río Ben Hai, la antigua línea divisoria entre el Norte y el Sur, con su museo y su torre de la bandera.</li><li><strong>Khe Sanh</strong>, la antigua base de combate en el interior, y tramos de la ruta Ho Chi Minh. Suponen un largo desvío hacia el oeste y normalmente requieren una excursión de un día entero.</li><li><strong>La ciudadela de Quang Tri</strong> y los cementerios de guerra por el camino.</li></ul><h2>Tres formas de verla</h2><h3>1. Una excursión de un día a la DMZ desde Hue</h3><p>La opción más fácil. Las excursiones salen de Hue temprano por la mañana y vuelven por la noche; suelen incluir Vinh Moc, el puente de Hien Luong y a veces Khe Sanh. Hazla en un día libre en Hue y toma el autobús al norte al día siguiente.</p><h3>2. Un coche privado de Hue a Phong Nha con paradas</h3><p>Reserva un coche con conductor, para en Vinh Moc y Hien Luong por el camino y llega a Phong Nha por la noche. Convierte un traslado de 4 horas en un día entero y cuesta mucho más que el autobús, pero va bien a familias y grupos pequeños.</p><h3>3. Saltártela</h3><p>Si vas justo de tiempo, no pasa nada. Las cuevas de Phong Nha y los monumentos de Hue ya llenan un viaje por sí solos, y el autobús te lleva de uno a otro en unas 4 horas.</p><h2>Cómo reservar el autobús en torno a un día en la DMZ</h2><p>Haz la excursión a la DMZ con base en Hue y luego toma un autobús de la mañana del <a href='{route:hue-phong-nha}'>horario Hue → Phong Nha</a>. Si vienes de Phong Nha, llega a Hue en un <a href='{route:phong-nha-hue}'>autobús de madrugada</a> y deja la excursión para el día siguiente; las excursiones salen demasiado temprano para unirte a ellas nada más bajar del autobús. Compara las opciones en <a href='{guide:hue-to-phong-nha}'>De Hue a Phong Nha: autobús, tren o coche</a>.</p>",
+      "faq": [
+        [
+          "¿El autobús de Hue a Phong Nha para en la DMZ?",
+          "No. Es un servicio directo con solo paradas cortas de descanso. Para ver los túneles de Vinh Moc o el puente de Hien Luong, haz una excursión de un día desde Hue o contrata un coche privado con paradas."
+        ],
+        [
+          "¿Cuánto tiempo necesito para la DMZ?",
+          "Un día entero desde Hue para ver los túneles de Vinh Moc y el puente de Hien Luong, y a veces Khe Sanh. Calcula una hora y media solo en Vinh Moc."
+        ],
+        [
+          "¿Puedo combinar la DMZ con el viaje a Phong Nha?",
+          "Sí, con un coche privado que pare por el camino, lo que lo convierte en un día largo. Con el autobús, haz una excursión a la DMZ desde Hue un día y viaja a Phong Nha al siguiente."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "phong-nha-day-trip-from-hue"
       ]
     }
   }

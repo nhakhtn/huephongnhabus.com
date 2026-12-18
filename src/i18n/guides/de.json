@@ -21,7 +21,8 @@
           "hue-to-phong-nha",
           "phong-nha-to-hue",
           "phong-nha-day-trip-from-hue",
-          "phong-nha-2-days"
+          "phong-nha-2-days",
+          "best-time-to-visit"
         ]
       },
       {
@@ -40,6 +41,25 @@
           "hue",
           "phong-nha"
         ]
+      },
+      {
+        "title": "Die Höhlen von Phong Nha",
+        "desc": "Welche Höhle welche ist, wie Sie vom Ort zu jeder kommen, und die mehrtägigen Expeditionen.",
+        "items": [
+          "paradise-cave",
+          "phong-nha-cave-boat-trip",
+          "dark-cave",
+          "son-doong-cave"
+        ]
+      },
+      {
+        "title": "Sehenswertes in Hue und unterwegs",
+        "desc": "Die Kaiserstadt, die Kaisergräber und die frühere DMZ an der Straße nach Norden.",
+        "items": [
+          "hue-imperial-city",
+          "hue-royal-tombs",
+          "dmz-between-hue-and-phong-nha"
+        ]
       }
     ]
   },
@@ -51,17 +71,41 @@
       "lead": "Wie die Kabinenbusse auf dieser Strecke von innen aussehen, wie Sie den passenden wählen und wie Sie sich unterwegs gut ausruhen.",
       "card": "Kabinen, Toiletten, Gepäck und gut ausgeruht im Schlafbus Hue – Phong Nha.",
       "facts": [
-        ["Bett", "Flach, in eigener Kabine"],
-        ["Toilette", "In manchen Bussen"],
-        ["Großes Gepäck", "Im Gepäckraum"],
-        ["Fahrt", "Etwa 4 Stunden"]
+        [
+          "Bett",
+          "Flach, in eigener Kabine"
+        ],
+        [
+          "Toilette",
+          "In manchen Bussen"
+        ],
+        [
+          "Großes Gepäck",
+          "Im Gepäckraum"
+        ],
+        [
+          "Fahrt",
+          "Etwa 4 Stunden"
+        ]
       ],
       "body": "<h2>Eine kurze Fahrt im Schlafbus</h2><p>Schlafbusse wurden in Vietnam für lange Nachtfahrten gebaut, doch auf der vierstündigen Strecke zwischen Hue und Phong Nha sind sie schlicht die bequemste Art zu reisen. Sie liegen flach, statt aufrecht zu sitzen, und bei einer Abfahrt in der Nacht oder vor dem Morgengrauen können Sie tatsächlich schlafen.</p><h2>So sehen die Kabinen aus</h2><p>Die meisten Busse auf dieser Strecke sind Limousinen mit eigenen Schlafkabinen. In einer typischen Kabine finden Sie:</p><ul><li>Ein flaches Bett mit Kissen und Decke</li><li>Einen Vorhang oder eine Tür für Ihre Privatsphäre</li><li>Eigenes Licht, eine eigene Lüftung und einen Ladeanschluss</li><li>In vielen Bussen WLAN und eine Flasche Wasser</li></ul><p><strong>Unten oder oben?</strong> In die unteren Kabinen steigt man leichter ein, und in Kurven fühlen sie sich ruhiger an; die oberen bieten den schöneren Ausblick. Familien mit kleinen Kindern wählen meist die untere Etage.</p><h2>Mit oder ohne Toilette</h2><p>Unser Fahrplan zeigt zwei Arten von Kabinenbussen: mit Bordtoilette und ohne. Für eine Fahrt von etwa 4 Stunden am Tag ist beides in Ordnung, denn die Busse halten unterwegs. Bei einer Abfahrt in der Nacht oder vor dem Morgengrauen ist ein Bus mit Toilette angenehmer. Die Fahrpläne zeigen den Typ jedes Busses: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> und <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p><h2>So läuft die Fahrt ab</h2><ol><li><strong>Abholung:</strong> In Hue holt das Busunternehmen Sie an Ihrem Hotel ab; in Phong Nha steigen Sie im Ort ein. Seien Sie 30 Minuten vor der Zeit bereit, die wir Ihnen nennen, denn die Abholung kann früher oder später erfolgen.</li><li><strong>Einsteigen:</strong> An der Tür ziehen Sie die Schuhe aus, und großes Gepäck kommt in den Gepäckraum.</li><li><strong>Unterwegs:</strong> Nachts wird das Licht gedimmt, und der Bus legt unterwegs eventuell eine kurze Pause ein.</li><li><strong>Ankunft:</strong> In Hue setzt der Bus Sie an Ihrem Hotel ab; in Phong Nha hält er im Ort.</li></ol><h2>Gepäck und Wertsachen</h2><ul><li>Üblich sind ein großes und ein kleines Gepäckstück pro Person. Sagen Sie uns vor der Reise Bescheid, wenn Sie Fahrräder, Kartons oder andere sperrige Dinge dabeihaben.</li><li>Behalten Sie Reisepass, Handy, Geld und Medikamente bei sich in der Kabine, niemals im Gepäckraum.</li><li>Kleine Kinder können sich oft eine Kabine mit einem Elternteil teilen; fragen Sie uns bei der Buchung.</li></ul><h2>Gut ausgeruht ankommen</h2><ul><li>Eine leichte Jacke oder ein Schal: Die Klimaanlage kann kühl sein.</li><li>Ohrstöpsel und eine Schlafmaske für Nachtfahrten.</li><li>Socken, da Sie ohne Schuhe reisen.</li><li>Wenn Ihnen beim Fahren leicht übel wird, wählen Sie eine untere Kabine und nehmen Sie Ihr Medikament vor dem Einsteigen.</li></ul>",
       "faq": [
-        ["Sind die Schlafbusse sicher?", "Ja. Busse sind in Vietnam ein ganz alltägliches Verkehrsmittel. Behalten Sie Ihre Wertsachen bei sich und buchen Sie über einen Anbieter, der Ihren Platz schriftlich bestätigt, bevor Sie bezahlen."],
-        ["Haben die Busse eine Toilette?", "Manche ja. Unser Fahrplan zeigt, welche Abfahrten Kabinenbusse mit Bordtoilette sind."],
-        ["Passen große Menschen in eine Kabine?", "Die Betten sind für Erwachsene mittlerer Größe gemacht. Sehr große Reisende müssen die Knie eventuell etwas anwinkeln; untere Kabinen wirken oft geräumiger."],
-        ["Brauche ich ein ausgedrucktes Ticket?", "Nein. Die Bestätigung auf Ihrem Handy genügt. Halten Sie sie beim Einsteigen bereit."]
+        [
+          "Sind die Schlafbusse sicher?",
+          "Ja. Busse sind in Vietnam ein ganz alltägliches Verkehrsmittel. Behalten Sie Ihre Wertsachen bei sich und buchen Sie über einen Anbieter, der Ihren Platz schriftlich bestätigt, bevor Sie bezahlen."
+        ],
+        [
+          "Haben die Busse eine Toilette?",
+          "Manche ja. Unser Fahrplan zeigt, welche Abfahrten Kabinenbusse mit Bordtoilette sind."
+        ],
+        [
+          "Passen große Menschen in eine Kabine?",
+          "Die Betten sind für Erwachsene mittlerer Größe gemacht. Sehr große Reisende müssen die Knie eventuell etwas anwinkeln; untere Kabinen wirken oft geräumiger."
+        ],
+        [
+          "Brauche ich ein ausgedrucktes Ticket?",
+          "Nein. Die Bestätigung auf Ihrem Handy genügt. Halten Sie sie beim Einsteigen bereit."
+        ]
       ],
       "related": [
         "limousine-vs-sleeper-bus",
@@ -76,15 +120,33 @@
       "lead": "Die drei Fahrzeugtypen auf dieser Strecke im Vergleich, damit Sie den wählen können, der zu Ihrer Reisezeit passt.",
       "card": "Sitze, Kabinen, Kabinen mit Toilette: was Sie wann buchen sollten.",
       "facts": [
-        ["Van mit Sitzen", "Fahrten am Tag"],
-        ["Kabinenbus", "Jederzeit"],
-        ["Kabine + WC", "Nachtfahrten"],
-        ["Alle", "Etwa 4 Stunden"]
+        [
+          "Van mit Sitzen",
+          "Fahrten am Tag"
+        ],
+        [
+          "Kabinenbus",
+          "Jederzeit"
+        ],
+        [
+          "Kabine + WC",
+          "Nachtfahrten"
+        ],
+        [
+          "Alle",
+          "Etwa 4 Stunden"
+        ]
       ],
       "body": "<h2>Die drei Möglichkeiten</h2><p>Auf der Strecke Hue – Phong Nha führt unser Fahrplan drei Fahrzeugtypen. Alle brauchen etwa 4 Stunden, und in Hue holen Sie alle an Ihrem Hotel ab oder bringen Sie dorthin.</p><div class='table-wrap'><table><thead><tr><th></th><th>Limousine mit Sitzplätzen</th><th>Schlafkabinen</th><th>Schlafkabinen mit WC</th></tr></thead><tbody><tr><th>Sie reisen</th><td>Sitzend, in einem großen Liegesitz</td><td>Liegend, in einer eigenen Kabine</td><td>Liegend, in einer eigenen Kabine</td></tr><tr><th>Toilette</th><td>Nein, kurzer Halt unterwegs</td><td>Nein, kurzer Halt unterwegs</td><td>Ja, an Bord</td></tr><tr><th>Ideal für</th><td>Tagsüber, kleine Gruppen</td><td>Tag oder Nacht</td><td>Fahrten in der Nacht und vor dem Morgengrauen</td></tr><tr><th>Abfahrten</th><td>Weniger, meist tagsüber</td><td>Die meisten Abfahrten</td><td>Mehrere am Tag</td></tr></tbody></table></div><h2>Limousine mit Sitzplätzen</h2><p>Ein Van mit wenigen großen, bequemen Sitzen. Er fühlt sich an wie ein privater Shuttle, ist oft etwas schneller und eignet sich für eine Fahrt am Tag, wenn Sie lieber sitzen und aus dem Fenster schauen. Zum Schlafen ist er weniger ideal.</p><h2>Limousine mit Schlafkabinen</h2><p>Die häufigste Wahl auf dieser Strecke. Sie liegen flach in Ihrer eigenen Kabine mit Vorhang, Licht und Ladeanschluss. Das ist zu jeder Tageszeit bequem, und bei einer Nachtabfahrt können Sie sich richtig ausruhen. In unserem <a href='{guide:sleeper-bus}'>Schlafbus-Ratgeber</a> lesen Sie, was Sie drinnen erwartet.</p><h2>Schlafkabinen mit Toilette</h2><p>Dieselben Kabinen, aber mit Bordtoilette. Bei einer vierstündigen Fahrt am Tag ist der Unterschied gering, doch bei einem Bus, der nach Mitternacht oder vor dem Morgengrauen abfährt, können Sie sich ausruhen, ohne auf eine Pause zu warten.</p><h2>Unsere Empfehlung</h2><ul><li><strong>Vormittags oder nachmittags, mit Blick auf die Landschaft:</strong> Limousine mit Sitzplätzen oder eine Schlafkabine.</li><li><strong>Spätabends, nach Mitternacht oder vor dem Morgengrauen:</strong> Schlafkabinen mit Toilette.</li><li><strong>Mit kleinen Kindern:</strong> eine untere Schlafkabine, damit sie sich hinlegen können.</li></ul><p>Die Fahrpläne zeigen den Typ jeder Abfahrt: <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> und <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</p>",
       "faq": [
-        ["Ist eine Limousine dasselbe wie ein Privatwagen?", "Nein. Eine Limousine teilen Sie mit anderen Fahrgästen, sie hat aber weniger und größere Sitze als ein normaler Minibus und holt Sie in Hue an Ihrem Hotel ab."],
-        ["Kann ich einen großen Koffer mitnehmen?", "In der Regel einen Koffer pro Person. Sagen Sie uns bei der Buchung, wenn Sie mehr oder sperriges Gepäck haben; wir klären das dann mit dem Busunternehmen."]
+        [
+          "Ist eine Limousine dasselbe wie ein Privatwagen?",
+          "Nein. Eine Limousine teilen Sie mit anderen Fahrgästen, sie hat aber weniger und größere Sitze als ein normaler Minibus und holt Sie in Hue an Ihrem Hotel ab."
+        ],
+        [
+          "Kann ich einen großen Koffer mitnehmen?",
+          "In der Regel einen Koffer pro Person. Sagen Sie uns bei der Buchung, wenn Sie mehr oder sperriges Gepäck haben; wir klären das dann mit dem Busunternehmen."
+        ]
       ],
       "related": [
         "sleeper-bus",
@@ -99,16 +161,37 @@
       "lead": "Praktische Ratschläge für Ihren Reisetag zwischen Hue und Phong Nha, von der Buchung bis zum Aussteigen.",
       "card": "Wie Buchung und Bezahlung funktionieren, wie Sie für die Abholung bereit sind und was Sie einpacken sollten.",
       "facts": [
-        ["Bereit sein", "30 Min. vorher"],
-        ["Bezahlen", "Nach unserer Bestätigung"],
-        ["Bei sich behalten", "Pass, Handy, Geld"],
-        ["Hilfe", "WhatsApp, Telegram, Zalo"]
+        [
+          "Bereit sein",
+          "30 Min. vorher"
+        ],
+        [
+          "Bezahlen",
+          "Nach unserer Bestätigung"
+        ],
+        [
+          "Bei sich behalten",
+          "Pass, Handy, Geld"
+        ],
+        [
+          "Hilfe",
+          "WhatsApp, Telegram, Zalo"
+        ]
       ],
       "body": "<h2>So funktioniert die Buchung bei uns</h2><ol><li>Wählen Sie im Fahrplan eine Abfahrt und senden Sie eine Buchungsanfrage, oder schreiben Sie uns auf WhatsApp, Telegram oder Zalo.</li><li>Wir prüfen die Plätze beim Busunternehmen und bestätigen Ihnen Abfahrt, Abholung und Gesamtpreis.</li><li>Wir senden Ihnen per E-Mail eine PayPal-Rechnung in US-Dollar. Sie können mit einem PayPal-Konto oder mit Karte bezahlen.</li><li>Sobald Sie bezahlt haben, ist Ihr Platz bestätigt.</li></ol><p>Beim Absenden einer Anfrage bezahlen Sie nie etwas. Details finden Sie unter <a href='{url:payment}'>So bezahlen Sie</a>.</p><h2>Sicher bezahlen</h2><ul><li>Bezahlen Sie nur über die Rechnung, die wir Ihnen senden.</li><li>Überweisen Sie nie Geld an jemanden, der Sie kontaktiert und behauptet, von einem Busunternehmen zu sein.</li><li>Bewahren Sie Ihren Buchungscode auf: Er ist Ihre Referenz für Bezahlung und Einsteigen.</li></ul><h2>Wann buchen?</h2><p>Auf dieser Strecke reichen meist ein bis zwei Tage Vorlauf. Buchen Sie früher für Wochenenden im Sommer, rund um Weihnachten und vor allem zu Tet (dem Mondneujahr), wenn die Plätze schnell weg sind.</p><h2>Am Reisetag</h2><ul><li>Seien Sie 30 Minuten vor der genannten Abholzeit bereit: in der Lobby Ihres Hotels in Hue oder an der Haltestelle im Ort Phong Nha.</li><li>Halten Sie Ihr Handy geladen und Ihre Nachrichten eingeschaltet, denn der Fahrer oder unser Team schreibt Ihnen eventuell wegen der genauen Uhrzeit.</li><li>Zeigen Sie beim Einsteigen Ihre Bestätigung.</li><li>Wenn Sie sich verspäten oder den Bus nicht finden, schreiben Sie uns sofort.</li></ul><h2>Was Sie für 4 Stunden Fahrt einpacken sollten</h2><ul><li>Eine leichte Jacke gegen die Klimaanlage</li><li>Wasser und einen Snack</li><li>Eine Powerbank und ein Ladekabel</li><li>Socken, da Sie an Bord die Schuhe ausziehen</li><li>Tabletten gegen Reiseübelkeit, falls Sie welche brauchen</li></ul><h2>Benimmregeln an Bord</h2><ul><li>Ziehen Sie die Schuhe aus, bevor Sie einsteigen.</li><li>Nutzen Sie Kopfhörer für Videos und Telefonate.</li><li>Kein Rauchen und kein stark riechendes Essen wie Durian.</li><li>Pausen sind kurz: Fragen Sie den Fahrer, wie lange, bevor Sie sich entfernen.</li></ul><h2>Wenn sich Ihre Pläne ändern</h2><p>Sagen Sie uns so früh wie möglich Bescheid. Änderungen hängen von freien Plätzen ab, und ob Sie Geld zurückbekommen, hängt davon ab, wie lange vor der Abfahrt Sie stornieren: siehe <a href='{url:cancel}'>Stornierungs- und Erstattungsbedingungen</a>.</p>",
       "faq": [
-        ["Was passiert, wenn das Busunternehmen meinen Bus streicht?", "Wir bieten Ihnen eine andere Abfahrt an, sofern Plätze frei sind, oder erstatten Ihnen den gezahlten Betrag vollständig."],
-        ["Was, wenn ich meinen Bus verpasse?", "Melden Sie sich sofort bei uns. Wer ohne Bescheid nicht erscheint, bekommt nichts erstattet, aber wir versuchen, einen anderen Platz für Sie zu finden."],
-        ["Gibt es WLAN im Bus?", "Viele Busse haben WLAN, aber das Signal kann unterwegs abbrechen. Laden Sie herunter, was Sie brauchen, bevor Sie losfahren."]
+        [
+          "Was passiert, wenn das Busunternehmen meinen Bus streicht?",
+          "Wir bieten Ihnen eine andere Abfahrt an, sofern Plätze frei sind, oder erstatten Ihnen den gezahlten Betrag vollständig."
+        ],
+        [
+          "Was, wenn ich meinen Bus verpasse?",
+          "Melden Sie sich sofort bei uns. Wer ohne Bescheid nicht erscheint, bekommt nichts erstattet, aber wir versuchen, einen anderen Platz für Sie zu finden."
+        ],
+        [
+          "Gibt es WLAN im Bus?",
+          "Viele Busse haben WLAN, aber das Signal kann unterwegs abbrechen. Laden Sie herunter, was Sie brauchen, bevor Sie losfahren."
+        ]
       ],
       "related": [
         "sleeper-bus",
@@ -123,20 +206,39 @@
       "lead": "Die alte Kaiserstadt am Parfümfluss und das südliche Ende unserer Strecke nach Phong Nha.",
       "card": "Was Sie in Hue sehen und essen sollten, wie lange Sie bleiben und wie Sie nach Norden zu den Höhlen kommen.",
       "facts": [
-        ["Aufenthalt", "2–3 Tage"],
-        ["Nicht verpassen", "Kaiserstadt"],
-        ["Essen", "Bun Bo Hue"],
-        ["Nach Phong Nha", "Etwa 4 Std. mit dem Bus"]
+        [
+          "Aufenthalt",
+          "2–3 Tage"
+        ],
+        [
+          "Nicht verpassen",
+          "Kaiserstadt"
+        ],
+        [
+          "Essen",
+          "Bun Bo Hue"
+        ],
+        [
+          "Nach Phong Nha",
+          "Etwa 4 Std. mit dem Bus"
+        ]
       ],
       "body": "<h2>Hue in wenigen Zeilen</h2><p>Von 1802 bis 1945 war Hue der Sitz der Nguyen-Kaiser, der letzten Dynastie Vietnams. Ihre Zitadelle, Paläste, Pagoden und Grabanlagen entlang des Parfümflusses nahm die UNESCO 1993 als Hue-Monumentenkomplex in ihre Liste auf. Heute ist Hue eine ruhige, grüne Stadt, berühmt für ihre Küche und der natürliche Start- oder Endpunkt einer Reise nach Phong Nha.</p><h2>Ein Plan für zwei Tage</h2><h3>Tag 1: die Zitadelle und der Fluss</h3><ul><li><strong>Vormittag:</strong> die Kaiserstadt innerhalb der Zitadelle mit Thronhalle, Toren, Tempeln und Gärten. Planen Sie mindestens einen halben Tag ein.</li><li><strong>Nachmittag:</strong> die Thien-Mu-Pagode mit ihrem siebenstöckigen Turm über dem Fluss, am schönsten am späten Nachmittag.</li><li><strong>Abend:</strong> ein Spaziergang am Parfümfluss und Abendessen in der Stadt.</li></ul><h3>Tag 2: die Kaisergräber</h3><p>Südlich der Stadt ließen sich die Kaiser ihre eigenen Grabanlagen als Landschaftsparks errichten. Am bekanntesten sind die Gräber von Tu Duc, Minh Mang und Khai Dinh, jedes in einem ganz eigenen Stil. Mit dem Fahrrad, dem Taxi oder dem Boot schaffen Sie zwei oder drei an einem Tag.</p><h2>Was Sie essen sollten</h2><ul><li><strong>Bun Bo Hue:</strong> scharfe Rindfleisch-Nudelsuppe mit Zitronengras, das Aushängeschild der Stadt</li><li><strong>Banh Beo:</strong> kleine gedämpfte Reisküchlein mit getrockneten Garnelen</li><li><strong>Com Hen:</strong> Reis mit winzigen Muscheln und frischen Kräutern</li><li><strong>Banh Khoai:</strong> knusprige Pfannkuchen mit Erdnuss-Dip</li><li><strong>Che:</strong> süße Suppen und Desserts, die überall in der Stadt verkauft werden</li></ul><h2>Beste Reisezeit</h2><p>Die Regenzeit dauert etwa von September bis Dezember, mit den stärksten Regenfällen meist im Oktober und November. Den Rest des Jahres ist es trockener, und die Sommermonate können sehr heiß sein.</p><h2>Weiter nach Norden, nach Phong Nha</h2><p>Busse nach Phong Nha fahren in Hue tagsüber und nachts ab, und alle Busunternehmen auf unserer Website holen Sie an Ihrem Hotel ab. Mit einem Morgenbus sind Sie rechtzeitig für einen Nachmittag auf dem Fluss dort; ein Bus nach Mitternacht bringt Sie so hin, dass Sie früh am Morgen in die Höhlen starten können. Vergleichen Sie die Abfahrten im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a> und lesen Sie <a href='{guide:hue-to-phong-nha}'>Von Hue nach Phong Nha: Bus, Zug oder Auto</a>, um sich zu entscheiden.</p>",
       "faq": [
-        ["Wie viele Tage brauche ich für Hue?", "Zwei bis drei Tage reichen für die Kaiserstadt, einige Kaisergräber, die Thien-Mu-Pagode und viel gutes Essen."],
-        ["Wie komme ich von Hue nach Phong Nha?", "Mit dem Bus in etwa 4 Stunden, mit Abholung an Ihrem Hotel in Hue. Außerdem fährt täglich ein Touristenzug, der außerhalb des Ortes Phong Nha hält."]
+        [
+          "Wie viele Tage brauche ich für Hue?",
+          "Zwei bis drei Tage reichen für die Kaiserstadt, einige Kaisergräber, die Thien-Mu-Pagode und viel gutes Essen."
+        ],
+        [
+          "Wie komme ich von Hue nach Phong Nha?",
+          "Mit dem Bus in etwa 4 Stunden, mit Abholung an Ihrem Hotel in Hue. Außerdem fährt täglich ein Touristenzug, der außerhalb des Ortes Phong Nha hält."
+        ]
       ],
       "related": [
+        "hue-imperial-city",
+        "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha",
-        "phong-nha-to-hue"
+        "hue-to-phong-nha"
       ]
     },
     "phong-nha": {
@@ -146,20 +248,39 @@
       "lead": "Kalksteinberge, Dschungel und einige der größten Höhlen der Erde, 4 Stunden nördlich von Hue.",
       "card": "Die wichtigsten Höhlen, wie lange Sie bleiben, die beste Reisezeit und Busse von und nach Hue.",
       "facts": [
-        ["Aufenthalt", "2–3 Nächte"],
-        ["Nicht verpassen", "Paradieshöhle"],
-        ["Beste Reisezeit", "Frühling bis Spätsommer"],
-        ["Nach Hue", "Etwa 4 Std. mit dem Bus"]
+        [
+          "Aufenthalt",
+          "2–3 Nächte"
+        ],
+        [
+          "Nicht verpassen",
+          "Paradieshöhle"
+        ],
+        [
+          "Beste Reisezeit",
+          "Frühling bis Spätsommer"
+        ],
+        [
+          "Nach Hue",
+          "Etwa 4 Std. mit dem Bus"
+        ]
       ],
       "body": "<h2>Über den Nationalpark</h2><p>Der Nationalpark Phong Nha – Ke Bang schützt eine weite Kalksteinlandschaft aus Flüssen, Regenwald und Höhlen. Die UNESCO erklärte ihn 2003 zum Welterbe und erweiterte den Eintrag 2015. Er liegt in der Provinz Quang Tri (früher Quang Binh), und Besucher übernachten im Ort Phong Nha, einem kleinen Ort am Son-Fluss mit Gästehäusern, Cafés und Touranbietern.</p><h2>Welche Höhlen Sie sehen sollten</h2><ul><li><strong>Phong-Nha-Höhle:</strong> mit dem Boot vom Anleger im Ort erreichbar, eine ruhige Flussfahrt, die direkt in die Höhle hineingleitet. Für alle leicht machbar.</li><li><strong>Paradieshöhle:</strong> eine riesige trockene Höhle mit einem langen Holzsteg, so beleuchtet, dass die gewaltigen Stalaktiten zur Geltung kommen. Die Höhle, die Sie nicht verpassen sollten.</li><li><strong>Dark Cave:</strong> die aktive Variante, mit Seilrutsche, Schwimmen oder Kajakfahren und einem Schlammbad in der Höhle.</li><li><strong>Son Doong:</strong> der größte bekannte Höhlengang der Welt, nur auf mehrtägigen lizenzierten Expeditionen mit wenigen Plätzen pro Jahr zu besuchen, die lange im Voraus gebucht werden.</li></ul><h2>Abseits der Höhlen</h2><p>Radtouren durch Reisfelder und Dörfer, Kajakfahren auf dem Fluss und Dschungelwanderungen sind die schönsten Arten, einen freien Tag zu verbringen. Im Bong-Lai-Tal, ein paar Kilometer vom Ort entfernt, gibt es Farmstays und Homestays mitten in den Feldern.</p><h2>Wie lange und wann</h2><p>Planen Sie zwei oder drei Nächte ein: einen Tag für die Phong-Nha-Höhle und die Paradieshöhle, einen weiteren für die Dark Cave oder eine Wanderung. Am einfachsten sind die trockeneren Monate vom Frühling bis zum Spätsommer. Etwa von September bis Dezember können in der Regenzeit bei Hochwasser einige Höhlen und Bootstouren geschlossen sein; informieren Sie sich also vorher.</p><h2>Busse zwischen Phong Nha und Hue</h2><p>Busse fahren täglich in beide Richtungen und brauchen etwa 4 Stunden. Ab Phong Nha steigen Sie im Ort ein; in Hue setzt der Bus Sie an Ihrem Hotel ab. In der Gegenrichtung holt der Bus Sie an Ihrem Hotel in Hue ab und setzt Sie im Ort Phong Nha ab. Siehe <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a> und <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a>, und planen Sie Ihre Tage mit dem <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a>.</p>",
       "faq": [
-        ["Wie viele Tage sollte ich in Phong Nha verbringen?", "Zwei oder drei Nächte sind ideal für die wichtigsten Höhlen und die Landschaft."],
-        ["Wann ist in Phong Nha Regenzeit?", "Ungefähr von September bis Dezember. Bei Hochwasser können einige Höhlen und Bootstouren geschlossen sein."]
+        [
+          "Wie viele Tage sollte ich in Phong Nha verbringen?",
+          "Zwei oder drei Nächte sind ideal für die wichtigsten Höhlen und die Landschaft."
+        ],
+        [
+          "Wann ist in Phong Nha Regenzeit?",
+          "Ungefähr von September bis Dezember. Bei Hochwasser können einige Höhlen und Bootstouren geschlossen sein."
+        ]
       ],
       "related": [
-        "phong-nha-2-days",
-        "phong-nha-day-trip-from-hue",
-        "hue"
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
       ]
     },
     "hue-to-phong-nha": {
@@ -169,16 +290,37 @@
       "lead": "Drei Wege für die 4 Stunden nach Norden zu den Höhlen und wie Sie den wählen, der zu Ihren Plänen passt.",
       "card": "Bus, Touristenzug oder Privatwagen: Fahrzeiten, wo Sie jeweils ankommen und unser Rat.",
       "facts": [
-        ["Entfernung", "Etwa 4 Stunden"],
-        ["Abholung", "Ihr Hotel in Hue"],
-        ["Ankunft", "Ort Phong Nha"],
-        ["Bezahlen", "Nach unserer Bestätigung"]
+        [
+          "Entfernung",
+          "Etwa 4 Stunden"
+        ],
+        [
+          "Abholung",
+          "Ihr Hotel in Hue"
+        ],
+        [
+          "Ankunft",
+          "Ort Phong Nha"
+        ],
+        [
+          "Bezahlen",
+          "Nach unserer Bestätigung"
+        ]
       ],
       "body": "<h2>Gehen Sie von Ihrer Ankunftszeit aus</h2><p>Am besten wählen Sie, indem Sie von dem Zeitpunkt zurückrechnen, zu dem Sie in Phong Nha sein möchten. Die meisten wollen einen Nachmittag für die Bootsfahrt zur Phong-Nha-Höhle haben und fahren deshalb morgens in Hue ab. Wenn Sie lieber gleich mit einem ganzen Tag in den Höhlen beginnen, bringt Sie ein Nachtbus noch vor dem Morgengrauen hin.</p><div class='table-wrap'><table><thead><tr><th></th><th>Bus</th><th>Touristenzug</th><th>Privatwagen</th></tr></thead><tbody><tr><th>Fahrzeit</th><td>Etwa 4 Std.</td><td>Etwa 4 Std. 40 Min.</td><td>Etwa 4 Std.</td></tr><tr><th>Abfahrt</th><td>Ihr Hotel in Hue</td><td>Bahnhof Hue</td><td>Ihr Hotel</td></tr><tr><th>Ankunft</th><td>Ort Phong Nha</td><td>Bahnhof Tho Loc, außerhalb des Ortes</td><td>Ihr Gästehaus</td></tr><tr><th>Wie oft</th><td>Viele Male am Tag und in der Nacht</td><td>Ein Zug pro Tag</td><td>Wann Sie möchten</td></tr><tr><th>Preis</th><td><a href='{route:hue-phong-nha}'>Aktuelle Preise</a></td><td>Ab etwa 260.000 VND</td><td>Am teuersten</td></tr></tbody></table></div><h2>Der Bus: die Wahl der meisten Reisenden</h2><p>Auf dieser Strecke wählen Sie zwischen drei Fahrzeugtypen: einem Limousinen-Van mit großen Sitzen, einer Limousine mit eigenen Schlafkabinen und denselben Kabinen mit Bordtoilette. Die Unterschiede lesen Sie unter <a href='{guide:limousine-vs-sleeper-bus}'>Limousine oder Schlafbus</a>.</p><ul><li><strong>Busse am Morgen und zur Mittagszeit</strong> bringen Sie rechtzeitig zum Mittagessen oder für einen Nachmittag auf dem Fluss nach Phong Nha.</li><li><strong>Abendbusse</strong> passen, wenn Sie noch einen Tag in Hue verbringen und dann eine ruhige Nacht in Phong Nha haben möchten.</li><li><strong>Busse nach Mitternacht</strong> kommen am frühen Morgen an, sodass Sie ohne verlorenen Tag mit den Höhlen beginnen.</li></ul><p>Egal, welchen Sie wählen: Das Busunternehmen holt Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab und setzt Sie im Ort Phong Nha ab. Tragen Sie Ihr Hotel im Buchungsformular ein, und wir bestätigen Ihnen die Abholung, bevor Sie bezahlen.</p><h2>Der Touristenzug</h2><p>Der Touristenzug „Phong Nha – Hue: World Heritage Journey“ fährt um 07:15 Uhr in Hue ab (Zug HQ2) und erreicht den Bahnhof Tho Loc um 11:55 Uhr, über Dong Ha, My Trach und Dong Hoi. Ein Polstersitz kostet ab etwa 260.000 VND (Stand: November 2026). Es ist eine langsame, landschaftlich schöne Fahrt, doch Tho Loc liegt außerhalb des Ortes Phong Nha, Sie brauchen für das letzte Stück also ein Taxi oder die Abholung durch Ihr Gästehaus. Prüfen Sie den Fahrplan vor der Reise, denn Touristenzüge können sich je nach Saison ändern.</p><h2>Ein Privatwagen</h2><p>Ein Auto mit Fahrer braucht etwa so lange wie der Bus und hält, wo Sie möchten. Für ein oder zwei Personen kostet es weit mehr als der Bus; für eine Familie oder eine kleine Gruppe, die es sich teilt, ist der Unterschied kleiner.</p><h2>Unser Rat</h2><ul><li><strong>Die meisten Reisenden:</strong> ein Morgenbus mit Abholung am Hotel, dann nachmittags das Boot zur Phong-Nha-Höhle.</li><li><strong>Bahnfans mit Zeit:</strong> der Touristenzug plus ein Taxi ab Tho Loc.</li><li><strong>Familien, die unterwegs anhalten möchten:</strong> ein Privatwagen.</li></ul><p>Sobald Sie wissen, wann Sie ankommen, planen Sie den Rest mit unserem <a href='{guide:phong-nha-2-days}'>2-Tage-Plan für Phong Nha</a>.</p>",
       "faq": [
-        ["Holt mich der Bus an meinem Hotel in Hue ab?", "Ja. Alle Busunternehmen auf unserer Website holen Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab. Geben Sie sie in Ihrer Buchungsanfrage an, und wir bestätigen Ihnen die Abholung."],
-        ["Wo hält der Bus in Phong Nha?", "Im Ort Phong Nha, wo die Gästehäuser, die Restaurants und der Bootsanleger zur Phong-Nha-Höhle liegen. Ihre Bestätigung nennt die Haltestelle."],
-        ["Kann ich mit dem Zug nach Phong Nha fahren?", "Ja, mit dem Touristenzug, einmal täglich. Er hält am Bahnhof Tho Loc außerhalb des Ortes, planen Sie dort also ein Taxi oder eine Abholung ein."]
+        [
+          "Holt mich der Bus an meinem Hotel in Hue ab?",
+          "Ja. Alle Busunternehmen auf unserer Website holen Sie an Ihrem Hotel oder Ihrer Adresse in Hue ab. Geben Sie sie in Ihrer Buchungsanfrage an, und wir bestätigen Ihnen die Abholung."
+        ],
+        [
+          "Wo hält der Bus in Phong Nha?",
+          "Im Ort Phong Nha, wo die Gästehäuser, die Restaurants und der Bootsanleger zur Phong-Nha-Höhle liegen. Ihre Bestätigung nennt die Haltestelle."
+        ],
+        [
+          "Kann ich mit dem Zug nach Phong Nha fahren?",
+          "Ja, mit dem Touristenzug, einmal täglich. Er hält am Bahnhof Tho Loc außerhalb des Ortes, planen Sie dort also ein Taxi oder eine Abholung ein."
+        ]
       ],
       "related": [
         "phong-nha-to-hue",
@@ -194,16 +336,37 @@
       "lead": "Wann die Busse in Phong Nha abfahren, wie die Kabinen sind und wie Sie direkt an Ihrem Hotel in Hue ankommen.",
       "card": "Busse vor dem Morgengrauen, tagsüber oder abends, mit Ausstieg an Ihrem Hotel in Hue.",
       "facts": [
-        ["Fahrzeit", "Etwa 4 Stunden"],
-        ["Einsteigen", "Ort Phong Nha"],
-        ["Ausstieg", "Ihr Hotel in Hue"],
-        ["Bezahlen", "Nach unserer Bestätigung"]
+        [
+          "Fahrzeit",
+          "Etwa 4 Stunden"
+        ],
+        [
+          "Einsteigen",
+          "Ort Phong Nha"
+        ],
+        [
+          "Ausstieg",
+          "Ihr Hotel in Hue"
+        ],
+        [
+          "Bezahlen",
+          "Nach unserer Bestätigung"
+        ]
       ],
       "body": "<h2>Drei Tageszeiten für die Abfahrt</h2><p>Die Busse von Phong Nha nach Hue lassen sich in drei Gruppen einteilen, und jede passt zu einem anderen Plan.</p><ul><li><strong>Vor dem Morgengrauen</strong> (meist zwischen etwa 2:30 und 5:30 Uhr): Sie steigen in Phong Nha ein, legen sich in Ihre Kabine und sind am Morgen in Hue. Sie sparen eine Übernachtung und haben trotzdem einen ganzen Tag in Hue.</li><li><strong>Vormittags bis nachmittags:</strong> Genießen Sie einen letzten Vormittag in Phong Nha oder noch eine Höhle, und kommen Sie am Nachmittag oder Abend in Hue an.</li><li><strong>Spätabends:</strong> ein letztes Abendessen in Phong Nha, dann eine Nachtfahrt nach Hue.</li></ul><p>Die genauen Zeiten für Ihr Datum finden Sie im <a href='{route:phong-nha-hue}'>Fahrplan Phong Nha → Hue</a>.</p><h2>Wo Sie ein- und aussteigen</h2><p>In Phong Nha steigen Sie im Ort ein; Ihre Bestätigung nennt die genaue Haltestelle. In Hue setzen alle Busunternehmen auf unserer Website Sie an Ihrem Hotel oder Ihrer Adresse in der Stadt ab, Sie müssen bei der Ankunft also kein Taxi suchen. Tragen Sie Ihr Hotel in Hue im Buchungsformular ein.</p><h2>Die Kabinen</h2><p>Die meisten Abfahrten auf dieser Strecke sind Limousinen mit eigenen Schlafkabinen: ein flaches Bett, ein Vorhang, eigenes Licht und ein Ladeanschluss. Manche haben zusätzlich eine Bordtoilette, die sich bei einer Nachtfahrt lohnt. Einige wenige Abfahrten sind Limousinen-Vans mit großen Sitzen statt Betten. Der Fahrplan zeigt den Typ jedes Busses, und unser <a href='{guide:sleeper-bus}'>Schlafbus-Ratgeber</a> erklärt, was Sie drinnen erwartet.</p><h2>Bevor Sie Phong Nha verlassen</h2><ul><li>Bei einem Bus vor dem Morgengrauen: Begleichen Sie die Rechnung Ihres Gästehauses und packen Sie schon am Vorabend.</li><li>Fragen Sie Ihr Gästehaus, ob Sie den Schlüssel an der Rezeption lassen können, denn vielleicht ist dann niemand wach.</li><li>Seien Sie etwas früher an der Haltestelle; die Abholzeit nennen wir Ihnen bei der Bestätigung.</li><li>Halten Sie eine Jacke griffbereit: Die Klimaanlage kann nachts kühl sein.</li></ul><h2>Ihr erster Tag zurück in Hue</h2><p>Sie kommen morgens an? Viele Hotels bewahren Ihr Gepäck bis zum Check-in auf. Beginnen Sie mit einem Frühstück, einer Schale Bun Bo Hue, und gehen Sie dann vor der Mittagshitze in die Kaiserstadt. Unser <a href='{guide:hue}'>Reiseführer Hue</a> hat weitere Ideen.</p>",
       "faq": [
-        ["Setzt mich der Bus an meinem Hotel in Hue ab?", "Ja. Alle Busunternehmen auf unserer Website setzen Sie an Ihrem Hotel oder Ihrer Adresse in der Stadt Hue ab. Geben Sie es bei der Buchung an."],
-        ["Ist der Bus am frühen Morgen eine gute Idee?", "Er ist beliebt: Sie schlafen flach in einer Kabine, sparen eine Übernachtung und kommen morgens in Hue an, mit einem ganzen Tag vor sich."],
-        ["Wie lange dauert die Fahrt von Phong Nha nach Hue?", "Etwa 4 Stunden. Der Fahrplan zeigt die voraussichtliche Ankunftszeit jedes Busses."]
+        [
+          "Setzt mich der Bus an meinem Hotel in Hue ab?",
+          "Ja. Alle Busunternehmen auf unserer Website setzen Sie an Ihrem Hotel oder Ihrer Adresse in der Stadt Hue ab. Geben Sie es bei der Buchung an."
+        ],
+        [
+          "Ist der Bus am frühen Morgen eine gute Idee?",
+          "Er ist beliebt: Sie schlafen flach in einer Kabine, sparen eine Übernachtung und kommen morgens in Hue an, mit einem ganzen Tag vor sich."
+        ],
+        [
+          "Wie lange dauert die Fahrt von Phong Nha nach Hue?",
+          "Etwa 4 Stunden. Der Fahrplan zeigt die voraussichtliche Ankunftszeit jedes Busses."
+        ]
       ],
       "related": [
         "hue-to-phong-nha",
@@ -219,16 +382,37 @@
       "lead": "Es geht, aber Sie verbringen doppelt so viel Zeit auf der Straße wie in den Höhlen. So schneidet er im Vergleich zu einer Übernachtung ab.",
       "card": "Was in einen langen Tag passt, was Sie verpassen und wie Sie dieselbe Zeit besser nutzen.",
       "facts": [
-        ["Zeit auf der Straße", "Etwa 8 Std. hin und zurück"],
-        ["Zeit in den Höhlen", "Etwa 4 Std."],
-        ["Besser", "1–2 Nächte"],
-        ["Clevere Rückfahrt", "Bus vor dem Morgengrauen"]
+        [
+          "Zeit auf der Straße",
+          "Etwa 8 Std. hin und zurück"
+        ],
+        [
+          "Zeit in den Höhlen",
+          "Etwa 4 Std."
+        ],
+        [
+          "Besser",
+          "1–2 Nächte"
+        ],
+        [
+          "Clevere Rückfahrt",
+          "Bus vor dem Morgengrauen"
+        ]
       ],
       "body": "<h2>Die Zahlen</h2><p>Phong Nha liegt pro Strecke etwa 4 Stunden von Hue entfernt. Ein Tagesausflug bedeutet also rund 8 Stunden auf der Straße und etwa 4 Stunden in den Höhlen, genug für eine oder zwei davon. Tagestouren ab Hue starten meist gegen 6 Uhr und sind gegen 19 oder 20 Uhr zurück.</p><h2>Wann sich ein Tagesausflug lohnt</h2><ul><li>Sie haben nur einen freien Tag, und die Höhlen haben Vorrang.</li><li>Sie möchten das Hotel nicht wechseln und Ihr Gepäck nicht mitschleppen.</li><li>Ihnen genügt es, die Paradieshöhle oder die Phong-Nha-Höhle zu sehen und den Rest auszulassen.</li></ul><h2>Wann nicht</h2><ul><li>Sie möchten in die Dark Cave, eine Dschungelwanderung machen oder mit dem Rad durch die Dörfer fahren.</li><li>Lange Fahrten ermüden Sie: 8 Stunden im Van an einem Tag sind viel.</li><li>Sie reisen ohnehin nach Norden weiter: Eine Übernachtung in Phong Nha kostet Sie dann keine zusätzliche Fahrt.</li></ul><h2>Dieselbe Zeit, anders genutzt</h2><p>So sehen dieselben 24 Stunden aus, wenn Sie statt einer Tour eine Nacht in Phong Nha bleiben:</p><ol><li><strong>Morgens:</strong> Ein Bus holt Sie an Ihrem Hotel in Hue ab, und Sie kommen gegen Mittag in Phong Nha an.</li><li><strong>Nachmittags:</strong> mit dem Boot über den Son-Fluss zur Phong-Nha-Höhle, danach eine Radtour bei Sonnenuntergang.</li><li><strong>Am nächsten Morgen:</strong> die Paradieshöhle, solange es noch ruhig ist.</li><li><strong>Nachmittags:</strong> ein Bus zurück nach Hue, der Sie am Abend an Ihrem Hotel absetzt.</li></ol><p>Mit zwei Nächten kommt die Dark Cave oder eine Wanderung dazu; siehe den <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a>.</p><h2>Der Nachtbus-Trick</h2><p>Busse fahren vor dem Morgengrauen in Phong Nha ab, meist zwischen etwa 2:30 und 5:30 Uhr, und erreichen Hue am Morgen. Sie verbringen die Nacht flach liegend in einer Kabine, statt ein Zimmer zu bezahlen, und der Tag in Hue gehört trotzdem Ihnen. Lesen Sie <a href='{guide:phong-nha-to-hue}'>Mit dem Schlafbus von Phong Nha nach Hue</a>.</p>",
       "faq": [
-        ["Kann ich Phong Nha an einem Tag von Hue aus besuchen?", "Ja, mit einer langen organisierten Tour, aber Sie sehen ein oder zwei Höhlen und sind etwa 8 Stunden unterwegs."],
-        ["Ist eine Tour günstiger oder der Bus mit einer Übernachtung?", "Für die meisten kosten Bus und ein einfaches Gästehaus weniger als eine Tagestour, und Sie sehen mehr."],
-        ["Wie komme ich nach einer Nacht zurück nach Hue?", "Nehmen Sie einen Bus am Nachmittag oder am nächsten Morgen einen Bus vor dem Morgengrauen. Beide setzen Sie an Ihrem Hotel in Hue ab."]
+        [
+          "Kann ich Phong Nha an einem Tag von Hue aus besuchen?",
+          "Ja, mit einer langen organisierten Tour, aber Sie sehen ein oder zwei Höhlen und sind etwa 8 Stunden unterwegs."
+        ],
+        [
+          "Ist eine Tour günstiger oder der Bus mit einer Übernachtung?",
+          "Für die meisten kosten Bus und ein einfaches Gästehaus weniger als eine Tagestour, und Sie sehen mehr."
+        ],
+        [
+          "Wie komme ich nach einer Nacht zurück nach Hue?",
+          "Nehmen Sie einen Bus am Nachmittag oder am nächsten Morgen einen Bus vor dem Morgengrauen. Beide setzen Sie an Ihrem Hotel in Hue ab."
+        ]
       ],
       "related": [
         "phong-nha-2-days",
@@ -244,21 +428,403 @@
       "lead": "Ein entspannter Plan, der zu den Busabfahrten passt: die drei bekanntesten Höhlen, die Landschaft und eine bequeme Rückfahrt.",
       "card": "Tag für Tag: welche Höhle wann, wo Sie übernachten und welcher Bus Sie zurück nach Hue bringt.",
       "facts": [
-        ["Nächte", "2"],
-        ["Höhlen", "Phong Nha, Paradieshöhle, Dark Cave"],
-        ["Unterwegs", "Roller, Taxi oder Tour"],
-        ["Zurück nach Hue", "Bus am Nachmittag oder vor dem Morgengrauen"]
+        [
+          "Nächte",
+          "2"
+        ],
+        [
+          "Höhlen",
+          "Phong Nha, Paradieshöhle, Dark Cave"
+        ],
+        [
+          "Unterwegs",
+          "Roller, Taxi oder Tour"
+        ],
+        [
+          "Zurück nach Hue",
+          "Bus am Nachmittag oder vor dem Morgengrauen"
+        ]
       ],
       "body": "<h2>Vor der Reise</h2><p>Buchen Sie einen Morgenbus ab Hue. Das Busunternehmen holt Sie an Ihrem Hotel ab, und Sie erreichen den Ort Phong Nha gegen Mittag. Buchen Sie ein Gästehaus im Ort oder im Bong-Lai-Tal, und nehmen Sie Bargeld mit, denn kleinere Betriebe nehmen keine Karten.</p><h2>Tag 1: der Fluss und die erste Höhle</h2><ul><li><strong>Ankommen und essen:</strong> Gepäck abstellen und am Fluss zu Mittag essen.</li><li><strong>Phong-Nha-Höhle:</strong> Die Boote legen am Anleger im Ort ab und folgen dem Son-Fluss bis in die Höhle, die der Gegend ihren Namen gab.</li><li><strong>Sonnenuntergang:</strong> Leihen Sie ein Fahrrad und radeln Sie durch Reisfelder und Dörfer.</li></ul><h2>Tag 2: die großen Höhlen</h2><ul><li><strong>Vormittags, Paradieshöhle:</strong> etwa 25 km vom Ort entfernt, eine riesige trockene Höhle, die Sie über einen langen Holzsteg erkunden. Fahren Sie früh los, vor den Gruppen.</li><li><strong>Nachmittags, Dark Cave:</strong> etwa 15 km vom Ort entfernt, mit Seilrutsche, Schwimmen oder Kajakfahren und einem natürlichen Schlammbad. Nehmen Sie Kleidung mit, um die es nicht schade ist.</li><li><strong>Keine Lust auf Schlamm?</strong> Wählen Sie stattdessen eine Dschungelwanderung oder eine gemütliche Fahrt durchs Tal.</li></ul><h2>Tag 3: zurück nach Hue</h2><p>Wählen Sie im <a href='{route:phong-nha-hue}'>Fahrplan Phong Nha → Hue</a> den Bus, der zu Ihnen passt:</p><ul><li><strong>Vor dem Morgengrauen</strong> (meist zwischen etwa 2:30 und 5:30 Uhr): unterwegs schlafen und den ganzen Tag in Hue haben.</li><li><strong>Nachmittags:</strong> ein gemütlicher letzter Vormittag, dann am Abend Ankunft in Hue.</li></ul><p>So oder so setzt der Bus Sie an Ihrem Hotel in Hue ab.</p><h2>Unterwegs in Phong Nha</h2><p>Im Ort selbst kommen Sie gut zu Fuß zurecht, doch die Höhlen liegen weit auseinander. Die meisten Besucher mieten einen Roller, nehmen ein Taxi oder schließen sich einer Kleingruppentour an, die zwei Höhlen an einem Tag besucht. Für die Dörfer nahe dem Ort ist das Fahrrad ideal.</p><h2>Was Sie einpacken sollten</h2><ul><li>Feste Schuhe für die Holzstege und alte Sandalen für die Dark Cave</li><li>Badesachen und Wechselkleidung</li><li>Regenjacke, Sonnencreme und Insektenschutz</li><li>Bargeld für Eintritte, Boote und kleine Restaurants</li></ul><h2>Jahreszeiten</h2><p>Die Regenzeit in Zentralvietnam dauert etwa von September bis Dezember, und bei Hochwasser können einige Höhlen und Bootstouren geschlossen sein. Erkundigen Sie sich vor Ort, bevor Sie losfahren. Son Doong, die größte bekannte Höhle der Welt, erfordert eine mehrtägige Expedition, die lange im Voraus gebucht wird, und passt nicht in eine Reise von 2 Tagen.</p>",
       "faq": [
-        ["Reichen zwei Tage für Phong Nha?", "Zwei Nächte reichen für die Phong-Nha-Höhle, die Paradieshöhle und die Dark Cave, mit Zeit für eine Radtour. Hängen Sie einen dritten Tag für eine Wanderung oder eine Abenteuertour an."],
-        ["Brauche ich für die Höhlen eine Tour?", "Nein. Sie können die Tickets an jeder Höhle kaufen und mit dem Roller oder Taxi hinfahren. Eine Kleingruppentour ist bequemer, wenn Sie nicht selbst fahren möchten."],
-        ["Wo übernachtet man am besten?", "Der Ort Phong Nha ist am praktischsten: Dort halten die Busse, und das Boot zur Phong-Nha-Höhle legt am Anleger im Ort ab. Das Bong-Lai-Tal ist ruhiger und grüner."]
+        [
+          "Reichen zwei Tage für Phong Nha?",
+          "Zwei Nächte reichen für die Phong-Nha-Höhle, die Paradieshöhle und die Dark Cave, mit Zeit für eine Radtour. Hängen Sie einen dritten Tag für eine Wanderung oder eine Abenteuertour an."
+        ],
+        [
+          "Brauche ich für die Höhlen eine Tour?",
+          "Nein. Sie können die Tickets an jeder Höhle kaufen und mit dem Roller oder Taxi hinfahren. Eine Kleingruppentour ist bequemer, wenn Sie nicht selbst fahren möchten."
+        ],
+        [
+          "Wo übernachtet man am besten?",
+          "Der Ort Phong Nha ist am praktischsten: Dort halten die Busse, und das Boot zur Phong-Nha-Höhle legt am Anleger im Ort ab. Das Bong-Lai-Tal ist ruhiger und grüner."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha-cave-boat-trip",
+        "best-time-to-visit"
+      ]
+    },
+    "paradise-cave": {
+      "metaTitle": "Paradieshöhle, Phong Nha: Tickets, Anfahrt und Tipps",
+      "kicker": "Höhlen von Phong Nha",
+      "title": "Paradieshöhle: ein praktischer Ratgeber ab dem Ort Phong Nha",
+      "lead": "Die Höhle, die die meisten Besucher als Höhepunkt von Phong Nha bezeichnen: wie Sie hinkommen, was Sie auf dem Holzsteg sehen und wie Sie den Besuch mit Ihrem Bus abstimmen.",
+      "card": "Tickets, der Holzsteg, die Anfahrt vom Ort und die beste Tageszeit.",
+      "facts": [
+        [
+          "Vom Ort",
+          "Etwa 25 km"
+        ],
+        [
+          "Besuch",
+          "Etwa 2 Stunden"
+        ],
+        [
+          "Ticket",
+          "Etwa 250.000 VND"
+        ],
+        [
+          "Beste Zeit",
+          "Früh am Morgen"
+        ]
+      ],
+      "body": "<h2>Warum sich der Weg lohnt</h2><p>Die Paradieshöhle (vietnamesisch Thien Duong) ist eine trockene Höhle: kein Boot, kein Wasser, durch das Sie waten müssten. Sie gehen auf einem Holzsteg durch Hallen, die so hoch sind, dass das Licht kaum bis zur Decke reicht, vorbei an Stalaktiten und Stalagmiten so groß wie Häuser. Das Höhlensystem ist mehr als 30 km lang, doch normale Besucher sehen etwa den ersten Kilometer, und das reicht den meisten völlig.</p><h2>Anfahrt vom Ort Phong Nha</h2><p>Die Höhle liegt etwa 25 km vom Ort entfernt, tiefer im Nationalpark. Öffentliche Verkehrsmittel gibt es nicht regelmäßig, Sie haben also drei Möglichkeiten:</p><ul><li><strong>Taxi oder Grab:</strong> am einfachsten für zwei bis vier Personen. Bitten Sie den Fahrer zu warten, oder vereinbaren Sie eine Zeit für die Rückfahrt.</li><li><strong>Roller:</strong> eine wunderschöne Fahrt auf der Parkstraße, aber nur für erfahrene Fahrer. Die Straße steigt an und ist kurvig.</li><li><strong>Eine Kleingruppentour:</strong> Die meisten Touren ab dem Ort verbinden die Paradieshöhle an einem Tag mit der Dark Cave oder der Phong-Nha-Höhle, Transport und Mittagessen inklusive.</li></ul><h2>Vom Parkplatz zur Höhle</h2><ol><li>Kaufen Sie Ihr Ticket am Eingang. Ein Elektrowagen bringt Sie ein Stück in Richtung Fuß des Hügels; sonst ist es ein ebener Fußweg.</li><li>Steigen Sie die Steinstufen am Hang hinauf bis zum Höhleneingang. Der Weg ist steil, gehen Sie es in der Hitze also langsam an.</li><li>Gehen Sie die Holztreppe hinunter in die erste Halle und folgen Sie dem Steg bis zum Ende, dann auf demselben Weg zurück.</li></ol><h2>Tickets</h2><p>Ein Ticket für Erwachsene kostet etwa 250.000 VND, kleine Kinder zahlen weniger (Preise 2026 laut Reiseportalen; schauen Sie auf die Tafel am Eingang, denn Preise können sich ändern). Für den Bereich jenseits des Holzstegs gibt es eine geführte Wanderung von 7 km mit Picknick in der Höhle. Sie kostet deutlich mehr und muss im Voraus gebucht werden.</p><h2>Tipps</h2><ul><li><strong>Kommen Sie früh.</strong> Die Tourgruppen treffen am späten Vormittag ein; zur Öffnungszeit ist es in der Höhle ruhig und der Aufstieg kühler.</li><li><strong>Tragen Sie rutschfeste Schuhe.</strong> Der Holzsteg kann feucht sein.</li><li><strong>Nehmen Sie Wasser mit.</strong> Der Aufstieg ist heiß, und in der Höhle ist es kühl, eine leichte Jacke hilft also.</li><li><strong>Bleiben Sie auf dem Steg</strong> und berühren Sie die Tropfsteine nicht.</li></ul><h2>Den Besuch mit dem Bus abstimmen</h2><p>Wenn Sie mit einem <a href='{route:hue-phong-nha}'>Nacht- oder Frühbus</a> aus Hue ankommen, ist die Paradieshöhle ein guter erster Halt am selben Morgen. Wenn Sie abreisen, besuchen Sie sie am Vormittag und nehmen dann einen Bus am Nachmittag oder Abend aus dem <a href='{route:phong-nha-hue}'>Fahrplan Phong Nha → Hue</a>. Unser <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a> sieht sie für den zweiten Vormittag vor.</p>",
+      "faq": [
+        [
+          "Wie weit ist die Paradieshöhle vom Ort Phong Nha entfernt?",
+          "Etwa 25 km, tiefer im Nationalpark. Die meisten fahren mit dem Taxi, dem Roller oder einer Kleingruppentour; einen regelmäßigen öffentlichen Bus gibt es nicht."
+        ],
+        [
+          "Wie viel Zeit brauche ich für die Paradieshöhle?",
+          "Etwa 2 Stunden vom Parkplatz und zurück, einschließlich des Aufstiegs zum Eingang und des Wegs über den Holzsteg."
+        ],
+        [
+          "Kann ich die Paradieshöhle am Tag meiner Ankunft aus Hue besuchen?",
+          "Ja, wenn Sie einen Nacht- oder Frühbus nehmen. Sie erreichen Phong Nha am Morgen und können vor den Tourgruppen an der Höhle sein. Siehe den <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>."
+        ]
+      ],
+      "related": [
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
+      ]
+    },
+    "phong-nha-cave-boat-trip": {
+      "metaTitle": "Phong-Nha-Höhle mit dem Boot: Tickets, Zeiten, Tien Son",
+      "kicker": "Höhlen von Phong Nha",
+      "title": "Mit dem Boot in die Phong-Nha-Höhle, und die Tien-Son-Höhle darüber",
+      "lead": "Die Flussfahrt, der der Nationalpark seinen Namen verdankt: wie die Boote funktionieren, was Sie sehen und ob sich der Aufstieg zur Tien-Son-Höhle lohnt.",
+      "card": "Wie die Bootsfahrt abläuft, was das Ticket abdeckt und die einfachste Höhle für den Ankunftstag.",
+      "facts": [
+        [
+          "Start",
+          "Anleger im Ort"
+        ],
+        [
+          "Dauer",
+          "Etwa 2–3 Stunden"
+        ],
+        [
+          "Höhlenticket",
+          "Etwa 150.000 VND"
+        ],
+        [
+          "Geeignet für",
+          "Alle"
+        ]
+      ],
+      "body": "<h2>Die einfachste Höhle in Phong Nha</h2><p>Die Phong-Nha-Höhle ist die einzige Höhle, die Sie ohne Auto besuchen können: Die Boote legen am Anleger im Ort Phong Nha ab, genau dort, wo die Busse halten. Das Boot fährt den Son-Fluss hinauf, zwischen Reisfeldern und Kalksteinhügeln, dann wird der Motor abgestellt und es gleitet in den Höhleneingang. Drinnen treiben Sie auf einem unterirdischen Fluss an Felsformationen vorbei, gehen dann ein Stück zu Fuß auf trockenem Boden und kehren mit dem Boot zurück.</p><h2>So läuft es ab</h2><ol><li><strong>Kaufen Sie die Tickets an der Bootsstation</strong> am Fluss im Ort. Es gibt zwei Teile: das Eintrittsticket für die Höhle und das Boot, das separat bezahlt wird und das Sie sich mit anderen Fahrgästen teilen oder für Ihre Gruppe mieten.</li><li><strong>Fahren Sie flussaufwärts</strong> zum Höhleneingang, etwa eine halbe Stunde pro Richtung.</li><li><strong>Besuchen Sie die Höhle</strong> mit dem Boot und zu Fuß, meist etwa eine Stunde.</li><li><strong>Zurück zum Anleger.</strong> Mit Wartezeit dauert der ganze Ausflug etwa 2 bis 3 Stunden.</li></ol><p>Das Höhlenticket kostet etwa 150.000 VND pro Erwachsenem (Preise 2026 laut Reiseportalen); das Boot kostet extra. Die Preise hängen an der Station aus, prüfen Sie sie dort, bevor Sie bezahlen.</p><h2>Die Tien-Son-Höhle</h2><p>Die Tien-Son-Höhle ist eine trockene Höhle im selben Berg, weiter oben in der Felswand. Sie hat ein eigenes Ticket und ist über eine lange Treppe nahe dem Ausgang der Phong-Nha-Höhle zu erreichen. Sie ist ruhiger und kürzer als die Paradieshöhle. Wenn Sie in Phong Nha nur eine trockene Höhle sehen, wählen Sie die Paradieshöhle; haben Sie nach der Bootsfahrt noch Zeit und Energie, ist Tien Son eine schöne Ergänzung.</p><h2>Wann Sie fahren sollten</h2><ul><li><strong>Am Nachmittag Ihres Ankunftstages:</strong> der klassische Plan. Nehmen Sie einen Morgenbus ab Hue, essen Sie zu Mittag und gehen Sie dann zum Anleger.</li><li><strong>In der Regenzeit</strong> (etwa September bis Dezember) kann Hochwasser die Höhle tagelang für Boote sperren. Fragen Sie am Vortag am Anleger oder in Ihrem Gästehaus nach.</li></ul><h2>Tipps</h2><ul><li>Nehmen Sie eine leichte Jacke mit: Drinnen ist es kühl und feucht.</li><li>Das Boot hat ein Dach, aber keine Seitenwände, auf dem Fluss helfen also Hut und Sonnencreme.</li><li>Rutschfeste Schuhe sind auf den nassen Wegen besser als Flip-Flops.</li></ul><p>Sie kommen aus Hue? Wählen Sie eine Morgenabfahrt im <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>, dann sind Sie am frühen Nachmittag am Anleger.</p>",
+      "faq": [
+        [
+          "Wo legen die Boote zur Phong-Nha-Höhle ab?",
+          "An der Bootsstation am Son-Fluss im Ort Phong Nha, ein kurzer Fußweg von der Haltestelle der Busse aus Hue."
+        ],
+        [
+          "Wie lange dauert die Bootsfahrt zur Phong-Nha-Höhle?",
+          "Insgesamt etwa 2 bis 3 Stunden: rund eine halbe Stunde auf dem Fluss pro Richtung und etwa eine Stunde in der Höhle."
+        ],
+        [
+          "Ist das Boot im Ticket für die Phong-Nha-Höhle enthalten?",
+          "Nein. Sie bezahlen das Eintrittsticket für die Höhle und das Boot getrennt an der Bootsstation. Das Boot teilen Sie mit anderen Besuchern oder mieten es für Ihre Gruppe."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha"
+      ]
+    },
+    "dark-cave": {
+      "metaTitle": "Dark Cave, Phong Nha: Seilrutsche, Schlammbad, Packliste",
+      "kicker": "Höhlen von Phong Nha",
+      "title": "Dark Cave: Seilrutsche, Kajak und ein Schlammbad unter der Erde",
+      "lead": "Die Aktivhöhle von Phong Nha: was der Besuch umfasst, für wen er sich eignet und was Sie einpacken sollten, damit Sie den Schlamm genießen, statt sich Sorgen zu machen.",
+      "card": "Was Sie in der Dark Cave erwartet, Größen- und Schwimmvoraussetzungen und was Sie mitnehmen sollten.",
+      "facts": [
+        [
+          "Vom Ort",
+          "Etwa 15 km"
+        ],
+        [
+          "Besuch",
+          "Etwa 3 Stunden"
+        ],
+        [
+          "Mitbringen",
+          "Badesachen"
+        ],
+        [
+          "Nicht für",
+          "Nichtschwimmer"
+        ]
+      ],
+      "body": "<h2>Was die Dark Cave ist</h2><p>Die Dark Cave (Hang Toi) hat weder Beleuchtung noch Holzsteg. Genau darum geht es: Sie erkunden sie mit Stirnlampe und in Badesachen, und der Besuch ist eher ein Abenteuer als ein Rundgang. Sie liegt am Chay-Fluss, etwa 15 km vom Ort Phong Nha entfernt, auf dem Weg zur Paradieshöhle, daher verbinden viele die beiden an einem Tag.</p><h2>Was der Besuch umfasst</h2><ol><li><strong>Seilrutsche</strong> über den Fluss bis zum Höhleneingang.</li><li><strong>Schwimmen</strong> Sie ein kurzes Stück in den Eingang hinein.</li><li><strong>Gehen</strong> Sie mit Helm und Stirnlampe in die Höhle, durch enge Gänge und über Felsen.</li><li><strong>Treiben Sie im Schlammbad</strong>, einem Becken aus weichem Lehm tief im Inneren, in dem Sie nicht untergehen können.</li><li><strong>Paddeln Sie mit dem Kajak zurück</strong> und schließen Sie mit Wasserspielen und einer Runde Schwimmen ab.</li></ol><p>Der ganze Besuch dauert etwa 3 Stunden, inklusive Umziehen. Es gibt verschiedene Tickets: ein Komplettticket mit Seilrutsche und Höhle und günstigere Tickets nur für Kajak und Wasserspiele. Die aktuellen Preise erfahren Sie am Eingang oder bei Ihrem Touranbieter.</p><h2>Für wen sie sich eignet</h2><ul><li><strong>Ja:</strong> für alle, die einigermaßen fit sind, schwimmen können und nichts dagegen haben, sehr schmutzig zu werden.</li><li><strong>Eher nicht:</strong> für Nichtschwimmer, Menschen mit Rücken- oder Knieproblemen und kleine Kinder. Für die Höhle gibt es Mindestgrößen und für die Seilrutsche Gewichtsgrenzen, Familien sollten sich also vorher erkundigen.</li></ul><h2>Was Sie mitnehmen sollten</h2><ul><li>Badesachen, unter der Kleidung getragen</li><li>Ein Handtuch und komplette Wechselkleidung</li><li>Alte Sandalen oder Wasserschuhe mit Riemen</li><li>Einen wasserdichten Beutel fürs Handy; noch besser, Sie lassen Wertsachen in einem Schließfach</li><li>Nichts Weißes, das weiß bleiben soll</li></ul><h2>Wann sie geschlossen ist</h2><p>In der Regenzeit, etwa von September bis Dezember, kann Hochwasser am Chay-Fluss die Höhle oder die Seilrutsche schließen. Fällt Ihre Reise in diese Monate, fragen Sie am Vorabend in Ihrem Gästehaus nach.</p><h2>In die Reise einplanen</h2><p>Die Dark Cave passt am besten auf den Nachmittag, nach der Paradieshöhle am Vormittag: Sie kommen nass und voller Schlamm heraus, und dann fahren Sie am besten direkt zurück in Ihr Gästehaus zum Duschen. Unser <a href='{guide:phong-nha-2-days}'>2-Tage-Plan</a> macht genau das. Sie reisen am selben Tag ab? Ein später Bus aus dem <a href='{route:phong-nha-hue}'>Fahrplan Phong Nha → Hue</a> lässt Ihnen Zeit, sich vorher zu waschen.</p>",
+      "faq": [
+        [
+          "Muss ich in der Dark Cave schwimmen?",
+          "Ja. Sie schwimmen ein kurzes Stück in die Höhle und paddeln später mit Schwimmweste im Kajak zurück. Nichtschwimmer wählen besser die Paradieshöhle oder die Phong-Nha-Höhle."
+        ],
+        [
+          "Können Kinder die Dark Cave besuchen?",
+          "Ältere Kinder oft schon, doch es gibt Mindestgrößen für die Höhle und Gewichtsgrenzen für die Seilrutsche. Jüngere Kinder dürfen eventuell nur Kajak fahren und an den Wasserspielen teilnehmen, erkundigen Sie sich also vorher."
+        ],
+        [
+          "Wie weit ist die Dark Cave vom Ort Phong Nha entfernt?",
+          "Etwa 15 km, an der Straße in Richtung Paradieshöhle, sodass sich beide leicht an einem Tag verbinden lassen."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "phong-nha-2-days"
+      ]
+    },
+    "son-doong-cave": {
+      "metaTitle": "Son Doong und Höhlenexpeditionen: Buchung, Kosten, Fitness",
+      "kicker": "Höhlen von Phong Nha",
+      "title": "Son Doong und die anderen Höhlenexpeditionen in Phong Nha",
+      "lead": "Die größte bekannte Höhle der Welt gibt es wirklich, und Sie können sie besuchen, aber nicht spontan. Was dafür nötig ist und welche Expeditionen Sie dieses Jahr noch buchen können.",
+      "card": "Kosten, Saison und Fitnessanforderungen für Son Doong sowie die kürzeren Expeditionen nach Hang En und Tu Lan.",
+      "facts": [
+        [
+          "Son Doong",
+          "6 Tage, 5 Nächte"
+        ],
+        [
+          "Saison",
+          "Januar–August"
+        ],
+        [
+          "Kosten",
+          "Etwa 3.000 US$"
+        ],
+        [
+          "Buchen",
+          "Jahre im Voraus"
+        ]
+      ],
+      "body": "<h2>Son Doong in wenigen Zeilen</h2><p>In Son Doong liegt der größte bekannte Höhlengang der Welt, so gewaltig, dass unter zwei eingestürzten Deckenabschnitten Dschungel im Inneren wächst. Die Höhle liegt tief im Nationalpark Phong Nha – Ke Bang und kann nur auf einer lizenzierten Expedition von Oxalis Adventure besucht werden. Die Plätze sind jedes Jahr begrenzt, und laut der Website des Veranstalters sind die Saisons 2027 und 2028 bereits ausgebucht.</p><h2>Was die Expedition umfasst</h2><ul><li><strong>Dauer:</strong> 6 Tage und 5 Nächte, mit Übernachtungen im Dschungel und in den Höhlen.</li><li><strong>Gruppe:</strong> bis zu 10 Gäste, mit einem großen Team aus Guides, Sicherheitspersonal, Köchen und Trägern.</li><li><strong>Saison:</strong> nur von Januar bis Ende August. In der Regenzeit sind die Höhlen geschlossen.</li><li><strong>Preis:</strong> 3.000 US$ pro Person laut Website des Veranstalters (Dezember 2026), inklusive Genehmigungen, Mahlzeiten, Camping und Abholung in Dong Hoi.</li><li><strong>Alter und Fitness:</strong> Gäste müssen zwischen 18 und 70 Jahre alt sein, und der Veranstalter verlangt Nachweise über kürzliche mehrtägige Trekkingtouren sowie einen einfachen Fitnesstest. Lesen Sie die Bedingungen genau, bevor Sie bezahlen.</li></ul><h2>Wenn Son Doong ausgebucht ist</h2><p>Derselbe Veranstalter und andere bieten kürzere Expeditionen in Höhlen an, die kaum weniger spektakulär und viel leichter zu buchen sind:</p><ul><li><strong>Hang En:</strong> eine der größten Höhlen der Welt, auf dem Weg nach Son Doong, besucht auf einer Trekkingtour mit einer Übernachtung im Zelt in der Höhle.</li><li><strong>Höhlensystem Tu Lan:</strong> Touren von zwei bis fünf Tagen, bei denen Sie durch Flusshöhlen schwimmen und im Dschungel zelten.</li></ul><p>Auch diese müssen im Voraus gebucht werden, besonders im Frühling und Sommer, und die meisten finden in der Regenzeit nicht statt.</p><h2>Anreise mit dem Bus</h2><p>Expeditionen starten meist in Phong Nha oder Dong Hoi, daher passt der Bus ab Hue gut. Reisen Sie am Vortag an: Nehmen Sie einen Tagesbus aus dem <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>, übernachten Sie im Ort und gehen Sie ausgeruht zur Einweisung. Nach einer mehrtägigen Tour ist ein <a href='{route:phong-nha-hue}'>Bus zurück nach Hue</a>, der Sie an Ihrem Hotel absetzt, ein bequemer Abschluss.</p>",
+      "faq": [
+        [
+          "Kann ich Son Doong ohne Tour besuchen?",
+          "Nein. Son Doong kann nur auf einer lizenzierten mehrtägigen Expedition besucht werden, und die Plätze sind jedes Jahr begrenzt."
+        ],
+        [
+          "Wann ist Son Doong geöffnet?",
+          "Die Expeditionen finden von Januar bis Ende August statt. Von September bis Dezember ist die Höhle wegen der Regenzeit für Besucher geschlossen."
+        ],
+        [
+          "Was kann ich tun, wenn Son Doong ausgebucht ist?",
+          "Buchen Sie eine kürzere Expedition, etwa die Tour nach Hang En mit einer Übernachtung oder eine Höhlentour in Tu Lan. Sie verlangen weniger Fitness und weniger Vorlauf und zeigen Ihnen trotzdem wilde Höhlen."
+        ]
       ],
       "related": [
         "phong-nha",
-        "phong-nha-day-trip-from-hue",
+        "paradise-cave",
+        "best-time-to-visit"
+      ]
+    },
+    "best-time-to-visit": {
+      "metaTitle": "Beste Reisezeit für Hue und Phong Nha: das Wetter im Jahr",
+      "kicker": "Reiseplanung",
+      "title": "Die beste Reisezeit für Hue und Phong Nha",
+      "lead": "Zentralvietnam hat eine Trocken- und eine Regenzeit, und sie entscheiden, welche Höhlen geöffnet sind. Wie das Jahr verläuft und was das für Ihre Busreise bedeutet.",
+      "card": "Trockenzeit, Regenzeit und Feiertage: wann Sie reisen sollten und was sich für Höhlen und Busse ändert.",
+      "facts": [
+        [
+          "Am trockensten",
+          "Etwa Februar–August"
+        ],
+        [
+          "Am heißesten",
+          "Juni–August"
+        ],
+        [
+          "Am regenreichsten",
+          "Oktober–November"
+        ],
+        [
+          "Am vollsten",
+          "Tet und Sommer"
+        ]
+      ],
+      "body": "<h2>Die kurze Antwort</h2><p>Für Phong Nha sind die Monate von etwa Februar bis August am einfachsten, dann sind alle Höhlen, Boote und Trekkingtouren in Betrieb. Der Frühling ist an beiden Orten angenehm; der Sommer ist heiß, aber verlässlich. Etwa von September bis Dezember kommen die Regenfälle, Hue erlebt seine nassesten Wochen, und einige Höhlen schließen, wenn die Flüsse steigen. Die Busse zwischen Hue und Phong Nha fahren das ganze Jahr.</p><h2>Das Jahr in vier Abschnitten</h2><h3>Januar bis März: kühl und grün</h3><p>Milde Tage, kühle Nächte und zu Jahresbeginn etwas Nieselregen. Eine gute Zeit für Besichtigungen in Hue. Die Expeditionen nach Son Doong beginnen ihre Saison im Januar. Achten Sie auf Tet, das Mondneujahr, das in den Januar oder Februar fällt: Busse und Hotels sind dann voll, und viele Geschäfte schließen für ein paar Tage.</p><h3>April bis Mai: die ideale Zeit</h3><p>Wärmer und meist trocken, mit weniger Andrang als im Sommer. Alle Höhlen sind geöffnet, und die Landschaft ist am grünsten. Wahrscheinlich die beste Zeit für eine Reise, die Hue und Phong Nha verbindet.</p><h3>Juni bis August: heiß und voll</h3><p>Die heißesten Monate und zugleich die vollsten, weil vietnamesische Familien Urlaub machen. Die Höhlen sind eine Wohltat in der Hitze, und die Flussfahrten sind am schönsten. Besuchen Sie in Hue die Kaiserstadt früh am Morgen. Buchen Sie Busse und Zimmer ein paar Tage im Voraus.</p><h3>September bis Dezember: Regenzeit</h3><p>Starker Regen und Stürme, am schlimmsten meist im Oktober und November. In Phong Nha können die Dark Cave und die Boote zur Phong-Nha-Höhle bei Hochwasser tagelang geschlossen sein, und mehrtägige Expeditionen werden eingestellt. In Hue können tiefer gelegene Stadtteile überflutet werden. Reisen ist trotzdem möglich, aber planen Sie einen Puffertag ein und prüfen Sie jeden Morgen, was geöffnet ist.</p><h2>Was das für Ihren Bus bedeutet</h2><ul><li><strong>Trockenzeit:</strong> Jede Abfahrt passt. Mit einem Morgenbus haben Sie in Phong Nha einen Nachmittag auf dem Fluss.</li><li><strong>Regenzeit:</strong> Reisen Sie möglichst bei Tageslicht und halten Sie Ihre Pläne flexibel. Wenn starker Regen die Straße beeinträchtigt, kann das Busunternehmen die Zeiten ändern, und wir melden uns bei Ihnen.</li><li><strong>Tet und Sommerwochenenden:</strong> Buchen Sie früh in den Fahrplänen <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> und <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a>.</li></ul>",
+      "faq": [
+        [
+          "Welcher Monat ist am besten für Phong Nha?",
+          "April und Mai sind meist am angenehmsten: warm, überwiegend trocken und weniger voll als der Sommer, mit allen Höhlen geöffnet. Insgesamt ist Februar bis August der sicherste Zeitraum."
+        ],
+        [
+          "Lohnt sich Phong Nha in der Regenzeit?",
+          "Das kann es, aber einige Höhlen und Bootstouren schließen bei Hochwasser, vor allem von Oktober bis November. Planen Sie einen Puffertag ein und prüfen Sie jeden Morgen, was geöffnet ist."
+        ],
+        [
+          "Fahren die Busse zwischen Hue und Phong Nha das ganze Jahr?",
+          "Ja. Es gibt an jedem Tag des Jahres Abfahrten. Zu Tet und im Sommer sind sie schneller ausgebucht, buchen Sie also ein paar Tage im Voraus."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue",
         "hue-to-phong-nha"
+      ]
+    },
+    "hue-imperial-city": {
+      "metaTitle": "Kaiserstadt Hue: Tickets, Öffnungszeiten und Rundgang",
+      "kicker": "Sehenswürdigkeiten in Hue",
+      "title": "Die Kaiserstadt von Hue: Tickets, Öffnungszeiten und Besichtigung",
+      "lead": "Der ummauerte Palast der Nguyen-Kaiser ist die wichtigste Sehenswürdigkeit von Hue. Wie Sie Tickets kaufen, welchen Weg Sie nehmen und wie viel Zeit Sie vor Ihrem Bus einplanen sollten.",
+      "card": "Ticketpreise, Öffnungszeiten, ein Rundgang und die Abstimmung mit Ihrem Bus nach Phong Nha.",
+      "facts": [
+        [
+          "Erwachsene",
+          "200.000 VND"
+        ],
+        [
+          "Kinder 7–12",
+          "40.000 VND"
+        ],
+        [
+          "Besuch",
+          "Etwa 3 Stunden"
+        ],
+        [
+          "Am besten",
+          "Früh am Morgen"
+        ]
+      ],
+      "body": "<h2>Was Sie besichtigen</h2><p>Innerhalb der großen Zitadelle von Hue liegt die Kaiserstadt, von der aus die Nguyen-Kaiser von 1802 bis 1945 regierten. Vieles wurde im Krieg beschädigt, und die Restaurierung dauert noch an, daher sehen Sie eine Mischung aus prächtigen, wiederaufgebauten Hallen, stillen Ruinen und Gärten. Sie ist das Herzstück des Hue-Monumentenkomplexes, den die UNESCO 1993 in ihre Liste aufnahm.</p><h2>Tickets</h2><ul><li><strong>Erwachsene:</strong> 200.000 VND</li><li><strong>Kinder von 7 bis 12 Jahren:</strong> 40.000 VND</li><li><strong>Unter 7 Jahren:</strong> frei</li></ul><p>Wenn Sie auch die Kaisergräber besuchen möchten, ist ein Kombiticket günstiger: zum Beispiel die Kaiserstadt mit den Gräbern von Minh Mang und Khai Dinh für 420.000 VND, zusätzlich mit Tu Duc für 530.000 VND. Kombitickets gelten an mehr als einem Tag. Das sind Preise für 2026, wie sie Reiseportale veröffentlichen; die aktuelle Liste hat die Kasse am Eingang. In unserem <a href='{guide:hue-royal-tombs}'>Ratgeber zu den Kaisergräbern</a> finden Sie Hilfe bei der Wahl.</p><h2>Öffnungszeiten</h2><p>Die Kaiserstadt öffnet früh, gegen 6:30 bis 7:00 Uhr, und verkauft die letzten Tickets am späten Nachmittag, im Sommer etwas später als im Winter. Abendöffnungen gibt es nur zu Festen und Veranstaltungen.</p><h2>Ein einfacher Rundgang</h2><ol><li><strong>Ngo-Mon-Tor:</strong> der Haupteingang, gekrönt vom Pavillon der Fünf Phönixe.</li><li><strong>Thai-Hoa-Palast:</strong> die Thronhalle, über eine Brücke zwischen den Lotusteichen.</li><li><strong>Die Verbotene Purpurne Stadt:</strong> einst die privaten Gemächer des Kaisers, heute größtenteils offenes Gelände mit wiederaufgebauten Hallen.</li><li><strong>Der Mieu-Tempel und die Neun Dynastischen Urnen</strong> auf der Westseite.</li><li><strong>Die Dien-Tho-Residenz</strong>, die Gemächer der Königinmutter, und die Gärten auf dem Weg nach draußen.</li></ol><p>In zwei Stunden schaffen Sie die Hauptachse; mit drei können Sie in Ruhe umherstreifen. An manchen Tagen gibt es Aufführungen höfischer Musik; fragen Sie am Eingang.</p><h2>Tipps</h2><ul><li><strong>Kommen Sie zur Öffnungszeit.</strong> Vom späten Frühling bis in den Sommer werden die Höfe am späten Vormittag sehr heiß.</li><li><strong>Bedecken Sie Schultern und Knie</strong> für die Tempel.</li><li><strong>Nehmen Sie Hut und Wasser mit</strong>; Schatten gibt es kaum.</li></ul><h2>Vor oder nach Ihrem Bus</h2><p>Sie kommen mit einem <a href='{route:phong-nha-hue}'>Bus vor dem Morgengrauen</a> aus Phong Nha? Dann erreichen Sie Hue am Morgen, und der Bus setzt Sie an Ihrem Hotel ab; lassen Sie Ihr Gepäck dort und gehen Sie direkt in die Kaiserstadt, solange es kühl ist. Sie fahren nach Phong Nha? Besichtigen Sie sie am Vormittag und nehmen Sie dann einen Bus am Nachmittag aus dem <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>.</p>",
+      "faq": [
+        [
+          "Was kostet der Eintritt in die Kaiserstadt von Hue?",
+          "200.000 VND für Erwachsene und 40.000 VND für Kinder von 7 bis 12 Jahren; Kinder unter 7 sind frei (Preise 2026). Kombitickets mit den Kaisergräbern kosten weniger als Einzeltickets."
+        ],
+        [
+          "Wie viel Zeit brauche ich für die Kaiserstadt?",
+          "Etwa 3 Stunden für einen entspannten Besuch, oder 2 Stunden für die wichtigsten Gebäude."
+        ],
+        [
+          "Kann ich die Kaiserstadt am Morgen meiner Ankunft aus Phong Nha besuchen?",
+          "Ja. Die Busse vor dem Morgengrauen aus Phong Nha erreichen Hue am Morgen und setzen Sie an Ihrem Hotel ab, sodass Sie Ihr Gepäck abstellen und früh mit der Besichtigung beginnen können."
+        ]
+      ],
+      "related": [
+        "hue-royal-tombs",
+        "hue",
+        "phong-nha-to-hue"
+      ]
+    },
+    "hue-royal-tombs": {
+      "metaTitle": "Kaisergräber in Hue: welche, Tickets und Anfahrt",
+      "kicker": "Sehenswürdigkeiten in Hue",
+      "title": "Die Kaisergräber von Hue: welche Sie sehen sollten",
+      "lead": "Drei Grabanlagen ragen heraus, jede in einem ganz eigenen Stil. Wie Sie wählen, was die Tickets kosten und wie Sie sie an einem halben oder ganzen Tag besuchen.",
+      "card": "Tu Duc, Minh Mang und Khai Dinh im Vergleich, Kombitickets und wie Sie hinkommen.",
+      "facts": [
+        [
+          "Die drei besten",
+          "Tu Duc, Minh Mang, Khai Dinh"
+        ],
+        [
+          "Ticket je Grab",
+          "150.000 VND"
+        ],
+        [
+          "Zeitbedarf",
+          "Halber bis ganzer Tag"
+        ],
+        [
+          "Lage",
+          "Südlich der Stadt"
+        ]
+      ],
+      "body": "<h2>Was die Gräber besonders macht</h2><p>Die Nguyen-Kaiser planten ihre Grabanlagen schon zu Lebzeiten, als Landschaftsparks mit Seen, Pavillons und Tempeln, in denen sie ruhen, Gedichte schreiben und später verehrt werden konnten. Sie liegen verstreut entlang des Parfümflusses südlich der Stadt und gehören zum Hue-Monumentenkomplex, den die UNESCO als Welterbe führt.</p><h2>Die drei zur Auswahl</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tu Duc</th><th>Minh Mang</th><th>Khai Dinh</th></tr></thead><tbody><tr><th>Stil</th><td>Romantischer Park mit See und Pavillons</td><td>Streng und symmetrisch, entlang einer langen Achse</td><td>Grauer Beton am Hang, innen Mosaike</td></tr><tr><th>Wirkt wie</th><td>Ein Rückzugsort im Garten</td><td>Eine königliche Prozession</td><td>Ein kleiner, prunkvoller Palast</td></tr><tr><th>Ideal für</th><td>Einen gemütlichen Spaziergang</td><td>Architektur und Ruhe</td><td>Fotos und Details</td></tr></tbody></table></div><p><strong>Wenn Sie nur Zeit für eines haben:</strong> Khai Dinh wegen des Innenraums, Tu Duc wegen der Atmosphäre. <strong>Zwei:</strong> Tu Duc und Khai Dinh. <strong>Drei:</strong> zusätzlich Minh Mang, das am weitesten entfernt ist.</p><h2>Tickets</h2><ul><li>Jedes der drei Gräber: 150.000 VND pro Erwachsenem, 30.000 VND für Kinder von 7 bis 12 Jahren.</li><li>Kombitickets mit der Kaiserstadt: drei Stätten für 420.000 VND oder die Kaiserstadt plus alle drei Gräber für 530.000 VND. Sie gelten zwei Tage, Sie können die Besuche also aufteilen.</li></ul><p>Das sind Preise für 2026, wie sie Reiseportale veröffentlichen; prüfen Sie sie an der ersten Kasse. Unser <a href='{guide:hue-imperial-city}'>Ratgeber zur Kaiserstadt</a> deckt die Zitadelle ab.</p><h2>Unterwegs</h2><ul><li><strong>Taxi oder Grab:</strong> am einfachsten. Vereinbaren Sie einen Preis für einen halben oder ganzen Tag, oder buchen Sie einen Wagen, der an jedem Grab wartet.</li><li><strong>Roller oder Fahrrad:</strong> gut für sichere Fahrer; die Gräber liegen weit auseinander, und im Sommer ist es heiß.</li><li><strong>Drachenboot auf dem Parfümfluss:</strong> eine gemächliche, schöne Variante, die oft die Thien-Mu-Pagode mit einem Grab verbindet; vom Fluss zu den meisten Gräbern brauchen Sie eine kurze Taxi- oder Motorradfahrt.</li></ul><h2>Tipps</h2><ul><li>Starten Sie früh oder spät am Tag: Die Gräber sind offenes Gelände mit vielen Treppen.</li><li>Nehmen Sie Wasser und einen Hut mit, und bedecken Sie an den Altären Schultern und Knie.</li><li>Rechnen Sie mit 45 Minuten bis einer Stunde pro Grab.</li></ul><h2>Planung rund um den Bus</h2><p>Die Gräber füllen einen ganzen Tag, planen Sie für Hue also mindestens zwei Tage ein, wenn Sie Zitadelle und Gräber sehen möchten. Fahren Sie dann mit einem Bus aus dem <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a> nach Norden; er holt Sie an Ihrem Hotel ab. Unser <a href='{guide:hue}'>Reiseführer Hue</a> enthält einen Plan für zwei Tage.</p>",
+      "faq": [
+        [
+          "Welches Kaisergrab in Hue ist das schönste?",
+          "Das ist Geschmackssache. Tu Duc ist ein friedlicher Park mit See, Minh Mang ist großartig und symmetrisch, und Khai Dinh ist klein, aber innen reich verziert. Wer nur Zeit für eines hat, wählt meist Khai Dinh oder Tu Duc."
+        ],
+        [
+          "Was kostet der Besuch der Gräber in Hue?",
+          "Jedes der wichtigsten Gräber kostet 150.000 VND pro Erwachsenem (Preise 2026). Ein Kombiticket mit der Kaiserstadt und allen drei Hauptgräbern kostet 530.000 VND und gilt zwei Tage."
+        ],
+        [
+          "Wie viele Gräber schaffe ich an einem Tag?",
+          "Mit Auto oder Taxi bequem drei. Mit Fahrrad oder Roller sind zwei realistischer, besonders bei Hitze."
+        ]
+      ],
+      "related": [
+        "hue-imperial-city",
+        "hue",
+        "best-time-to-visit"
+      ]
+    },
+    "dmz-between-hue-and-phong-nha": {
+      "metaTitle": "Die DMZ zwischen Hue und Phong Nha: Vinh Moc und 17. Breitengrad",
+      "kicker": "Unterwegs",
+      "title": "Die DMZ zwischen Hue und Phong Nha: was Sie sehen können und wie",
+      "lead": "Die Straße von Hue nach Phong Nha durchquert die frühere Entmilitarisierte Zone. Der Bus hält dort nicht, deshalb hier, wie Sie sie besuchen können, wenn Sie möchten.",
+      "card": "Die Tunnel von Vinh Moc, die Hien-Luong-Brücke und Khe Sanh, und drei Wege, sie einzuplanen.",
+      "facts": [
+        [
+          "Lage",
+          "Provinz Quang Tri"
+        ],
+        [
+          "Hauptsehenswürdigkeiten",
+          "Vinh Moc, Hien Luong"
+        ],
+        [
+          "Hält der Bus dort?",
+          "Nein"
+        ],
+        [
+          "Am besten",
+          "Tagestour ab Hue"
+        ]
+      ],
+      "body": "<h2>Die Straße, auf der Sie reisen</h2><p>Von 1954 bis 1975 war Vietnam am 17. Breitengrad geteilt, entlang des Ben-Hai-Flusses. Der Landstreifen zu beiden Seiten wurde zur Entmilitarisierten Zone, kurz DMZ, und erlebte einige der heftigsten Kämpfe des Krieges. Der Bus von Hue nach Phong Nha fährt auf dem Weg nach Norden direkt durch dieses Gebiet, doch es ist eine Direktverbindung ohne Halt an den Kriegsstätten.</p><h2>Was es zu sehen gibt</h2><ul><li><strong>Die Tunnel von Vinh Moc:</strong> ein Dorf, das seine Bewohner unter die Erde gegraben haben, mit fast 2 km Tunneln auf drei Ebenen, in denen Hunderte Menschen jahrelang lebten, mit Familienräumen und einem Kreißsaal. Der bewegendste Ort der Gegend. Planen Sie etwa anderthalb Stunden ein.</li><li><strong>Die Hien-Luong-Brücke</strong> über den Ben-Hai-Fluss, die einstige Trennlinie zwischen Nord und Süd, mit Museum und Flaggenturm.</li><li><strong>Khe Sanh</strong>, die frühere Kampfbasis im Landesinneren, und Abschnitte des Ho-Chi-Minh-Pfads. Das ist ein langer Umweg nach Westen und erfordert meist eine Ganztagestour.</li><li><strong>Die Zitadelle von Quang Tri</strong> und die Soldatenfriedhöfe am Weg.</li></ul><h2>Drei Wege, sie zu besuchen</h2><h3>1. Eine DMZ-Tagestour ab Hue</h3><p>Die einfachste Möglichkeit. Die Touren starten früh am Morgen in Hue und kehren am Abend zurück, meist mit Vinh Moc, der Hien-Luong-Brücke und manchmal Khe Sanh. Machen Sie das an einem freien Tag in Hue und nehmen Sie am nächsten Tag den Bus nach Norden.</p><h3>2. Ein Privatwagen von Hue nach Phong Nha mit Stopps</h3><p>Buchen Sie einen Wagen mit Fahrer, halten Sie unterwegs in Vinh Moc und an der Hien-Luong-Brücke und kommen Sie am Abend in Phong Nha an. So wird aus einer vierstündigen Fahrt ein ganzer Tag, und es kostet viel mehr als der Bus, eignet sich aber für Familien und kleine Gruppen.</p><h3>3. Auslassen</h3><p>Wenn Ihre Zeit knapp ist, spricht nichts dagegen. Die Höhlen von Phong Nha und die Monumente von Hue füllen allein schon eine ganze Reise, und der Bus bringt Sie in etwa 4 Stunden von einem Ort zum anderen.</p><h2>Den Bus rund um einen DMZ-Tag buchen</h2><p>Verbringen Sie den DMZ-Tag mit Hue als Ausgangspunkt und nehmen Sie dann einen Morgenbus aus dem <a href='{route:hue-phong-nha}'>Fahrplan Hue → Phong Nha</a>. Wenn Sie aus Phong Nha kommen, reisen Sie mit einem <a href='{route:phong-nha-hue}'>Bus vor dem Morgengrauen</a> nach Hue und heben Sie sich die Tour für den nächsten Tag auf; die Touren starten zu früh, um direkt aus dem Bus einzusteigen. Vergleichen Sie die Möglichkeiten unter <a href='{guide:hue-to-phong-nha}'>Von Hue nach Phong Nha: Bus, Zug oder Auto</a>.</p>",
+      "faq": [
+        [
+          "Hält der Bus von Hue nach Phong Nha an der DMZ?",
+          "Nein. Es ist eine Direktverbindung mit nur kurzen Pausen. Um die Tunnel von Vinh Moc oder die Hien-Luong-Brücke zu sehen, machen Sie eine Tagestour ab Hue oder mieten einen Privatwagen mit Stopps."
+        ],
+        [
+          "Wie viel Zeit brauche ich für die DMZ?",
+          "Ein ganzer Tag ab Hue reicht für die Tunnel von Vinh Moc und die Hien-Luong-Brücke, manchmal auch für Khe Sanh. Für Vinh Moc selbst sollten Sie etwa anderthalb Stunden einplanen."
+        ],
+        [
+          "Kann ich die DMZ mit der Fahrt nach Phong Nha verbinden?",
+          "Ja, mit einem Privatwagen, der unterwegs hält; das wird ein langer Tag. Mit dem Bus machen Sie an einem Tag eine DMZ-Tour ab Hue und fahren am nächsten nach Phong Nha."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "phong-nha-day-trip-from-hue"
       ]
     }
   }

@@ -21,7 +21,8 @@
           "hue-to-phong-nha",
           "phong-nha-to-hue",
           "phong-nha-day-trip-from-hue",
-          "phong-nha-2-days"
+          "phong-nha-2-days",
+          "best-time-to-visit"
         ]
       },
       {
@@ -39,6 +40,25 @@
         "items": [
           "hue",
           "phong-nha"
+        ]
+      },
+      {
+        "title": "The caves of Phong Nha",
+        "desc": "Which cave is which, how to get to each from town, and the multi-day expeditions.",
+        "items": [
+          "paradise-cave",
+          "phong-nha-cave-boat-trip",
+          "dark-cave",
+          "son-doong-cave"
+        ]
+      },
+      {
+        "title": "Sights in Hue and on the way",
+        "desc": "The Imperial City, the royal tombs, and the old DMZ on the road north.",
+        "items": [
+          "hue-imperial-city",
+          "hue-royal-tombs",
+          "dmz-between-hue-and-phong-nha"
         ]
       }
     ]
@@ -215,9 +235,10 @@
         ]
       ],
       "related": [
+        "hue-imperial-city",
+        "hue-royal-tombs",
         "phong-nha",
-        "hue-to-phong-nha",
-        "phong-nha-to-hue"
+        "hue-to-phong-nha"
       ]
     },
     "phong-nha": {
@@ -256,9 +277,10 @@
         ]
       ],
       "related": [
-        "phong-nha-2-days",
-        "phong-nha-day-trip-from-hue",
-        "hue"
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
       ]
     },
     "hue-to-phong-nha": {
@@ -439,9 +461,370 @@
         ]
       ],
       "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha-cave-boat-trip",
+        "best-time-to-visit"
+      ]
+    },
+    "paradise-cave": {
+      "metaTitle": "Paradise Cave, Phong Nha: Tickets, How to Get There and Tips",
+      "kicker": "Phong Nha caves",
+      "title": "Paradise Cave: a practical guide from Phong Nha town",
+      "lead": "The cave most visitors call the highlight of Phong Nha: how to get there, what you see on the boardwalk, and how to fit it around your bus.",
+      "card": "Tickets, the boardwalk, getting there from town and the best time of day.",
+      "facts": [
+        [
+          "From town",
+          "About 25 km"
+        ],
+        [
+          "Visit",
+          "About 2 hours"
+        ],
+        [
+          "Ticket",
+          "About 250,000 VND"
+        ],
+        [
+          "Best time",
+          "Early morning"
+        ]
+      ],
+      "body": "<h2>Why it is worth the trip</h2><p>Paradise Cave (Thien Duong in Vietnamese) is a dry cave, so there is no boat and no water to wade through. You walk on a wooden boardwalk through halls so high that the lights barely reach the ceiling, past stalactites and stalagmites the size of buildings. The cave system runs for more than 30 km, but ordinary visitors see the first kilometre or so, which is plenty for most people.</p><h2>Getting there from Phong Nha town</h2><p>The cave is about 25 km from town, deeper inside the national park. There is no regular public transport, so you have three options:</p><ul><li><strong>Taxi or Grab:</strong> the easiest for two to four people. Ask the driver to wait, or agree a return time.</li><li><strong>Scooter:</strong> a beautiful ride on the park road, but only if you are an experienced rider. The road climbs and has bends.</li><li><strong>A small-group tour:</strong> most tours from town combine Paradise Cave with Dark Cave or Phong Nha Cave in one day, with transport and lunch included.</li></ul><h2>From the car park to the cave</h2><ol><li>Buy your ticket at the gate. An electric buggy can take you part of the way towards the foot of the hill; otherwise it is a flat walk.</li><li>Climb the stone steps up the hillside to the cave mouth. It is steep, so take it slowly in the heat.</li><li>Walk down the wooden staircase into the first hall and follow the boardwalk to its end, then come back the same way.</li></ol><h2>Tickets</h2><p>An adult ticket costs about 250,000 VND, with a reduced price for small children (2026 prices from travel sites; check the board at the gate, as prices can change). For the area beyond the boardwalk there is a guided 7 km trek with a picnic inside the cave. It costs far more and must be booked in advance.</p><h2>Tips</h2><ul><li><strong>Go early.</strong> Tour groups arrive late morning; at opening time the cave is quiet and the climb is cooler.</li><li><strong>Wear shoes with grip.</strong> The boardwalk can be damp.</li><li><strong>Bring water.</strong> The climb is hot, and it is cool inside the cave, so a light layer helps.</li><li><strong>Stay on the boardwalk</strong> and do not touch the formations.</li></ul><h2>Fitting it around your bus</h2><p>If you arrive from Hue on a <a href='{route:hue-phong-nha}'>night or early-morning bus</a>, Paradise Cave is a good first stop the same morning. If you are leaving, see it in the morning and catch an afternoon or evening bus on the <a href='{route:phong-nha-hue}'>Phong Nha → Hue timetable</a>. Our <a href='{guide:phong-nha-2-days}'>2-day plan</a> puts it on the second morning.</p>",
+      "faq": [
+        [
+          "How far is Paradise Cave from Phong Nha town?",
+          "About 25 km, deeper in the national park. Most people go by taxi, scooter or on a small-group tour; there is no regular public bus."
+        ],
+        [
+          "How long do I need at Paradise Cave?",
+          "About 2 hours from the car park and back, including the climb to the entrance and the walk along the boardwalk."
+        ],
+        [
+          "Can I visit Paradise Cave on the day I arrive from Hue?",
+          "Yes, if you take a night or early-morning bus. You reach Phong Nha in the morning and can be at the cave before the tour groups. See the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a>."
+        ]
+      ],
+      "related": [
+        "phong-nha-cave-boat-trip",
+        "dark-cave",
+        "phong-nha-2-days"
+      ]
+    },
+    "phong-nha-cave-boat-trip": {
+      "metaTitle": "Phong Nha Cave by Boat: Tickets, Times and Tien Son Cave",
+      "kicker": "Phong Nha caves",
+      "title": "Phong Nha Cave by boat, and Tien Son Cave above it",
+      "lead": "The river trip that gave the national park its name: how the boats work, what you see, and whether to add the climb to Tien Son.",
+      "card": "How the boat works, what the ticket covers, and the easiest cave to see on arrival day.",
+      "facts": [
+        [
+          "Start",
+          "Pier in town"
+        ],
+        [
+          "Trip",
+          "About 2–3 hours"
+        ],
+        [
+          "Cave ticket",
+          "About 150,000 VND"
+        ],
+        [
+          "Good for",
+          "Everyone"
+        ]
+      ],
+      "body": "<h2>The easiest cave in Phong Nha</h2><p>Phong Nha Cave is the one cave you can visit without a car: the boats leave from the pier in Phong Nha town, right where the buses stop. The boat follows the Son River upstream between rice fields and limestone hills, then the engine is cut and the boat glides into the cave mouth. Inside, you float past rock formations along an underground river, then step off to walk part of the way on dry ground before returning by boat.</p><h2>How it works</h2><ol><li><strong>Buy tickets at the boat station</strong> by the river in town. There are two parts: the cave entrance ticket, and the boat, which is paid separately and shared with other passengers or hired for your group.</li><li><strong>Ride upstream</strong> to the cave mouth, about half an hour each way.</li><li><strong>Visit the cave</strong> by boat and on foot, usually about an hour inside.</li><li><strong>Return to the pier.</strong> With waiting time, the whole trip takes about 2 to 3 hours.</li></ol><p>The cave ticket costs about 150,000 VND per adult (2026 prices from travel sites); the boat costs extra. Prices are posted at the station, so check there before you pay.</p><h2>Tien Son Cave</h2><p>Tien Son is a dry cave on the same mountain, higher up the cliff. It has its own ticket and is reached by a long flight of steps from near the exit of Phong Nha Cave. It is quieter and shorter than Paradise Cave. If you are only seeing one dry cave in Phong Nha, choose Paradise Cave; if you have time and energy left after the boat trip, Tien Son is a pleasant add-on.</p><h2>When to go</h2><ul><li><strong>Afternoon of your arrival day:</strong> the classic plan. Take a morning bus from Hue, have lunch, then walk to the pier.</li><li><strong>In the rainy season</strong> (around September to December), high water can close the cave to boats for days at a time. Ask at the pier or your guesthouse the day before.</li></ul><h2>Tips</h2><ul><li>Bring a light jacket: it is cool and damp inside.</li><li>The boat has a roof but no sides, so a hat and sunscreen help on the river.</li><li>Shoes with grip are better than flip-flops for the wet walkways.</li></ul><p>Coming from Hue? Pick a morning departure on the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a> and you will be at the pier by early afternoon.</p>",
+      "faq": [
+        [
+          "Where do the boats to Phong Nha Cave leave from?",
+          "From the boat station by the Son River in Phong Nha town, a short walk from where the buses from Hue stop."
+        ],
+        [
+          "How long does the Phong Nha Cave boat trip take?",
+          "About 2 to 3 hours in total: around half an hour on the river each way, and about an hour inside the cave."
+        ],
+        [
+          "Is the boat included in the Phong Nha Cave ticket?",
+          "No. You pay the cave entrance ticket and the boat separately at the boat station. The boat is shared with other visitors or hired for your group."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "dark-cave",
+        "phong-nha"
+      ]
+    },
+    "dark-cave": {
+      "metaTitle": "Dark Cave, Phong Nha: Zipline, Mud Bath and What to Bring",
+      "kicker": "Phong Nha caves",
+      "title": "Dark Cave: zipline, kayak and a mud bath underground",
+      "lead": "Phong Nha's active cave: what the visit involves, who it suits, and what to pack so you enjoy the mud instead of worrying about it.",
+      "card": "What happens at Dark Cave, height and swimming limits, and what to bring.",
+      "facts": [
+        [
+          "From town",
+          "About 15 km"
+        ],
+        [
+          "Visit",
+          "About 3 hours"
+        ],
+        [
+          "You need",
+          "Swimwear"
+        ],
+        [
+          "Not for",
+          "Non-swimmers"
+        ]
+      ],
+      "body": "<h2>What Dark Cave is</h2><p>Dark Cave (Hang Toi) has no lights and no boardwalk. That is the point: you explore it with a headlamp, in swimwear, and the visit is an activity rather than a sightseeing walk. It sits on the Chay River, about 15 km from Phong Nha town, on the way to Paradise Cave, so many people combine the two in a day.</p><h2>What the visit involves</h2><ol><li><strong>Zipline</strong> across the river to the cave mouth.</li><li><strong>Swim</strong> a short way into the cave entrance.</li><li><strong>Walk</strong> into the cave with a helmet and headlamp, through narrow passages and over rocks.</li><li><strong>Float in the mud bath</strong>, a pool of soft clay deep inside where you cannot sink.</li><li><strong>Kayak back</strong> along the river, and finish with water games and a swim.</li></ol><p>The whole visit takes about 3 hours, including changing. Different tickets exist: a full ticket with the zipline and cave, and cheaper tickets for the kayak and river games only. Check the current prices at the gate or with your tour.</p><h2>Who it suits</h2><ul><li><strong>Yes:</strong> anyone reasonably fit who can swim and does not mind getting very muddy.</li><li><strong>Not really:</strong> non-swimmers, people with back or knee problems, and small children. There are height limits for the cave and weight limits for the zipline, so families should check before going.</li></ul><h2>What to bring</h2><ul><li>Swimwear, worn under your clothes</li><li>A towel and a complete change of clothes</li><li>Old sandals or water shoes that strap on</li><li>A waterproof bag for your phone; better still, leave valuables in a locker</li><li>Nothing white you want to keep white</li></ul><h2>When it closes</h2><p>In the rainy season, roughly September to December, high water on the Chay River can close the cave or the zipline. If your trip falls in those months, ask your guesthouse the evening before.</p><h2>Fitting it into your trip</h2><p>Dark Cave is best in the afternoon, after Paradise Cave in the morning: you finish wet and muddy, and it is better to go straight back to your guesthouse for a shower. Our <a href='{guide:phong-nha-2-days}'>2-day plan</a> does exactly that. Leaving the same day? A late bus from the <a href='{route:phong-nha-hue}'>Phong Nha → Hue timetable</a> gives you time to clean up first.</p>",
+      "faq": [
+        [
+          "Do I need to swim at Dark Cave?",
+          "Yes. You swim a short way into the cave and later kayak back, wearing a life jacket. Non-swimmers should choose Paradise Cave or Phong Nha Cave instead."
+        ],
+        [
+          "Can children do Dark Cave?",
+          "Older children often can, but there are height limits for the cave and weight limits for the zipline. Younger children may only do the kayak and river games, so check before you go."
+        ],
+        [
+          "How far is Dark Cave from Phong Nha town?",
+          "About 15 km, on the road towards Paradise Cave, so the two are easy to combine in one day."
+        ]
+      ],
+      "related": [
+        "paradise-cave",
+        "phong-nha-cave-boat-trip",
+        "phong-nha-2-days"
+      ]
+    },
+    "son-doong-cave": {
+      "metaTitle": "Son Doong and Phong Nha Cave Expeditions: How to Book, Costs, Fitness",
+      "kicker": "Phong Nha caves",
+      "title": "Son Doong and the other cave expeditions in Phong Nha",
+      "lead": "The world's largest known cave is real and you can visit it, but not on a whim. What it takes, and the expeditions you can still book this year.",
+      "card": "Son Doong's cost, season and fitness rules, and the shorter expeditions to Hang En and Tu Lan.",
+      "facts": [
+        [
+          "Son Doong",
+          "6 days, 5 nights"
+        ],
+        [
+          "Season",
+          "January–August"
+        ],
+        [
+          "Cost",
+          "About US$3,000"
+        ],
+        [
+          "Book",
+          "Years ahead"
+        ]
+      ],
+      "body": "<h2>Son Doong in a few lines</h2><p>Son Doong holds the largest known cave passage in the world, big enough for jungle to grow inside under two collapsed sections of roof. It lies deep in Phong Nha – Ke Bang National Park and can only be visited on a licensed expedition, run by Oxalis Adventure. Places are limited every year, and the operator's own site says the 2027 and 2028 seasons are already fully booked.</p><h2>What the expedition involves</h2><ul><li><strong>Length:</strong> 6 days and 5 nights, with nights in the jungle and inside the caves.</li><li><strong>Group:</strong> up to 10 guests, with a large team of guides, safety staff, cooks and porters.</li><li><strong>Season:</strong> January to the end of August only. The caves close for the rainy season.</li><li><strong>Price:</strong> US$3,000 per person on the operator's site (December 2026), including permits, meals, camping and pick-up in Dong Hoi.</li><li><strong>Age and fitness:</strong> guests must be 18 to 70, and the operator asks for proof of recent multi-day trekking and a basic fitness test. Read the conditions carefully before you pay.</li></ul><h2>If Son Doong is full</h2><p>The same company and others run shorter expeditions into caves that are almost as dramatic, with far easier booking:</p><ul><li><strong>Hang En:</strong> one of the world's largest caves, on the route to Son Doong, visited on an overnight trek with a night camping inside the cave.</li><li><strong>Tu Lan cave system:</strong> trips of two to five days, with swimming through river caves and camping in the jungle.</li></ul><p>These still need booking ahead, especially in spring and summer, and most do not run in the rainy season.</p><h2>Getting there by bus</h2><p>Expeditions usually start from Phong Nha or Dong Hoi, so the bus from Hue works well. Arrive the day before: take a daytime bus from the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a>, sleep in town, and be rested for the briefing. After a multi-day trek, a <a href='{route:phong-nha-hue}'>bus back to Hue</a> that drops you at your hotel is an easy way to finish.</p>",
+      "faq": [
+        [
+          "Can I visit Son Doong without a tour?",
+          "No. Son Doong can only be visited on a licensed multi-day expedition, and places are limited each year."
+        ],
+        [
+          "When is Son Doong open?",
+          "Expeditions run from January to the end of August. The cave is closed to visitors from September to December because of the rainy season."
+        ],
+        [
+          "What can I do if Son Doong is fully booked?",
+          "Book a shorter expedition such as the overnight Hang En trek or a Tu Lan cave trip. They need less fitness and less notice, and still show you wild caves."
+        ]
+      ],
+      "related": [
         "phong-nha",
-        "phong-nha-day-trip-from-hue",
+        "paradise-cave",
+        "best-time-to-visit"
+      ]
+    },
+    "best-time-to-visit": {
+      "metaTitle": "Best Time to Visit Hue and Phong Nha: Weather by Season",
+      "kicker": "Planning",
+      "title": "Best time to visit Hue and Phong Nha",
+      "lead": "Central Vietnam has a dry season and a wet one, and they decide which caves are open. How the year works, and what it means for your bus trip.",
+      "card": "Dry season, rainy season and holidays: when to go and what changes for the caves and buses.",
+      "facts": [
+        [
+          "Driest",
+          "About February–August"
+        ],
+        [
+          "Hottest",
+          "June–August"
+        ],
+        [
+          "Rainiest",
+          "October–November"
+        ],
+        [
+          "Busiest",
+          "Tet and summer"
+        ]
+      ],
+      "body": "<h2>The short answer</h2><p>For Phong Nha, the easiest months are from about February to August, when the caves, boats and treks all run. Spring is pleasant in both places; summer is hot but reliable. From around September to December the rains arrive, Hue gets its wettest weeks and some caves close when the rivers rise. The buses between Hue and Phong Nha run all year.</p><h2>The year in four parts</h2><h3>January to March: cool and green</h3><p>Mild days, cool nights and some drizzle early in the year. A good time for sightseeing in Hue. Son Doong expeditions start their season in January. Watch out for Tet, the Lunar New Year, which falls in January or February: buses and hotels fill up and many shops close for a few days.</p><h3>April to May: the sweet spot</h3><p>Warmer and mostly dry, with fewer crowds than summer. All the caves are open and the countryside is at its greenest. Probably the best time for a combined Hue and Phong Nha trip.</p><h3>June to August: hot and busy</h3><p>The hottest months, and the busiest with Vietnamese families on holiday. Caves are a relief from the heat, and the river trips are at their best. In Hue, see the Imperial City early in the morning. Book buses and rooms a few days ahead.</p><h3>September to December: rainy season</h3><p>Heavy rain and storms, with the worst usually in October and November. In Phong Nha, Dark Cave and the boats to Phong Nha Cave can close for days when the water is high, and multi-day expeditions stop. In Hue, low parts of the city can flood. You can still travel, but keep a spare day and check each morning what is open.</p><h2>What it means for your bus</h2><ul><li><strong>Dry season:</strong> any departure works. A morning bus gives you an afternoon on the river in Phong Nha.</li><li><strong>Rainy season:</strong> travel in daylight if you can, and keep your plans flexible. If heavy rain affects the road, the bus company may change times, and we will contact you.</li><li><strong>Tet and summer weekends:</strong> book early on the <a href='{route:hue-phong-nha}'>Hue → Phong Nha</a> and <a href='{route:phong-nha-hue}'>Phong Nha → Hue</a> timetables.</li></ul>",
+      "faq": [
+        [
+          "What is the best month to visit Phong Nha?",
+          "April and May are usually the most comfortable: warm, mostly dry and less busy than summer, with all caves open. February to August as a whole is the safest window."
+        ],
+        [
+          "Is it worth visiting Phong Nha in the rainy season?",
+          "It can be, but some caves and boat trips close when the rivers are high, mainly from October to November. Keep a spare day and check each morning what is open."
+        ],
+        [
+          "Do buses between Hue and Phong Nha run all year?",
+          "Yes. Departures run every day of the year. During Tet and in summer they fill up faster, so book a few days ahead."
+        ]
+      ],
+      "related": [
+        "phong-nha",
+        "hue",
         "hue-to-phong-nha"
+      ]
+    },
+    "hue-imperial-city": {
+      "metaTitle": "Hue Imperial City: Tickets, Opening Hours and a Walking Route",
+      "kicker": "Hue sights",
+      "title": "Hue Imperial City: tickets, hours and how to see it",
+      "lead": "The walled palace of the Nguyen emperors is Hue's main sight. How to buy tickets, which way to walk, and how long to give it before your bus.",
+      "card": "Ticket prices, opening hours, a walking route and timing it with your bus to Phong Nha.",
+      "facts": [
+        [
+          "Adult ticket",
+          "200,000 VND"
+        ],
+        [
+          "Child 7–12",
+          "40,000 VND"
+        ],
+        [
+          "Visit",
+          "About 3 hours"
+        ],
+        [
+          "Go",
+          "Early morning"
+        ]
+      ],
+      "body": "<h2>What you are visiting</h2><p>Inside Hue's great citadel lies the Imperial City, where the Nguyen emperors ruled from 1802 to 1945. Much of it was damaged in war, and restoration is still going on, so you see a mix of grand rebuilt halls, quiet ruins and gardens. It is the centrepiece of the Complex of Hue Monuments, listed by UNESCO in 1993.</p><h2>Tickets</h2><ul><li><strong>Adults:</strong> 200,000 VND</li><li><strong>Children aged 7 to 12:</strong> 40,000 VND</li><li><strong>Under 7:</strong> free</li></ul><p>If you also plan to see the royal tombs, a combined ticket is cheaper: for example the Imperial City with Minh Mang and Khai Dinh tombs is 420,000 VND, and with Tu Duc as well 530,000 VND. Combined tickets are valid for more than one day. These are 2026 prices published by travel sites; the ticket office at the gate has the current list. See our <a href='{guide:hue-royal-tombs}'>royal tombs guide</a> to choose.</p><h2>Opening hours</h2><p>The Imperial City opens early, around 6:30 to 7:00, and sells its last tickets in the late afternoon, a little later in summer than in winter. Evening openings happen only for festivals and events.</p><h2>A simple walking route</h2><ol><li><strong>Ngo Mon Gate:</strong> the main entrance, with the Five Phoenix Pavilion on top.</li><li><strong>Thai Hoa Palace:</strong> the throne hall, across a bridge over the lotus ponds.</li><li><strong>The Forbidden Purple City:</strong> once the emperor's private quarters, now mostly open grounds with rebuilt halls.</li><li><strong>The Mieu temple and the Nine Dynastic Urns</strong> on the west side.</li><li><strong>Dien Tho Residence</strong>, the queen mother's quarters, and the gardens on the way out.</li></ol><p>Two hours covers the main axis; three lets you wander. Court music performances are held on some days; ask at the gate.</p><h2>Tips</h2><ul><li><strong>Go at opening time.</strong> From late spring to summer the courtyards get very hot by late morning.</li><li><strong>Cover shoulders and knees</strong> for the temples.</li><li><strong>Bring a hat and water</strong>; there is little shade.</li></ul><h2>Before or after your bus</h2><p>Arriving from Phong Nha on a <a href='{route:phong-nha-hue}'>pre-dawn bus</a>? You reach Hue in the morning and the bus drops you at your hotel; leave your bag and go straight to the Imperial City while it is cool. Leaving for Phong Nha? See it in the morning, then take an afternoon bus on the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a>.</p>",
+      "faq": [
+        [
+          "How much is the ticket to the Hue Imperial City?",
+          "200,000 VND for adults and 40,000 VND for children aged 7 to 12; children under 7 go free (2026 prices). Combined tickets with the royal tombs cost less than buying separately."
+        ],
+        [
+          "How long do I need at the Imperial City?",
+          "About 3 hours to see it comfortably, or 2 hours for the main buildings."
+        ],
+        [
+          "Can I visit the Imperial City on the morning I arrive from Phong Nha?",
+          "Yes. Pre-dawn buses from Phong Nha reach Hue in the morning and drop you at your hotel, so you can leave your bag and start your visit early."
+        ]
+      ],
+      "related": [
+        "hue-royal-tombs",
+        "hue",
+        "phong-nha-to-hue"
+      ]
+    },
+    "hue-royal-tombs": {
+      "metaTitle": "Hue Royal Tombs: Which to Visit, Tickets and How to Get There",
+      "kicker": "Hue sights",
+      "title": "The royal tombs of Hue: which ones to see",
+      "lead": "Three tombs stand out, each built in a very different style. How to choose, what the tickets cost, and how to see them in half a day or a full one.",
+      "card": "Tu Duc, Minh Mang and Khai Dinh compared, combined tickets and getting around.",
+      "facts": [
+        [
+          "Top three",
+          "Tu Duc, Minh Mang, Khai Dinh"
+        ],
+        [
+          "Ticket each",
+          "150,000 VND"
+        ],
+        [
+          "See",
+          "Half to a full day"
+        ],
+        [
+          "Where",
+          "South of the city"
+        ]
+      ],
+      "body": "<h2>Why the tombs are special</h2><p>The Nguyen emperors planned their tombs while they were alive, as landscaped parks with lakes, pavilions and temples where they could rest, write poetry and later be worshipped. They are spread along the Perfume River south of the city and are part of the UNESCO-listed Complex of Hue Monuments.</p><h2>The three to choose from</h2><div class='table-wrap'><table><thead><tr><th></th><th>Tu Duc</th><th>Minh Mang</th><th>Khai Dinh</th></tr></thead><tbody><tr><th>Style</th><td>Romantic park with a lake and pavilions</td><td>Formal and symmetrical, along one long axis</td><td>Grey concrete on a hillside, mosaics inside</td></tr><tr><th>Feels like</th><td>A garden retreat</td><td>A royal procession</td><td>A small, ornate palace</td></tr><tr><th>Good for</th><td>A slow walk</td><td>Architecture and calm</td><td>Photos and detail</td></tr></tbody></table></div><p><strong>If you only have time for one:</strong> Khai Dinh for the interior, Tu Duc for the atmosphere. <strong>Two:</strong> Tu Duc and Khai Dinh. <strong>Three:</strong> add Minh Mang, which needs the most time to reach.</p><h2>Tickets</h2><ul><li>Each of the three tombs: 150,000 VND per adult, 30,000 VND for children aged 7 to 12.</li><li>Combined tickets with the Imperial City: three sites for 420,000 VND, or the Imperial City plus all three tombs for 530,000 VND. They are valid for two days, so you can split the visits.</li></ul><p>These are 2026 prices published by travel sites; check at the first ticket office. Our <a href='{guide:hue-imperial-city}'>Imperial City guide</a> has the citadel side.</p><h2>Getting around</h2><ul><li><strong>Taxi or Grab:</strong> the simplest. Agree a half-day or full-day price, or book a car that waits at each tomb.</li><li><strong>Scooter or bicycle:</strong> fine for confident riders; the tombs are spread out and it is hot in summer.</li><li><strong>Dragon boat on the Perfume River:</strong> a slow, pleasant option that often combines Thien Mu Pagoda with a tomb; you need a short taxi or motorbike ride from the river to most tombs.</li></ul><h2>Tips</h2><ul><li>Start early or late in the day: the tombs are open grounds with lots of stairs.</li><li>Bring water and a hat, and cover shoulders and knees at the altars.</li><li>Allow 45 minutes to an hour per tomb.</li></ul><h2>Planning around the bus</h2><p>The tombs take a full day, so give Hue at least two days if you want both the citadel and the tombs. Then head north with a bus on the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a>; it picks you up at your hotel. Our <a href='{guide:hue}'>Hue guide</a> has a 2-day plan.</p>",
+      "faq": [
+        [
+          "Which royal tomb in Hue is the best?",
+          "It depends on taste. Tu Duc is a peaceful park with a lake, Minh Mang is grand and symmetrical, and Khai Dinh is small but richly decorated inside. With time for only one, most people pick Khai Dinh or Tu Duc."
+        ],
+        [
+          "How much does it cost to visit the Hue tombs?",
+          "Each of the main tombs costs 150,000 VND per adult (2026 prices). A combined ticket with the Imperial City and all three main tombs costs 530,000 VND and is valid for two days."
+        ],
+        [
+          "How many tombs can I see in one day?",
+          "Three comfortably, with a car or taxi. On a bicycle or scooter, two is more realistic, especially in the heat."
+        ]
+      ],
+      "related": [
+        "hue-imperial-city",
+        "hue",
+        "best-time-to-visit"
+      ]
+    },
+    "dmz-between-hue-and-phong-nha": {
+      "metaTitle": "DMZ Between Hue and Phong Nha: Vinh Moc Tunnels and the 17th Parallel",
+      "kicker": "On the way",
+      "title": "The DMZ between Hue and Phong Nha: what to see and how",
+      "lead": "The road from Hue to Phong Nha crosses the old Demilitarised Zone. The bus does not stop there, so here is how to see it if you want to.",
+      "card": "Vinh Moc Tunnels, Hien Luong Bridge and Khe Sanh, and three ways to fit them in.",
+      "facts": [
+        [
+          "Where",
+          "Quang Tri province"
+        ],
+        [
+          "Main sights",
+          "Vinh Moc, Hien Luong"
+        ],
+        [
+          "Bus stops there?",
+          "No"
+        ],
+        [
+          "Best way",
+          "Day tour from Hue"
+        ]
+      ],
+      "body": "<h2>The road you travel on</h2><p>Between 1954 and 1975 Vietnam was divided at the 17th parallel, along the Ben Hai River. The strip of land either side became the Demilitarised Zone, or DMZ, and saw some of the heaviest fighting of the war. The bus from Hue to Phong Nha drives straight through this area on its way north, but it is a direct service and does not stop at the war sites.</p><h2>What there is to see</h2><ul><li><strong>Vinh Moc Tunnels:</strong> a village dug underground by its inhabitants, with nearly 2 km of tunnels on three levels, where hundreds of people lived for years, with family rooms and a maternity room. The most moving site in the area. Allow about an hour and a half.</li><li><strong>Hien Luong Bridge</strong> on the Ben Hai River, the old dividing line between North and South, with its museum and flag tower.</li><li><strong>Khe Sanh</strong>, the former combat base inland, and sections of the Ho Chi Minh Trail. These are a long detour west and usually need a full-day tour.</li><li><strong>Quang Tri Citadel</strong> and the war cemeteries on the way.</li></ul><h2>Three ways to see it</h2><h3>1. A DMZ day tour from Hue</h3><p>The easiest option. Tours leave Hue early in the morning and return in the evening, usually covering Vinh Moc, Hien Luong Bridge and sometimes Khe Sanh. Do it on a free day in Hue, then take the bus north the next day.</p><h3>2. A private car from Hue to Phong Nha with stops</h3><p>Book a car with a driver, stop at Vinh Moc and Hien Luong on the way, and arrive in Phong Nha in the evening. It turns a 4-hour transfer into a full day, and costs much more than the bus, but suits families and small groups.</p><h3>3. Skip it</h3><p>If your time is short, there is no shame in it. The caves of Phong Nha and the monuments of Hue are a full trip on their own, and the bus gets you between them in about 4 hours.</p><h2>Booking the bus around a DMZ day</h2><p>Spend the DMZ day based in Hue, then take a morning bus on the <a href='{route:hue-phong-nha}'>Hue → Phong Nha timetable</a>. If you are coming from Phong Nha, arrive in Hue on a <a href='{route:phong-nha-hue}'>pre-dawn bus</a> and keep the tour for the next day; the tours start too early to join straight off the bus. Compare the options in <a href='{guide:hue-to-phong-nha}'>Hue to Phong Nha: bus, train or car</a>.</p>",
+      "faq": [
+        [
+          "Does the bus from Hue to Phong Nha stop at the DMZ?",
+          "No. It is a direct service with only short rest stops. To see Vinh Moc Tunnels or Hien Luong Bridge, take a day tour from Hue or hire a private car with stops."
+        ],
+        [
+          "How long do I need for the DMZ?",
+          "A full day from Hue covers Vinh Moc Tunnels and Hien Luong Bridge, and sometimes Khe Sanh. Allow about an hour and a half at Vinh Moc itself."
+        ],
+        [
+          "Can I combine the DMZ with the trip to Phong Nha?",
+          "Yes, with a private car that stops on the way, which makes it a long day. With the bus, do a DMZ tour from Hue on one day and travel to Phong Nha the next."
+        ]
+      ],
+      "related": [
+        "hue-to-phong-nha",
+        "hue",
+        "phong-nha-day-trip-from-hue"
       ]
     }
   }
