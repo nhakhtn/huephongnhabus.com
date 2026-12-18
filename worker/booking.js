@@ -183,16 +183,17 @@ async function vexereBookingTrip(env, key, date) {
 }
 
 // ---- POST /api/booking ----
-export async function createBooking(request, env, ctx) {
+// preForm: dữ liệu đã đọc sẵn (API JSON cho trợ lý AI, worker/agent.js), có get(tên) như FormData; via: ghi chú nguồn đơn cho quản trị
+export async function createBooking(request, env, ctx, preForm = null, via = '') {
   const bad = sameOriginPost(request);
   if (bad) return bad;
-  let form;
-  try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
+  let form = preForm;
+  if (!form) try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
   if (form.get('website')) return json({ code: newCode() }); // ô bẫy máy gửi rác: giả vờ thành công, không lưu
   const s = (k, n) => String(form.get(k) ?? '').trim().slice(0, n);
   const lang = pickLangCode(s('lang', 5));
   const tripId = s('trip', 80), date = s('date', 10), name = s('name', 100), phone = s('phone', 25);
-  const email = s('email', 120), pickup = s('pickup', 200), note = s('note', 1000);
+  const email = s('email', 120), pickup = s('pickup', 200), note = [via, s('note', 1000)].filter(Boolean).join(' ');
   const contactPref = CONTACT_PREFS.includes(s('contact', 10)) ? s('contact', 10) : (lang === 'vi' ? 'zalo' : 'whatsapp');
   const seats = Number.parseInt(s('seats', 3), 10);
   if (!tripId || !date || !name || !phone || !email) return json({ error: 'missing' }, 400);

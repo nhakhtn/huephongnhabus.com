@@ -144,6 +144,10 @@ h3 { font-size: 1.1rem; margin: 1.25rem 0 .5rem; }
 .faq summary::after { content: "+"; color: var(--brand); font-size: 1.3rem; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 0 0 16px; color: var(--muted); }
+.faq > .faq-part { display: contents; }
+.route-quick { margin: 40px 0 0; }
+.route-quick h2 { font-size: 1.35rem; margin: 0 0 14px; }
+.route-quick .faq { max-width: none; }
 
 .cta-band { background: linear-gradient(120deg, var(--brand-dark), var(--brand)); color: #fff; border-radius: 20px; padding: 32px; display: grid; gap: 16px; align-items: center; }
 .cta-band h2 { color: #fff; margin: 0 0 4px; }

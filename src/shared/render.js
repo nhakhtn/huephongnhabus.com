@@ -61,14 +61,27 @@ export function routeJsonLd({ siteUrl, homeUrl, routesUrl, homeLabel, routesLabe
         { '@type': 'ListItem', position: 3, name: routeLabel, item: pageUrl },
       ],
     },
-    ...trips.map((t) => ({
-      '@context': 'https://schema.org', '@type': 'BusTrip',
-      name: `${fromName} - ${toName} ${t.departure}`,
-      departureBusStop: { '@type': 'BusStop', name: t.pickup },
-      arrivalBusStop: { '@type': 'BusStop', name: t.dropoff },
-      provider: { '@type': 'Organization', name: t.operatorName },
-      ...(t.price ? { offers: { '@type': 'Offer', price: t.price, priceCurrency: currency, url: pageUrl } } : {}),
-    })),
+    ...trips.map((t) => {
+      // Có ngày (chuyến theo ngày của Worker): ghi giờ đi, giờ đến theo giờ Việt Nam và đường dẫn mở sẵn hộp đặt chỗ
+      const day = t.date && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : null;
+      const at = (hhmm, plus = 0) => {
+        const d = new Date(Date.parse(`${day}T00:00:00Z`) + plus * 864e5).toISOString().slice(0, 10);
+        return `${d}T${hhmm}:00+07:00`;
+      };
+      const bookUrl = day ? `${pageUrl}?date=${day}&trip=${encodeURIComponent(t.id)}` : pageUrl;
+      return {
+        '@context': 'https://schema.org', '@type': 'BusTrip',
+        name: `${fromName} - ${toName} ${t.departure}`,
+        ...(t.busTypeName ? { busName: t.busTypeName } : {}),
+        departureBusStop: { '@type': 'BusStop', name: t.pickup || fromName },
+        arrivalBusStop: { '@type': 'BusStop', name: t.dropoff || toName },
+        ...(day && t.departure ? { departureTime: at(t.departure) } : {}),
+        ...(day && t.arrival && !t.arrivalApprox ? { arrivalTime: at(t.arrival, t.arrivesNextDay ? 1 : 0) } : {}),
+        provider: { '@type': 'Organization', name: t.operatorName },
+        ...(t.price ? { offers: { '@type': 'Offer', price: t.price, priceCurrency: currency, url: bookUrl,
+          ...(t.seatsLeft != null ? { availability: t.seatsLeft > 0 ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } : {}) } } : {}),
+      };
+    }),
   ];
 }
 

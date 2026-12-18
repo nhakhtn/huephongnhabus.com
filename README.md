@@ -41,6 +41,16 @@ Cần Node 22.23.4 trở lên.
 - Khách đặt chuyến Vexere: đơn lưu chuyến trên trang cùng nhà xe cùng giờ nếu có, không thì chuyến giữ chỗ `vexere-<tuyến>` (migration 0028); chi tiết chuyến ở dòng Chuyến của đơn.
 - Code: `worker/schedule.js`, `src/components/DateBar.astro`, `src/shared/datebar.js`.
 
+## Cho AI tìm và đặt chỗ (ChatGPT, Gemini, Claude...)
+
+- **Câu hỏi nhanh có số liệu** (`src/shared/quickfacts.js`): "Xe Huế đi Phong Nha mất bao lâu?", "Vé giá bao nhiêu?" ở trang chủ, trang Hỏi đáp, trang chiều xe, đủ 11 ngôn ngữ. Worker điền thời gian, số chuyến, giờ sớm nhất/muộn nhất, giá thấp nhất/cao nhất của ngày đang xem; bản build chỉ có quãng đường và thời gian tuyến. Không có giá thì câu trả lời mời gọi hỏi, không bịa giá.
+- **Dữ liệu có cấu trúc (JSON-LD)**: trang chủ có WebSite, TravelAgency (giá từng chiều), FAQPage; trang chiều xe có BusTrip theo ngày (giờ đi, giờ đến, giá, link mở sẵn hộp đặt chỗ) và FAQPage; trang Hỏi đáp gộp câu hỏi nhanh với câu hỏi trong quản trị. Số điện thoại mẫu không đưa vào.
+- **`/llms.txt`**: tóm tắt trang bằng chữ trơn cho AI (tuyến, thời gian, giá và số chuyến 7 ngày tới từ D1, nhà xe, câu hỏi thường gặp, cách đặt, liên kết). Dòng thông báo đầu trang (tiếng Anh) cũng hiện ở đây.
+- **API cho trợ lý AI** (`worker/agent.js`, mô tả ở `/openapi.json`):
+  - `GET /api/v1/trips?date=YYYY-MM-DD&route=hue-phong-nha&lang=en`: chuyến của ngày (JSON), có `book_url` mở sẵn hộp đặt chỗ.
+  - `POST /api/v1/bookings` (JSON): yêu cầu đặt chỗ, đi đúng luồng của hộp đặt chỗ (đơn Chờ duyệt, nhân viên xác nhận, gửi hóa đơn PayPal). Ghi chú đơn có `[Đặt qua API cho trợ lý AI]`. Chặn như form: 5 đơn/giờ mỗi IP, trang web khác không gửi được từ trình duyệt.
+- Trình duyệt AI cũng có thể mở `/routes/<chiều>/?date=YYYY-MM-DD&trip=<mã chuyến>&seats=N` để mở sẵn hộp đặt chỗ.
+
 ## Thông tin trang (`src/data/site.json`)
 
 Tên trang, hotline, Zalo, email, giờ làm việc, Facebook, thông tin doanh nghiệp (`company`: tên, mã số thuế, địa chỉ, giấy phép), hình thức thanh toán (`paymentMethods`). Ô nào để trống thì không hiện trên trang. Sửa xong đẩy lên `main` là trang tự build lại.

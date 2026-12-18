@@ -11,13 +11,23 @@ import { cityName, ui } from '../i18n/ui.js';
 import { t, fill, fillText, contacts, siteName } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import site from '../data/site.json';
+import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd } from '../shared/quickfacts.js';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const c = t(lang);
 const h = c.home;
 const vi = lang === 'vi';
 const featured = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: siteName(lang), url: site.url + pageUrl('home', lang), inLanguage: lang }];
+// Câu hỏi nhanh (mất bao lâu): bản build chỉ có quãng đường, thời gian tuyến; Worker thêm giá, số chuyến của hôm nay
+const cityOf = (id: string) => cityName(id, city(id).name, lang);
+const quick = featured.flatMap((r) => quickFaq({ trips: [], route: r, fromName: cityOf(r.from), toName: cityOf(r.to), date: null, lang }));
+const plain = (s: string) => fillText(s, lang);
+const jsonLd = [
+  ...siteJsonLd({ lang, name: siteName(lang), homeUrl: site.url + pageUrl('home', lang), contacts,
+    routes: featured.map((r) => ({ name: `${cityOf(r.from)} → ${cityOf(r.to)}`, url: site.url + pageUrl('route', lang, r.id) })),
+    areas: [...new Set(featured.flatMap((r) => [cityOf(r.from), cityOf(r.to)]))] }),
+  faqJsonLd([...quick, ...c.faq.map((f: string[]) => ({ q: plain(f[0]), a: plain(f[1]) }))], lang),
+];
 const icons = ['compare', 'chat', 'tag', 'pin'];
 const u = ui(lang);
 // Danh sách chuyến trên trang chủ: mặc định Huế → Phong Nha; Worker đổi sang chiều ngược lại khi khách ở gần Phong Nha
@@ -122,8 +132,11 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
         <span class="eyebrow">{h.faqEyebrow}</span>
         <h2>{h.faqTitle}</h2>
       </div>
-      <div class="faq" data-live="faq">
-        {c.faq.map((f: string[], i: number) => <details open={i === 0}><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}
+      <div class="faq">
+        <div class="faq-part" data-live="quick-faq" set:html={quickFaqHtml(quick)} />
+        <div class="faq-part" data-live="faq">
+          {c.faq.map((f: string[], i: number) => <details open={i === 0}><summary>{f[0]}</summary><p set:html={fill(f[1], lang)} /></details>)}
+        </div>
       </div>
     </div>
   </section>

@@ -6,6 +6,7 @@
 // - Trang tiếng Anh (mặc định, ở gốc): khách chưa chọn ngôn ngữ thì chuyển sang ngôn ngữ của trình duyệt
 // - Địa chỉ cũ (/en/..., trang tiếng Việt không có /vi/): chuyển hẳn sang địa chỉ mới
 // - /api/trips    : chuyến theo ngày cho ô chọn ngày (?routes=a,b&date=YYYY-MM-DD&lang=xx&limit=8), xem worker/schedule.js
+// - /llms.txt, /openapi.json, /api/v1/trips, /api/v1/bookings: cho AI đọc trang và đặt chỗ thay khách (worker/agent.js)
 // - /api/health   : kiểm tra kết nối D1
 // - /media/<key>  : ảnh từ kho R2
 // - Cron mỗi giờ: đọc file chuyến Huế ⇄ Phong Nha (mọi nhà xe) do job trên VPS ghi từ Vexere, lưu vào D1
@@ -20,6 +21,7 @@ import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
 import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
 import { runVexereUpdate } from './vexere.js';
+import { tripsV1, bookingsV1, openApi, llmsTxt } from './agent.js';
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -92,6 +94,11 @@ async function handle(request, env, ctx) {
   if (path === '/api/contact') return contact(request, env, ctx);
   if (path === '/api/booking') return createBooking(request, env, ctx);
   if (path === '/api/booking/lookup') return lookupBooking(request, env);
+  // Cho AI: tóm tắt trang, mô tả API, chuyến theo ngày, yêu cầu đặt chỗ (worker/agent.js)
+  if (path === '/llms.txt') return llmsTxt(env).catch((e) => { console.error('llms.txt lỗi', e); return new Response('Temporarily unavailable', { status: 503 }); });
+  if (path === '/openapi.json') return openApi();
+  if (path === '/api/v1/trips') return tripsV1(request, url, env).catch((e) => { console.error('API chuyến lỗi', e); return Response.json({ ok: false, error: 'server_error' }, { status: 500 }); });
+  if (path === '/api/v1/bookings') return bookingsV1(request, env, ctx);
 
   const moved = (request.method === 'GET' || request.method === 'HEAD') && (oldSiteUrl(path) || legacyUrl(path));
   if (moved) return new Response(null, { status: 301, headers: { location: moved + url.search } });

@@ -10,6 +10,7 @@ import { cityName, hueSide } from '../i18n/ui.js';
 import { t, fill, fillText, contacts } from '../i18n/t';
 import { contactHref } from '../shared/contact.js';
 import site from '../data/site.json';
+import { quickFaq, quickFaqHtml, faqJsonLd } from '../shared/quickfacts.js';
 interface Props { lang: string; route: Route }
 const { lang, route } = Astro.props;
 const c = t(lang);
@@ -27,6 +28,9 @@ const jsonLd = routeJsonLd({
   siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
   currency: site.currency, pageUrl: pageUrlAbs, routeLabel: fillText(r.crumb, lang, vars), fromName: from, toName: to, trips: list,
 });
+// Câu hỏi nhanh (mất bao lâu, giá bao nhiêu): bản build chỉ có thời gian tuyến; Worker điền số liệu ngày đang xem
+const quick = quickFaq({ trips: [], route, fromName: from, toName: to, date: null, lang });
+if (quick.length) jsonLd.push(faqJsonLd(quick, lang));
 const b = c.book;
 const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
 ---
@@ -63,6 +67,11 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
     {side && <p class="hue-door-note">{side === 'pick' ? r.hueTransferPick : r.hueTransferDrop}</p>}
 
     <section class="trips" id="trips" data-live="trips" set:html={tripList(list, lang, side)} />
+
+    <section class="route-quick">
+      <h2>{c.home.faqTitle}</h2>
+      <div class="faq" data-live="quick-faq" data-route={route.id} set:html={quickFaqHtml(quick)} />
+    </section>
 
     <section class="prose route-about">
       <h2>{fillText(r.aboutTitle, lang, vars)}</h2>

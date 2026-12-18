@@ -6,6 +6,7 @@ import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
 import { listHtml, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
+import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
 import en from '../src/i18n/content/en.json';
 import vi from '../src/i18n/content/vi.json';
 import fr from '../src/i18n/content/fr.json';
@@ -76,6 +77,34 @@ export function faqFor(faqs, lang) {
 
 const faqHtml = (items, openFirst) =>
   items.map((f, i) => `<details${openFirst && i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a).replace(/\n/g, '<br>')}</p></details>`).join('');
+
+// Câu hỏi thường gặp trong bản tĩnh (src/i18n/content) dạng chữ trơn cho dữ liệu có cấu trúc, khi D1 chưa có bảng faqs
+const siteNameOf = (lang) => (lang === 'vi' ? site.nameVi : site.name);
+export function plainFaq(c, lang, cts) {
+  const fillPlain = (str) => String(str ?? '').replace(/\{([a-z]+)(?::([a-z0-9-]+))?\}/g, (m, k, arg) => {
+    switch (k) {
+      case 'site': return siteNameOf(lang);
+      case 'domain': return new URL(site.url).host;
+      case 'hotline': case 'phone': return cts.hotline || '';
+      case 'whatsapp': return 'WhatsApp';
+      case 'zalo': return 'Zalo';
+      case 'telegram': return 'Telegram';
+      case 'url': return site.url + pageUrl(arg, lang);
+      default: return m;
+    }
+  }).replace(/<[^>]+>/g, '');
+  return (c.faq || []).map((f) => ({ q: fillPlain(f[0]), a: fillPlain(f[1]) }));
+}
+
+// Câu hỏi nhanh có số liệu (mất bao lâu, giá bao nhiêu) của một chiều theo ngày đang xem
+export function quickOf(live, id, trips, date, lang) {
+  const r = live.routes.get(id);
+  if (!r) return [];
+  return quickFaq({
+    trips, route: { distanceKm: r.distance_km, durationMinutes: r.duration_minutes },
+    fromName: cityName(r.from_city, r.from_name, lang), toName: cityName(r.to_city, r.to_name, lang), date, lang,
+  });
+}
 
 export function langOfPath(pathname) {
   const info = parsePath(pathname);
@@ -150,10 +179,33 @@ export function rewrite(response, live, pathname, opts = {}) {
   const faqs = live.faqs ? faqFor(live.faqs, lang) : null;
   if (faqs && faqs.length) {
     rw = rw.on('[data-live="faq"]', { element(el) { el.setInnerContent(faqHtml(faqs, key === 'home'), { html: true }); } });
-    if (key === 'faq') {
-      const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-      rw = rw.on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(ld), { html: true }); } });
+  }
+
+  // Câu hỏi nhanh có số liệu thật của ngày đang xem (trang chủ, Hỏi đáp: mọi chiều; trang chiều xe: chiều đó)
+  const day = opts.date || null;
+  const quickFor = (id) => quickOf(live, id, allOf(id), sched ? day : null, lang);
+  const routeIds = [...live.routes.keys()].sort((a, b) => (site.featuredRoutes.indexOf(a) + 1 || 99) - (site.featuredRoutes.indexOf(b) + 1 || 99));
+  rw = rw.on('[data-live="quick-faq"]', {
+    element(el) {
+      const id = el.getAttribute('data-route');
+      const items = id ? (live.routes.has(id) ? quickFor(id) : []) : routeIds.flatMap(quickFor);
+      if (items.length) el.setInnerContent(quickFaqHtml(items), { html: true });
+    },
+  });
+  if (key === 'home' || key === 'faq') {
+    const items = [...routeIds.flatMap(quickFor), ...(faqs && faqs.length ? faqs : plainFaq(c, lang, cts))];
+    let ld = faqJsonLd(items, lang);
+    if (key === 'home') {
+      const homeUrl = site.url + pageUrl('home', lang);
+      const routesLd = routeIds.map((id) => {
+        const r = live.routes.get(id);
+        return { name: `${cityName(r.from_city, r.from_name, lang)} → ${cityName(r.to_city, r.to_name, lang)}`, url: site.url + pageUrl('route', lang, id),
+          stats: routeStats(allOf(id), { distanceKm: r.distance_km, durationMinutes: r.duration_minutes }) };
+      });
+      const areas = [...new Set(routeIds.flatMap((id) => { const r = live.routes.get(id); return [cityName(r.from_city, r.from_name, lang), cityName(r.to_city, r.to_name, lang)]; }))];
+      ld = [...siteJsonLd({ lang, name: siteNameOf(lang), homeUrl, contacts: cts, routes: routesLd, areas }), ld];
     }
+    rw = rw.on('script#page-jsonld', { element(el) { el.setInnerContent(jsonForScript(ld), { html: true }); } });
   }
 
   if (route) {
@@ -162,10 +214,12 @@ export function rewrite(response, live, pathname, opts = {}) {
     const side = hueSide(route.from_city, route.to_city);
     const description = routeDescription({ fromName: from, toName: to, trips, distanceKm: route.distance_km, durationMinutes: route.duration_minutes, lang, side });
     const label = c.route.crumb.replace('{from}', from).replace('{to}', to);
-    const jsonLd = routeJsonLd({
+    const jsonLd = [...routeJsonLd({
       siteUrl: site.url, homeUrl: pageUrl('home', lang), routesUrl: pageUrl('routes', lang), homeLabel: c.nav.home, routesLabel: c.nav.routes,
-      currency: site.currency, pageUrl: page, routeLabel: label, fromName: from, toName: to, trips,
-    });
+      currency: site.currency, pageUrl: page, routeLabel: label, fromName: from, toName: to, trips: shown,
+    })];
+    const quick = quickFor(routeId);
+    if (quick.length) jsonLd.push(faqJsonLd(quick, lang));
     rw = rw
       .on('[data-live="trips"]', { element(el) { el.setInnerContent(dayOf(routeId) ? listHtml(dayOf(routeId), lang, side) : tripList(trips, lang, side), { html: true }); } })
       .on('[data-live="op-options"]', { element(el) { el.setInnerContent(filterOptions(shown, 'operatorId', 'operatorName', lang), { html: true }); } })
