@@ -2,12 +2,12 @@
 huephongnhabus.com (15 ngay toi, moi ngay mot file, ca hai chieu trong mot file).
 
 Dat file nay trong /root/tao_klook, canh vexere.py, tao_json.py, cap_nhat.py. Khong sua file nao cua
-job Klook. Chay: cd /root/tao_klook && KLOOK_OUT_DIR=/var/www/klook python3 huephongnha.py
-(KLOOK_OUT_DIR phai giong cron cua cap_nhat.py: nginx phuc vu /var/www/klook. Thieu bien nay thi file
-ghi vao /root/thongke/web/klook va trang khong thay.)
+job Klook. Chay: cd /root/tao_klook && python3 huephongnha.py
+(Mac dinh ghi vao /var/www/klook, thu muc nginx phuc vu, giong cron cua cap_nhat.py. Dat KLOOK_OUT_DIR
+neu muon thu muc khac.)
 Cron 6 tieng mot lan, dung chung khoa /tmp/klook.lock voi cap_nhat.py de hai job khong goi VeXeRe cung luc:
 5 */6 * * * cd /root/tao_klook && KLOOK_OUT_DIR=/var/www/klook flock -w 600 /tmp/klook.lock /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
-Lay het 15 ngay mot lan (vd. lan dau): KLOOK_OUT_DIR=/var/www/klook python3 huephongnha.py --all
+Lay het 15 ngay mot lan (vd. lan dau): python3 huephongnha.py --all
 
 Dung chung voi job Klook (cap_nhat.py):
 - Token: units/token.json (dung lai den khi con duoi 3 phut; lay moi thi ghi lai cho ca hai job).
@@ -28,6 +28,7 @@ ten). Chieu nao cua ngay nao loi thi giu du lieu cu cua chieu do. Xoa file cua n
 Ma thoat: 0 on (hoac dang nghi vi bi chan), 1 co loi.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -35,6 +36,8 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 sys.dont_write_bytecode = True
+# Thu muc nginx phuc vu (giong cron cua cap_nhat.py). Dat truoc khi import tao_json vi OUT_DIR doc luc import.
+os.environ.setdefault("KLOOK_OUT_DIR", "/var/www/klook")
 import cap_nhat
 import tao_json as t
 import vexere
