@@ -120,9 +120,9 @@
     "lead": "Choose your direction to see today's departures."
   },
   "route": {
-    "title": "{from} to {to} Sleeper Bus and VIP Cabin Fares",
+    "title": "{from} to {to} Bus: Times, Fares and Tickets",
     "crumb": "Bus {from} to {to}",
-    "h1": "{from} to {to} sleeper bus",
+    "h1": "{from} to {to} bus",
     "lead": "Daily sleeper buses and limousines. Choose a bus and tap Book to send your request, or reserve by WhatsApp, Telegram, Zalo or phone.",
     "tabs": "Choose direction",
     "distance": "Distance",

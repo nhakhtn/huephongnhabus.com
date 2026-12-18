@@ -120,7 +120,7 @@
     "lead": "Escolha o sentido para ver as saídas de hoje."
   },
   "route": {
-    "title": "Ônibus leito e cabine VIP {from} – {to}: preços",
+    "title": "Ônibus {from} – {to}: horários, preços e passagens",
     "crumb": "Ônibus {from} – {to}",
     "h1": "Ônibus de {from} para {to}",
     "lead": "Saídas diárias. Escolha um ônibus e toque em Reservar para enviar seu pedido, ou reserve por telefone, WhatsApp, Telegram ou Zalo.",

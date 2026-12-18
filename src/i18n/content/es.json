@@ -120,7 +120,7 @@
     "lead": "Elige tu sentido para ver las salidas de hoy."
   },
   "route": {
-    "title": "Autobús cama y cabina VIP {from} – {to}: precios",
+    "title": "Autobús {from} – {to}: horarios, precios y billetes",
     "crumb": "Autobús {from} – {to}",
     "h1": "Autobús de {from} a {to}",
     "lead": "Salidas diarias. Elige un autobús y toca Reservar para enviar tu solicitud, o reserva por teléfono, WhatsApp, Telegram o Zalo.",

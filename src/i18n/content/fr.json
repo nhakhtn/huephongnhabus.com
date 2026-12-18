@@ -120,7 +120,7 @@
     "lead": "Choisissez votre sens pour voir les départs du jour."
   },
   "route": {
-    "title": "Bus couchette et cabine VIP {from} – {to} : prix",
+    "title": "Bus {from} – {to} : horaires, prix et billets",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus de {from} à {to}",
     "lead": "Départs quotidiens. Choisissez un bus et touchez Réserver pour envoyer votre demande, ou réservez par téléphone, WhatsApp, Telegram ou Zalo.",

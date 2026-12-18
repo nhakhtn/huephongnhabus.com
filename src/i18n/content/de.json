@@ -120,7 +120,7 @@
     "lead": "Wählen Sie Ihre Richtung, um die heutigen Abfahrten zu sehen."
   },
   "route": {
-    "title": "Schlafbus und VIP-Kabine {from} – {to}: Preise",
+    "title": "Bus {from} – {to}: Fahrplan, Preise und Tickets",
     "crumb": "Bus {from} – {to}",
     "h1": "Bus von {from} nach {to}",
     "lead": "Tägliche Abfahrten. Wählen Sie einen Bus und tippen Sie auf Buchen, um Ihre Anfrage zu senden, oder reservieren Sie per Telefon, WhatsApp, Telegram oder Zalo.",

@@ -120,7 +120,7 @@
     "lead": "방향을 고르면 오늘의 운행 편이 나옵니다."
   },
   "route": {
-    "title": "{from} – {to} 슬리핑 버스 (VIP 캐빈): 시간표와 요금",
+    "title": "{from} – {to} 버스: 시간표, 요금, 예약",
     "crumb": "{from} – {to} 버스",
     "h1": "{from}에서 {to}로 가는 버스",
     "lead": "매일 운행합니다. 버스를 고르고 예약을 눌러 신청하거나, 전화, WhatsApp, Telegram, Zalo로 예약하세요.",

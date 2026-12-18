@@ -120,7 +120,7 @@
     "lead": "选择方向，查看今天的班次。"
   },
   "route": {
-    "title": "{from} – {to} 卧铺巴士（VIP包厢）：班次与票价",
+    "title": "{from} – {to} 巴士：时刻表、票价与订票",
     "crumb": "{from} – {to} 巴士",
     "h1": "{from} 到 {to} 的巴士",
     "lead": "每天发车。选择一班车并点击“预订”提交申请，也可以通过电话、WhatsApp、Telegram 或 Zalo 预订。",
