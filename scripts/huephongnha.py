@@ -3,7 +3,8 @@ huephongnhabus.com (15 ngay toi, moi ngay mot file, ca hai chieu trong mot file)
 
 Dat file nay trong /root/tao_klook, canh vexere.py, tao_json.py, cap_nhat.py. Khong sua file nao cua
 job Klook. Chay: cd /root/tao_klook && python3 huephongnha.py
-Cron 2 tieng mot lan: 5 */2 * * * cd /root/tao_klook && /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
+Cron 6 tieng mot lan: 5 */6 * * * cd /root/tao_klook && /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
+Lay het 15 ngay mot lan (vd. lan dau): python3 huephongnha.py --all
 
 Dung chung voi job Klook (cap_nhat.py):
 - Token: units/token.json (dung lai den khi con duoi 3 phut; lay moi thi ghi lai cho ca hai job).
@@ -12,7 +13,12 @@ Dung chung voi job Klook (cap_nhat.py):
 - Gian cach goi 10-12 giay (vexere.make_pacer), 401 thi lay token moi mot lan (vexere.route_get).
 
 Khac job Klook: khong loc nha xe (lay moi nha xe), chi 2 chieu Hue <-> Phong Nha.
-Moi luot khoang 30 luot goi (15 ngay x 2 chieu), mat chung 6 phut.
+Lich lay (moi luot cach nhau 6 tieng, slot = unix_time // 21600):
+- 3 ngay gan nhat (hom nay + 2): luot nao cung lay.
+- 4 ngay tiep (ngay thu 4-7): 2 luot lay 1 lan (12 tieng), khi so thu tu ngay % 2 == slot % 2.
+- 8 ngay sau (ngay thu 8-15): 4 luot lay 1 lan (1 ngay), khi so thu tu ngay % 4 == slot % 4.
+Chia nhu vay moi luot lay dung 3 + 2 + 2 = 7 ngay x 2 chieu = 14 luot goi (khoang 3 phut).
+Ngay nao chua co file thi lay luon, khong cho lich. File cua ngay khong toi luot thi de nguyen.
 
 Ghi vao cung thu muc voi klook_DD-MM-YYYY.json (tao_json.OUT_DIR), ghi tron tung file (.tmp roi doi
 ten). Chieu nao cua ngay nao loi thi giu du lieu cu cua chieu do. Xoa file cua nhung ngay da qua.
@@ -37,6 +43,8 @@ DIRECTIONS = [
 ]
 DAYS = 15                   # hom nay + 14 ngay
 MAX_PAGES = 5
+SLOT_SEC = 6 * 3600         # mot luot cron
+NEAR_DAYS, MID_DAYS = 3, 7  # ngay 0-2 luot nao cung lay; 3-6 cach 2 luot; 7-14 cach 4 luot
 PREFIX = "huephongnhabus_"
 DATED_FILE = re.compile(r"^huephongnhabus_(\d{2}-\d{2}-\d{4})\.json$")
 VERSION = 1
@@ -181,6 +189,21 @@ def delete_old(today):
             continue
 
 
+def due_dates(dates, slot, all_days=False):
+    """Nhung ngay can lay o luot nay (xem lich o dau file)."""
+    due = []
+    for k, date_iso in enumerate(dates):
+        ordinal = datetime.fromisoformat(date_iso).toordinal()
+        if all_days or k < NEAR_DAYS or not day_path(date_iso).exists():
+            due.append(date_iso)
+        elif k < MID_DAYS:
+            if ordinal % 2 == slot % 2:
+                due.append(date_iso)
+        elif ordinal % 4 == slot % 4:
+            due.append(date_iso)
+    return due
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     started = time.monotonic()
@@ -189,6 +212,8 @@ def main():
     t.OUT_DIR.mkdir(parents=True, exist_ok=True)
     cap_nhat.UNITS_DIR.mkdir(parents=True, exist_ok=True)
     delete_old(today)
+    slot = int(time.time()) // SLOT_SEC
+    due = due_dates(dates, slot, all_days="--all" in sys.argv[1:])
 
     try:
         until = json.loads(cap_nhat.COOLDOWN_FILE.read_text(encoding="utf-8"))["until"]
@@ -210,7 +235,7 @@ def main():
     pace = vexere.make_pacer(vexere.REQUEST_DELAY_SEC)
 
     errors, written, trips_total, stop = [], 0, 0, False
-    for date_iso in dates:
+    for date_iso in due:
         if stop:
             break
         old = load_old(date_iso)
@@ -267,7 +292,8 @@ def main():
     if box["token"] != token or fresh:
         t.write_json(cap_nhat.TOKEN_FILE, {"token": box["token"], "at": time.time()})
 
-    log(f"Ghi {written}/{len(dates)} file {PREFIX}*.json, {trips_total} chuyen, "
+    log(f"Luot {slot % 4 + 1}/4: lay {len(due)}/{len(dates)} ngay ({len(due) * len(DIRECTIONS)} luot goi), "
+        f"ghi {written}/{len(due)} file {PREFIX}*.json, {trips_total} chuyen, "
         f"{time.monotonic() - started:.0f} giay" + (f". Loi: {'; '.join(errors)}" if errors else ""))
     return 1 if errors or not written else 0
 

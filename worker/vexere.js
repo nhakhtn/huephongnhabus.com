@@ -2,7 +2,7 @@
 // Chưa hiện trên trang khách; xem và cập nhật bằng tay ở /admin/vexere/.
 //
 // Vexere chặn IP Cloudflare, nên trang không gọi Vexere. Job trên VPS (scripts/huephongnha.py, chạy
-// trong /root/tao_klook cùng job Klook) lấy chuyến 2 tiếng một lần và ghi mỗi ngày một file:
+// trong /root/tao_klook cùng job Klook) lấy chuyến 6 tiếng một lần (ngày gần lấy dày hơn ngày xa) và ghi mỗi ngày một file:
 //   https://klook.nicesupport.net/klook/huephongnhabus_DD-MM-YYYY.json   (15 ngày tới)
 // Cron ở đây mỗi giờ tải 15 file đó về. Chiều nào của ngày nào chưa đổi (cùng fetched_at) thì bỏ qua.
 // File chưa có (404) thì bỏ qua ngày đó, giữ dữ liệu cũ.
@@ -13,7 +13,9 @@ const FEED_BASE = 'https://klook.nicesupport.net/klook/huephongnhabus_';
 const DAYS = 15;             // số ngày đọc, tính cả hôm nay (khớp DAYS trong huephongnha.py)
 const TZ = 7;
 const LOCK_MS = 5 * 60 * 1000;
-const STALE_HOURS = 6;       // dữ liệu VPS cũ hơn chừng này thì báo
+// VPS chạy 6 tiếng một lần: ngày 0-2 lấy mỗi lượt, ngày 3-6 cách 12 tiếng, ngày 7-14 mỗi ngày một lần.
+// Dữ liệu cũ hơn hạn của nhóm ngày đó (cộng thêm 2 tiếng) thì báo.
+const staleHours = (offset) => (offset < 3 ? 8 : offset < 7 ? 14 : 26);
 const MAX_TRIPS_PER_DAY = 500;
 const FEED_VERSION = 1;
 
@@ -53,7 +55,7 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
         return { date, error: String(err?.message || err) };
       }
     }));
-    for (const f of files) {
+    for (const [offset, f] of files.entries()) {
       if (f.status === 404) { result.missing.push(f.date); continue; }
       if (f.error) { result.ok = false; result.errors.push(`${f.date}: ${f.error}`); continue; }
       result.files++;
@@ -62,7 +64,7 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
         if (!c) continue;
         const fetchedAt = toInt(c.fetched_at) || 0;
         const seenKey = `${route.dir}|${f.date}`;
-        if (Date.now() / 1000 - fetchedAt > STALE_HOURS * 3600) stale.push(`${route.label} ${f.date}`);
+        if (Date.now() / 1000 - fetchedAt > staleHours(offset) * 3600) stale.push(`${route.label} ${f.date}`);
         if (!opts.force && seen[seenKey] === fetchedAt) { result.unchanged++; continue; }
         const trips = parseTrips(c.trips, route.dir, f.date);
         await saveDay(env.DB, route.dir, f.date, trips, runId, fetchedAt);
@@ -77,7 +79,7 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
     } else if (result.missing.length) {
       result.warnings.push(`Chưa có file cho ${result.missing.length} ngày: ${result.missing.join(', ')}`);
     }
-    if (stale.length) result.warnings.push(`Dữ liệu VPS cũ hơn ${STALE_HOURS} giờ: ${stale.slice(0, 4).join(', ')}${stale.length > 4 ? '…' : ''}`);
+    if (stale.length) result.warnings.push(`Dữ liệu VPS cũ hơn lịch lấy: ${stale.slice(0, 4).join(', ')}${stale.length > 4 ? '…' : ''}`);
   } catch (err) {
     result.ok = false;
     result.errors.push(String(err?.message || err));
@@ -235,7 +237,7 @@ export async function vexereAdmin(env, url) {
   const error = msg === 'ran' && last && !last.ok ? `Lần cập nhật vừa rồi có lỗi: ${last.message || 'không rõ'}` : (msg === 'busy' ? 'Một lần cập nhật khác đang chạy. Thử lại sau vài phút.' : '');
 
   const body = `<h1>Chuyến từ Vexere</h1>
-<p class="muted">Job trên VPS lấy chuyến mọi nhà xe 2 tiếng một lần, ghi mỗi ngày một file. Trang đọc các file đó mỗi giờ, ${DAYS} ngày tới, cả hai chiều. Chưa hiện trên trang khách.</p>
+<p class="muted">Job trên VPS lấy chuyến mọi nhà xe 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file. Trang đọc các file đó mỗi giờ, ${DAYS} ngày tới, cả hai chiều. Chưa hiện trên trang khách.</p>
 <div class="card"><div class="row" style="justify-content:space-between">
 <div>${last ? `Lần gần nhất: <b>${esc(vnTime(last.started_at))}</b> (${esc(howRan(last.trigger))}) · ${last.ok ? '<span class="badge">ổn</span>' : '<span class="badge off" style="color:#b91c1c">lỗi</span>'} · lưu ${last.trips_saved} chuyến` : 'Chưa chạy lần nào.'}</div>
 <form class="inline" method="post" action="/admin/vexere/cap-nhat" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Đang đọc file từ VPS...'"><button class="btn btn-p">Cập nhật ngay</button></form>
