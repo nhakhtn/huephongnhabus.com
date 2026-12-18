@@ -75,7 +75,7 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
     await saveSeen(env.DB, seen, dates[0]);
     if (result.missing.length === dates.length) {
       result.ok = false;
-      result.errors.push('Chưa có file nào trên VPS. Kiểm tra job huephongnha.py trên VPS đã chạy chưa.');
+      result.errors.push(await diagnoseMissing(dates, files[0]));
     } else if (result.missing.length) {
       result.warnings.push(`Chưa có file cho ${result.missing.length} ngày: ${result.missing.join(', ')}`);
     }
@@ -92,16 +92,36 @@ export async function runVexereUpdate(env, trigger, opts = {}) {
   return result;
 }
 
+const serverOf = (res) => [res.headers.get('server') || 'không rõ server', res.headers.get('cf-ray') ? 'qua Cloudflare' : '']
+  .filter(Boolean).join(', ');
+
+/** Khi không thấy file nào: thử file klook_ cùng thư mục để biết thư mục có đọc được không. */
+async function diagnoseMissing(dates, first) {
+  const tried = `${feedUrl(dates[0])} trả HTTP 404 (${first.server})`;
+  const klookUrls = dates.slice(0, 3).map((d) => feedUrl(d).replace('huephongnhabus_', 'klook_'));
+  const checks = await Promise.all(klookUrls.map(async (u) => {
+    try {
+      const r = await fetch(`${u}?v=${Date.now()}`, { cf: { cacheTtl: 0 } });
+      await r.body?.cancel();
+      return `${u.split('/').pop()} HTTP ${r.status}`;
+    } catch (err) { return `${u.split('/').pop()} lỗi ${String(err?.message || err)}`; }
+  }));
+  const anyOk = checks.some((c) => / HTTP 200$/.test(c));
+  return `Không thấy file nào trên VPS: ${tried}. Cùng thư mục: ${checks.join(', ')}.`
+    + (anyOk ? ' File klook_ đọc được, nên file huephongnhabus_ đang nằm ở thư mục khác thư mục nginx phục vụ (xem biến KLOOK_OUT_DIR).'
+      : ' File klook_ cũng không đọc được, nên Worker không vào được thư mục này (đường dẫn hoặc server chặn).');
+}
+
 /** Tải một file ngày. Trả { status: 404 } nếu chưa có, { status: 200, data } nếu đọc được, ném lỗi nếu khác. */
 async function fetchFeed(date) {
   const res = await fetch(`${feedUrl(date)}?v=${Date.now()}`, {
     headers: { accept: 'application/json', 'user-agent': 'huephongnhabus-worker' },
     cf: { cacheTtl: 0, cacheEverything: false },
   });
-  if (res.status === 404) { await res.body?.cancel(); return { status: 404 }; }
+  if (res.status === 404) { await res.body?.cancel(); return { status: 404, server: serverOf(res) }; }
   if (!res.ok) {
     const text = (await res.text()).replace(/\s+/g, ' ').slice(0, 160);
-    throw new Error(`VPS trả HTTP ${res.status}${text ? `: ${text}` : ''}`);
+    throw new Error(`${feedUrl(date)} trả HTTP ${res.status} (${serverOf(res)})${text ? `: ${text}` : ''}`);
   }
   let data;
   try { data = await res.json(); } catch { throw new Error('File không phải JSON hợp lệ'); }
