@@ -26,9 +26,9 @@
     }
   ],
 
-  // Không dùng cron: Vexere chặn IP Cloudflare ở trang chủ, nên VPS lấy token 2 tiếng một lần và gửi lên
-  // /api/vexere/token, trang lấy chuyến ngay lúc đó (worker/vexere.js). Danh sách rỗng để gỡ cron cũ.
-  "triggers": { "crons": [] },
+  // Mỗi giờ phút 20: đọc file chuyến Vexere do job trên VPS ghi (worker/vexere.js). Job VPS chạy 2 tiếng
+  // một lần; file nào chưa đổi thì bỏ qua, nên chạy mỗi giờ không tốn ghi D1.
+  "triggers": { "crons": ["20 * * * *"] },
 
   // Kho ảnh R2
   "r2_buckets": [

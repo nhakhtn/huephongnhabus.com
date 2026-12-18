@@ -1,0 +1,280 @@
+"""Lay chuyen Hue <-> Phong Nha cua MOI nha xe tren VeXeRe, ghi huephongnhabus_DD-MM-YYYY.json cho
+huephongnhabus.com (15 ngay toi, moi ngay mot file, ca hai chieu trong mot file).
+
+Dat file nay trong /root/tao_klook, canh vexere.py, tao_json.py, cap_nhat.py. Khong sua file nao cua
+job Klook. Chay: cd /root/tao_klook && python3 huephongnha.py
+Cron 2 tieng mot lan: 5 */2 * * * cd /root/tao_klook && /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
+
+Dung chung voi job Klook (cap_nhat.py):
+- Token: units/token.json (dung lai den khi con duoi 3 phut; lay moi thi ghi lai cho ca hai job).
+- Bi chan: units/cooldown.json. Dang nghi thi luot nay khong goi VeXeRe; bi chan thi ghi cooldown
+  de job Klook cung nghi.
+- Gian cach goi 10-12 giay (vexere.make_pacer), 401 thi lay token moi mot lan (vexere.route_get).
+
+Khac job Klook: khong loc nha xe (lay moi nha xe), chi 2 chieu Hue <-> Phong Nha.
+Moi luot khoang 30 luot goi (15 ngay x 2 chieu), mat chung 6 phut.
+
+Ghi vao cung thu muc voi klook_DD-MM-YYYY.json (tao_json.OUT_DIR), ghi tron tung file (.tmp roi doi
+ten). Chieu nao cua ngay nao loi thi giu du lieu cu cua chieu do. Xoa file cua nhung ngay da qua.
+Ma thoat: 0 on (hoac dang nghi vi bi chan), 1 co loi.
+"""
+import json
+import re
+import sys
+import time
+import urllib.parse
+from datetime import datetime, timedelta, timezone
+
+sys.dont_write_bytecode = True
+import cap_nhat
+import tao_json as t
+import vexere
+
+HUE, PHONG_NHA = 57, 114261
+DIRECTIONS = [
+    {"dir": "hue-phongnha", "label": "Huế → Phong Nha", "from": HUE, "to": PHONG_NHA},
+    {"dir": "phongnha-hue", "label": "Phong Nha → Huế", "from": PHONG_NHA, "to": HUE},
+]
+DAYS = 15                   # hom nay + 14 ngay
+MAX_PAGES = 5
+PREFIX = "huephongnhabus_"
+DATED_FILE = re.compile(r"^huephongnhabus_(\d{2}-\d{2}-\d{4})\.json$")
+VERSION = 1
+
+
+def log(message):
+    print(f"{datetime.now():%Y-%m-%d %H:%M:%S} [huephongnha] {message}", flush=True)
+
+
+def route_url(from_city, to_city, date_iso, page):
+    """Giong vexere.build_route_url nhung KHONG loc nha xe."""
+    query = {
+        "filter[from]": from_city,
+        "filter[to]": to_city,
+        "filter[date]": vexere.filter_date(date_iso),
+        "filter[available_seat][min]": 0,
+        "filter[available_seat][max]": 50,
+        "filter[fare][min]": 0,
+        "filter[fare][max]": 2000000,
+        "page": page,
+        "pagesize": vexere.PAGE_SIZE,
+    }
+    return vexere.ROUTE_API + "?" + urllib.parse.urlencode(query, safe="")
+
+
+def fetch_day(direction, date_iso, box, pace):
+    items, page = [], 1
+    while True:
+        data = vexere.route_get(route_url(direction["from"], direction["to"], date_iso, page), box, pace)
+        items += data.get("data") or []
+        if page >= (data.get("total_pages", 1) or 1) or page >= MAX_PAGES:
+            return items
+        page += 1
+
+
+def first(*values):
+    for v in values:
+        if v not in (None, ""):
+            return v
+    return None
+
+
+def lowest_fare(group):
+    fares = [f for f in (group or {}).get("fare") or [] if isinstance(f, (int, float)) and f > 0]
+    return int(min(fares)) if fares else None
+
+
+def hhmm(value):
+    """'2026-12-20T07:30...' hoac '07:30:00' -> '07:30'."""
+    if not value:
+        return None
+    s = str(value)
+    if "T" in s:
+        s = s.split("T", 1)[1]
+    return s[:5] if len(s) >= 5 and s[2] == ":" else None
+
+
+def as_dict(v):
+    return v if isinstance(v, dict) else {}
+
+
+def reduce_item(item):
+    """Mot chuyen VeXeRe -> cac chuyen gon cho trang web (moi lich chay mot dong).
+    Chua chac ten truong nha xe va gia, nen lay nhieu cho va giu them vai truong goc."""
+    r = as_dict(item.get("route"))
+    company = as_dict(first(item.get("company"), r.get("company")))
+    groups = as_dict(as_dict(item.get("available_seat_info")).get("seat_group"))
+    seat_groups = {}
+    for name, g in groups.items():
+        g = as_dict(g)
+        seat_groups[name] = {"con": int(g.get("total_available_seat") or 0), "gia": lowest_fare(g)}
+    open_prices = [g["gia"] for g in seat_groups.values() if g["gia"] and g["con"] > 0]
+    any_prices = [g["gia"] for g in seat_groups.values() if g["gia"]]
+    schedules = [as_dict(s) for s in r.get("schedules") or []] or [{}]
+    out = []
+    for si, s in enumerate(schedules):
+        fare = as_dict(s.get("fare"))
+        seats = s.get("available_seats")
+        pickup = str(s.get("pickup_date") or "")
+        dep = hhmm(pickup) or (f"{int(s['hour']):02d}:{int(s.get('minute') or 0):02d}" if s.get("hour") not in (None, "") else hhmm(r.get("departure_time")))
+        price = first(min(open_prices) if open_prices else None, fare.get("discount"), fare.get("final"),
+                      fare.get("price"), fare.get("original"), min(any_prices) if any_prices else None)
+        key = str(first(item.get("idIndex"), f"{r.get('id')}|{r.get('departure_date', '')[:10]}|{r.get('departure_time')}"))
+        if len(schedules) > 1:
+            key += f"#{si}"
+        out.append({
+            "key": key,
+            "nha_xe": first(company.get("name"), company.get("label"), item.get("company_name"), r.get("company_name")),
+            "nha_xe_id": first(company.get("id"), item.get("company_id"), r.get("company_id")),
+            "tuyen_id": r.get("id"),
+            "tuyen": r.get("name"),
+            "ngay_di": (pickup[:10] or str(r.get("departure_date") or "")[:10]) or None,
+            "gio_di": dep,
+            "gio_den": first(hhmm(s.get("arrival_date")), hhmm(s.get("arrival_time")), hhmm(r.get("arrival_time"))),
+            "gio_xuat_ben": hhmm(r.get("departure_time")),
+            "diem_don": as_dict(r.get("from")).get("name"),
+            "diem_tra": as_dict(r.get("to")).get("name"),
+            "loai_xe": s.get("vehicle_type"),
+            "gia": price,
+            "gia_goc": first(fare.get("original"), max(any_prices) if any_prices else None),
+            "con_cho": seats if isinstance(seats, int) else None,
+            "tong_cho": s.get("total_seats") or None,
+            "goi_dat_ve": s.get("config") == "CALLING",
+            "hang_ghe": seat_groups,
+        })
+    return out
+
+
+def sample_raw(item):
+    """Mot chuyen goc rut gon de xem ten truong (bo mang dai)."""
+    def trim(v, depth=0):
+        if isinstance(v, dict):
+            return {k: trim(x, depth + 1) for k, x in list(v.items())[:40]} if depth < 4 else "{...}"
+        if isinstance(v, list):
+            return [trim(x, depth + 1) for x in v[:3]] if depth < 4 else "[...]"
+        if isinstance(v, str) and len(v) > 200:
+            return v[:200] + "..."
+        return v
+    return trim(item)
+
+
+def day_path(date_iso):
+    return t.OUT_DIR / f"{PREFIX}{datetime.fromisoformat(date_iso):%d-%m-%Y}.json"
+
+
+def load_old(date_iso):
+    try:
+        data = json.loads(day_path(date_iso).read_text(encoding="utf-8"))
+        return {d["dir"]: d for d in data.get("chieu", [])} if data.get("version") == VERSION else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def delete_old(today):
+    for path in t.OUT_DIR.glob(PREFIX + "*.json"):
+        match = DATED_FILE.match(path.name)
+        try:
+            if match and datetime.strptime(match[1], "%d-%m-%Y").date() < today:
+                path.unlink()
+                log(f"Da xoa {path.name}")
+        except (ValueError, OSError):
+            continue
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    started = time.monotonic()
+    today = datetime.now(timezone(timedelta(hours=vexere.UTC_OFFSET_HOURS))).date()
+    dates = [(today + timedelta(days=k)).isoformat() for k in range(DAYS)]
+    t.OUT_DIR.mkdir(parents=True, exist_ok=True)
+    cap_nhat.UNITS_DIR.mkdir(parents=True, exist_ok=True)
+    delete_old(today)
+
+    try:
+        until = json.loads(cap_nhat.COOLDOWN_FILE.read_text(encoding="utf-8"))["until"]
+        if time.time() < until:
+            log(f"Dang nghi vi bi chan den {datetime.fromtimestamp(until):%H:%M}, khong goi VeXeRe")
+            return 0
+    except (OSError, ValueError, KeyError):
+        pass
+
+    try:
+        token, fresh = cap_nhat.load_token()
+    except vexere.TokenStale as e:
+        log(f"TOKEN CU: {e}. Bo qua luot nay")
+        return 1
+    except Exception as e:
+        log(f"Khong lay duoc token: {e!r}")
+        return 1
+    box = {"token": token}
+    pace = vexere.make_pacer(vexere.REQUEST_DELAY_SEC)
+
+    errors, written, trips_total, stop = [], 0, 0, False
+    for date_iso in dates:
+        if stop:
+            break
+        old = load_old(date_iso)
+        chieu, fresh_dirs, day_errors, sample = [], 0, [], None
+        for direction in DIRECTIONS:
+            try:
+                items = fetch_day(direction, date_iso, box, pace)
+            except vexere.Blocked as e:
+                log(f"BI CHAN: {e}. Nghi {cap_nhat.COOLDOWN_SEC // 60} phut (ca job Klook cung nghi)")
+                t.write_json(cap_nhat.COOLDOWN_FILE, {"until": time.time() + cap_nhat.COOLDOWN_SEC})
+                day_errors.append(f"{direction['dir']}: bi chan")
+                stop = True
+            except vexere.TokenStale as e:
+                log(f"TOKEN CU: {e}. Dung luot nay")
+                day_errors.append(f"{direction['dir']}: token cu")
+                stop = True
+            except Exception as e:
+                log(f"LOI {direction['dir']} {date_iso}, giu du lieu cu: {e!r}")
+                day_errors.append(f"{direction['dir']}: {e!r}"[:200])
+            else:
+                if sample is None and items:
+                    sample = sample_raw(items[0])
+                trips = [x for item in items for x in reduce_item(item)]
+                chieu.append({"dir": direction["dir"], "label": direction["label"], "from": direction["from"],
+                              "to": direction["to"], "fetched_at": int(time.time()), "raw_count": len(items),
+                              "trips": trips})
+                fresh_dirs += 1
+                if not stop:
+                    continue
+            if direction["dir"] in old:
+                chieu.append(old[direction["dir"]])
+            if stop:
+                break
+        errors += [f"{date_iso} {e}" for e in day_errors]
+        if not fresh_dirs:
+            continue   # khong lay duoc chieu nao cua ngay nay: giu nguyen file cu
+        # chieu chua lay toi vi dung giua chung thi giu ban cu
+        have = {c["dir"] for c in chieu}
+        chieu += [old[d["dir"]] for d in DIRECTIONS if d["dir"] not in have and d["dir"] in old]
+        data = {
+            "version": VERSION,
+            "ngay": date_iso,
+            "generated_at": int(time.time()),
+            "generated_at_vn": datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
+            "errors": day_errors,
+            "chieu": chieu,
+        }
+        if date_iso == dates[0] and sample is not None:
+            data["mau_goc"] = sample   # mot chuyen goc rut gon, de xem ten truong
+        t.write_json(day_path(date_iso), data)
+        written += 1
+        trips_total += sum(len(c["trips"]) for c in chieu)
+
+    if box["token"] != token or fresh:
+        t.write_json(cap_nhat.TOKEN_FILE, {"token": box["token"], "at": time.time()})
+
+    log(f"Ghi {written}/{len(dates)} file {PREFIX}*.json, {trips_total} chuyen, "
+        f"{time.monotonic() - started:.0f} giay" + (f". Loi: {'; '.join(errors)}" if errors else ""))
+    return 1 if errors or not written else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        log(f"LOI ca lan chay: {e!r}")
+        sys.exit(1)
