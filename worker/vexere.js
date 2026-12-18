@@ -290,15 +290,16 @@ export async function vexereAdmin(env, url) {
 <h2>Số chuyến theo ngày</h2>
 <div class="scroll"><table><tr><th>Ngày</th>${DIRECTIONS.map((d) => `<th>${esc(d.label)}</th>`).join('')}<th>VPS lấy lúc</th></tr>
 ${days.map((day) => {
-    const cells = DIRECTIONS.map((d) => { const c = count(d.dir, day); return `<td><a href="/admin/vexere/?dir=${d.dir}&date=${day}">${c ? `${c.n} chuyến${c.full ? ` (${c.full} hết chỗ)` : ''}` : '–'}</a></td>`; }).join('');
+    const cells = DIRECTIONS.map((d) => { const c = count(d.dir, day); const on = d.dir === dir.dir && day === date;
+      return `<td${on ? ' style="background:#e6f4f2"' : ''}><a href="/admin/vexere/?dir=${d.dir}&date=${day}#chuyen"${on ? ' style="font-weight:700"' : ''}>${c ? `${c.n} chuyến${c.full ? ` (${c.full} hết chỗ)` : ''}` : '–'}</a></td>`; }).join('');
     const at = DIRECTIONS.map((d) => count(d.dir, day)?.at).filter(Boolean).sort()[0];
     return `<tr><td>${esc(day)}</td>${cells}<td class="hint">${esc(at ? vnTime(at) : '–')}</td></tr>`;
   }).join('')}
 </table></div>
 
-<h2>${esc(dir.label)} · ${esc(date)}</h2>
+<h2 id="chuyen">Chuyến ${esc(dir.label)} · ${esc(date)} (${trips.results.length})</h2>
 ${view.estimated ? `<p class="hint">Ngày này ngoài ${DAYS} ngày VPS lấy, nên dùng chuyến của ngày ${esc(view.from_date)} (cùng giờ, nhà xe, giá; ghế chưa rõ).</p>` : ''}
-<form class="inline" method="get" action="/admin/vexere/"><input type="hidden" name="dir" value="${dir.dir}"><input type="date" name="date" value="${esc(date)}" min="${days[0]}"> <button class="btn">Xem ngày</button> <a class="hint" href="/admin/vexere/?dir=${dir.dir}&date=${later}">thử một ngày sau ${DAYS} ngày</a></form>
+<form class="inline" method="get" action="/admin/vexere/#chuyen"><select name="dir">${DIRECTIONS.map((d) => `<option value="${d.dir}"${d.dir === dir.dir ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select><input type="date" name="date" value="${esc(date)}" min="${days[0]}"> <button class="btn">Xem ngày</button> <a class="hint" href="/admin/vexere/?dir=${dir.dir}&date=${later}#chuyen">thử một ngày sau ${DAYS} ngày</a></form>
 <div class="scroll"><table><tr><th>Giờ đi</th><th>Nhà xe</th><th>Đón / trả</th><th>Loại xe</th><th>Giá</th><th>Ghế còn</th></tr>
 ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'available' ? '' : 'off'}"><td><b>${esc(t.dep_time || '–')}</b>${t.arr_time ? ` → ${esc(t.arr_time)}` : ''}</td>
 <td>${esc(t.company_name || '–')}<div class="hint">${esc(t.route_name || '')}</div></td>
