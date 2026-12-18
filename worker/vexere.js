@@ -241,14 +241,30 @@ const howRan = (t) => ({ cron: 'tự động', tay: 'bấm tay' }[t] || t || '�
 // dùng chuyến của ngày xa nhất đó, đổi sang ngày được hỏi: cùng giờ, nhà xe, giá; ghế coi như không rõ
 // (available_seats null) và mỗi chuyến có estimated: true, from_date = ngày lấy dữ liệu.
 // Ngày trong khoảng đã có mà không có chuyến (file thiếu, ngày đã qua) thì trả rỗng, không chép.
+// Vexere có khi trả một chuyến thành nhiều dòng chỉ khác điểm đón (vd "Bến Xe Nguyễn Hoàng" và "Văn Phòng Huế Nguyễn Hoàng").
+// Gộp các dòng cùng nhà xe, giờ đi, giờ đến, loại xe, giá, số ghế, trạng thái, điểm trả thành một dòng; điểm đón ghép bằng " / ".
+function mergeDuplicates(rows) {
+  const byKey = new Map();
+  const out = [];
+  for (const t of rows) {
+    const k = [t.company_id || t.company_name, t.dep_time, t.arr_time, t.vehicle_type, t.price, t.price_original,
+      t.available_seats, t.total_seats, t.status, t.dropoff_name].join('|');
+    const first = byKey.get(k);
+    if (!first) { const copy = { ...t }; byKey.set(k, copy); out.push(copy); continue; }
+    const names = String(first.pickup_name || '').split(' / ').filter(Boolean);
+    if (t.pickup_name && !names.includes(t.pickup_name)) first.pickup_name = [...names, t.pickup_name].join(' / ');
+  }
+  return out;
+}
+
 export async function getVexereTrips(db, dir, date) {
-  const rows = (await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name')
-    .bind(dir, date).all()).results;
+  const rows = mergeDuplicates((await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name, trip_key')
+    .bind(dir, date).all()).results);
   if (rows.length) return { date, from_date: date, estimated: false, trips: rows.map((t) => ({ ...t, estimated: false, from_date: date })) };
   const newest = (await db.prepare('SELECT MAX(travel_date) AS d FROM vexere_trips WHERE direction = ?').bind(dir).first())?.d;
   if (!newest || date <= newest) return { date, from_date: null, estimated: false, trips: [] };
-  const src = (await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name')
-    .bind(dir, newest).all()).results;
+  const src = mergeDuplicates((await db.prepare('SELECT * FROM vexere_trips WHERE direction = ? AND travel_date = ? ORDER BY dep_time, company_name, trip_key')
+    .bind(dir, newest).all()).results);
   return {
     date, from_date: newest, estimated: true,
     trips: src.map((t) => ({
@@ -259,7 +275,7 @@ export async function getVexereTrips(db, dir, date) {
 }
 
 const money = (n) => (n ? `${Number(n).toLocaleString('vi-VN')}đ` : '–');
-const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.estimated ? 'Chưa rõ' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? '–'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
+const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.estimated ? 'Chưa rõ' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? 'chưa rõ'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
 
 export async function vexereAdmin(env, url) {
   const db = env.DB;
