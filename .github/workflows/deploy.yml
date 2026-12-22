@@ -102,6 +102,34 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
 
+      # IndexNow: báo Bing (và các máy tìm kiếm khác dùng IndexNow) những trang mới hoặc đã đổi.
+      # Bản băm các trang của lần deploy trước được giữ trong cache để chỉ gửi trang đổi.
+      # Lỗi ở đây không làm hỏng deploy.
+      - name: Lấy bản băm trang của lần deploy trước (IndexNow)
+        if: env.HAS_SECRETS == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+
+      - name: Báo IndexNow các trang mới hoặc đã đổi
+        if: env.HAS_SECRETS == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          INDEXNOW_KEY: 3107f8aaba9d45518b93b78e55e8d2a6
+        run: node scripts/indexnow.mjs
+
+      - name: Lưu bản băm trang cho lần deploy sau (IndexNow)
+        if: env.HAS_SECRETS == 'true' && hashFiles('.indexnow/manifest.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Đặt mật khẩu trang quản trị
         if: env.HAS_SECRETS == 'true' && env.HAS_ADMIN_PASSWORD == 'true'
         env:
