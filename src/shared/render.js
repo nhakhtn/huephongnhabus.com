@@ -3,6 +3,7 @@
 // - Worker, lúc khách mở trang (dữ liệu thật từ D1)
 // Sửa giao diện thẻ chuyến xe ở đây là đủ cho cả hai. Chữ theo ngôn ngữ nằm trong src/i18n/ui.js.
 import { ui, formatPrice, formatDuration } from '../i18n/ui.js';
+import { bookableOnline } from './booking-window.js';
 export { formatPrice, formatDuration };
 
 export const esc = (v) =>
@@ -14,7 +15,10 @@ export function tripCard(t, lang = 'vi', side = null) {
   const u = ui(lang);
   const door = (s) => (side === s ? `<div class="hue-door small">${esc(s === 'pick' ? u.hotelPick : u.hotelDrop)}</div>` : '');
   const rating = t.rating ? ` <span class="rating">★ ${esc(t.rating)}</span>` : '';
-  return `<article class="trip" data-type="${esc(t.busType)}" data-op="${esc(t.operatorId)}" data-price="${esc(t.price || 0)}" data-dep="${esc(t.departure)}"${t.date ? ` data-date="${esc(t.date)}"` : ''}>
+  // Chuyến chạy quá gần giờ (không đủ giờ làm việc để hỏi chỗ): mời nhắn tin thay cho nút Đặt chỗ
+  const soon = !!t.date && !bookableOnline(t.date, t.departure);
+  const seats = t.seatsLeft != null && t.seatsLeft > 0 ? t.seatsLeft : null;
+  return `<article class="trip${soon ? ' trip-soon' : ''}" data-type="${esc(t.busType)}" data-op="${esc(t.operatorId)}" data-price="${esc(t.price || 0)}" data-dep="${esc(t.departure)}"${t.date ? ` data-date="${esc(t.date)}"` : ''}${seats ? ` data-seats="${seats}"` : ''}>
   <div class="trip-time">
     <div><strong class="big">${esc(t.departure)}</strong><div class="muted small">${esc(t.pickup)}</div>${door('pick')}</div>
     <div class="trip-dur muted small">${esc(formatDuration(t.durationMinutes, lang))}</div>
@@ -27,9 +31,11 @@ export function tripCard(t, lang = 'vi', side = null) {
   </div>
   <div class="trip-buy">
     <div class="price">${esc(t.price ? formatPrice(t.price, lang) : u.contact)}</div>
-    ${t.seatsLeft != null && t.seatsLeft > 0 ? `<div class="seats-left small${t.seatsLeft <= 5 ? ' few' : ''}">${esc(u.seatsLeft(t.seatsLeft))}</div>` : ''}
-    <div class="no-fee small">${esc(u.noFee)}</div>
-    <button type="button" class="btn btn-primary book" data-trip="${esc(t.id)}">${esc(u.book)}</button>
+    ${seats ? `<div class="seats-left small${seats <= 5 ? ' few' : ''}">${esc(u.seatsLeft(seats))}</div>` : ''}
+    ${soon ? `<div class="soon small">${esc(u.soon)}</div>` : `<div class="no-fee small">${esc(u.noFee)}</div>`}
+    ${soon
+    ? `<button type="button" class="btn book book-soon" data-trip="${esc(t.id)}">${esc(u.soonBtn)}</button>`
+    : `<button type="button" class="btn btn-primary book" data-trip="${esc(t.id)}">${esc(u.book)}</button>`}
   </div>
 </article>`;
 }

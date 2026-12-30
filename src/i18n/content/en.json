@@ -277,7 +277,12 @@
       "email": "Email"
     },
     "addrPick": "Hotel or address in Hue for pickup (optional)",
-    "addrDrop": "Hotel or address in Hue for drop-off (optional)"
+    "addrDrop": "Hotel or address in Hue for drop-off (optional)",
+    "total": "Total",
+    "tooLate": "This bus leaves too soon to book online. Please message us on WhatsApp or Zalo, or call, and we will check a seat right away.",
+    "noSeats": "Only {n} seat(s) left on this bus. Please lower the number of passengers or choose another bus.",
+    "soonTitle": "This bus leaves soon",
+    "soonText": "There isn’t enough time left to confirm a seat online. Message or call us and we will check with the bus company right away."
   },
   "lookup": {
     "title": "Check your booking",

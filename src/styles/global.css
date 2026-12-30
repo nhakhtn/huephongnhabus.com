@@ -15,7 +15,7 @@
   --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", "Apple SD Gothic Neo", "Noto Sans Thai", "Leelawadee UI", sans-serif;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; }
 img, svg { max-width: 100%; }
 a { color: var(--brand); }
@@ -349,6 +349,12 @@ dialog h3 { margin-top: 0; }
 .filters { margin-top: 12px; }
 .seats-left { color: var(--muted); font-weight: 600; margin-top: -2px; }
 .seats-left.few { color: #b45309; }
+/* Chuyến sắp chạy: không đặt online, mời nhắn tin (src/shared/booking-window.js) */
+.soon { color: #b45309; font-weight: 600; margin: 2px 0 6px; }
+.trip-soon .price { color: var(--muted); }
+.book-total { font-weight: 700; color: var(--ink); margin: 4px 0 0; }
+.book-quick-soon { border-top: 0; margin-top: 8px; padding-top: 0; }
+@media (max-width: 420px) { .trip-buy { flex-wrap: wrap; row-gap: 4px; } .trip-buy .book { margin-left: auto; } }
 
 /* Ô tìm chuyến ở đầu trang chủ: chiều đi + ngày đi */
 .hero-search { margin-top: 26px; display: grid; gap: 10px; grid-template-columns: 1fr; background: rgba(255,255,255,.96); color: var(--text); border-radius: 16px; padding: 14px; max-width: 720px; box-shadow: var(--shadow); }

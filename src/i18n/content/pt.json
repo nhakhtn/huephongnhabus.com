@@ -277,7 +277,12 @@
       "email": "E-mail"
     },
     "addrPick": "Hotel ou endereço em Hue para a busca (opcional)",
-    "addrDrop": "Hotel ou endereço em Hue para o desembarque (opcional)"
+    "addrDrop": "Hotel ou endereço em Hue para o desembarque (opcional)",
+    "total": "Total",
+    "tooLate": "Este ônibus parte muito em breve para reservar online. Fale conosco pelo WhatsApp ou Zalo, ou ligue, e verificamos um lugar na hora.",
+    "noSeats": "Restam só {n} lugar(es) neste ônibus. Diminua o número de passageiros ou escolha outro ônibus.",
+    "soonTitle": "Este ônibus parte em breve",
+    "soonText": "Não há tempo suficiente para confirmar um lugar online. Fale conosco ou ligue e consultamos a empresa na hora."
   },
   "lookup": {
     "title": "Consultar minha reserva",

@@ -277,7 +277,12 @@
       "email": "Correo electrónico"
     },
     "addrPick": "Hotel o dirección en Hue para la recogida (opcional)",
-    "addrDrop": "Hotel o dirección en Hue para dejarle (opcional)"
+    "addrDrop": "Hotel o dirección en Hue para dejarle (opcional)",
+    "total": "Total",
+    "tooLate": "Este autobús sale demasiado pronto para reservar en línea. Escríbanos por WhatsApp o Zalo, o llámenos, y comprobamos una plaza enseguida.",
+    "noSeats": "Solo quedan {n} plaza(s) en este autobús. Reduzca el número de pasajeros o elija otro autobús.",
+    "soonTitle": "Este autobús sale pronto",
+    "soonText": "No queda tiempo suficiente para confirmar una plaza en línea. Escríbanos o llámenos y lo consultamos con la empresa enseguida."
   },
   "lookup": {
     "title": "Consultar mi reserva",

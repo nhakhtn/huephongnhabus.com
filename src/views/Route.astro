@@ -115,13 +115,14 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
           <label>{b.date}<input type="date" name="date" required readonly /></label>
           <label>{b.seats}<input type="number" name="seats" min="1" max="20" value="1" required inputmode="numeric" /></label>
         </div>
+        <p class="book-total" id="book-total" hidden></p>
         <label>{b.name}<input name="name" required maxlength="100" autocomplete="name" /></label>
         <label>{b.phone}<input name="phone" required maxlength="25" inputmode="tel" autocomplete="tel" placeholder={vi ? '0912 345 678' : '+44 7700 900123'} /></label>
         <label>{b.email}<input name="email" type="email" required maxlength="120" autocomplete="email" /></label>
         <label>{b.contact}<select name="contact">{['whatsapp', 'telegram', 'zalo', 'phone', 'email'].map((k) => <option value={k} selected={k === (vi ? 'zalo' : 'whatsapp')}>{b.via[k]}</option>)}</select></label>
         <label>{side === 'drop' ? b.addrDrop : side === 'pick' ? b.addrPick : b.pickup}<input name="pickup" maxlength="200" autocomplete="street-address" /></label>
         <label>{b.note}<textarea name="note" maxlength="1000" rows="2"></textarea></label>
-        <label class="hp" aria-hidden="true">-<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="hp" aria-hidden="true">{c.pages.contact.honeypot}<input name="website" tabindex="-1" autocomplete="off" /></label>
         <p class="small muted" set:html={fill(c.pages.contact.privacy, lang)} />
         <p class="form-msg" hidden></p>
         <div class="dialog-actions">
@@ -135,6 +136,20 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
         <a class="btn btn-sm" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">Telegram</a>
         <a class="btn btn-sm" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">Zalo</a>
         <a class="btn btn-sm" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(r.call, lang)} />
+      </div>
+    </div>
+    <div class="book-step" data-step="soon" hidden>
+      <h3>{b.soonTitle}</h3>
+      <p class="book-trip-label" id="book-soon-label"></p>
+      <p>{b.soonText}</p>
+      <div class="book-quick book-quick-soon">
+        <a class="btn btn-primary btn-sm" data-ch="whatsapp" href={contactHref('whatsapp', contacts.whatsapp)} rel="noopener" target="_blank">WhatsApp</a>
+        <a class="btn btn-sm" data-ch="zalo" href={contactHref('zalo', contacts.zalo)} rel="noopener" target="_blank">Zalo</a>
+        <a class="btn btn-sm" data-ch="telegram" data-cs="telegram" hidden={!contacts.telegram} href={contactHref('telegram', contacts.telegram)} rel="noopener" target="_blank">Telegram</a>
+        <a class="btn btn-sm" data-ch="hotline" href={contactHref('hotline', contacts.hotline)} set:html={fill(r.call, lang)} />
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close>{r.close}</button>
       </div>
     </div>
     <div class="book-step" data-step="done" hidden>
@@ -203,6 +218,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   const dialog = document.getElementById('book-dialog') as HTMLDialogElement;
   const form = document.getElementById('book-form') as HTMLFormElement;
   const msg = form.querySelector('.form-msg') as HTMLElement;
+  const say = (text: string) => { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = text; };
   const steps = dialog.querySelectorAll<HTMLElement>('.book-step');
   const show = (name: string) => steps.forEach((s) => (s.hidden = s.dataset.step !== name));
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
@@ -215,30 +231,61 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   const qn = Number(qs.get('seats'));
   if (Number.isInteger(qn) && qn >= 1 && qn <= 20) (form.elements.namedItem('seats') as HTMLInputElement).value = String(qn);
 
+  // Tạm tính theo số khách (giá trên thẻ là giá một vé) và số chỗ còn của chuyến đang chọn
+  const seatsInput = form.elements.namedItem('seats') as HTMLInputElement;
+  const totalEl = document.getElementById('book-total')!;
+  let unitPrice = 0, priceText = '', seatsMax = 20;
+  const seatsWanted = () => Number.parseInt(seatsInput.value, 10) || 1;
+  const showTotal = () => {
+    const n = seatsWanted();
+    if (!unitPrice || !/\d/.test(priceText)) { totalEl.hidden = true; return; }
+    const total = priceText.replace(/\d+(?:[.,]\d+)?/, String(unitPrice * n));
+    totalEl.textContent = `${S.total}: ${total}` + (n > 1 ? ` (${n} × ${priceText})` : '');
+    totalEl.hidden = false;
+  };
+  seatsInput.addEventListener('input', () => {
+    showTotal();
+    if (seatsWanted() > seatsMax) say(String(S.noSeats).replace('{n}', String(seatsMax)));
+    else msg.hidden = true;
+  });
+
   box.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
     if (!btn) return;
     const card = btn.closest<HTMLElement>('.trip')!;
-    (form.elements.namedItem('trip') as HTMLInputElement).value = btn.dataset.trip || '';
     const day = page.querySelector('.date-day')?.textContent;
     const label = [day, card.dataset.dep, card.querySelector('.op')?.firstChild?.textContent, card.querySelector('.price')?.textContent].filter(Boolean).join(' · ');
+    // Chuyến sắp chạy: không nhận đơn online, mời nhắn tin hoặc gọi
+    if (btn.classList.contains('book-soon')) {
+      document.getElementById('book-soon-label')!.textContent = label;
+      show('soon');
+      dialog.showModal();
+      return;
+    }
+    (form.elements.namedItem('trip') as HTMLInputElement).value = btn.dataset.trip || '';
     document.getElementById('book-trip-label')!.textContent = label;
     dateInput.value = card.dataset.date || dates.get();
+    unitPrice = Number(card.dataset.price) || 0;
+    priceText = card.querySelector('.price')?.textContent?.trim() || '';
+    seatsMax = Math.min(20, Number(card.dataset.seats) || 20);
+    seatsInput.max = String(seatsMax);
     msg.hidden = true;
+    showTotal();
     show('form');
     dialog.showModal();
+    if (seatsWanted() > seatsMax) say(String(S.noSeats).replace('{n}', String(seatsMax)));
   });
   dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
   // Mở sẵn hộp đặt chỗ khi khách bấm Đặt chỗ ở trang chủ (?trip=)
   const qt = qs.get('trip');
   if (qt) box.querySelector<HTMLButtonElement>(`.book[data-trip="${CSS.escape(qt)}"]`)?.click();
 
-  const say = (text: string) => { msg.hidden = false; msg.className = 'form-msg err'; msg.textContent = text; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
     if (!fd.get('date') || !String(fd.get('name')).trim() || !String(fd.get('phone')).trim() || !String(fd.get('email')).trim()) return say(S.missing);
     if (String(fd.get('date')) < today) return say(S.badDate);
+    if (seatsWanted() > seatsMax) return say(String(S.noSeats).replace('{n}', String(seatsMax)));
     const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     btn.disabled = true; const old = btn.textContent; btn.textContent = S.sending;
     try {
@@ -249,7 +296,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
         (document.getElementById('book-lookup') as HTMLAnchorElement).href = S.lookupUrl + '?code=' + encodeURIComponent(data.code);
         form.reset();
         show('done');
-      } else say(S[data.error] || S.err);
+      } else say(String(S[data.error] || S.err).replace('{n}', String(data.seatsLeft ?? '')));
     } catch { say(S.err); }
     finally { btn.disabled = false; btn.textContent = old; }
   });

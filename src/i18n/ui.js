@@ -135,6 +135,21 @@ export const DATE_UI = {
     noMoreToday: 'Сегодня рейсов больше нет. Выберите другую дату.' },
 };
 for (const [l, x] of Object.entries(DATE_UI)) Object.assign(UI[l], x);
+// Chuyến chạy quá gần (không đủ giờ làm việc để hỏi chỗ nhà xe, xem src/shared/booking-window.js): thẻ chuyến mời nhắn tin thay cho nút Đặt chỗ
+export const SOON_UI = {
+  vi: { soon: 'Sắp chạy, nhắn để giữ chỗ', soonBtn: 'Nhắn đặt chỗ' },
+  en: { soon: 'Leaving soon: message us to book', soonBtn: 'Message us' },
+  fr: { soon: 'Départ proche : écrivez-nous', soonBtn: 'Nous écrire' },
+  de: { soon: 'Fährt bald: bitte schreiben Sie uns', soonBtn: 'Schreiben' },
+  es: { soon: 'Sale pronto: escríbanos', soonBtn: 'Escribir' },
+  pt: { soon: 'Parte em breve: fale conosco', soonBtn: 'Falar conosco' },
+  zh: { soon: '即将发车，请留言预订', soonBtn: '留言预订' },
+  ja: { soon: 'まもなく出発：メッセージでご予約を', soonBtn: 'メッセージ' },
+  ko: { soon: '곧 출발: 메시지로 예약해 주세요', soonBtn: '메시지 보내기' },
+  th: { soon: 'ใกล้ออกแล้ว ทักแชทเพื่อจอง', soonBtn: 'ทักแชท' },
+  ru: { soon: 'Скоро отправление: напишите нам', soonBtn: 'Написать' },
+};
+for (const [l, x] of Object.entries(SOON_UI)) Object.assign(UI[l], x);
 // Phía Huế của một tuyến: 'pick' khi đi từ Huế, 'drop' khi về Huế
 export const hueSide = (fromCity, toCity) => (fromCity === 'hue' ? 'pick' : toCity === 'hue' ? 'drop' : null);
 

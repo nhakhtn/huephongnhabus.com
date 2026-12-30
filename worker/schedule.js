@@ -48,6 +48,7 @@ function busTypeOf(raw, types, lang) {
   let hit = null;
   if (n.includes('phong') || n.includes('cabin')) hit = pick(/wc|vesinh|toilet/.test(n) ? 'limo-giuong-phong-wc' : 'limo-giuong-phong');
   else if (/limo/.test(n) && (/ghe|seat/.test(n) || /\d+cho/.test(n)) && !/giuong/.test(n)) hit = pick('limo-ghe-ngoi'); // "VIP Limousine 9 chỗ"
+  else if (/giuong|sleeper/.test(n) && !/ghe/.test(n)) hit = pick('limo-giuong'); // "Limousine giường 24 chỗ"
   if (hit) return hit;
   return raw ? { id: `vx-${n.slice(0, 40)}`, name: raw } : { id: 'vx', name: '' };
 }
@@ -60,6 +61,8 @@ const hhmmOf = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${Str
 export function vexereView(t, ctx) {
   const { operators, busTypes, rate, lang, route, curated } = ctx;
   if (!t.dep_time || t.status === 'full') return null;
+  // Chuyến Vexere không có giờ chạy thật (mã chuyến ghi "--:--", giờ hiện ra kiểu 20:01): bỏ, tránh khách đặt nhầm giờ
+  if (String(t.trip_key || '').includes('--:--')) return null;
   const op = matchOperator(t.company_name, operators);
   if (op && !op.active) return null; // nhà xe đã tắt trong /admin/
   const bt = busTypeOf(t.vehicle_type, busTypes, lang);
@@ -126,12 +129,23 @@ export async function tripsForDate(db, live, routeId, date, lang) {
   return { routeId, date, source, estimated, all, upcoming, isToday: date === today };
 }
 
-/** Chuyến theo ngày của mọi tuyến (Map routeId -> kết quả tripsForDate). */
+/**
+ * Chuyến theo ngày của mọi tuyến (Map routeId -> kết quả tripsForDate).
+ * dayList: danh sách dùng cho số liệu "mỗi ngày" (số chuyến, số nhà xe, chuyến sớm nhất). Hôm nay Vexere đã bỏ
+ * các chuyến chạy rồi nên danh sách hôm nay thiếu; khi đó lấy danh sách ngày mai cho số liệu cả ngày.
+ */
 export async function scheduleFor(db, live, date, lang) {
   const ids = [...live.routes.keys()];
   const out = await Promise.all(ids.map((id) => tripsForDate(db, live, id, date, lang)));
+  if (date === vnToday()) {
+    const next = await Promise.all(ids.map((id) => tripsForDate(db, live, id, addDays(date, 1), lang).catch(() => null)));
+    out.forEach((s, i) => { s.dayList = next[i]?.all?.length > s.all.length ? next[i].all : s.all; });
+  } else out.forEach((s) => { s.dayList = s.all; });
   return new Map(out.map((s) => [s.routeId, s]));
 }
+
+/** Danh sách cho số liệu "mỗi ngày" của một chiều (xem scheduleFor). */
+export const dayListOf = (s) => s?.dayList || s?.all || [];
 
 /** Chữ khi danh sách trống: hôm nay hết chuyến thì mời chọn ngày khác. */
 export const emptyTextOf = (s, lang) => (s.isToday && s.all.length ? ui(lang).noMoreToday : null);
@@ -146,11 +160,11 @@ export function apiPart(s, lang, side, limit) {
     source: s.source,
     estimated: s.estimated,
     html: listHtml(s, lang, side, limit),
-    count: s.all.length,
+    count: dayListOf(s).length,
     upcoming: s.upcoming.length,
     minPrice: priceOrContact(s.all, lang),
-    firstDep: s.all[0]?.departure || '--:--',
-    opCount: new Set(s.all.map((t) => t.operatorId)).size,
+    firstDep: dayListOf(s)[0]?.departure || '--:--',
+    opCount: new Set(dayListOf(s).map((t) => t.operatorId)).size,
     opOptions: filterOptions(s.upcoming, 'operatorId', 'operatorName', lang),
     typeOptions: filterOptions(s.upcoming, 'busType', 'busTypeName', lang),
   };

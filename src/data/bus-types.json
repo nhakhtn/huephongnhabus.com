@@ -46,5 +46,21 @@
       "th": "ลีมูซีน (ห้องนอนส่วนตัว มีห้องน้ำ)",
       "ru": "Лимузин, спальные кабины с туалетом"
     }
+  },
+  {
+    "id": "limo-giuong",
+    "name": "Limousine giường nằm",
+    "names": {
+      "en": "Limousine, sleeper berths",
+      "fr": "Limousine à couchettes",
+      "de": "Limousine mit Schlafplätzen",
+      "es": "Limusina con literas",
+      "pt": "Limusine com leitos",
+      "zh": "豪华卧铺车",
+      "ja": "リムジン（寝台）",
+      "ko": "리무진 (침대)",
+      "th": "ลีมูซีน (เตียงนอน)",
+      "ru": "Лимузин, спальные места"
+    }
   }
 ]

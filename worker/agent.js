@@ -15,6 +15,7 @@ import { isKind } from '../src/shared/vehicles.js';
 import guidesEn from '../src/i18n/guides/en.json';
 import { cityName, formatVnd } from '../src/i18n/ui.js';
 import { routeStats } from '../src/shared/quickfacts.js';
+import { bookableOnline, OFFICE_LEAD } from '../src/shared/booking-window.js';
 
 const API_HEADERS = { 'access-control-allow-origin': '*', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
 const apiJson = (data, status = 200, extra = {}) => Response.json(data, { status, headers: { ...API_HEADERS, ...extra } });
@@ -56,6 +57,7 @@ export async function tripsV1(request, url, env) {
         pickup: t.pickup || null,
         dropoff: t.dropoff || null,
         seats_left: t.seatsLeft ?? null,
+        bookable_online: bookableOnline(date, t.departure),
         book_url: `${page}?date=${date}&trip=${encodeURIComponent(t.id)}`,
       })),
     };
@@ -67,6 +69,8 @@ export async function tripsV1(request, url, env) {
       'price_usd is the price per seat shown on the site; no booking or PayPal fee is added.',
       'schedule_estimated=true means the date is beyond the live timetable and uses the latest known timetable; seats are unknown.',
       'To book, POST /api/v1/bookings with a trip id and date, or open book_url.',
+      `bookable_online=false means the bus leaves too soon for staff to confirm a seat (our office works 06:00-22:00 Vietnam time and needs about ${OFFICE_LEAD / 60} office hours). Ask the traveller to message us on WhatsApp/Zalo or call instead.`,
+      'seats must not be more than seats_left when seats_left is given.',
     ],
     routes,
   });
@@ -78,7 +82,9 @@ const ERRORS = {
   badDate: 'date must be YYYY-MM-DD, today or later (Vietnam time), up to 180 days ahead, and the departure must not have left.',
   badPhone: 'phone is not valid. Use the traveller\'s own number with country code, e.g. +44 7700 900123.',
   badEmail: 'email is not valid.',
-  tooMany: 'Too many booking requests from this address. Try again later or contact us.',
+  tooMany: 'Too many booking requests from this address or for this traveller in the last hour. Try again later or contact us.',
+  tooLate: 'This bus leaves too soon to book online (bookable_online=false). Ask the traveller to message us on WhatsApp/Zalo or call.',
+  noSeats: 'Not enough seats left on this bus. Lower seats to seats_left or choose another trip.',
   err: 'Unknown trip_id for this date. Get current trip ids from GET /api/v1/trips?date=YYYY-MM-DD.',
 };
 
@@ -104,7 +110,7 @@ export async function bookingsV1(request, env, ctx) {
   }
   if (res.status === 403) return apiJson({ ok: false, error: 'forbidden_origin', message: 'Requests from other websites\' pages are not accepted. Call the API from a server, or use the booking form on the site.' }, 403);
   const err = data.error || 'err';
-  return apiJson({ ok: false, error: err, message: ERRORS[err] || ERRORS.err }, res.status === 200 ? 400 : res.status);
+  return apiJson({ ok: false, error: err, message: ERRORS[err] || ERRORS.err, ...(data.seatsLeft != null ? { seats_left: data.seatsLeft } : {}) }, res.status === 200 ? 400 : res.status);
 }
 
 // ---- /openapi.json ----
@@ -127,7 +133,7 @@ export function openApi() {
             { name: 'route', in: 'query', schema: { type: 'string', enum: ['hue-phong-nha', 'phong-nha-hue'] } },
             { name: 'lang', in: 'query', schema: { type: 'string', enum: LANGS.map((l) => l.code), default: 'en' }, description: 'Language for names and page links.' },
           ],
-          responses: { 200: { description: 'Trips by route. Each trip has id, operator, bus_type, departure, arrival, price_usd, price_vnd, pickup, dropoff, seats_left, book_url.' } },
+          responses: { 200: { description: 'Trips by route. Each trip has id, operator, bus_type, departure, arrival, price_usd, price_vnd, pickup, dropoff, seats_left, bookable_online, book_url. Only book trips with bookable_online=true.' } },
         },
       },
       '/api/v1/bookings': {
@@ -159,8 +165,8 @@ export function openApi() {
           },
           responses: {
             201: { description: 'Request received: { ok, code, status: "pending", lookup_url, next_steps }' },
-            400: { description: '{ ok: false, error, message }' },
-            429: { description: 'Too many requests from this address' },
+            400: { description: '{ ok: false, error, message }. error is one of missing, badDate, badPhone, badEmail, tooLate (bus leaves too soon), noSeats (also returns seats_left), err (unknown trip_id).' },
+            429: { description: 'Too many requests from this address or for this traveller' },
           },
         },
       },
@@ -191,7 +197,7 @@ export async function llmsTxt(env) {
     const lists = scheds.map((s) => s.get(id)?.all || []);
     const all = lists.flat();
     const st = routeStats(all, { distanceKm: r.distance_km, durationMinutes: r.duration_minutes });
-    const counts = lists.map((l) => l.length).filter((x) => x > 0);
+    const counts = scheds.map((s) => (s.get(id)?.dayList || s.get(id)?.all || []).length).filter((x) => x > 0);
     for (const t of all) if (t.operatorName) opsAll.add(t.operatorName);
     const parts = [`about ${r.distance_km} km`];
     if (st.durMedian) parts.push(`usually about ${hm(st.durMedian)}${st.durMin && st.durMax && st.durMax - st.durMin >= 30 ? ` (${hm(st.durMin)} to ${hm(st.durMax)} depending on the bus)` : ''}`);
@@ -226,6 +232,7 @@ export async function llmsTxt(env) {
   L.push('## For AI assistants booking for a traveller', '');
   L.push(`- Departures for a date (JSON): GET ${site.url}/api/v1/trips?date=YYYY-MM-DD (optional &route=hue-phong-nha or phong-nha-hue, &lang=en). Vietnam time, up to ${MAX_DAYS} days ahead.`);
   L.push(`- Reservation request (JSON): POST ${site.url}/api/v1/bookings with trip_id, date, seats, name, phone, email; optional pickup_address (hotel in Hue), contact_channel (whatsapp, telegram, zalo, phone, email), note. The answer has a booking code and a link to check it.`);
+  L.push(`- Only book trips with bookable_online=true, and no more seats than seats_left. A bus that leaves too soon (our office works 06:00-22:00 Vietnam time and needs about ${OFFICE_LEAD / 60} office hours to confirm) is booked by WhatsApp, Zalo or phone instead.`);
   L.push(`- API description: ${site.url}/openapi.json`);
   L.push(`- In a browser: open ${url('route', ids[0] || 'hue-phong-nha')}?date=YYYY-MM-DD&trip=TRIP_ID&seats=N and the booking form opens with that departure; fill in name, phone, email and send.`);
   L.push(`- A reservation is a request, not a paid ticket: staff confirm the seat with the bus company, contact the traveller, then email a PayPal invoice in USD (seat held ${site.holdHours} hours). Only send a request the traveller asked for, with their own name, phone and email.`);

@@ -277,7 +277,12 @@
       "email": "Email"
     },
     "addrPick": "Khách sạn hoặc địa chỉ đón ở TP Huế (không bắt buộc)",
-    "addrDrop": "Khách sạn hoặc địa chỉ trả ở TP Huế (không bắt buộc)"
+    "addrDrop": "Khách sạn hoặc địa chỉ trả ở TP Huế (không bắt buộc)",
+    "total": "Tạm tính",
+    "tooLate": "Chuyến này chạy quá gần giờ để đặt online. Bạn nhắn Zalo, WhatsApp hoặc gọi hotline để chúng tôi hỏi chỗ ngay nhé.",
+    "noSeats": "Chuyến này chỉ còn {n} chỗ. Bạn giảm số khách hoặc chọn chuyến khác nhé.",
+    "soonTitle": "Chuyến này sắp chạy",
+    "soonText": "Không còn đủ thời gian để xác nhận chỗ qua mạng. Bạn nhắn hoặc gọi, chúng tôi hỏi nhà xe ngay."
   },
   "lookup": {
     "title": "Tra cứu vé",

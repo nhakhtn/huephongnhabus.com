@@ -123,7 +123,8 @@ export function longDate(iso, lang) {
  */
 export function routeStats(trips, route) {
   const list = trips || [];
-  const durs = list.filter((t) => !t.arrivalApprox && t.durationMinutes >= 60 && t.durationMinutes <= 720).map((t) => t.durationMinutes).sort((a, b) => a - b);
+  // Thời gian chạy: bỏ số vô lý từ dữ liệu nhà xe (210 km dưới 3 tiếng, hoặc trên 7 tiếng vì xe đi vòng tuyến khác)
+  const durs = list.filter((t) => !t.arrivalApprox && t.durationMinutes >= 180 && t.durationMinutes <= 420).map((t) => t.durationMinutes).sort((a, b) => a - b);
   const prices = list.map((t) => t.price).filter((p) => p > 0);
   const vnd = list.map((t) => t.priceVnd).filter((p) => p > 0);
   const deps = list.map((t) => t.departure).filter(Boolean).sort();

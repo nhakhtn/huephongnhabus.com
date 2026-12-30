@@ -6,6 +6,7 @@ import { pageUrl, langInfo, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, formatUsd, formatVnd } from '../src/i18n/ui.js';
 export { formatUsd };
 import { placeLabel } from '../src/shared/places.js';
+import { bookableOnline } from '../src/shared/booking-window.js';
 
 // Tỷ giá đô la Mỹ quản trị đặt ở Tổng quan (mặc định theo site.json)
 export async function usdRate(env) {
@@ -170,6 +171,8 @@ async function vexereBookingTrip(env, key, date) {
   }
   if (!row || row.status === 'full' || !row.dep_time) return null;
   if (date === vnToday() && row.dep_time <= vnTimeNow()) return { departed: true };
+  // Chuyến chạy quá gần, không đủ giờ làm việc để hỏi chỗ nhà xe (src/shared/booking-window.js)
+  if (!bookableOnline(date, row.dep_time)) return { tooLate: true };
   const route = await env.DB.prepare(`SELECT r.id, r.from_city, r.to_city, f.name AS from_name, d.name AS to_name
     FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE r.id = ?`).bind(row.routeId).first();
   const ops = (await env.DB.prepare('SELECT id, name, active FROM operators').all()).results;
@@ -180,7 +183,9 @@ async function vexereBookingTrip(env, key, date) {
   const info = [fromTo, row.dep_time, row.company_name || op?.name || '', row.vehicle_type || '',
     row.pickup_name ? `đón: ${placeLabel(row.pickup_name, op?.id, op?.name, row.company_name)}` : '', row.dropoff_name ? `trả: ${placeLabel(row.dropoff_name, op?.id, op?.name, row.company_name)}` : '',
     `Vexere${row.estimated ? ` (ước theo lịch ngày ${row.from_date})` : ''}`].filter(Boolean).join(' · ');
-  return { id: curated?.id || `vexere-${row.routeId}`, price: row.price || null, info };
+  // Số chỗ còn: chỉ tin khi Vexere báo số chỗ thật (không phải ngày ước theo lịch, không phải chuyến "gọi để hỏi")
+  const seatsLeft = !row.estimated && row.status !== 'calling' && typeof row.available_seats === 'number' ? row.available_seats : null;
+  return { id: curated?.id || `vexere-${row.routeId}`, price: row.price || null, info, seatsLeft };
 }
 
 // ---- POST /api/booking ----
@@ -190,7 +195,12 @@ export async function createBooking(request, env, ctx, preForm = null, via = '')
   if (bad) return bad;
   let form = preForm;
   if (!form) try { form = await request.formData(); } catch { return json({ error: 'err' }, 400); }
-  if (form.get('website')) return json({ code: newCode() }); // ô bẫy máy gửi rác: giả vờ thành công, không lưu
+  // Ô bẫy máy gửi rác (nhãn "Bỏ trống ô này"): giả vờ thành công, không lưu; ghi lại để biết có bao nhiêu lần bị chặn
+  if (form.get('website')) {
+    await env.DB.prepare('INSERT INTO rate_hits (kind, ip) VALUES (?, ?)').bind('honeypot', clientIp(request)).run().catch(() => {});
+    console.warn('Đơn đặt vé bị chặn vì ô bẫy có chữ', clientIp(request));
+    return json({ code: newCode() });
+  }
   const s = (k, n) => String(form.get(k) ?? '').trim().slice(0, n);
   const lang = pickLangCode(s('lang', 5));
   const tripId = s('trip', 80), date = s('date', 10), name = s('name', 100), phone = s('phone', 25);
@@ -202,13 +212,22 @@ export async function createBooking(request, env, ctx, preForm = null, via = '')
   if (!okPhone(phone)) return json({ error: 'badPhone' }, 400);
   if (!EMAIL_RE.test(email)) return json({ error: 'badEmail' }, 400);
   if (!Number.isInteger(seats) || seats < 1 || seats > 20) return json({ error: 'missing' }, 400);
+  // Chống gửi tràn: tối đa 5 đơn/giờ cho cùng một số điện thoại hoặc email, và theo địa chỉ IP
+  // (form trên trang 10 đơn/giờ vì khách sạn dùng chung mạng; API cho trợ lý AI 30 đơn/giờ vì các AI gửi từ ít địa chỉ IP chung)
   const ip = clientIp(request);
-  const recent = await env.DB.prepare(`SELECT COUNT(*) AS n FROM bookings WHERE ip = ? AND created_at > datetime('now', '-1 hour')`).bind(ip).first();
-  if ((recent?.n || 0) >= 5) return json({ error: 'tooMany' }, 429);
+  const ipLimit = preForm ? 30 : 10;
+  const recent = await env.DB.prepare(`SELECT
+      (SELECT COUNT(*) FROM bookings WHERE ip = ? AND created_at > datetime('now', '-1 hour')) AS by_ip,
+      (SELECT COUNT(*) FROM bookings WHERE (phone_norm = ? OR email_norm = ?) AND created_at > datetime('now', '-1 hour')) AS by_contact`)
+    .bind(ip, phoneNorm(phone), email.toLowerCase()).first();
+  if ((recent?.by_ip || 0) >= ipLimit || (recent?.by_contact || 0) >= 5) return json({ error: 'tooMany' }, 429);
   const trip = tripId.startsWith('vx:') ? await vexereBookingTrip(env, tripId.slice(3), date)
     : await env.DB.prepare(TRIP_SQL + ' AND t.active = 1').bind(tripId).first();
   if (trip?.departed) return json({ error: 'badDate' }, 400);
+  if (trip?.tooLate) return json({ error: 'tooLate' }, 400);
   if (!trip) return json({ error: 'err' }, 400);
+  if (!tripId.startsWith('vx:') && trip.departure && !bookableOnline(date, trip.departure)) return json({ error: 'tooLate' }, 400);
+  if (trip.seatsLeft != null && seats > trip.seatsLeft) return json({ error: 'noSeats', seatsLeft: trip.seatsLeft }, 400);
   const rate = await usdRate(env);
   const b = {
     trip_id: trip.id, travel_date: date, seats, customer_name: name, customer_phone: phone, customer_email: email || null,

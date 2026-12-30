@@ -221,7 +221,8 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const url = formDir.selectedOptions[0]?.dataset.url || form.action;
-        location.href = withDate(url, formDate.value || dates.get()) + '#trips';
+        // Nhảy tới ô chọn ngày và bộ lọc của trang chiều xe (không nhảy qua danh sách chuyến)
+        location.href = withDate(url, formDate.value || dates.get()) + '#route-page';
       });
     }
     // Bấm Đặt chỗ: mở trang chiều xe đúng ngày đang chọn, tự mở hộp đặt chỗ đúng chuyến

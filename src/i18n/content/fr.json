@@ -277,7 +277,12 @@
       "email": "E-mail"
     },
     "addrPick": "Hôtel ou adresse à Hué pour la prise en charge (facultatif)",
-    "addrDrop": "Hôtel ou adresse à Hué pour la dépose (facultatif)"
+    "addrDrop": "Hôtel ou adresse à Hué pour la dépose (facultatif)",
+    "total": "Total",
+    "tooLate": "Ce bus part trop tôt pour une réservation en ligne. Écrivez-nous sur WhatsApp ou Zalo, ou appelez-nous, et nous vérifions une place tout de suite.",
+    "noSeats": "Il ne reste que {n} place(s) dans ce bus. Réduisez le nombre de passagers ou choisissez un autre bus.",
+    "soonTitle": "Ce bus part bientôt",
+    "soonText": "Il ne reste pas assez de temps pour confirmer une place en ligne. Écrivez-nous ou appelez-nous, nous vérifions tout de suite auprès de la compagnie."
   },
   "lookup": {
     "title": "Suivre ma réservation",

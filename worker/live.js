@@ -4,7 +4,7 @@ import site from '../src/data/site.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
-import { listHtml, vnToday, addDays, MAX_DAYS } from './schedule.js';
+import { listHtml, vnToday, addDays, MAX_DAYS, dayListOf } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
 import { VEHICLES } from '../src/i18n/langs.js';
@@ -158,10 +158,10 @@ export function rewrite(response, live, pathname, opts = {}) {
   const route = routeId ? live.routes.get(routeId) : null;
   const cts = live.contacts;
 
-  const perRoute = (fn) => ({
+  const perRoute = (fn, perDay = false) => ({
     element(el) {
       const id = el.getAttribute('data-route');
-      if (id && live.routes.has(id)) el.setInnerContent(fn(allOf(id)));
+      if (id && live.routes.has(id)) el.setInnerContent(fn(perDay && dayOf(id) ? dayListOf(dayOf(id)) : allOf(id)));
     },
   });
   const noticeKey = lang === 'vi' ? 'notice' : 'notice_en';
@@ -169,9 +169,10 @@ export function rewrite(response, live, pathname, opts = {}) {
   let rw = new HTMLRewriter()
     .on('[data-live="notice"]', { element(el) { if (noticeKey in live.settings) el.setInnerContent(live.settings[noticeKey] || ''); } })
     .on('[data-live="min-price"]', perRoute((l) => priceOrContact(l, lang)))
-    .on('[data-live="trip-count"]', perRoute((l) => String(l.length)))
-    .on('[data-live="op-count"]', perRoute((l) => String(new Set(l.map((t) => t.operatorId)).size)))
-    .on('[data-live="first-dep"]', perRoute((l) => l[0]?.departure || '--:--'))
+    // Số liệu "mỗi ngày": hôm nay dùng danh sách cả ngày (xem dayList trong worker/schedule.js)
+    .on('[data-live="trip-count"]', perRoute((l) => String(l.length), true))
+    .on('[data-live="op-count"]', perRoute((l) => String(new Set(l.map((t) => t.operatorId)).size), true))
+    .on('[data-live="first-dep"]', perRoute((l) => l[0]?.departure || '--:--', true))
     .on('[data-ch]', { element(el) { const k = el.getAttribute('data-ch'); if (cts[k]) el.setAttribute('href', contactHref(k, cts[k])); } })
     .on('[data-ct]', { element(el) { const k = el.getAttribute('data-ct'); el.setInnerContent(contactText(k, cts[k])); } })
     .on('[data-cs]', { element(el) { if (cts[el.getAttribute('data-cs')]) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } });

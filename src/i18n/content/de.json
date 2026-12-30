@@ -277,7 +277,12 @@
       "email": "E-Mail"
     },
     "addrPick": "Hotel oder Adresse in Hue für die Abholung (optional)",
-    "addrDrop": "Hotel oder Adresse in Hue zum Absetzen (optional)"
+    "addrDrop": "Hotel oder Adresse in Hue zum Absetzen (optional)",
+    "total": "Gesamt",
+    "tooLate": "Dieser Bus fährt zu bald für eine Online-Buchung. Schreiben Sie uns auf WhatsApp oder Zalo oder rufen Sie an, dann prüfen wir sofort einen Platz.",
+    "noSeats": "In diesem Bus sind nur noch {n} Plätze frei. Bitte verringern Sie die Zahl der Fahrgäste oder wählen Sie einen anderen Bus.",
+    "soonTitle": "Dieser Bus fährt bald",
+    "soonText": "Für eine Online-Bestätigung bleibt nicht mehr genug Zeit. Schreiben Sie uns oder rufen Sie an, wir fragen sofort beim Busunternehmen nach."
   },
   "lookup": {
     "title": "Buchung prüfen",
