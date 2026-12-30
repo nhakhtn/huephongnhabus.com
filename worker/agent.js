@@ -13,7 +13,7 @@ import { pageUrl, CODES, LANGS, GUIDES, VEHICLES } from '../src/i18n/langs.js';
 import { vehicleText } from '../src/i18n/vehicles.js';
 import { isKind } from '../src/shared/vehicles.js';
 import guidesEn from '../src/i18n/guides/en.json';
-import { cityName, formatVnd } from '../src/i18n/ui.js';
+import { cityName } from '../src/i18n/ui.js';
 import { routeStats } from '../src/shared/quickfacts.js';
 import { bookableOnline, OFFICE_LEAD } from '../src/shared/booking-window.js';
 
@@ -53,7 +53,6 @@ export async function tripsV1(request, url, env) {
         arrives_next_day: !!t.arrivesNextDay,
         duration_minutes: t.durationMinutes || null,
         price_usd: t.price || null,
-        price_vnd: t.priceVnd || null,
         pickup: t.pickup || null,
         dropoff: t.dropoff || null,
         seats_left: t.seatsLeft ?? null,
@@ -133,7 +132,7 @@ export function openApi() {
             { name: 'route', in: 'query', schema: { type: 'string', enum: ['hue-phong-nha', 'phong-nha-hue'] } },
             { name: 'lang', in: 'query', schema: { type: 'string', enum: LANGS.map((l) => l.code), default: 'en' }, description: 'Language for names and page links.' },
           ],
-          responses: { 200: { description: 'Trips by route. Each trip has id, operator, bus_type, departure, arrival, price_usd, price_vnd, pickup, dropoff, seats_left, bookable_online, book_url. Only book trips with bookable_online=true.' } },
+          responses: { 200: { description: 'Trips by route. Each trip has id, operator, bus_type, departure, arrival, price_usd, pickup, dropoff, seats_left, bookable_online, book_url. Only book trips with bookable_online=true.' } },
         },
       },
       '/api/v1/bookings': {
@@ -205,11 +204,11 @@ export async function llmsTxt(env) {
       const lo = Math.min(...counts), hi = Math.max(...counts);
       parts.push(`${lo === hi ? lo : `${lo}–${hi}`} departure${hi === 1 ? '' : 's'} a day by ${st.ops} bus compan${st.ops === 1 ? 'y' : 'ies'}, earliest ${st.first}, latest ${st.last}`);
     }
-    if (st.minUsd) parts.push(`fares ${usd(st.minUsd)}${st.maxUsd !== st.minUsd ? `–${usd(st.maxUsd)}` : ''} per person (${formatVnd(st.minVnd)}${st.maxVnd !== st.minVnd ? `–${formatVnd(st.maxVnd)}` : ''})`);
+    if (st.minUsd) parts.push(`fares ${usd(st.minUsd)}${st.maxUsd !== st.minUsd ? `–${usd(st.maxUsd)}` : ''} per person`);
     L.push(`- ${n.from} → ${n.to}: ${parts.join('; ')}. Page: ${url('route', id)}`);
   }
   if (opsAll.size) L.push(`- Bus companies on this route: ${[...opsAll].sort().join(', ')}.`);
-  L.push('- Prices on the site are in US dollars, converted from the bus companies\' prices in Vietnamese dong. No booking fee or PayPal fee is added.', '');
+  L.push('- All prices are in US dollars. No booking fee or PayPal fee is added.', '');
 
   // Theo loại xe (trang riêng cho xe giường nằm, xe limousine): số liệu 7 ngày tới, cả hai chiều
   L.push('## By bus type (both directions, next 7 days)', '');

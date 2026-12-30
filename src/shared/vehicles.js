@@ -4,7 +4,6 @@
 // địa chỉ vào VEHICLES trong src/i18n/langs.js và nội dung vào src/i18n/vehicles/<mã>.json.
 import { esc, formatPrice, formatDuration } from './render.js';
 import { routeStats, longDate, faqJsonLd } from './quickfacts.js';
-import { formatVnd } from '../i18n/ui.js';
 
 export const VEHICLE_KINDS = ['sleeper', 'limousine'];
 
@@ -33,9 +32,8 @@ const range = (a, b, fmt) => (a == null ? '' : a === b || b == null ? fmt(a) : `
 export function vehicleFacts(trips, lang, contactText) {
   const s = routeStats(trips, null);
   const usd = range(s.minUsd, s.maxUsd, (n) => formatPrice(n, lang));
-  const vnd = lang === 'vi' && s.minVnd ? ` (${range(s.minVnd, s.maxVnd, formatVnd)})` : '';
   return {
-    price: usd ? usd + vnd : contactText,
+    price: usd || contactText,
     trips: String(s.n),
     ops: String(s.ops),
     dur: s.durMin ? range(s.durMin, s.durMax, (m) => formatDuration(m, lang)) : '–',
@@ -94,8 +92,7 @@ export function vehicleQuick(trips, date, lang, V, kind, names) {
   const out = [];
   if (date) {
     if (s.minUsd) {
-      const vnd = lang === 'vi' && s.minVnd ? ` (${range(s.minVnd, s.maxVnd, formatVnd)})` : '';
-      out.push({ q: cap(fillVars(V.ui.qPrice, vars)), a: fillVars(V.ui.aPrice, { ...vars, price: range(s.minUsd, s.maxUsd, (n) => formatPrice(n, lang)) + vnd }) });
+      out.push({ q: cap(fillVars(V.ui.qPrice, vars)), a: fillVars(V.ui.aPrice, { ...vars, price: range(s.minUsd, s.maxUsd, (n) => formatPrice(n, lang)) }) });
       out.push({ q: cap(fillVars(V.ui.qTimes, vars)), a: fillVars(V.ui.aTimes, vars) });
     } else {
       out.push({ q: cap(fillVars(V.ui.qPrice, vars)), a: fillVars(V.ui.aNone, vars) });

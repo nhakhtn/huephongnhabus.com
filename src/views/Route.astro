@@ -239,7 +239,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
   const showTotal = () => {
     const n = seatsWanted();
     if (!unitPrice || !/\d/.test(priceText)) { totalEl.hidden = true; return; }
-    const total = priceText.replace(/\d+(?:[.,]\d+)?/, String(unitPrice * n));
+    const total = priceText.replace(/\d+(?:[.,]\d+)*/, new Intl.NumberFormat(document.documentElement.lang || 'en').format(unitPrice * n));
     totalEl.textContent = `${S.total}: ${total}` + (n > 1 ? ` (${n} × ${priceText})` : '');
     totalEl.hidden = false;
   };
