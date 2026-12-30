@@ -3,7 +3,7 @@
 // Đơn đặt vé, thông tin liên hệ, Gmail và câu hỏi thường gặp nằm ở worker/admin-extra.js.
 // Trang khách đọc thẳng từ D1 nên sửa xong là trang khách đổi ngay.
 import { esc, formatPrice, formatDuration } from '../src/shared/render.js';
-import { toUsd, formatVnd } from '../src/i18n/ui.js';
+import { toUsd } from '../src/i18n/ui.js';
 import { usdRate } from './booking.js';
 import { LANGS } from '../src/i18n/langs.js';
 import * as X from './admin-extra.js';
@@ -101,7 +101,7 @@ async function dashboard(env, url) {
   const body = `<h1>Tổng quan</h1>
 <div class="stats">
 <a class="card stat" style="text-decoration:none;color:inherit${c.pending ? ';border-color:#f59e0b' : ''}" href="/admin/dat-ve/"><span class="muted">Đơn đặt vé chờ duyệt</span><b>${c.pending}</b></a>
-${routes.results.map((r) => `<a class="card stat" style="text-decoration:none;color:inherit" href="/admin/chuyen/?route=${esc(r.id)}"><span class="muted">${esc(r.f)} → ${esc(r.t)}</span><b>${r.on_n} chuyến</b><span class="muted">${r.all_n - r.on_n} đang tắt · giá từ ${r.min_p ? `${esc(formatVnd(r.min_p))} (${esc(formatPrice(toUsd(r.min_p, rate), 'en'))})` : '–'}</span></a>`).join('')}
+${routes.results.map((r) => `<a class="card stat" style="text-decoration:none;color:inherit" href="/admin/chuyen/?route=${esc(r.id)}"><span class="muted">${esc(r.f)} → ${esc(r.t)}</span><b>${r.on_n} chuyến</b><span class="muted">${r.all_n - r.on_n} đang tắt · giá từ ${r.min_p ? esc(formatPrice(toUsd(r.min_p, rate), 'en')) : '–'}</span></a>`).join('')}
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/nha-xe/"><span class="muted">Nhà xe đang bật</span><b>${c.ops}</b></a>
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/tin-nhan/"><span class="muted">Tin nhắn chưa đọc</span><b>${c.unread}</b></a>
 </div>
@@ -112,7 +112,7 @@ ${routes.results.map((r) => `<a class="card stat" style="text-decoration:none;co
 <div><button class="btn btn-p">Lưu thông báo</button></div></form></div>
 <h2>Tỷ giá đô la Mỹ</h2>
 <div class="card"><form class="f" method="post" action="/admin/cai-dat">
-<label>Số đồng cho 1 đô la Mỹ <span class="hint">Giá vé nhập bằng tiền đồng. Trang khách hiện giá đô la Mỹ = giá tiền đồng ÷ tỷ giá, luôn làm tròn lên đô chẵn. Ví dụ: vé 250.000đ đang hiện ${esc(formatPrice(toUsd(250000, rate), 'en'))}. Đổi xong, trang khách đổi giá ngay.</span><input type="number" name="usd_rate" required min="1000" max="1000000" step="1" value="${rate}"></label>
+<label>Số đồng cho 1 đô la Mỹ <span class="hint">Nhà xe trên Vexere báo giá bằng tiền đồng; trang (cả trang quản trị) hiện đô la Mỹ = giá nhà xe ÷ tỷ giá, luôn làm tròn lên đô chẵn. Đổi xong, giá đổi ngay.</span><input type="number" name="usd_rate" required min="1000" max="1000000" step="1" value="${rate}"></label>
 <div><button class="btn btn-p">Lưu tỷ giá</button></div></form></div>`;
   return html(layout('Tổng quan', body, { active: 'home', flash: flashOf(url) }));
 }
@@ -140,7 +140,7 @@ async function tripsList(env, url) {
   const rows = trips.map((t) => `<tr class="${t.active && t.op_active ? '' : 'off'}">
 <td><b>${esc(t.departure)}</b> → ${esc(t.arrival)}${t.arrives_next_day ? ' <span class="hint">+1 ngày</span>' : ''}<div class="hint">${esc(formatDuration(t.duration_minutes))}</div></td>
 <td>${esc(t.op_name)}${t.op_active ? '' : ' <span class="badge off">nhà xe tắt</span>'}<div class="hint">${esc(t.bt_name)}</div></td>
-<td><b>${esc(formatVnd(t.price))}</b><div class="hint">khách thấy ${esc(formatPrice(toUsd(t.price, rate), 'en'))}</div></td>
+<td><b>${esc(formatPrice(toUsd(t.price, rate), 'en'))}</b></td>
 <td class="hint">${esc(t.pickup || '')}<br>${esc(t.dropoff || '')}</td>
 <td>${t.active ? '<span class="badge">Đang bán</span>' : '<span class="badge off">Đang tắt</span>'}</td>
 <td><div class="row"><a class="btn" href="/admin/chuyen/${encodeURIComponent(t.id)}">Sửa</a>
@@ -157,6 +157,7 @@ ${deleteBtn(`/admin/chuyen/${encodeURIComponent(t.id)}/xoa`, `chuyến ${t.depar
 
 async function tripForm(env, url, id, values = null, error = '') {
   const db = env.DB;
+  const rate = await usdRate(env);
   const [routes, ops, types] = await db.batch([
     db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
     db.prepare("SELECT id, name, active FROM operators WHERE id != 'vexere' ORDER BY name"),
@@ -184,7 +185,7 @@ async function tripForm(env, url, id, values = null, error = '') {
 <div class="two"><label>Giờ đi<input type="time" name="departure" required value="${esc(t.departure || '')}"></label>
 <label>Giờ đến dự kiến<input type="time" name="arrival" required value="${esc(t.arrival || '')}"></label></div>
 <label class="chk"><input type="checkbox" name="arrives_next_day" value="1"${t.arrives_next_day ? ' checked' : ''}> Đến vào ngày hôm sau <span class="hint">(tự bật nếu giờ đến sớm hơn giờ đi)</span></label>
-<div class="two"><label>Giá vé (đồng) <span class="hint">trang khách hiện bằng đô la Mỹ, làm tròn lên</span><input type="number" name="price" required min="0" step="1000" value="${esc(t.price ?? '')}"></label>
+<div class="two"><label>Giá vé (USD) <span class="hint">đô chẵn mỗi khách</span><input type="number" name="price_usd" required min="0" step="1" inputmode="numeric" value="${esc(t.price == null ? '' : toUsd(t.price, rate))}"></label>
 <label>Số ghế <span class="hint">không bắt buộc</span><input type="number" name="seats_total" min="0" value="${esc(t.seats_total ?? '')}"></label></div>
 <label>Điểm đón<input name="pickup" maxlength="200" value="${esc(t.pickup || '')}"></label>
 <label>Điểm trả<input name="dropoff" maxlength="200" value="${esc(t.dropoff || '')}"></label>
@@ -194,18 +195,22 @@ async function tripForm(env, url, id, values = null, error = '') {
   return html(layout(id ? 'Sửa chuyến' : 'Thêm chuyến', body, { active: 'trips', error }), { status: error ? 400 : 200 });
 }
 
+// Giá nhập bằng đô chẵn, lưu bằng tiền đồng theo tỷ giá hiện tại (cùng đơn vị với giá Vexere)
+const priceUsd = (raw, rate) => { const n = Number(raw); return raw !== '' && raw != null && Number.isInteger(n) && n >= 0 && n <= 10000 ? n * rate : null; };
+
 async function saveTrip(env, url, form) {
   const db = env.DB;
+  const rate = await usdRate(env);
   const id = str(form.get('id'), 80);
   const v = {
     route_id: str(form.get('route_id'), 60), operator_id: str(form.get('operator_id'), 60), bus_type: str(form.get('bus_type'), 60),
     departure: str(form.get('departure'), 5), arrival: str(form.get('arrival'), 5), arrives_next_day: form.get('arrives_next_day') ? 1 : 0,
-    price: Number(form.get('price')), seats_total: form.get('seats_total') === '' || form.get('seats_total') == null ? null : Number(form.get('seats_total')),
+    price: priceUsd(form.get('price_usd'), rate), seats_total: form.get('seats_total') === '' || form.get('seats_total') == null ? null : Number(form.get('seats_total')),
     pickup: str(form.get('pickup')), dropoff: str(form.get('dropoff')), active: form.get('active') ? 1 : 0,
   };
   const bad = (msg) => tripForm(env, url, id || null, v, msg);
   if (!TIME.test(v.departure) || !TIME.test(v.arrival)) return bad('Giờ đi và giờ đến phải có dạng HH:MM.');
-  if (!Number.isInteger(v.price) || v.price < 0) return bad('Giá vé phải là số nguyên, không âm.');
+  if (v.price === null) return bad('Giá vé là số đô la chẵn, không âm.');
   if (v.seats_total !== null && (!Number.isInteger(v.seats_total) || v.seats_total < 0)) return bad('Số ghế phải là số nguyên, không âm.');
   const [r, o, b] = await db.batch([
     db.prepare('SELECT id FROM routes WHERE id = ?').bind(v.route_id), db.prepare('SELECT id FROM operators WHERE id = ?').bind(v.operator_id), db.prepare('SELECT id FROM bus_types WHERE id = ?').bind(v.bus_type),

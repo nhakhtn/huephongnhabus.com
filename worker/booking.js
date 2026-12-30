@@ -3,7 +3,7 @@ import site from '../src/data/site.json';
 import { CONTENT } from './live.js';
 import { clientIp } from './auth.js';
 import { pageUrl, langInfo, CODES } from '../src/i18n/langs.js';
-import { cityName, localName, toUsd, formatUsd, formatVnd } from '../src/i18n/ui.js';
+import { cityName, localName, toUsd, formatUsd } from '../src/i18n/ui.js';
 export { formatUsd };
 import { placeLabel } from '../src/shared/places.js';
 import { bookableOnline } from '../src/shared/booking-window.js';
@@ -134,8 +134,8 @@ async function notifyNewBooking(env, b) {
     const text = [
       `Có yêu cầu đặt vé mới ${b.code} (chờ duyệt).`, '',
       `Chuyến: ${b.trip_info}`, `Ngày đi: ${b.travel_date}`, `Số khách: ${b.seats}`,
-      `Giá mỗi vé: ${b.unit_price ? `${formatVnd(b.unit_price)} (khách thấy ${formatUsd(toUsd(b.unit_price, b.rate) * 100, 'vi')})` : 'chưa có'}`,
-      `Tạm tính: ${b.total_price ? formatVnd(b.total_price) : 'chưa có'}${b.invoice_usd ? ` · Số tiền hóa đơn PayPal: ${formatUsd(b.invoice_usd, 'vi')}` : ''}`, '',
+      `Giá mỗi vé: ${b.unit_price ? formatUsd(toUsd(b.unit_price, b.rate) * 100, 'vi') : 'chưa có'}`,
+      `Tổng tiền (số tiền hóa đơn PayPal): ${b.invoice_usd ? formatUsd(b.invoice_usd, 'vi') : 'chưa có'}`, '',
       `Họ tên: ${b.customer_name}`, `Điện thoại: ${b.customer_phone}`, `Email (gửi hóa đơn PayPal): ${b.customer_email || '(không có)'}`,
       `Khách muốn liên hệ qua: ${CONTACT_PREF_VI[b.contact_pref] || '(không chọn)'}`,
       `Khách sạn, địa chỉ đón/trả ở Huế: ${b.pickup || '(khách chưa ghi)'}`, `Ghi chú: ${b.note || '(không có)'}`, `Ngôn ngữ khách: ${b.lang}`, '',

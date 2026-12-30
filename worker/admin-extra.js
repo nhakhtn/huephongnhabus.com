@@ -6,7 +6,7 @@ import site from '../src/data/site.json';
 import { html, redirect, layout, str, flashOf, deleteBtn, toggleBtn } from './admin.js';
 import { mailConfig, mailReady, sendMail, encryptSecret, EMAIL_RE } from './mail.js';
 import { STATUS_VI, CONTACT_PREF_VI, customerMailText, formatDate, tripLabelFor, formatUsd, usdRate, nowUtc, payDeadline } from './booking.js';
-import { toUsd, formatVnd } from '../src/i18n/ui.js';
+import { toUsd } from '../src/i18n/ui.js';
 
 const setSetting = (db, key, value) => db.prepare('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value').bind(key, value);
 const okPhone = (p) => /^[+\d(][\d\s().-]{6,24}$/.test(p) && p.replace(/\D/g, '').length >= 8;
@@ -255,7 +255,7 @@ async function invoiceBox(env, b) {
 <p class="hint">Trong PayPal chọn Gửi hóa đơn (Send invoice), chọn đồng tiền USD, dán email, nội dung và số tiền dưới đây. Gửi xong thì đổi trạng thái sang Đã gửi hóa đơn: từ lúc đó khách có ${site.holdHours} giờ để trả, trang tra vé và thư cho khách ghi rõ hạn.</p>
 <label class="f">Email khách<input readonly value="${esc(b.customer_email)}" onclick="this.select()"></label>
 <label class="f">Nội dung <span class="hint">viết theo ngôn ngữ khách (tiếng Anh cho khách nước ngoài)</span><input readonly value="${esc(item)}" onclick="this.select()"></label>
-<label class="f">Số tiền (USD) <span class="hint">lấy từ ô Số tiền trên hóa đơn PayPal bên dưới; tổng tiền đồng ${b.total_price ? esc(formatVnd(b.total_price)) : 'chưa có'}</span><input readonly value="${b.invoice_usd ? (b.invoice_usd / 100).toFixed(2) : ''}" onclick="this.select()"></label></div>`;
+<label class="f">Số tiền (USD) <span class="hint">lấy từ ô Số tiền trên hóa đơn PayPal bên dưới</span><input readonly value="${b.invoice_usd ? (b.invoice_usd / 100).toFixed(2) : ''}" onclick="this.select()"></label></div>`;
 }
 
 export async function bookingDetail(env, url, code, { flash = '', error = '' } = {}) {
@@ -278,8 +278,8 @@ ${await invoiceBox(env, b)}
 <h2>Xử lý đơn</h2>
 <div class="card"><form class="f" method="post" action="/admin/dat-ve/${encodeURIComponent(b.code)}/luu">
 <div class="two"><label>Trạng thái<select name="status">${Object.entries(STATUS_VI).map(([k, l]) => `<option value="${k}"${k === b.status ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-<label>Tổng tiền (đồng) <span class="hint">tạm tính theo giá chuyến; sửa nếu khác</span><input type="number" name="total_price" min="0" step="1000" value="${esc(b.total_price ?? '')}"></label></div>
-<label>Số tiền trên hóa đơn PayPal (USD) <span class="hint">Tự tính khi khách đặt: giá đô la Mỹ mỗi vé × số khách. Khách thấy số này khi tra vé. Sửa nếu bạn đổi giá; để trống thì tự tính lại từ tổng tiền đồng.</span><input type="number" name="invoice_usd" min="0" step="0.01" inputmode="decimal" value="${b.invoice_usd ? (b.invoice_usd / 100).toFixed(2) : ''}"></label>
+<input type="hidden" name="total_price" value="${esc(b.total_price ?? '')}"></div>
+<label>Số tiền trên hóa đơn PayPal (USD) <span class="hint">Tự tính khi khách đặt: giá đô la Mỹ mỗi vé × số khách. Khách thấy số này khi tra vé. Sửa nếu bạn đổi giá; để trống thì tự tính lại từ giá chuyến.</span><input type="number" name="invoice_usd" min="0" step="0.01" inputmode="decimal" value="${b.invoice_usd ? (b.invoice_usd / 100).toFixed(2) : ''}"></label>
 <label>Lời nhắn cho khách <span class="hint">Khách thấy khi tra vé và trong thư. Nên viết tiếng Anh cho khách nước ngoài (ví dụ giờ đón, số xe).</span><textarea name="admin_note" maxlength="1000">${esc(b.admin_note || '')}</textarea></label>
 <label class="chk"><input type="checkbox" name="send_mail" value="1"${canMail ? ' checked' : ' disabled'}> Gửi thư báo cho khách ${canMail ? `(${esc(b.customer_email)})` : `<span class="hint">(${b.customer_email ? 'chưa cài Gmail' : 'khách không để lại email'})</span>`}</label>
 <div class="row"><button class="btn btn-p">Lưu</button></div></form></div>
@@ -317,4 +317,3 @@ export async function deleteBooking(env, code) {
   return redirect('/admin/dat-ve/?msg=deleted');
 }
 
-export const bookingPrice = (n) => (n ? formatVnd(n) : '–');

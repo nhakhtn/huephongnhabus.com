@@ -8,6 +8,8 @@
 // File chưa có (404) thì bỏ qua ngày đó, giữ dữ liệu cũ.
 import { esc } from '../src/shared/render.js';
 import { html, layout, redirect } from './admin.js';
+import { usdRate } from './booking.js';
+import { toUsd, formatPrice } from '../src/i18n/ui.js';
 
 const FEED_BASE = 'https://klook.nicesupport.net/klook/huephongnhabus_';
 const DAYS = 15;             // số ngày đọc, tính cả hôm nay (khớp DAYS trong huephongnha.py)
@@ -274,7 +276,7 @@ export async function getVexereTrips(db, dir, date) {
   };
 }
 
-const money = (n) => (n ? `${Number(n).toLocaleString('vi-VN')}đ` : '–');
+const money = (n, rate) => (n ? formatPrice(toUsd(n, rate), 'en') : '–');
 const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.estimated ? 'Chưa rõ' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? 'chưa rõ'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
 
 export async function vexereAdmin(env, url) {
@@ -288,6 +290,7 @@ export async function vexereAdmin(env, url) {
     db.prepare('SELECT direction, travel_date, COUNT(*) AS n, SUM(status = \'full\') AS full, MAX(updated_at) AS at FROM vexere_trips GROUP BY direction, travel_date'),
   ]);
   const view = await getVexereTrips(db, dir.dir, date);
+  const rate = await usdRate(env);
   const trips = { results: view.trips };
   const later = new Date(Date.parse(days[days.length - 1]) + 30 * 86400000).toISOString().slice(0, 10);
   const count = (d, day) => perDay.results.find((r) => r.direction === d && r.travel_date === day);
@@ -320,7 +323,7 @@ ${view.estimated ? `<p class="hint">Ngày này ngoài ${DAYS} ngày VPS lấy, n
 ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'available' ? '' : 'off'}"><td><b>${esc(t.dep_time || '–')}</b>${t.arr_time ? ` → ${esc(t.arr_time)}` : ''}</td>
 <td>${esc(t.company_name || '–')}<div class="hint">${esc(t.route_name || '')}</div></td>
 <td class="hint">${esc(t.pickup_name || '–')}<br>${esc(t.dropoff_name || '–')}</td><td>${esc(t.vehicle_type || '–')}</td>
-<td>${esc(money(t.price))}${t.price_original ? `<div class="hint"><s>${esc(money(t.price_original))}</s></div>` : ''}</td>
+<td>${esc(money(t.price, rate))}${t.price_original ? `<div class="hint"><s>${esc(money(t.price_original, rate))}</s></div>` : ''}</td>
 <td>${esc(seatText(t))}</td></tr>`).join('')
     : '<tr><td colspan="6" class="muted">Chưa có chuyến nào cho ngày này.</td></tr>'}
 </table></div>
