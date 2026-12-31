@@ -38,13 +38,14 @@ export async function isLoggedIn(req, env) {
   return good.length === sig.length && sameBytes(enc.encode(good), enc.encode(sig));
 }
 
-export async function sessionCookie(env, secure) {
+// path: /admin (quản trị trang thật) hoặc /dangphattrien/admin (quản trị trang đang phát triển), cùng mật khẩu
+export async function sessionCookie(env, secure, path = '/admin') {
   const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
   const sig = b64url(await hmac(env.ADMIN_PASSWORD, `admin:${exp}`));
-  return `${COOKIE}=${exp}.${sig}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}${secure ? '; Secure' : ''}`;
+  return `${COOKIE}=${exp}.${sig}; Path=${path}; HttpOnly; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}${secure ? '; Secure' : ''}`;
 }
 
-export const clearCookie = (secure) => `${COOKIE}=; Path=/admin; HttpOnly; SameSite=Strict; Max-Age=0${secure ? '; Secure' : ''}`;
+export const clearCookie = (secure, path = '/admin') => `${COOKIE}=; Path=${path}; HttpOnly; SameSite=Strict; Max-Age=0${secure ? '; Secure' : ''}`;
 
 export async function tooManyFails(db, ip) {
   const row = await db.prepare(`SELECT COUNT(*) AS n FROM login_attempts WHERE ip = ? AND created_at > datetime('now', ?)`)

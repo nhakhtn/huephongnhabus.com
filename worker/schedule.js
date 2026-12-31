@@ -18,6 +18,9 @@ export const dirOf = (from, to) => `${from.replace(/-/g, '')}-${to.replace(/-/g,
 export const ROUTE_DIR = Object.fromEntries([...routesJson, ...routesDevJson].map((r) => [r.id, dirOf(r.from, r.to)]));
 // Tuyến chính Huế ⇄ Phong Nha (trang chủ, trang loại xe, menu).
 export const MAIN_ROUTES = site.featuredRoutes;
+// Điều kiện SQL bỏ tuyến đang phát triển (cho quản trị trang thật /admin/ giữ như cũ). Mã tuyến chỉ có chữ thường, số, gạch.
+export const DEV_ROUTE_IDS = routesDevJson.map((r) => r.id);
+export const DEV_ROUTE_SQL = DEV_ROUTE_IDS.length ? `r.id NOT IN (${DEV_ROUTE_IDS.map((id) => `'${id.replace(/[^a-z0-9-]/g, '')}'`).join(', ')})` : '1';
 /** Mã tuyến chính có trong D1. */
 export const mainIds = (live) => MAIN_ROUTES.filter((id) => live.routes.has(id));
 export const MAX_DAYS = 180; // khớp hạn đặt vé trong worker/booking.js

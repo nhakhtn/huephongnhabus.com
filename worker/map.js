@@ -1,7 +1,7 @@
 // Bản đồ điểm đón, trả (trang /map/, src/views/Map.astro) và hai trang quản trị:
 // - GET /api/map?route=&date=&lang= : điểm đón (hoặc trả) của các chuyến một chiều trong một ngày, giá thấp nhất mỗi điểm
-// - /admin/ban-do/   : khoá Mapbox (dán vào, lưu D1, hiện che bớt), mức phóng to chuyển ảnh vệ tinh, nút Kiểm tra
-// - /admin/diem-don/ : đặt ghim cho từng điểm đón, trả (bảng stop_points, migration 0031)
+// - /dangphattrien/admin/ban-do/   : khoá Mapbox (dán vào, lưu D1, hiện che bớt), mức phóng to chuyển ảnh vệ tinh, nút Kiểm tra
+// - /dangphattrien/admin/diem-don/ : đặt ghim cho từng điểm đón, trả (bảng stop_points, migration 0031)
 // Không có khoá Mapbox (hoặc khoá lỗi) thì trang khách dùng MapLibre + OpenFreeMap (miễn phí, không cần khoá, không có ảnh vệ tinh).
 // Không dùng dịch vụ tìm toạ độ trả phí: quản trị tự đặt ghim, kéo ghim, dán link Google Maps hoặc "vĩ độ, kinh độ".
 import site from '../src/data/site.json';
@@ -17,6 +17,11 @@ import { bookableOnline } from '../src/shared/booking-window.js';
 import { html, layout, redirect } from './admin.js';
 
 const SAT_DEFAULT = 15;
+// Các trang quản trị này nằm ở quản trị riêng của trang đang phát triển (worker/dev-admin.js), cùng mật khẩu với /admin/
+export const BASE = '/dangphattrien/admin';
+export const DEV_NAV = [[`${BASE}/`, 'Tổng quan', 'home'], [`${BASE}/ban-do/`, 'Bản đồ', 'map'], [`${BASE}/diem-don/`, 'Điểm đón trả', 'stops'],
+  [`${BASE}/vexere/`, 'Chuyến Vexere (mọi chiều)', 'vexere'], ['/dangphattrien/vi/', 'Xem trang thử ↗', 'view'], ['/admin/', 'Quản trị trang thật', 'live']];
+export const devLayout = (title, body, o = {}) => layout(title, body, { ...o, nav: DEV_NAV, brand: 'Quản trị · đang phát triển', home: `${BASE}/` });
 const satZoomOf = (v) => { const n = Number.parseInt(v, 10); return n >= 10 && n <= 19 ? n : SAT_DEFAULT; };
 
 async function loadPoints(db) {
@@ -105,8 +110,8 @@ export async function mapSettingsPage(env, url) {
   const token = set.map_token || '';
   const msg = { saved: 'Đã lưu.', cleared: 'Đã xoá khoá. Trang khách dùng bản đồ OpenFreeMap.', bad: 'Chưa lưu: khoá Mapbox công khai bắt đầu bằng "pk.". Không dán khoá bí mật "sk.".' }[url.searchParams.get('msg')] || '';
   const body = `<h1>Bản đồ</h1>
-<p class="muted">Bản đồ đang thử ở trang <a href="/dangphattrien/vi/" target="_blank" rel="noopener">/dangphattrien/vi/</a> (tiếng Anh <a href="/dangphattrien/" target="_blank" rel="noopener">/dangphattrien/</a>, chưa công khai, không vào Google) hiện điểm đón, trả của từng chiều. Có khoá Mapbox thì dùng bản đồ Mapbox, phóng to tới mức bên dưới thì chuyển ảnh vệ tinh; không có khoá hoặc khoá lỗi thì dùng bản đồ OpenFreeMap miễn phí (không có ảnh vệ tinh). Đặt vị trí từng điểm ở <a href="/admin/diem-don/">Điểm đón trả</a>.</p>
-<div class="card"><form class="f" method="post" action="/admin/ban-do">
+<p class="muted">Bản đồ đang thử ở trang <a href="/dangphattrien/vi/" target="_blank" rel="noopener">/dangphattrien/vi/</a> (tiếng Anh <a href="/dangphattrien/" target="_blank" rel="noopener">/dangphattrien/</a>, chưa công khai, không vào Google) hiện điểm đón, trả của từng chiều. Có khoá Mapbox thì dùng bản đồ Mapbox, phóng to tới mức bên dưới thì chuyển ảnh vệ tinh; không có khoá hoặc khoá lỗi thì dùng bản đồ OpenFreeMap miễn phí (không có ảnh vệ tinh). Đặt vị trí từng điểm ở <a href="${BASE}/diem-don/">Điểm đón trả</a>.</p>
+<div class="card"><form class="f" method="post" action="${BASE}/ban-do">
 <label>Khoá Mapbox (public token, bắt đầu bằng pk.)<input name="token" id="tok" autocomplete="off" spellcheck="false" placeholder="${token ? `Đang dùng ${esc(masked(token))}. Để trống là giữ khoá này.` : 'pk.eyJ...'}">
 <span class="hint">Tạo ở account.mapbox.com › Tokens. Nên giới hạn khoá theo địa chỉ trang (URL restrictions: ${esc(site.url)}/*) vì khoá này nằm trong trang khách. Khoá chỉ dán ở đây, không gửi qua tin nhắn.</span></label>
 <label>Phóng to tới mức này thì chuyển ảnh vệ tinh (10-19)<input name="sat_zoom" type="number" min="10" max="19" value="${satZoomOf(set.map_sat_zoom)}" inputmode="numeric"></label>
@@ -129,21 +134,21 @@ export async function mapSettingsPage(env, url) {
   });
 })();
 </script>`;
-  return html(layout('Bản đồ', body, { active: 'map', flash: url.searchParams.get('msg') === 'bad' ? '' : msg, error: url.searchParams.get('msg') === 'bad' ? msg : '' }));
+  return html(devLayout('Bản đồ', body, { active: 'map', flash: url.searchParams.get('msg') === 'bad' ? '' : msg, error: url.searchParams.get('msg') === 'bad' ? msg : '' }));
 }
 
 export async function saveMapSettings(env, form) {
   const db = env.DB;
   if (form.get('clear')) {
     await db.prepare("DELETE FROM settings WHERE key = 'map_token'").run();
-    return redirect('/admin/ban-do/?msg=cleared');
+    return redirect(BASE + '/ban-do/?msg=cleared');
   }
   const token = String(form.get('token') || '').trim();
-  if (token && !/^pk\.[A-Za-z0-9._-]{20,}$/.test(token)) return redirect('/admin/ban-do/?msg=bad');
+  if (token && !/^pk\.[A-Za-z0-9._-]{20,}$/.test(token)) return redirect(BASE + '/ban-do/?msg=bad');
   const stmts = [putSetting(db, 'map_sat_zoom', String(satZoomOf(form.get('sat_zoom'))))];
   if (token) stmts.push(putSetting(db, 'map_token', token));
   await db.batch(stmts);
-  return redirect('/admin/ban-do/?msg=saved');
+  return redirect(BASE + '/ban-do/?msg=saved');
 }
 
 // ───────────── Quản trị: điểm đón, trả ─────────────
@@ -189,19 +194,19 @@ export async function stopsPage(env, url) {
   const msg = { saved: 'Đã lưu vị trí.', deleted: 'Đã xoá vị trí.', bad: 'Chưa lưu: không đọc được toạ độ, hoặc toạ độ nằm ngoài vùng Ninh Bình - Hội An.' }[url.searchParams.get('msg')] || '';
   const body = `<h1>Điểm đón, trả trên bản đồ</h1>
 <p class="muted">Tên điểm lấy từ chuyến Vexere (chữ tự do, không có toạ độ). Bấm "Đặt vị trí" để ghim từng điểm: kéo ghim trên bản đồ, dán link Google Maps hoặc gõ "vĩ độ, kinh độ". Điểm chưa có vị trí hiện gộp ở ghim giữa thành phố trên trang khách. Đã đặt ${done}/${list.length} điểm.</p>
-<div class="tabs"><a href="/admin/diem-don/"${!city ? ' class="on"' : ''}>Tất cả</a>${Object.entries(CITY_VI).map(([id, n]) => `<a href="/admin/diem-don/?city=${id}"${city === id ? ' class="on"' : ''}>${esc(n)}</a>`).join('')}</div>
+<div class="tabs"><a href="${BASE}/diem-don/"${!city ? ' class="on"' : ''}>Tất cả</a>${Object.entries(CITY_VI).map(([id, n]) => `<a href="${BASE}/diem-don/?city=${id}"${city === id ? ' class="on"' : ''}>${esc(n)}</a>`).join('')}</div>
 <div class="scroll"><table><tr><th>Điểm</th><th>Thành phố</th><th>Chuyến (15 ngày)</th><th>Vị trí</th><th></th></tr>
 ${shown.map((s) => `<tr${s.n ? '' : ' class="off"'}><td>${esc(s.name)}<div class="hint">${esc([...s.sides].join(', '))}</div></td><td>${esc(CITY_VI[s.city] || s.city)}</td><td>${s.n}</td>
 <td>${s.point ? `<span class="badge">đã đặt</span> <span class="hint">${s.point.lat.toFixed(5)}, ${s.point.lon.toFixed(5)}</span>` : '<span class="badge off">chưa có</span>'}</td>
-<td><a class="btn" href="/admin/diem-don/sua?key=${encodeURIComponent(s.key)}&name=${encodeURIComponent(s.name)}">${s.point ? 'Sửa' : 'Đặt vị trí'}</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Chưa có điểm nào. Điểm hiện ra khi VPS đã lấy chuyến.</td></tr>'}
+<td><a class="btn" href="${BASE}/diem-don/sua?key=${encodeURIComponent(s.key)}&name=${encodeURIComponent(s.name)}">${s.point ? 'Sửa' : 'Đặt vị trí'}</a></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Chưa có điểm nào. Điểm hiện ra khi VPS đã lấy chuyến.</td></tr>'}
 </table></div>`;
-  return html(layout('Điểm đón trả', body, { active: 'stops', flash: url.searchParams.get('msg') === 'bad' ? '' : msg, error: url.searchParams.get('msg') === 'bad' ? msg : '' }));
+  return html(devLayout('Điểm đón trả', body, { active: 'stops', flash: url.searchParams.get('msg') === 'bad' ? '' : msg, error: url.searchParams.get('msg') === 'bad' ? msg : '' }));
 }
 
 export async function stopEditPage(env, url) {
   const key = String(url.searchParams.get('key') || '').slice(0, 200);
   const city = key.split('|')[0];
-  if (!CITY_VI[city]) return redirect('/admin/diem-don/');
+  if (!CITY_VI[city]) return redirect(`${BASE}/diem-don/`);
   const [points, set] = await Promise.all([loadPoints(env.DB), getSettings(env.DB)]);
   const p = points.get(key);
   const name = p?.name || String(url.searchParams.get('name') || '').slice(0, 200) || key.split('|')[1];
@@ -210,12 +215,12 @@ export async function stopEditPage(env, url) {
   const body = `<h1>Vị trí: ${esc(name)}</h1>
 <p class="muted">${esc(CITY_VI[city])}. Kéo ghim đỏ tới đúng chỗ, hoặc dán link Google Maps (mở địa điểm trong Google Maps, bấm Chia sẻ, chép link), hoặc gõ "vĩ độ, kinh độ" rồi bấm Lưu.</p>
 <div id="map" style="height:min(60vh,460px);border-radius:12px;border:1px solid #e3e8e7;margin-bottom:12px"></div>
-<form class="f card" method="post" action="/admin/diem-don/luu">
+<form class="f card" method="post" action="${BASE}/diem-don/luu">
 <input type="hidden" name="key" value="${esc(key)}"><input type="hidden" name="name" value="${esc(name)}">
 <label>Link Google Maps hoặc "vĩ độ, kinh độ"<input name="where" id="where" value="${esc(`${start[0].toFixed(6)}, ${start[1].toFixed(6)}`)}" autocomplete="off"><span class="hint" id="whereout"></span></label>
-<div class="row"><button class="btn btn-p">Lưu</button> <a class="btn" href="/admin/diem-don/?city=${esc(city)}">Quay lại</a></div>
+<div class="row"><button class="btn btn-p">Lưu</button> <a class="btn" href="${BASE}/diem-don/?city=${esc(city)}">Quay lại</a></div>
 </form>
-${p ? `<form method="post" action="/admin/diem-don/xoa" onsubmit="return confirm('Xoá vị trí điểm này?')"><input type="hidden" name="key" value="${esc(key)}"><button class="btn btn-d">Xoá vị trí</button></form>` : ''}
+${p ? `<form method="post" action="${BASE}/diem-don/xoa" onsubmit="return confirm('Xoá vị trí điểm này?')"><input type="hidden" name="key" value="${esc(key)}"><button class="btn btn-d">Xoá vị trí</button></form>` : ''}
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -242,14 +247,14 @@ ${p ? `<form method="post" action="/admin/diem-don/xoa" onsubmit="return confirm
     let c = read(where.value);
     if (!c && /^https:\\/\\/(maps\\.app\\.goo\\.gl|goo\\.gl)\\//.test(where.value.trim())) {
       out.textContent = 'Đang mở link rút gọn...';
-      try { const r = await fetch('/admin/diem-don/mo-link?u=' + encodeURIComponent(where.value.trim())); const j = await r.json(); c = j.coords; } catch {}
+      try { const r = await fetch('${BASE}/diem-don/mo-link?u=' + encodeURIComponent(where.value.trim())); const j = await r.json(); c = j.coords; } catch {}
     }
     if (!c) { out.textContent = 'Không đọc được toạ độ trong link này.'; return; }
     pin.setLngLat([c[1], c[0]]); map.flyTo({ center: [c[1], c[0]], zoom: 17 }); put(c[1], c[0]);
   });
 })();
 </script>`;
-  return html(layout('Điểm đón trả', body, { active: 'stops' }));
+  return html(devLayout('Điểm đón trả', body, { active: 'stops' }));
 }
 
 /** Mở link rút gọn Google Maps (maps.app.goo.gl) để lấy toạ độ trong địa chỉ thật. Chỉ nhận đúng hai tên miền đó. */
@@ -274,16 +279,16 @@ export async function saveStop(env, form) {
   const city = key.split('|')[0];
   const name = String(form.get('name') || '').trim().slice(0, 200);
   const c = coordsFrom(form.get('where'));
-  if (!CITY_VI[city] || !name) return redirect('/admin/diem-don/');
-  if (!c || !inArea(c[0], c[1])) return redirect(`/admin/diem-don/?city=${city}&msg=bad`);
+  if (!CITY_VI[city] || !name) return redirect(`${BASE}/diem-don/`);
+  if (!c || !inArea(c[0], c[1])) return redirect(`${BASE}/diem-don/?city=${city}&msg=bad`);
   await env.DB.prepare(`INSERT INTO stop_points (key, city, name, lat, lon, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now'))
     ON CONFLICT (key) DO UPDATE SET name = excluded.name, lat = excluded.lat, lon = excluded.lon, updated_at = excluded.updated_at`)
     .bind(key, city, name, c[0], c[1]).run();
-  return redirect(`/admin/diem-don/?city=${city}&msg=saved`);
+  return redirect(`${BASE}/diem-don/?city=${city}&msg=saved`);
 }
 
 export async function deleteStop(env, form) {
   const key = String(form.get('key') || '').slice(0, 200);
   await env.DB.prepare('DELETE FROM stop_points WHERE key = ?').bind(key).run();
-  return redirect(`/admin/diem-don/?city=${encodeURIComponent(key.split('|')[0])}&msg=deleted`);
+  return redirect(`${BASE}/diem-don/?city=${encodeURIComponent(key.split('|')[0])}&msg=deleted`);
 }

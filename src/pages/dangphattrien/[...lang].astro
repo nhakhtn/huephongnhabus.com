@@ -3,9 +3,10 @@
 // Phong Nha, Ninh Bình) trước khi đưa vào trang thật. /dangphattrien/ (tiếng Anh), /dangphattrien/vi/ (tiếng Việt).
 // Không công khai: noindex (thẻ meta và header ở worker/index.js), không có trong sitemap, IndexNow, menu, llms.txt, API.
 // Duyệt xong: chuyển tuyến từ src/data/routes-dev.json sang routes.json (thành trang tuyến thật), đặt StopMap vào trang thật.
-import '../../styles/global.css';
+// CSS chung của trang (qua Page.astro, để tên file CSS của trang thật không đổi)
+import Page from '../../layouts/Page.astro';
+void Page;
 import StopMap from '../../components/StopMap.astro';
-import Logo from '../../components/Logo.astro';
 import { routes as liveRoutes, city, type Route } from '../../lib/data';
 import routesDev from '../../data/routes-dev.json';
 import { cityName, ui } from '../../i18n/ui.js';
@@ -39,7 +40,7 @@ const otherUrl = vi ? '/dangphattrien/' : '/dangphattrien/vi/';
   </head>
   <body data-lang={lang}>
     <div class="dev-banner">{T.banner} <a href={otherUrl}>{T.other}</a></div>
-    <header class="site-header"><div class="wrap header-row"><Logo lang={lang} /></div></header>
+    <header class="site-header"><div class="wrap header-row"><a class="dev-home" href={pageUrl('home', lang)}>Hue Phong Nha Bus</a></div></header>
     <main>
       <StopMap lang={lang} />
       <section class="wrap dev-routes" id="dev-routes" data-lang={lang} data-contact={pageUrl('contact', lang)}>
@@ -61,6 +62,7 @@ const otherUrl = vi ? '/dangphattrien/' : '/dangphattrien/vi/';
       .dev-banner { background: #fef3c7; color: #78350f; font-size: .85rem; padding: 8px 14px; text-align: center; }
       .dev-banner a { color: inherit; font-weight: 700; margin-left: 6px; }
       .dev-routes { padding: 24px 16px 48px; }
+      .dev-home { font-weight: 800; color: var(--brand-dark); text-decoration: none; }
       .dev-routes .filters { margin: 12px 0; }
     </style>
     <script>

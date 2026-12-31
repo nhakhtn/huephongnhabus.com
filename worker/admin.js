@@ -3,13 +3,12 @@
 // Đơn đặt vé, thông tin liên hệ, Gmail và câu hỏi thường gặp nằm ở worker/admin-extra.js.
 // Trang khách đọc thẳng từ D1 nên sửa xong là trang khách đổi ngay.
 import { esc, formatPrice, formatDuration } from '../src/shared/render.js';
-import site from '../src/data/site.json';
 import { toUsd } from '../src/i18n/ui.js';
 import { usdRate } from './booking.js';
 import { LANGS } from '../src/i18n/langs.js';
 import * as X from './admin-extra.js';
 import { vexereAdmin, vexereRunNow, vexereProbe } from './vexere.js';
-import { mapSettingsPage, saveMapSettings, stopsPage, stopEditPage, saveStop, deleteStop, resolveMapsLink } from './map.js';
+import { DEV_ROUTE_SQL } from './schedule.js';
 import { isLoggedIn, sessionCookie, clearCookie, clientIp, tooManyFails, checkPassword, recordFail, clearFails, sameOrigin } from './auth.js';
 
 const MESSAGES = {
@@ -46,25 +45,25 @@ textarea{min-height:80px}.hint{font-weight:400;color:#6b7280;font-size:.82rem}
 .login{max-width:380px;margin:10vh auto}.muted{color:#6b7280}
 @media(max-width:640px){.f .two{grid-template-columns:1fr}}`;
 
-export function layout(title, body, { active = '', flash = '', error = '' } = {}) {
-  const nav = [['/admin/', 'Tổng quan', 'home'], ['/admin/dat-ve/', 'Đặt vé', 'book'], ['/admin/chuyen/', 'Chuyến xe', 'trips'], ['/admin/nha-xe/', 'Nhà xe', 'ops'], ['/admin/loai-xe/', 'Loại xe', 'types'],
-    ['/admin/cau-hoi/', 'Câu hỏi', 'faq'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs'], ['/admin/thong-tin/', 'Liên hệ', 'info'], ['/admin/email/', 'Gmail', 'mail'], ['/admin/vexere/', 'Vexere', 'vexere'], ['/admin/ban-do/', 'Bản đồ', 'map'], ['/admin/diem-don/', 'Điểm đón trả', 'stops']];
+export function layout(title, body, { active = '', flash = '', error = '', nav: navOverride = null, brand = 'Quản trị Huế Phong Nha Bus', home = '/admin/' } = {}) {
+  const nav = navOverride || [['/admin/', 'Tổng quan', 'home'], ['/admin/dat-ve/', 'Đặt vé', 'book'], ['/admin/chuyen/', 'Chuyến xe', 'trips'], ['/admin/nha-xe/', 'Nhà xe', 'ops'], ['/admin/loai-xe/', 'Loại xe', 'types'],
+    ['/admin/cau-hoi/', 'Câu hỏi', 'faq'], ['/admin/tin-nhan/', 'Tin nhắn', 'msgs'], ['/admin/thong-tin/', 'Liên hệ', 'info'], ['/admin/email/', 'Gmail', 'mail'], ['/admin/vexere/', 'Vexere', 'vexere']];
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · Quản trị</title><link rel="icon" href="/favicon.svg"><style>${CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/admin/">Quản trị Huế Phong Nha Bus</a>
+<header><div class="w"><a class="brand" href="${home}">${esc(brand)}</a>
 ${nav.map(([h, l, k]) => `<a href="${h}"${active === k ? ' class="on"' : ''}>${l}</a>`).join('')}
 <a href="/" target="_blank" rel="noopener">Xem trang ↗</a>
-<form class="inline" method="post" action="/admin/dang-xuat"><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Đăng xuất</button></form></div></header>
+<form class="inline" method="post" action="${home}dang-xuat"><button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Đăng xuất</button></form></div></header>
 <main><div class="w">${flash ? `<div class="flash">${esc(flash)}</div>` : ''}${error ? `<div class="flash err">${esc(error)}</div>` : ''}${body}</div></main></body></html>`;
 }
 
 export const flashOf = (url) => MESSAGES[url.searchParams.get('msg')] || '';
 
-function loginPage(error = '', noPassword = false) {
+export function loginPage(error = '', noPassword = false, action = '/admin/dang-nhap') {
   const body = noPassword
     ? `<div class="card"><h1>Chưa bật trang quản trị</h1><p>Cần đặt mật khẩu quản trị trước. Thêm secret <b>ADMIN_PASSWORD</b> trong GitHub (Settings › Secrets and variables › Actions) rồi chạy lại Action deploy, hoặc đặt trong Cloudflare (Workers › huephongnhabus › Settings › Variables and Secrets).</p></div>`
     : `<div class="card"><h1>Đăng nhập quản trị</h1>${error ? `<div class="flash err">${esc(error)}</div>` : ''}
-<form class="f" method="post" action="/admin/dang-nhap"><label>Mật khẩu<input type="password" name="password" required autofocus autocomplete="current-password"></label>
+<form class="f" method="post" action="${action}"><label>Mật khẩu<input type="password" name="password" required autofocus autocomplete="current-password"></label>
 <button class="btn btn-p" type="submit">Đăng nhập</button></form></div>`;
   return html(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Đăng nhập · Quản trị</title><style>${CSS}</style></head><body><div class="login w">${body}</div></body></html>`, { status: error ? 401 : 200 });
 }
@@ -93,7 +92,7 @@ async function dashboard(env, url) {
   const [routes, counts, notice, noticeEn] = await db.batch([
     db.prepare(`SELECT r.id, f.name AS f, d.name AS t, (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND active = 1) AS on_n,
                 (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND id NOT LIKE 'vexere-%') AS all_n, (SELECT MIN(price) FROM trips WHERE route_id = r.id AND active = 1) AS min_p
-                FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`),
+                FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE ${DEV_ROUTE_SQL} ORDER BY r.id DESC`),
     db.prepare(`SELECT (SELECT COUNT(*) FROM operators WHERE active = 1) AS ops, (SELECT COUNT(*) FROM contact_messages WHERE is_read = 0) AS unread,
                 (SELECT COUNT(*) FROM bookings WHERE status = 'moi') AS pending`),
     db.prepare(`SELECT value FROM settings WHERE key = 'notice'`),
@@ -103,7 +102,7 @@ async function dashboard(env, url) {
   const body = `<h1>Tổng quan</h1>
 <div class="stats">
 <a class="card stat" style="text-decoration:none;color:inherit${c.pending ? ';border-color:#f59e0b' : ''}" href="/admin/dat-ve/"><span class="muted">Đơn đặt vé chờ duyệt</span><b>${c.pending}</b></a>
-${routes.results.filter((r) => site.featuredRoutes.includes(r.id) || r.on_n).map((r) => `<a class="card stat" style="text-decoration:none;color:inherit" href="/admin/chuyen/?route=${esc(r.id)}"><span class="muted">${esc(r.f)} → ${esc(r.t)}</span><b>${r.on_n} chuyến</b><span class="muted">${r.all_n - r.on_n} đang tắt · giá từ ${r.min_p ? esc(formatPrice(toUsd(r.min_p, rate), 'en')) : '–'}</span></a>`).join('')}
+${routes.results.map((r) => `<a class="card stat" style="text-decoration:none;color:inherit" href="/admin/chuyen/?route=${esc(r.id)}"><span class="muted">${esc(r.f)} → ${esc(r.t)}</span><b>${r.on_n} chuyến</b><span class="muted">${r.all_n - r.on_n} đang tắt · giá từ ${r.min_p ? esc(formatPrice(toUsd(r.min_p, rate), 'en')) : '–'}</span></a>`).join('')}
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/nha-xe/"><span class="muted">Nhà xe đang bật</span><b>${c.ops}</b></a>
 <a class="card stat" style="text-decoration:none;color:inherit" href="/admin/tin-nhan/"><span class="muted">Tin nhắn chưa đọc</span><b>${c.unread}</b></a>
 </div>
@@ -134,7 +133,7 @@ async function saveSettings(env, form) {
 // ---- Chuyến xe ----
 async function tripsList(env, url) {
   const db = env.DB;
-  const routes = (await db.prepare(`SELECT r.id, f.name AS f, d.name AS t FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`).all()).results;
+  const routes = (await db.prepare(`SELECT r.id, f.name AS f, d.name AS t FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE ${DEV_ROUTE_SQL} ORDER BY r.id DESC`).all()).results;
   const routeId = routes.some((r) => r.id === url.searchParams.get('route')) ? url.searchParams.get('route') : routes[0]?.id;
   const rate = await usdRate(env);
   const trips = (await db.prepare(`SELECT t.*, o.name AS op_name, o.active AS op_active, b.name AS bt_name FROM trips t
@@ -161,7 +160,7 @@ async function tripForm(env, url, id, values = null, error = '') {
   const db = env.DB;
   const rate = await usdRate(env);
   const [routes, ops, types] = await db.batch([
-    db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`),
+    db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city WHERE ${DEV_ROUTE_SQL} ORDER BY r.id DESC`),
     db.prepare("SELECT id, name, active FROM operators WHERE id != 'vexere' ORDER BY name"),
     db.prepare('SELECT id, name FROM bus_types ORDER BY name'),
   ]);
@@ -461,12 +460,6 @@ export async function handleAdmin(request, env) {
     if (!action) return kindForm(env, kind, id);
   }
 
-  if (path === '/admin/ban-do') return form ? saveMapSettings(env, form) : mapSettingsPage(env, url);
-  if (path === '/admin/diem-don') return stopsPage(env, url);
-  if (path === '/admin/diem-don/sua') return stopEditPage(env, url);
-  if (path === '/admin/diem-don/mo-link') return resolveMapsLink(url);
-  if (path === '/admin/diem-don/luu' && form) return saveStop(env, form);
-  if (path === '/admin/diem-don/xoa' && form) return deleteStop(env, form);
   if (path === '/admin/thong-tin') return form ? X.saveContact(env, url, form) : X.contactPage(env, url);
   if (path === '/admin/email') return form ? X.saveEmail(env, url, form) : X.emailPage(env, url);
   if (path === '/admin/email/thu' && form) return X.testEmail(env, url);
@@ -489,7 +482,7 @@ export async function handleAdmin(request, env) {
     if (!m[2]) return X.bookingDetail(env, url, m[1]);
   }
 
-  if (path === '/admin/vexere') return vexereAdmin(env, url);
+  if (path === '/admin/vexere') return vexereAdmin(env, url); // chỉ chiều trang thật
   if (path === '/admin/vexere/cap-nhat' && form) return vexereRunNow(env);
   if (path === '/admin/vexere/thu' && method === 'GET') return vexereProbe(env, url);
 

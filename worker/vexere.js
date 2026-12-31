@@ -28,6 +28,7 @@ const FEED_VERSION = 1;
 // Mọi chiều: trang thật (src/data/routes.json) và đang phát triển (routes-dev.json, trang /dangphattrien/); tuyến chính Huế ⇄ Phong Nha trước. Mã chiều: bỏ gạch trong mã điểm
 // (hue-phong-nha -> hue-phongnha), khớp DIRECTIONS trong scripts/huephongnha.py và ROUTE_DIR trong worker/schedule.js.
 const CITY_VI = Object.fromEntries(citiesJson.map((c) => [c.id, c.name]));
+const DEV_IDS = new Set(routesDevJson.map((r) => r.id));
 export const DIRECTIONS = [...routesJson, ...routesDevJson].map((r) => ({
   dir: `${r.from.replace(/-/g, '')}-${r.to.replace(/-/g, '')}`,
   label: `${CITY_VI[r.from] || r.from} → ${CITY_VI[r.to] || r.to}`,
@@ -287,12 +288,16 @@ export async function getVexereTrips(db, dir, date) {
 const money = (n, rate) => (n ? formatPrice(toUsd(n, rate), 'en') : '–');
 const seatText = (t) => (t.status === 'calling' ? 'Gọi đặt vé' : t.estimated ? 'Chưa rõ' : t.status === 'full' ? 'Hết chỗ' : `${t.available_seats ?? 'chưa rõ'}${t.total_seats ? ` / ${t.total_seats}` : ''}`);
 
-export async function vexereAdmin(env, url) {
+// opts: base (địa chỉ trang), dirs (các chiều hiện), frame (hàm dựng khung trang), active (mục menu).
+// Mặc định: /admin/vexere/, chỉ chiều trang thật. Quản trị trang đang phát triển (/dangphattrien/admin/vexere/) hiện mọi chiều.
+export const PUBLIC_DIRECTIONS = DIRECTIONS.filter((d) => !DEV_IDS.has(d.routeId));
+export async function vexereAdmin(env, url, opts = {}) {
+  const { base = '/admin/vexere', dirs: DIRS = PUBLIC_DIRECTIONS, frame = layout, active = 'vexere' } = opts;
   const db = env.DB;
   const days = vnDates(DAYS);
   const asked = url.searchParams.get('date') || '';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= days[0] && asked <= '2100-12-31' ? asked : days[0];
-  const dir = DIRECTIONS.find((d) => d.dir === url.searchParams.get('dir')) || DIRECTIONS[0];
+  const dir = DIRS.find((d) => d.dir === url.searchParams.get('dir')) || DIRS[0];
   const [runs, perDay] = await db.batch([
     db.prepare('SELECT * FROM vexere_runs ORDER BY id DESC LIMIT 10'),
     db.prepare('SELECT direction, travel_date, COUNT(*) AS n, SUM(status = \'full\') AS full, MAX(updated_at) AS at FROM vexere_trips GROUP BY direction, travel_date'),
@@ -311,21 +316,31 @@ export async function vexereAdmin(env, url) {
 <p class="muted">Job trên VPS chạy 2 tiếng một lần, lấy lại chiều nào đã tới hạn (tuyến Huế ⇄ Phong Nha: 3 ngày gần 6 tiếng, 4 ngày sau 12 tiếng, 8 ngày xa 24 tiếng; tuyến khác gấp đôi), tối đa 30 lượt gọi Vexere mỗi lần, ghi mỗi ngày một file. Trang đọc các file đó mỗi giờ, ${DAYS} ngày tới, mọi chiều. Trang khách hiện các chuyến này theo ngày khách chọn (chuyến hết chỗ và nhà xe đã tắt thì ẩn); ngày nào chiều nào chưa có chuyến Vexere thì trang khách dùng lịch chạy ở mục Chuyến xe.</p>
 <div class="card"><div class="row" style="justify-content:space-between">
 <div>${last ? `Lần gần nhất: <b>${esc(vnTime(last.started_at))}</b> (${esc(howRan(last.trigger))}) · ${last.ok ? '<span class="badge">ổn</span>' : '<span class="badge off" style="color:#b91c1c">lỗi</span>'} · lưu ${last.trips_saved} chuyến` : 'Chưa chạy lần nào.'}</div>
-<form class="inline" method="post" action="/admin/vexere/cap-nhat" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Đang đọc file từ VPS...'"><button class="btn btn-p">Cập nhật ngay</button></form>
+<form class="inline" method="post" action="${base}/cap-nhat" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Đang đọc file từ VPS...'"><button class="btn btn-p">Cập nhật ngay</button></form>
 </div>${last?.message ? `<p class="hint" style="margin:10px 0 0">${esc(last.message)}</p>` : ''}</div>
 
-<h2>Số chuyến theo ngày</h2>
+${DIRS.length <= 3 ? `<h2>Số chuyến theo ngày</h2>
+<div class="scroll"><table><tr><th>Ngày</th>${DIRS.map((d) => `<th>${esc(d.label)}</th>`).join('')}<th>VPS lấy lúc</th></tr>
+${days.map((day) => {
+    const cells = DIRS.map((d) => { const c = count(d.dir, day); const on = d.dir === dir.dir && day === date;
+      return `<td${on ? ' style="background:#e6f4f2"' : ''}><a href="${base}/?dir=${d.dir}&date=${day}#chuyen"${on ? ' style="font-weight:700"' : ''}>${c ? `${c.n} chuyến${c.full ? ` (${c.full} hết chỗ)` : ''}` : '–'}</a></td>`; }).join('');
+    const at = DIRS.map((d) => count(d.dir, day)?.at).filter(Boolean).sort()[0];
+    return `<tr><td>${esc(day)}</td>${cells}<td class="hint">${esc(at ? vnTime(at) : '–')}</td></tr>`;
+  }).join('')}
+</table></div>
+
+` : `<h2>Số chuyến theo ngày</h2>
 <p class="hint">Mỗi ô: số chuyến (số chuyến hết chỗ trong ngoặc). Bấm ô để xem chuyến. Dòng "–" cả hàng: VPS chưa lấy hoặc Vexere không có chuyến chiều đó.</p>
 <div class="scroll"><table><tr><th>Chiều</th>${days.map((day) => `<th>${esc(day.slice(8, 10))}/${esc(day.slice(5, 7))}</th>`).join('')}</tr>
-${DIRECTIONS.map((d) => `<tr><td style="white-space:nowrap">${esc(d.label)}</td>${days.map((day) => {
+${DIRS.map((d) => `<tr><td style="white-space:nowrap">${esc(d.label)}</td>${days.map((day) => {
     const c = count(d.dir, day); const on = d.dir === dir.dir && day === date;
-    return `<td${on ? ' style="background:#e6f4f2"' : ''}><a href="/admin/vexere/?dir=${d.dir}&date=${day}#chuyen" title="${esc(c?.at ? `VPS lấy lúc ${vnTime(c.at)}` : '')}"${on ? ' style="font-weight:700"' : ''}>${c ? `${c.n}${c.full ? ` (${c.full})` : ''}` : '–'}</a></td>`;
+    return `<td${on ? ' style="background:#e6f4f2"' : ''}><a href="${base}/?dir=${d.dir}&date=${day}#chuyen" title="${esc(c?.at ? `VPS lấy lúc ${vnTime(c.at)}` : '')}"${on ? ' style="font-weight:700"' : ''}>${c ? `${c.n}${c.full ? ` (${c.full})` : ''}` : '–'}</a></td>`;
   }).join('')}</tr>`).join('')}
 </table></div>
 
-<h2 id="chuyen">Chuyến ${esc(dir.label)} · ${esc(date)} (${trips.results.length})</h2>
+`}<h2 id="chuyen">Chuyến ${esc(dir.label)} · ${esc(date)} (${trips.results.length})</h2>
 ${view.estimated ? `<p class="hint">Ngày này ngoài ${DAYS} ngày VPS lấy, nên dùng chuyến của ngày ${esc(view.from_date)} (cùng giờ, nhà xe, giá; ghế chưa rõ).</p>` : ''}
-<form class="inline" method="get" action="/admin/vexere/#chuyen"><select name="dir">${DIRECTIONS.map((d) => `<option value="${d.dir}"${d.dir === dir.dir ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select><input type="date" name="date" value="${esc(date)}" min="${days[0]}"> <button class="btn">Xem ngày</button> <a class="hint" href="/admin/vexere/?dir=${dir.dir}&date=${later}#chuyen">thử một ngày sau ${DAYS} ngày</a></form>
+<form class="inline" method="get" action="${base}/#chuyen"><select name="dir">${DIRS.map((d) => `<option value="${d.dir}"${d.dir === dir.dir ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select><input type="date" name="date" value="${esc(date)}" min="${days[0]}"> <button class="btn">Xem ngày</button> <a class="hint" href="${base}/?dir=${dir.dir}&date=${later}#chuyen">thử một ngày sau ${DAYS} ngày</a></form>
 <div class="scroll"><table><tr><th>Giờ đi</th><th>Nhà xe</th><th>Đón / trả</th><th>Loại xe</th><th>Giá</th><th>Ghế còn</th></tr>
 ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'available' ? '' : 'off'}"><td><b>${esc(t.dep_time || '–')}</b>${t.arr_time ? ` → ${esc(t.arr_time)}` : ''}</td>
 <td>${esc(t.company_name || '–')}<div class="hint">${esc(t.route_name || '')}</div></td>
@@ -337,19 +352,19 @@ ${trips.results.length ? trips.results.map((t) => `<tr class="${t.status === 'av
 
 <h2>Kiểm tra</h2>
 <div class="card"><p>File của ngày này trên VPS: <a href="${esc(feedUrl(date))}" target="_blank" rel="noopener">${esc(feedUrl(date).split('/').pop())}</a></p>
-<p>Xem trang đọc file đó ra sao (kèm một chuyến gốc của Vexere nếu là file hôm nay): <a href="/admin/vexere/thu?date=${date}" target="_blank" rel="noopener">mở bản kiểm tra ${esc(date)}</a></p></div>
+<p>Xem trang đọc file đó ra sao (kèm một chuyến gốc của Vexere nếu là file hôm nay): <a href="${base}/thu?date=${date}" target="_blank" rel="noopener">mở bản kiểm tra ${esc(date)}</a></p></div>
 
 <h2>10 lần chạy gần nhất</h2>
 <div class="scroll"><table><tr><th>Lúc</th><th>Cách</th><th>Kết quả</th><th>Chuyến lưu</th><th>Ghi chú</th></tr>
 ${runs.results.map((r) => `<tr><td>${esc(vnTime(r.started_at))}</td><td>${esc(howRan(r.trigger))}</td><td>${r.ok ? 'ổn' : '<b style="color:#b91c1c">lỗi</b>'}</td><td>${r.trips_saved}</td><td class="hint">${esc(r.message || '')}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Chưa có.</td></tr>'}
 </table></div>`;
-  return html(layout('Chuyến Vexere', body, { active: 'vexere', flash, error }));
+  return html(frame('Chuyến Vexere', body, { active, flash, error }));
 }
 
-export async function vexereRunNow(env) {
+export async function vexereRunNow(env, base = '/admin/vexere') {
   const r = await runVexereUpdate(env, 'tay', { force: true });
-  if (!r.ok && r.errors.length === 1 && /đang chạy/.test(r.errors[0])) return redirect('/admin/vexere/?msg=busy');
-  return redirect('/admin/vexere/?msg=ran');
+  if (!r.ok && r.errors.length === 1 && /đang chạy/.test(r.errors[0])) return redirect(`${base}/?msg=busy`);
+  return redirect(`${base}/?msg=ran`);
 }
 
 // Đọc một file ngày trên VPS, trả thông tin file, vài chuyến đã đọc và chuyến gốc mẫu (nếu có), để kiểm tra.

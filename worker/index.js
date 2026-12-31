@@ -18,6 +18,7 @@ import { CODES, VEHICLES } from '../src/i18n/langs.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
 import { mapApi, devTripsApi } from './map.js';
+import { handleDevAdmin } from './dev-admin.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
 import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
@@ -92,6 +93,7 @@ async function handle(request, env, ctx) {
   const path = url.pathname;
 
   if (path === '/admin' || path.startsWith('/admin/')) return handleAdmin(request, env);
+  if (path === '/dangphattrien/admin' || path.startsWith('/dangphattrien/admin/')) return handleDevAdmin(request, env);
   if (path === '/api/contact') return contact(request, env, ctx);
   if (path === '/api/booking') return createBooking(request, env, ctx);
   if (path === '/api/booking/lookup') return lookupBooking(request, env);
