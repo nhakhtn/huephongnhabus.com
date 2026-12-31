@@ -114,12 +114,10 @@
     "view": "Abfahrten ansehen →"
   },
   "routes": {
-    "title": "Busstrecken: Hue, Phong Nha, Hoi An, Da Nang, Ninh Binh",
+    "title": "Busstrecken Hue ⇄ Phong Nha",
     "crumb": "Strecken",
-    "desc": "Busse Hue ⇄ Phong Nha und zwischen Hoi An, Da Nang, Hue, Phong Nha und Ninh Binh: Abfahrtszeiten und Preise aller Busunternehmen.",
-    "lead": "Wählen Sie Ihre Richtung, um die Abfahrten des Tages zu sehen.",
-    "all": "Alle Strecken",
-    "fromCity": "Ab {city}"
+    "desc": "Busse von Hue nach Phong Nha und von Phong Nha nach Hue: Abfahrtszeiten und Preise aller Busunternehmen.",
+    "lead": "Wählen Sie Ihre Richtung, um die heutigen Abfahrten zu sehen."
   },
   "route": {
     "title": "Bus {from} – {to}: Fahrplan, Preise und Tickets",

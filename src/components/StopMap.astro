@@ -1,0 +1,264 @@
+---
+// Bản đồ điểm đón, trả (Minh Trí, 31/12/2026). Đang thử ở trang /dangphattrien/ (chưa công khai); duyệt xong thì đặt
+// component này vào trang thật (vd một trang /map/ trong PAGES của src/i18n/langs.js).
+// Chọn chiều xe và ngày; ghim là điểm đón (hoặc trả) của các chuyến, ghi giá thấp nhất. Bấm ghim xem chuyến và đặt chỗ.
+// Dữ liệu: /api/map (worker/map.js). Điểm chưa có vị trí gom ở ghim giữa thành phố. Có khoá Mapbox (quản trị › Bản đồ)
+// thì dùng Mapbox, phóng to thì sang ảnh vệ tinh; không có thì MapLibre + OpenFreeMap.
+import { routes as liveRoutes, city, type Route } from '../lib/data';
+import routesDev from '../data/routes-dev.json';
+import { cityName, mapUi, ui } from '../i18n/ui.js';
+import site from '../data/site.json';
+interface Props { lang: string }
+const { lang } = Astro.props;
+// Mọi chiều: trang thật và đang phát triển (src/data/routes-dev.json)
+const routes: Route[] = [...liveRoutes, ...(routesDev as Route[])];
+const m = mapUi(lang);
+const u = ui(lang);
+const cn = (id: string) => cityName(id, city(id).name, lang);
+const ORDER = ['hue', 'phong-nha', 'hoi-an', 'da-nang', 'ninh-binh'];
+const pos = (x: string) => ORDER.indexOf(x) + 1 || 99;
+const main = (id: string) => (site.featuredRoutes.includes(id) ? 0 : 1);
+const groups = [...new Set(routes.map((r) => r.from))].sort((a, b) => pos(a) - pos(b))
+  .map((from) => ({ from, list: routes.filter((r) => r.from === from).sort((a, b) => main(a.id) - main(b.id) || pos(a.to) - pos(b.to)) }));
+const strings = { ...m, trips: undefined, nextDay: u.nextDay, soonBtn: u.soonBtn };
+// Ảnh xem trước (trước khi bản đồ tải): dải đất từ Ninh Bình tới Hội An, toạ độ gần đúng chiếu lên khung 100x160
+const PREVIEW: [string, number, number][] = [['ninh-binh', 30, 14], ['phong-nha', 46, 70], ['hue', 64, 104], ['da-nang', 80, 128], ['hoi-an', 86, 140]];
+---
+<div class="map-page stop-map" data-lang={lang} data-str={JSON.stringify(strings)}>
+    <h2 class="map-h1">{m.h1}</h2>
+    <div class="map-bar">
+      <label class="map-route"><span>{m.route}</span>
+        <select name="route">
+          {groups.map((g) => (
+            <optgroup label={cn(g.from)}>
+              {g.list.map((r) => <option value={r.id} selected={r.id === site.featuredRoutes[0]}>{cn(r.from)} → {cn(r.to)}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <label class="map-date"><span>{u.dateLabel}</span><input type="date" name="date" /></label>
+      <div class="map-side" role="group">
+        <button type="button" data-side="pick" aria-pressed="true">{m.pick}</button>
+        <button type="button" data-side="drop" aria-pressed="false">{m.drop}</button>
+      </div>
+    </div>
+    <div class="bmap" role="region" aria-label={m.h1}>
+      <svg class="map-preview" viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M22 0 C30 30 40 55 50 75 C60 95 75 115 92 160 L100 160 L100 0 Z" fill="#cfe8f3" />
+        <polyline points={PREVIEW.map(([, x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="2 2" />
+        {PREVIEW.map(([id, x, y]) => <g><circle cx={x} cy={y} r="2.4" fill="#f59e0b" stroke="#fff" stroke-width=".8" /><text x={x - 4} y={y + 1} font-size="5" text-anchor="end" fill="#0d2b28">{cn(id)}</text></g>)}
+      </svg>
+    </div>
+    <p class="map-status" aria-live="polite">{m.loading}</p>
+    <button type="button" class="map-btn map-loc">◎ {m.myLoc}</button>
+    <button type="button" class="map-btn map-list">☰ {m.list}</button>
+    <section class="map-sheet" hidden>
+      <div class="map-sheet-head"><h2></h2><button type="button" class="map-close" aria-label={m.close}>✕</button></div>
+      <div class="map-sheet-body"></div>
+    </section>
+  </div>
+
+<script>
+  type Trip = { id: string; dep: string; arr: string | null; approx: boolean; nextDay: boolean; operator: string; busType: string; priceText: string; seats: number | null; bookable: boolean; book: string };
+  type Stop = { key: string; city: string; name: string; lat: number | null; lon: number | null; trips: Trip[]; minText: string };
+  type Data = { ok: boolean; date: string; routeId: string; page: string; from: { id: string; name: string; center: [number, number] | null }; to: { id: string; name: string; center: [number, number] | null }; stops: { pick: Stop[]; drop: Stop[] }; map: { token: string; satZoom: number } };
+
+  const root = document.querySelector('.stop-map') as HTMLElement;
+  const mapBox = root.querySelector('.bmap') as HTMLElement;
+  const S = JSON.parse(root.dataset.str || '{}');
+  const lang = root.dataset.lang || 'en';
+  const routeSel = root.querySelector('select[name=route]') as HTMLSelectElement;
+  const dateIn = root.querySelector('input[name=date]') as HTMLInputElement;
+  const sideBtns = [...root.querySelectorAll<HTMLButtonElement>('.map-side button')];
+  const status = root.querySelector('.map-status') as HTMLElement;
+  const sheet = root.querySelector('.map-sheet') as HTMLElement;
+  const sheetTitle = sheet.querySelector('h2') as HTMLElement;
+  const sheetBody = sheet.querySelector('.map-sheet-body') as HTMLElement;
+  const vnToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const addDays = (d: string, n: number) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+  // Trạng thái từ địa chỉ (?route=&date=&side=)
+  const q = new URLSearchParams(location.search);
+  if (q.get('route') && [...routeSel.options].some((o) => o.value === q.get('route'))) routeSel.value = q.get('route')!;
+  dateIn.min = vnToday();
+  dateIn.max = addDays(vnToday(), 180);
+  dateIn.value = q.get('date') && q.get('date')! >= dateIn.min && q.get('date')! <= dateIn.max ? q.get('date')! : vnToday();
+  let side: 'pick' | 'drop' = q.get('side') === 'drop' ? 'drop' : 'pick';
+  let data: Data | null = null;
+
+  const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const loadCss = (href: string) => new Promise<void>((ok) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = () => ok(); l.onerror = () => ok(); document.head.appendChild(l); });
+  const loadJs = (src: string) => new Promise<void>((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => bad(new Error(src)); document.head.appendChild(s); });
+
+  // ── Bản đồ: Mapbox khi có khoá (ảnh vệ tinh khi phóng to), không thì MapLibre + OpenFreeMap ──
+  let map: any = null, lib: any = null, markers: any[] = [], me: any = null, ready = false;
+  const whenReady = () => { ready = false; map.once('load', () => { ready = true; render(true); }); };
+  const STREETS = 'mapbox://styles/mapbox/streets-v12', SAT = 'mapbox://styles/mapbox/satellite-streets-v12';
+  async function useMapLibre() {
+    await Promise.all([loadCss('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'), loadJs('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')]);
+    lib = (window as any).maplibregl;
+    map = new lib.Map({ container: mapBox, style: 'https://tiles.openfreemap.org/styles/liberty', center: [107.0, 17.3], zoom: 6, attributionControl: { compact: true } });
+    whenReady();
+  }
+  async function initMap(cfg: Data['map']) {
+    if (map) return;
+    if (cfg.token) {
+      try {
+        await Promise.all([loadCss('https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css'), loadJs('https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js')]);
+        lib = (window as any).mapboxgl;
+        lib.accessToken = cfg.token;
+        map = new lib.Map({ container: mapBox, style: STREETS, center: [107.0, 17.3], zoom: 6, attributionControl: true });
+        whenReady();
+        let sat = false, failed = false;
+        map.on('error', (e: any) => {
+          // Khoá sai hoặc bị chặn: bỏ Mapbox, dùng OpenFreeMap
+          if (failed || !/401|403|token/i.test(String(e?.error?.status || e?.error?.message || ''))) return;
+          failed = true; map.remove(); map = null; markers = []; me = null;
+          useMapLibre().then(() => { map.addControl(new lib.NavigationControl({ showCompass: false }), 'bottom-right'); });
+        });
+        map.on('zoomend', () => {
+          const want = map.getZoom() >= cfg.satZoom;
+          if (want !== sat) { sat = want; map.setStyle(want ? SAT : STREETS); }
+        });
+      } catch { map = null; }
+    }
+    if (!map) await useMapLibre();
+    map.addControl(new lib.NavigationControl({ showCompass: false }), 'bottom-right');
+  }
+
+  // ── Ghim và bảng chuyến ──
+  const openSheet = (title: string, body: HTMLElement) => { sheetTitle.textContent = title; sheetBody.replaceChildren(body); sheet.hidden = false; sheetBody.scrollTop = 0; };
+  sheet.querySelector('.map-close')!.addEventListener('click', () => { sheet.hidden = true; });
+
+  function tripsList(trips: Trip[]) {
+    const ul = el('ul', 'map-trips');
+    for (const t of trips) {
+      const li = el('li');
+      const top = el('div', 'mt-top');
+      top.append(el('b', '', `${t.dep}${t.arr ? ` → ${t.approx ? '~' : ''}${t.arr}` : ''}${t.nextDay ? ` ${S.nextDay}` : ''}`), el('span', 'mt-price', t.priceText));
+      const mid = el('div', 'mt-op', [t.operator, t.busType].filter(Boolean).join(' · '));
+      const a = el('a', 'btn btn-primary mt-book', t.bookable ? S.book : S.soonBtn) as HTMLAnchorElement;
+      a.href = t.book;
+      li.append(top, mid);
+      if (typeof t.seats === 'number') li.append(el('div', 'mt-seats muted', `${t.seats} ✓`));
+      li.append(a);
+      ul.append(li);
+    }
+    return ul;
+  }
+  function stopBody(list: Stop[]) {
+    const box = el('div');
+    for (const st of list) {
+      if (list.length > 1) box.append(el('h3', 'map-stop-name', st.name || '—'));
+      box.append(tripsList(st.trips));
+    }
+    return box;
+  }
+
+  function clearMarkers() { markers.forEach((mk) => mk.remove()); markers = []; }
+  function addPin(lngLat: [number, number], label: string, sub: string, cls: string, onClick: () => void) {
+    const b = el('button', `map-pin ${cls}`) as HTMLButtonElement;
+    b.type = 'button';
+    b.append(el('b', '', label));
+    if (sub) b.append(el('small', '', sub));
+    b.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
+    markers.push(new lib.Marker({ element: b, anchor: 'bottom' }).setLngLat(lngLat).addTo(map));
+  }
+
+  function render(fit: boolean) {
+    if (!map || !data) return;
+    clearMarkers();
+    const stops = data.stops[side];
+    const cityInfo = side === 'pick' ? data.from : data.to;
+    const placed = stops.filter((s) => s.lat != null && s.lon != null);
+    const loose = stops.filter((s) => s.lat == null || s.lon == null);
+    const pts: [number, number][] = [];
+    for (const st of placed) {
+      const ll: [number, number] = [st.lon!, st.lat!];
+      pts.push(ll);
+      addPin(ll, st.minText ? `${S.from} ${st.minText}` : String(st.trips.length), st.name, side, () => { openSheet(st.name, stopBody([st])); map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 15) }); });
+    }
+    if (loose.length && cityInfo.center) {
+      const ll: [number, number] = [cityInfo.center[1], cityInfo.center[0]];
+      pts.push(ll);
+      const prices = loose.flatMap((s) => s.trips.map((t) => t.priceText).filter(Boolean));
+      const n = new Set(loose.flatMap((s) => s.trips.map((t) => t.id))).size;
+      addPin(ll, cityInfo.name, `${n} · ${S.noPos}`, `${side} city`, () => openSheet(`${cityInfo.name}: ${S.noPos}`, stopBody(loose)));
+      void prices;
+    }
+    const total = new Set(stops.flatMap((s) => s.trips.map((t) => t.id))).size;
+    status.textContent = total ? '' : S.noTrips;
+    status.hidden = !!total;
+    if (!fit) return;
+    if (pts.length > 1) {
+      const b = new lib.LngLatBounds(pts[0], pts[0]);
+      pts.forEach((p) => b.extend(p));
+      map.fitBounds(b, { padding: { top: 140, bottom: 90, left: 40, right: 40 }, maxZoom: 15, duration: 600 });
+    } else {
+      const c = pts[0] || (cityInfo.center ? [cityInfo.center[1], cityInfo.center[0]] : null);
+      if (c) map.flyTo({ center: c, zoom: pts.length ? 14 : 12, duration: 600 });
+    }
+  }
+
+  // Danh sách mọi điểm của chiều đang xem
+  root.querySelector('.map-list')!.addEventListener('click', () => {
+    if (!data) return;
+    const stops = data.stops[side];
+    const ul = el('ul', 'map-stoplist');
+    for (const st of stops) {
+      const li = el('li');
+      const b = el('button', '') as HTMLButtonElement;
+      b.type = 'button';
+      b.append(el('b', '', st.name || '—'), el('span', 'muted', `${st.trips.length} · ${st.minText ? `${S.from} ${st.minText}` : ''}${st.lat == null ? ` · ${S.noPos}` : ''}`));
+      b.addEventListener('click', () => {
+        openSheet(st.name, stopBody([st]));
+        if (st.lat != null && st.lon != null) map?.flyTo({ center: [st.lon, st.lat], zoom: 15 });
+      });
+      li.append(b);
+      ul.append(li);
+    }
+    if (!stops.length) ul.append(el('li', 'muted', S.noTrips));
+    openSheet(`${S.list}: ${side === 'pick' ? S.pick : S.drop}`, ul);
+  });
+
+  // Vị trí của tôi (chỉ hỏi khi khách bấm)
+  root.querySelector('.map-loc')!.addEventListener('click', () => {
+    navigator.geolocation?.getCurrentPosition((p) => {
+      if (!map) return;
+      const ll: [number, number] = [p.coords.longitude, p.coords.latitude];
+      me?.remove();
+      me = new lib.Marker({ element: el('span', 'map-me') }).setLngLat(ll).addTo(map);
+      map.flyTo({ center: ll, zoom: 15 });
+    }, () => {}, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  });
+
+  // Giữ chiều, ngày trong địa chỉ để chia sẻ được
+  const syncUrl = () => { history.replaceState(null, '', `${location.pathname}?${new URLSearchParams({ route: routeSel.value, date: dateIn.value, ...(side === 'drop' ? { side } : {}) })}`); };
+  // Tải dữ liệu
+  let seq = 0;
+  async function load(fit = true) {
+    const my = ++seq;
+    status.hidden = false;
+    status.textContent = S.loading;
+    sheet.hidden = true;
+    const p = new URLSearchParams({ route: routeSel.value, date: dateIn.value || vnToday(), lang });
+    syncUrl();
+    try {
+      const res = await fetch(`/api/map?${p}`, { headers: { accept: 'application/json' } });
+      const j = await res.json();
+      if (my !== seq || !j.ok) return;
+      data = j;
+      await initMap(j.map);
+      if (ready) render(fit); // chưa tải xong thì vẽ khi bản đồ báo 'load' (xem whenReady)
+    } catch {
+      if (my === seq) status.textContent = S.noTrips;
+    }
+  }
+  const setSide = (s: 'pick' | 'drop') => { side = s; sideBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === s))); };
+  setSide(side);
+  const go = () => load(true);
+  sideBtns.forEach((b) => b.addEventListener('click', () => { setSide(b.dataset.side as 'pick' | 'drop'); sheet.hidden = true; syncUrl(); render(true); }));
+  routeSel.addEventListener('change', () => load(true));
+  dateIn.addEventListener('change', () => { if (dateIn.value) load(false); });
+  go();
+</script>

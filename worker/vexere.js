@@ -11,6 +11,7 @@ import { html, layout, redirect } from './admin.js';
 import { usdRate } from './booking.js';
 import { toUsd, formatPrice } from '../src/i18n/ui.js';
 import routesJson from '../src/data/routes.json';
+import routesDevJson from '../src/data/routes-dev.json';
 import citiesJson from '../src/data/cities.json';
 
 const FEED_BASE = 'https://klook.nicesupport.net/klook/huephongnhabus_';
@@ -24,10 +25,10 @@ const staleHours = (offset, dir) => (MAIN_DIRS.has(dir) ? [6, 12, 24] : [12, 24,
 const MAX_TRIPS_PER_DAY = 500;
 const FEED_VERSION = 1;
 
-// Mọi chiều trên trang (src/data/routes.json), tuyến chính Huế ⇄ Phong Nha trước. Mã chiều: bỏ gạch trong mã điểm
+// Mọi chiều: trang thật (src/data/routes.json) và đang phát triển (routes-dev.json, trang /dangphattrien/); tuyến chính Huế ⇄ Phong Nha trước. Mã chiều: bỏ gạch trong mã điểm
 // (hue-phong-nha -> hue-phongnha), khớp DIRECTIONS trong scripts/huephongnha.py và ROUTE_DIR trong worker/schedule.js.
 const CITY_VI = Object.fromEntries(citiesJson.map((c) => [c.id, c.name]));
-export const DIRECTIONS = routesJson.map((r) => ({
+export const DIRECTIONS = [...routesJson, ...routesDevJson].map((r) => ({
   dir: `${r.from.replace(/-/g, '')}-${r.to.replace(/-/g, '')}`,
   label: `${CITY_VI[r.from] || r.from} → ${CITY_VI[r.to] || r.to}`,
   routeId: r.id,

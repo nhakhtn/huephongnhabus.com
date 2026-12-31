@@ -3,18 +3,20 @@
 // Chiều nào ngày đó không có chuyến Vexere (chưa có file, D1 trống) thì dùng lịch chạy hằng ngày nhập ở /admin/ (bảng trips).
 // Hôm nay: chỉ hiện chuyến chưa chạy (giờ đi sau giờ hiện tại ở Việt Nam).
 import { getVexereTrips } from './vexere.js';
-import { placeName } from '../src/shared/places.js';
+import { placeName, placeLabel } from '../src/shared/places.js';
 import { toUsd, localName, ui } from '../src/i18n/ui.js';
 import { tripList, filterOptions, priceOrContact } from '../src/shared/render.js';
 
 import site from '../src/data/site.json';
 import routesJson from '../src/data/routes.json';
+import routesDevJson from '../src/data/routes-dev.json';
 
 // Mã tuyến của trang -> chiều trong vexere_trips: bỏ gạch trong mã điểm, vd hue-phong-nha -> hue-phongnha,
 // phong-nha-ninh-binh -> phongnha-ninhbinh (khớp DIRECTIONS trong scripts/huephongnha.py).
 export const dirOf = (from, to) => `${from.replace(/-/g, '')}-${to.replace(/-/g, '')}`;
-export const ROUTE_DIR = Object.fromEntries(routesJson.map((r) => [r.id, dirOf(r.from, r.to)]));
-// Tuyến chính Huế ⇄ Phong Nha (trang chủ, trang loại xe, menu). Tuyến khác chỉ hiện ở trang tuyến và trang Các chiều xe.
+// Tuyến trên trang thật (routes.json) và tuyến đang phát triển (routes-dev.json, chỉ ở /dangphattrien/)
+export const ROUTE_DIR = Object.fromEntries([...routesJson, ...routesDevJson].map((r) => [r.id, dirOf(r.from, r.to)]));
+// Tuyến chính Huế ⇄ Phong Nha (trang chủ, trang loại xe, menu).
 export const MAIN_ROUTES = site.featuredRoutes;
 /** Mã tuyến chính có trong D1. */
 export const mainIds = (live) => MAIN_ROUTES.filter((id) => live.routes.has(id));
@@ -104,6 +106,9 @@ export function vexereView(t, ctx) {
     durationMinutes: duration,
     price: toUsd(t.price, rate) || null,
     priceVnd: t.price || null,
+    // Tên điểm tiếng Việt có nhãn văn phòng: khoá điểm trên bản đồ (worker/map.js)
+    pickupVi: placeLabel(t.pickup_name || '', op?.id, op?.name, t.company_name),
+    dropoffVi: placeLabel(t.dropoff_name || '', op?.id, op?.name, t.company_name),
     pickup: placeName(t.pickup_name || '', lang, op?.id, op?.name, t.company_name),
     dropoff: placeName(t.dropoff_name || '', lang, op?.id, op?.name, t.company_name),
     seatsLeft: typeof seats === 'number' ? seats : null,
@@ -117,7 +122,7 @@ export function vexereView(t, ctx) {
  * source: 'vexere' hoặc 'timetable' (lịch chạy hằng ngày trên trang).
  */
 export async function tripsForDate(db, live, routeId, date, lang) {
-  const route = live.routes.get(routeId);
+  const route = (live.allRoutes || live.routes).get(routeId);
   const curated = live.tripsOf(routeId, lang);
   let source = 'timetable', estimated = false, all = curated.map((t) => ({ ...t, date }));
   const dir = ROUTE_DIR[routeId];
@@ -145,7 +150,8 @@ export async function tripsForDate(db, live, routeId, date, lang) {
  */
 export async function scheduleFor(db, live, date, lang, only = null) {
   // only: chỉ tính các tuyến này (trang chỉ cần vài tuyến, tránh đọc D1 cho cả 18 chiều)
-  const ids = only ? only.filter((id) => live.routes.has(id)) : [...live.routes.keys()];
+  // only có thể có tuyến đang phát triển (trang /dangphattrien/); không có only thì chỉ tuyến trang thật
+  const ids = only ? only.filter((id) => (live.allRoutes || live.routes).has(id)) : [...live.routes.keys()];
   const out = await Promise.all(ids.map((id) => tripsForDate(db, live, id, date, lang)));
   if (date === vnToday()) {
     const next = await Promise.all(ids.map((id) => tripsForDate(db, live, id, addDays(date, 1), lang).catch(() => null)));

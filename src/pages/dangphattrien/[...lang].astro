@@ -1,0 +1,99 @@
+---
+// Trang đang phát triển (Minh Trí, 31/12/2026): thử bản đồ điểm đón, trả và các tuyến mới (Hội An, Đà Nẵng, Huế,
+// Phong Nha, Ninh Bình) trước khi đưa vào trang thật. /dangphattrien/ (tiếng Anh), /dangphattrien/vi/ (tiếng Việt).
+// Không công khai: noindex (thẻ meta và header ở worker/index.js), không có trong sitemap, IndexNow, menu, llms.txt, API.
+// Duyệt xong: chuyển tuyến từ src/data/routes-dev.json sang routes.json (thành trang tuyến thật), đặt StopMap vào trang thật.
+import '../../styles/global.css';
+import StopMap from '../../components/StopMap.astro';
+import Logo from '../../components/Logo.astro';
+import { routes as liveRoutes, city, type Route } from '../../lib/data';
+import routesDev from '../../data/routes-dev.json';
+import { cityName, ui } from '../../i18n/ui.js';
+import { pageUrl } from '../../i18n/langs.js';
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined }, props: { lang: 'en' } }, { params: { lang: 'vi' }, props: { lang: 'vi' } }];
+}
+const { lang } = Astro.props as { lang: string };
+const vi = lang === 'vi';
+const u = ui(lang);
+const cn = (id: string) => cityName(id, city(id).name, lang);
+const dev = routesDev as Route[];
+const all: Route[] = [...liveRoutes, ...dev];
+const T = vi
+  ? { title: 'Đang phát triển', banner: 'Trang thử, chưa công khai. Khách không thấy trang này, Google không lưu.', mapTitle: 'Bản đồ điểm đón, trả', routesTitle: 'Các tuyến mới', routesLead: 'Chuyến lấy từ Vexere. Tuyến mới chưa có trang riêng nên nút Đặt chỗ mở trang Liên hệ.', route: 'Chiều xe', isNew: 'mới', other: 'English' }
+  : { title: 'In development', banner: 'Test page, not public. Visitors do not see it and search engines do not index it.', mapTitle: 'Pick-up and drop-off map', routesTitle: 'New routes', routesLead: 'Departures come from Vexere. New routes have no page of their own yet, so Book opens the Contact page.', route: 'Route', isNew: 'new', other: 'Tiếng Việt' };
+const otherUrl = vi ? '/dangphattrien/' : '/dangphattrien/vi/';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{T.title} · Hue Phong Nha Bus</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
+  </head>
+  <body data-lang={lang}>
+    <div class="dev-banner">{T.banner} <a href={otherUrl}>{T.other}</a></div>
+    <header class="site-header"><div class="wrap header-row"><Logo lang={lang} /></div></header>
+    <main>
+      <StopMap lang={lang} />
+      <section class="wrap dev-routes" id="dev-routes" data-lang={lang} data-contact={pageUrl('contact', lang)}>
+        <h2>{T.routesTitle}</h2>
+        <p class="muted">{T.routesLead}</p>
+        <div class="filters">
+          <label>{T.route}
+            <select name="route">
+              {all.map((r) => <option value={r.id} data-url={liveRoutes.includes(r) ? pageUrl('route', lang, r.id) : ''} selected={r.id === dev[0]?.id}>{cn(r.from)} → {cn(r.to)}{liveRoutes.includes(r) ? '' : ` (${T.isNew})`}</option>)}
+            </select>
+          </label>
+          <label>{u.dateLabel}<input type="date" name="date" /></label>
+        </div>
+        <p class="dev-sum muted"></p>
+        <section class="trips" data-dev-trips></section>
+      </section>
+    </main>
+    <style>
+      .dev-banner { background: #fef3c7; color: #78350f; font-size: .85rem; padding: 8px 14px; text-align: center; }
+      .dev-banner a { color: inherit; font-weight: 700; margin-left: 6px; }
+      .dev-routes { padding: 24px 16px 48px; }
+      .dev-routes .filters { margin: 12px 0; }
+    </style>
+    <script>
+      const box = document.getElementById('dev-routes') as HTMLElement;
+      const sel = box.querySelector('select[name=route]') as HTMLSelectElement;
+      const dateIn = box.querySelector('input[name=date]') as HTMLInputElement;
+      const list = box.querySelector('[data-dev-trips]') as HTMLElement;
+      const sum = box.querySelector('.dev-sum') as HTMLElement;
+      const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+      dateIn.min = today;
+      dateIn.value = today;
+      let seq = 0;
+      async function load() {
+        const my = ++seq;
+        list.style.opacity = '.5';
+        try {
+          const q = new URLSearchParams({ route: sel.value, date: dateIn.value || today, lang: box.dataset.lang || 'en' });
+          const j = await (await fetch(`/api/dev/trips?${q}`)).json();
+          if (my !== seq) return;
+          list.innerHTML = j.ok ? j.html : '';
+          sum.textContent = j.ok ? `${j.upcoming} · ${j.minPrice} · ${j.source}${j.estimated ? ' (estimated)' : ''}` : '';
+        } finally { if (my === seq) list.style.opacity = ''; }
+      }
+      // Đặt chỗ: tuyến trang thật mở trang tuyến (tự mở hộp đặt chỗ); tuyến mới mở trang Liên hệ
+      list.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.book');
+        if (!btn) return;
+        const url = sel.selectedOptions[0]?.dataset.url;
+        location.href = url ? `${url}?${new URLSearchParams({ trip: btn.dataset.trip || '', date: dateIn.value })}#trips` : box.dataset.contact || '/';
+      });
+      sel.addEventListener('change', load);
+      dateIn.addEventListener('change', load);
+      load();
+    </script>
+  </body>
+</html>

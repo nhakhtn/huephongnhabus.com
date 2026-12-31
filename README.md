@@ -1,19 +1,20 @@
 # huephongnhabus.com
 
-Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha** (tuyến chính), thêm các chiều giữa **Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình** (từ 31/12/2026), làm bằng [Astro](https://astro.build) và chạy trên Cloudflare Workers.
+Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](https://astro.build) và chạy trên Cloudflare Workers.
 
 - Trang được dựng sẵn thành HTML (tốt cho SEO).
 - Khi khách mở trang, Worker điền giờ chạy, giá vé, dòng thông báo **thật từ D1**, nên sửa trong trang quản trị là trang khách đổi ngay, không cần build lại.
 - Nút "Đặt chỗ" hiện hướng dẫn gọi hotline hoặc nhắn Zalo.
 
-## Các tuyến (31/12/2026)
+## Trang đang phát triển: `/dangphattrien/` (31/12/2026)
 
-- Tuyến chính Huế ⇄ Phong Nha (`site.json` → `featuredRoutes`): trang chủ, menu, chân trang, trang theo loại xe, câu hỏi nhanh trang chủ chỉ dùng tuyến này, như trước.
-- 16 chiều mới giữa Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình (bỏ Đà Nẵng ⇄ Hội An): có trang tuyến riêng ở `/routes/<đi>-<đến>/` (vd `/routes/phong-nha-hoi-an/`), nằm ở trang Các chiều xe (nhóm theo điểm đi), ô tìm chuyến trang chủ (Điểm đi, Điểm đến), `/api/v1/trips`, `/llms.txt` (3 ngày tới), sitemap.
-- Dữ liệu tuyến: `src/data/routes.json`, `src/data/cities.json` (bản build) và D1 (migration 0030). Thêm một cặp điểm: thêm vào `routes.json`, một migration cho D1 (thành phố, tuyến, chuyến giữ chỗ `vexere-<tuyến>`), cặp điểm trong `PAIRS` của `scripts/huephongnha.py`, tên điểm các ngôn ngữ ở `CITY_NAMES` (`src/i18n/ui.js`).
-- Mã chiều trong file VPS và bảng `vexere_trips`: bỏ gạch trong mã điểm (`phong-nha-hoi-an` → `phongnha-hoian`).
-- Dòng "đón, trả tận nơi trong TP Huế" chỉ hiện ở tuyến Huế ⇄ Phong Nha.
-- Mã điểm Vexere (trong `scripts/huephongnha.py`): Huế 57, Phong Nha 114261, Đà Nẵng 15, Hội An 580, Ninh Bình 42.
+Thử trước khi đưa vào trang thật (Minh Trí duyệt rồi mới áp vào trang chủ, trang tuyến). Không công khai: thẻ `noindex` và header `x-robots-tag`, không có trong sitemap, IndexNow, menu, llms.txt, API. `/dangphatrien/` chuyển về đây.
+
+- `/dangphattrien/` (tiếng Anh), `/dangphattrien/vi/` (tiếng Việt): bản đồ điểm đón, trả (`src/components/StopMap.astro`, dữ liệu `/api/map`) và danh sách chuyến các tuyến mới (`/api/dev/trips`).
+- Tuyến mới: 16 chiều giữa Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình (bỏ Đà Nẵng ⇄ Hội An) trong `src/data/routes-dev.json` và D1 (migration 0030). Trang thật (`live.routes`) bỏ các tuyến này; chỉ `/dangphattrien/` và `/api/map` dùng `live.allRoutes`.
+- Bản đồ: có khoá Mapbox (quản trị › **Bản đồ**, khoá công khai `pk.`, lưu D1 bảng settings `map_token`) thì dùng Mapbox, phóng to tới mức `map_sat_zoom` thì chuyển ảnh vệ tinh; không có khoá hoặc khoá lỗi thì MapLibre + OpenFreeMap (miễn phí). Toạ độ điểm đón, trả: quản trị › **Điểm đón trả** đặt ghim từng điểm (bảng `stop_points`, migration 0031); điểm chưa có ghim gom ở ghim giữa thành phố. Không dùng dịch vụ tìm toạ độ trả phí.
+- Đưa lên trang thật khi duyệt: chuyển tuyến từ `routes-dev.json` sang `routes.json` (thành trang tuyến, sitemap, API), thêm trang bản đồ vào `PAGES` (`src/i18n/langs.js`) dùng `StopMap`.
+- Mã điểm Vexere (`scripts/huephongnha.py`): Huế 57, Phong Nha 114261, Đà Nẵng 15, Hội An 580, Ninh Bình 42. Mã chiều: bỏ gạch trong mã điểm (`phong-nha-hoi-an` → `phongnha-hoian`).
 
 ## Trang quản trị: `/admin/`
 

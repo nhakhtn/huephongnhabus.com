@@ -2,31 +2,16 @@
 import Page from '../layouts/Page.astro';
 import DirCard from '../components/DirCard.astro';
 import DateBar from '../components/DateBar.astro';
-import { routes, city } from '../lib/data';
-import { cityName } from '../i18n/ui.js';
+import { routes } from '../lib/data';
 import { t } from '../i18n/t';
-import site from '../data/site.json';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const r = t(lang).routes;
-// Nhóm theo điểm đi: Huế, Phong Nha trước (tuyến chính), rồi Hội An, Đà Nẵng, Ninh Bình; trong nhóm tuyến chính lên đầu
-const ORDER = ['hue', 'phong-nha', 'hoi-an', 'da-nang', 'ninh-binh'];
-const main = (id: string) => (site.featuredRoutes.includes(id) ? 0 : 1);
-const pos = (c: string) => (ORDER.indexOf(c) + 1 || 99);
-const groups = [...new Set(routes.map((x) => x.from))].sort((a, b) => pos(a) - pos(b)).map((from) => ({
-  from,
-  list: routes.filter((x) => x.from === from).sort((a, b) => main(a.id) - main(b.id) || pos(a.to) - pos(b.to)),
-}));
 ---
 <Page lang={lang} pageKey="routes" title={r.title} crumb={r.crumb} description={r.desc} lead={r.lead} prose={false}>
   <div class="dir-dates" data-dircards data-lang={lang} style="margin-top:24px">
     <DateBar lang={lang} />
-    {groups.map((g) => (
-      <section class="route-group">
-        <h2>{r.fromCity.replace('{city}', cityName(g.from, city(g.from).name, lang))}</h2>
-        <div class="directions">{g.list.map((x) => <DirCard route={x} lang={lang} />)}</div>
-      </section>
-    ))}
+    <div class="directions">{routes.map((x) => <DirCard route={x} lang={lang} />)}</div>
   </div>
 </Page>
 

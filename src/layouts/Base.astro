@@ -20,11 +20,8 @@ const canonical = new URL(here, Astro.site).href;
 const fullTitle = pageKey === 'home' ? `${name} | ${c.meta.tagline}` : pageKey === 'post' || pageKey === 'guides' ? title : `${title} | ${name}`;
 const vi = lang === 'vi';
 const cn = (id: string) => cityName(id, city(id).name, lang);
-// Menu, chân trang: tuyến chính Huế ⇄ Phong Nha; tuyến khác nằm ở trang Các chiều xe
-const mainRoutes = site.featuredRoutes.map((id) => routes.find((r) => r.id === id)!).filter(Boolean);
 const nav = [
-  ...mainRoutes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, ...(r.from === 'hue' ? { from: `${cn(r.from)} →`, to: cn(r.to) } : { from: cn(r.from), to: `→ ${cn(r.to)}` }), dir: true })),
-  { href: pageUrl('routes', lang), label: c.routes.all, current: pageKey === 'routes' },
+  ...routes.map((r) => ({ href: pageUrl('route', lang, r.id), label: `${cn(r.from)} → ${cn(r.to)}`, ...(r.from === 'hue' ? { from: `${cn(r.from)} →`, to: cn(r.to) } : { from: cn(r.from), to: `→ ${cn(r.to)}` }), dir: true })),
   { href: pageUrl('guides', lang), label: guides(lang).ui.label, current: pageKey === 'post' },
   { href: pageUrl('guide', lang), label: c.nav.guide },
   { href: pageUrl('lookup', lang), label: c.nav.lookup },
@@ -105,8 +102,7 @@ const hidden = (k: string) => !contacts[k];
         <div>
           <h4>{c.footer.routes}</h4>
           <ul>
-            {mainRoutes.map((r) => <li><a href={pageUrl('route', lang, r.id)}>{fill(c.footer.routeItem, lang, { from: cn(r.from), to: cn(r.to) })}</a></li>)}
-            <li><a href={pageUrl('routes', lang)}>{c.routes.all}</a></li>
+            {routes.map((r) => <li><a href={pageUrl('route', lang, r.id)}>{fill(c.footer.routeItem, lang, { from: cn(r.from), to: cn(r.to) })}</a></li>)}
             {Object.keys(VEHICLES).map((k) => <li><a href={pageUrl('vehicle', lang, k)}>{vehicleText(lang).items[k].crumb}</a></li>)}
           </ul>
         </div>

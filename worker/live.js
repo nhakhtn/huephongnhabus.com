@@ -1,6 +1,7 @@
 // Điền số liệu thật từ D1 vào trang tĩnh ngay lúc khách mở trang (dùng HTMLRewriter của Cloudflare).
 // Trang tĩnh đánh dấu các chỗ cần điền bằng data-live="...", data-ch/ct/cs (liên hệ). Nếu D1 lỗi, khách vẫn thấy bản tĩnh.
 import site from '../src/data/site.json';
+import routesDevJson from '../src/data/routes-dev.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
@@ -8,7 +9,7 @@ import { listHtml, vnToday, addDays, MAX_DAYS, dayListOf, mainIds } from './sche
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
 import { VEHICLES } from '../src/i18n/langs.js';
-import { placeName } from '../src/shared/places.js';
+import { placeName, placeLabel } from '../src/shared/places.js';
 import { vehicleText } from '../src/i18n/vehicles.js';
 import { filterSched, isKind, vehicleFacts, opsTableHtml, stopsHtml, vehicleQuick, quickHtml, staticFaq, vehicleJsonLd } from '../src/shared/vehicles.js';
 import en from '../src/i18n/content/en.json';
@@ -24,6 +25,7 @@ import th from '../src/i18n/content/th.json';
 import ru from '../src/i18n/content/ru.json';
 
 export const CONTENT = { vi, en, fr, de, es, pt, zh, ja, ko, th, ru };
+const DEV_ROUTES = new Set(routesDevJson.map((r) => r.id));
 
 export async function loadLive(db) {
   const [settings, trips, routes, operators, busTypes] = await db.batch([
@@ -55,14 +57,17 @@ export async function loadLive(db) {
     usdRate: rate,
     contacts: effective({ ...contactDefaults(site), ...saved }),
     faqs,
-    routes: new Map(routes.results.map((r) => [r.id, r])),
+    // routes: tuyến trên trang thật (mọi tuyến trong D1 trừ tuyến đang phát triển ở src/data/routes-dev.json). allRoutes: cả tuyến đang phát triển trong D1 (migration 0030),
+    // chỉ dùng ở /dangphattrien/ và /api/map, để trang thật, API, llms.txt không đổi khi chưa duyệt.
+    routes: new Map(routes.results.filter((r) => !DEV_ROUTES.has(r.id)).map((r) => [r.id, r])),
+    allRoutes: new Map(routes.results.map((r) => [r.id, r])),
     operators: operators.results,
     busTypes: busTypes.results,
     tripsOf: (id, lang = 'vi') => (byRoute.get(id) || []).map((r) => ({
       id: r.id, operatorId: r.operator_id, operatorName: r.op_name, rating: r.rating, photo: r.cover_key?.startsWith('/') ? r.cover_key : r.cover_key ? `/media/${r.cover_key.split('/').map(encodeURIComponent).join('/')}` : null, busType: r.bus_type,
       busTypeName: localName(r.bt_name, r.bt_names, lang), vehicleRaw: r.bt_name,
       departure: r.departure, arrival: r.arrival, arrivesNextDay: !!r.arrives_next_day, durationMinutes: r.duration_minutes,
-      price: toUsd(r.price, rate), priceVnd: r.price, pickup: placeName(r.pickup, lang, r.operator_id, r.op_name), dropoff: placeName(r.dropoff, lang, r.operator_id, r.op_name),
+      price: toUsd(r.price, rate), priceVnd: r.price, pickupVi: placeLabel(r.pickup, r.operator_id, r.op_name), dropoffVi: placeLabel(r.dropoff, r.operator_id, r.op_name), pickup: placeName(r.pickup, lang, r.operator_id, r.op_name), dropoff: placeName(r.dropoff, lang, r.operator_id, r.op_name),
     })),
   };
 }
@@ -205,8 +210,7 @@ export function rewrite(response, live, pathname, opts = {}) {
         .on('#home-trips', { element(el) { el.setAttribute('data-default', pn); } })
         .on('.dir-tab', { element(el) { el.setAttribute('aria-selected', String(el.getAttribute('data-dir') === pn)); } })
         .on('.home-trip-panel', { element(el) { if (el.getAttribute('data-dir') === pn) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } })
-        .on('#hero-search select[name="from"] option', { element(el) { if (el.getAttribute('value') === live.routes.get(pn).from_city) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } })
-        .on('#hero-search select[name="to"] option', { element(el) { if (el.getAttribute('value') === live.routes.get(pn).to_city) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } });
+        .on('#hero-search option[data-dir]', { element(el) { if (el.getAttribute('data-dir') === pn) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } });
     }
   }
 

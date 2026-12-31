@@ -7,8 +7,7 @@
 //   Chặn lạm dụng như form: tối đa 5 đơn/giờ mỗi IP, trang web khác không gửi được từ trình duyệt (kiểm Origin).
 import site from '../src/data/site.json';
 import { loadLive, faqFor, plainFaq, CONTENT } from './live.js';
-import { scheduleFor, pickDate, vnToday, addDays, MAX_DAYS, mainIds } from './schedule.js';
-import routesJson from '../src/data/routes.json';
+import { scheduleFor, pickDate, vnToday, addDays, MAX_DAYS } from './schedule.js';
 import { createBooking, CONTACT_PREFS } from './booking.js';
 import { pageUrl, CODES, LANGS, GUIDES, VEHICLES } from '../src/i18n/langs.js';
 import { vehicleText } from '../src/i18n/vehicles.js';
@@ -36,8 +35,8 @@ export async function tripsV1(request, url, env) {
   const live = await loadLive(env.DB);
   const want = url.searchParams.get('route');
   if (want && !live.routes.has(want)) return apiJson({ ok: false, error: 'bad_route', routes: [...live.routes.keys()] }, 400);
+  const sched = await scheduleFor(env.DB, live, date, lang);
   const ids = want ? [want] : [...live.routes.keys()];
-  const sched = await scheduleFor(env.DB, live, date, lang, ids);
   const routes = ids.map((id) => {
     const r = live.routes.get(id), s = sched.get(id), n = routeNames(r, lang);
     const page = site.url + pageUrl('route', lang, id);
@@ -120,17 +119,17 @@ export function openApi() {
     info: {
       title: `${site.name} API`,
       version: '1.0.0',
-      description: 'Bus timetable and seat reservation requests in central Vietnam: Hue ⇄ Phong Nha, and Hoi An, Da Nang, Hue, Phong Nha ⇄ Ninh Binh. A booking is a request: staff confirm the seat and email a PayPal invoice. Only send a booking the traveller asked for, with their own contact details.',
+      description: 'Bus timetable and seat reservation requests for Hue ⇄ Phong Nha (Vietnam). A booking is a request: staff confirm the seat and email a PayPal invoice. Only send a booking the traveller asked for, with their own contact details.',
     },
     servers: [{ url: site.url }],
     paths: {
       '/api/v1/trips': {
         get: {
           operationId: 'listTrips',
-          summary: 'Departures for one date (all routes unless route is given)',
+          summary: 'Departures for one date (both directions unless route is given)',
           parameters: [
             { name: 'date', in: 'query', schema: { type: 'string', format: 'date' }, description: 'YYYY-MM-DD, Vietnam time. Default today. Up to 180 days ahead.' },
-            { name: 'route', in: 'query', schema: { type: 'string', enum: routesJson.map((r) => r.id) }, description: 'Route id <from>-<to>, e.g. hue-phong-nha, phong-nha-hoi-an, hue-ninh-binh. Omit for all routes.' },
+            { name: 'route', in: 'query', schema: { type: 'string', enum: ['hue-phong-nha', 'phong-nha-hue'] } },
             { name: 'lang', in: 'query', schema: { type: 'string', enum: LANGS.map((l) => l.code), default: 'en' }, description: 'Language for names and page links.' },
           ],
           responses: { 200: { description: 'Trips by route. Each trip has id, operator, bus_type, departure, arrival, price_usd, pickup, dropoff, seats_left, bookable_online, book_url. Only book trips with bookable_online=true.' } },
@@ -180,20 +179,17 @@ export async function llmsTxt(env) {
   const live = await loadLive(env.DB);
   const today = vnToday();
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i));
-  // Tuyến chính Huế ⇄ Phong Nha: 7 ngày tới; tuyến khác: 3 ngày tới (đỡ đọc D1)
-  const main = mainIds(live);
-  const others = [...live.routes.keys()].filter((id) => !main.includes(id));
-  const scheds = await Promise.all(days.map((d, i) => scheduleFor(env.DB, live, d, 'en', i < 3 ? [...main, ...others] : main)));
-  const ids = main;
+  const scheds = await Promise.all(days.map((d) => scheduleFor(env.DB, live, d, 'en')));
+  const ids = [...live.routes.keys()].sort((a, b) => (site.featuredRoutes.indexOf(a) + 1 || 99) - (site.featuredRoutes.indexOf(b) + 1 || 99));
   const cts = live.contacts;
   const L = [];
   const url = (key, id = '', lang = 'en') => site.url + pageUrl(key, lang, id);
 
   L.push(`# ${site.name} (${new URL(site.url).host})`, '');
-  L.push(`> Bus ticket site for central Vietnam. Main route: Hue ⇄ Phong Nha (Phong Nha – Ke Bang National Park, Quang Binh province). Also buses between Hoi An, Da Nang, Hue, Phong Nha and Ninh Binh. It lists departure times, bus types and fares of all bus companies on one page and takes seat reservation requests. Pages in ${LANGS.length} languages.`, '');
+  L.push(`> Bus ticket site for one route: Hue ⇄ Phong Nha (Phong Nha – Ke Bang National Park, Quang Binh province, Vietnam). It lists departure times, bus types and fares of several bus companies on one page and takes seat reservation requests. Pages in ${LANGS.length} languages.`, '');
   if (live.settings.notice_en) L.push(`Notice on the site: ${live.settings.notice_en}`, '');
 
-  L.push(`## Hue ⇄ Phong Nha (next 7 days from ${today}, from the site's live timetable)`, '');
+  L.push(`## Route facts (next 7 days from ${today}, from the site's live timetable)`, '');
   const opsAll = new Set();
   for (const id of ids) {
     const r = live.routes.get(id), n = routeNames(r, 'en');
@@ -212,24 +208,6 @@ export async function llmsTxt(env) {
     L.push(`- ${n.from} → ${n.to}: ${parts.join('; ')}. Page: ${url('route', id)}`);
   }
   if (opsAll.size) L.push(`- Bus companies on this route: ${[...opsAll].sort().join(', ')}.`);
-  L.push('');
-
-  // Tuyến khác (Hội An, Đà Nẵng, Huế, Phong Nha ⇄ Ninh Bình): số liệu 3 ngày tới
-  if (others.length) {
-    L.push(`## Other routes (next 3 days from ${today})`, '');
-    for (const id of others) {
-      const r = live.routes.get(id), n = routeNames(r, 'en');
-      const all = scheds.slice(0, 3).flatMap((s) => s.get(id)?.all || []);
-      const st = routeStats(all, { distanceKm: r.distance_km, durationMinutes: r.duration_minutes });
-      const counts = scheds.slice(0, 3).map((s) => (s.get(id)?.dayList || s.get(id)?.all || []).length).filter((x) => x > 0);
-      const parts = [`about ${r.distance_km} km`];
-      if (st.durMedian) parts.push(`usually about ${hm(st.durMedian)}`);
-      if (counts.length) parts.push(`${Math.min(...counts) === Math.max(...counts) ? counts[0] : `${Math.min(...counts)}–${Math.max(...counts)}`} departure${Math.max(...counts) === 1 ? '' : 's'} a day by ${st.ops} bus compan${st.ops === 1 ? 'y' : 'ies'}, earliest ${st.first}, latest ${st.last}`);
-      else parts.push('no departures listed in the next 3 days, ask us');
-      if (st.minUsd) parts.push(`fares ${usd(st.minUsd)}${st.maxUsd !== st.minUsd ? `–${usd(st.maxUsd)}` : ''} per person`);
-      L.push(`- ${n.from} → ${n.to}: ${parts.join('; ')}. Page: ${url('route', id)}`);
-    }
-  }
   L.push('- All prices are in US dollars. No booking fee or PayPal fee is added.', '');
 
   // Theo loại xe (trang riêng cho xe giường nằm, xe limousine): số liệu 7 ngày tới, cả hai chiều
@@ -251,8 +229,8 @@ export async function llmsTxt(env) {
   for (const f of faqs.length ? faqs : plainFaq(CONTENT.en, 'en', cts)) L.push(`### ${f.q}`, '', f.a.replace(/\s*\n\s*/g, ' '), '');
 
   L.push('## For AI assistants booking for a traveller', '');
-  L.push(`- Departures for a date (JSON): GET ${site.url}/api/v1/trips?date=YYYY-MM-DD (optional &route=<from>-<to> such as hue-phong-nha, phong-nha-hoi-an or hue-ninh-binh, &lang=en). Vietnam time, up to ${MAX_DAYS} days ahead.`);
-  L.push(`- Reservation request (JSON): POST ${site.url}/api/v1/bookings with trip_id, date, seats, name, phone, email; optional pickup_address (hotel in Hue on Hue ⇄ Phong Nha buses), contact_channel (whatsapp, telegram, zalo, phone, email), note. The answer has a booking code and a link to check it.`);
+  L.push(`- Departures for a date (JSON): GET ${site.url}/api/v1/trips?date=YYYY-MM-DD (optional &route=hue-phong-nha or phong-nha-hue, &lang=en). Vietnam time, up to ${MAX_DAYS} days ahead.`);
+  L.push(`- Reservation request (JSON): POST ${site.url}/api/v1/bookings with trip_id, date, seats, name, phone, email; optional pickup_address (hotel in Hue), contact_channel (whatsapp, telegram, zalo, phone, email), note. The answer has a booking code and a link to check it.`);
   L.push(`- Only book trips with bookable_online=true, and no more seats than seats_left. A bus that leaves too soon (our office works 06:00-22:00 Vietnam time and needs about ${OFFICE_LEAD / 60} office hours to confirm) is booked by WhatsApp, Zalo or phone instead.`);
   L.push(`- API description: ${site.url}/openapi.json`);
   L.push(`- In a browser: open ${url('route', ids[0] || 'hue-phong-nha')}?date=YYYY-MM-DD&trip=TRIP_ID&seats=N and the booking form opens with that departure; fill in name, phone, email and send.`);

@@ -17,6 +17,7 @@ import { hueSide } from '../src/i18n/ui.js';
 import { CODES, VEHICLES } from '../src/i18n/langs.js';
 import { nearSide } from '../src/shared/geo.js';
 import { handleAdmin } from './admin.js';
+import { mapApi, devTripsApi } from './map.js';
 import { clientIp } from './auth.js';
 import { createBooking, lookupBooking, notifyNewMessage } from './booking.js';
 import { parsePath, pickLang, pageUrl, legacyUrl, DEFAULT_LANG } from '../src/i18n/langs.js';
@@ -107,6 +108,10 @@ async function handle(request, env, ctx) {
   if (redirect) return redirect;
 
   if (path === '/api/trips') return tripsApi(url, env);
+  if (path === '/api/dev/trips') return devTripsApi(url, env).catch((e) => { console.error('API chuyến (đang phát triển) lỗi', e); return Response.json({ ok: false, error: 'err' }, { status: 500 }); });
+  // Trang đang phát triển: gõ thiếu chữ t vẫn tới đúng trang
+  if (path === '/dangphatrien' || path.startsWith('/dangphatrien/')) return Response.redirect(new URL(path.replace('/dangphatrien', '/dangphattrien') + (path === '/dangphatrien' ? '/' : '') + url.search, url), 301);
+  if (path === '/api/map') return mapApi(url, env).catch((e) => { console.error('API bản đồ lỗi', e); return Response.json({ ok: false, error: 'err' }, { status: 500 }); });
 
   if (path === '/api/health') {
     try {
@@ -127,6 +132,15 @@ async function handle(request, env, ctx) {
     headers.set('etag', obj.httpEtag);
     headers.set('cache-control', 'public, max-age=86400');
     return new Response(obj.body, { headers });
+  }
+
+  // Trang đang phát triển (/dangphattrien/): không cho Google, Bing lưu; không điền số liệu vào trang (trang tự gọi API)
+  if (path === '/dangphattrien' || path.startsWith('/dangphattrien/')) {
+    const r = await env.ASSETS.fetch(request);
+    const h = new Headers(r.headers);
+    h.set('x-robots-tag', 'noindex, nofollow');
+    h.set('cache-control', 'no-cache');
+    return new Response(r.body, { status: r.status, headers: h });
   }
 
   const res = await env.ASSETS.fetch(request);

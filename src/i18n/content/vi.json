@@ -114,12 +114,10 @@
     "view": "Xem chuyến →"
   },
   "routes": {
-    "title": "Các tuyến xe khách Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình",
+    "title": "Các chiều xe Huế ⇄ Phong Nha",
     "crumb": "Các tuyến",
-    "desc": "Xe khách Huế ⇄ Phong Nha và các tuyến Hội An, Đà Nẵng, Huế, Phong Nha ⇄ Ninh Bình: giờ chạy, giá vé mọi nhà xe.",
-    "lead": "Chọn chiều đi để xem các chuyến trong ngày.",
-    "all": "Mọi tuyến xe",
-    "fromCity": "Đi từ {city}"
+    "desc": "Xe khách Huế đi Phong Nha và Phong Nha đi Huế: giờ chạy, giá vé các nhà xe.",
+    "lead": "Chọn chiều đi để xem các chuyến trong ngày."
   },
   "route": {
     "title": "Xe khách {from} đi {to}: giờ chạy, giá vé",

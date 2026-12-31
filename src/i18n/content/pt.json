@@ -114,12 +114,10 @@
     "view": "Ver saídas →"
   },
   "routes": {
-    "title": "Rotas de ônibus: Hue, Phong Nha, Hoi An, Da Nang, Ninh Binh",
+    "title": "Rotas de ônibus Hue ⇄ Phong Nha",
     "crumb": "Rotas",
-    "desc": "Ônibus Hue ⇄ Phong Nha e entre Hoi An, Da Nang, Hue, Phong Nha e Ninh Binh: horários e preços de todas as empresas.",
-    "lead": "Escolha o sentido para ver as saídas do dia.",
-    "all": "Todas as rotas",
-    "fromCity": "Saindo de {city}"
+    "desc": "Ônibus de Hue para Phong Nha e de Phong Nha para Hue: horários e preços de todas as empresas.",
+    "lead": "Escolha o sentido para ver as saídas de hoje."
   },
   "route": {
     "title": "Ônibus {from} – {to}: horários, preços e passagens",
