@@ -202,7 +202,7 @@ const PREVIEW: [string, number, number][] = [['ninh-binh', 30, 14], ['phong-nha'
 
   // Danh sách mọi điểm của chiều đang xem
   root.querySelector('.map-list')!.addEventListener('click', () => {
-    if (!data) return;
+    if (!data) return; // danh sách dùng được cả khi bản đồ không vẽ được
     const stops = data.stops[side];
     const ul = el('ul', 'map-stoplist');
     for (const st of stops) {
@@ -248,16 +248,24 @@ const PREVIEW: [string, number, number][] = [['ninh-binh', 30, 14], ['phong-nha'
       const j = await res.json();
       if (my !== seq || !j.ok) return;
       data = j;
-      await initMap(j.map);
-      if (ready) render(fit); // chưa tải xong thì vẽ khi bản đồ báo 'load' (xem whenReady)
     } catch {
       if (my === seq) status.textContent = S.noTrips;
+      return;
+    }
+    try {
+      await initMap(data!.map);
+      if (ready) render(fit); // chưa tải xong thì vẽ khi bản đồ báo 'load' (xem whenReady)
+    } catch {
+      // Máy không vẽ được bản đồ (trình duyệt cũ, tắt WebGL): vẫn cho xem danh sách điểm và chuyến
+      map = null;
+      status.hidden = true;
+      (root.querySelector('.map-list') as HTMLButtonElement).click();
     }
   }
   const setSide = (s: 'pick' | 'drop') => { side = s; sideBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === s))); };
   setSide(side);
   const go = () => load(true);
-  sideBtns.forEach((b) => b.addEventListener('click', () => { setSide(b.dataset.side as 'pick' | 'drop'); sheet.hidden = true; syncUrl(); render(true); }));
+  sideBtns.forEach((b) => b.addEventListener('click', () => { setSide(b.dataset.side as 'pick' | 'drop'); sheet.hidden = true; syncUrl(); if (map) render(true); else if (data) (root.querySelector('.map-list') as HTMLButtonElement).click(); }));
   routeSel.addEventListener('change', () => load(true));
   dateIn.addEventListener('change', () => { if (dateIn.value) load(false); });
   go();
