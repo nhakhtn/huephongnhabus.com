@@ -1,4 +1,5 @@
 ---
+import site from '../data/site.json';
 import Page from '../layouts/Page.astro';
 import { routes, city } from '../lib/data';
 import { pageUrl } from '../i18n/langs.js';
@@ -11,5 +12,5 @@ const cn = (id: string) => cityName(id, city(id).name, lang);
 ---
 <Page lang={lang} pageKey="home" title={p.title} description={p.desc} lead={p.lead} alternates={false}>
   <p>{p.ask}</p>
-  <p>{routes.map((r) => <><a class="btn btn-primary" href={pageUrl('route', lang, r.id)}>{cn(r.from)} → {cn(r.to)}</a> </>)}</p>
+  <p>{routes.filter((r) => site.featuredRoutes.includes(r.id)).map((r) => <><a class="btn btn-primary" href={pageUrl('route', lang, r.id)}>{cn(r.from)} → {cn(r.to)}</a> </>)}</p>
 </Page>

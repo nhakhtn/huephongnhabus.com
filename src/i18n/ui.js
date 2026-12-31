@@ -43,6 +43,9 @@ export const UI = {
 export const CITY_NAMES = {
   hue: { en: 'Hue', fr: 'Hué', de: 'Hue', es: 'Hue', pt: 'Hue', zh: '顺化', ja: 'フエ', ko: '후에', th: 'เว้', ru: 'Хюэ' },
   'phong-nha': { zh: '峰牙', ja: 'フォンニャ', ko: '퐁냐', th: 'ฟองญา', ru: 'Фонгня', en: 'Phong Nha' },
+  'da-nang': { en: 'Da Nang', fr: 'Da Nang', de: 'Da Nang', es: 'Da Nang', pt: 'Da Nang', zh: '岘港', ja: 'ダナン', ko: '다낭', th: 'ดานัง', ru: 'Дананг' },
+  'hoi-an': { en: 'Hoi An', fr: 'Hoi An', de: 'Hoi An', es: 'Hoi An', pt: 'Hoi An', zh: '会安', ja: 'ホイアン', ko: '호이안', th: 'ฮอยอัน', ru: 'Хойан' },
+  'ninh-binh': { en: 'Ninh Binh', fr: 'Ninh Binh', de: 'Ninh Binh', es: 'Ninh Binh', pt: 'Ninh Binh', zh: '宁平', ja: 'ニンビン', ko: '닌빈', th: 'นิญบิ่ญ', ru: 'Ниньбинь' },
 };
 export const cityName = (id, viName, lang) => CITY_NAMES[id]?.[lang] || viName;
 
@@ -150,8 +153,24 @@ export const SOON_UI = {
   ru: { soon: 'Скоро отправление: напишите нам', soonBtn: 'Написать' },
 };
 for (const [l, x] of Object.entries(SOON_UI)) Object.assign(UI[l], x);
+// Ô tìm chuyến trang chủ: chọn điểm đi, điểm đến (mọi tuyến từ Hội An tới Ninh Bình)
+const SEARCH_UI = {
+  vi: { fromLabel: 'Điểm đi', toLabel: 'Điểm đến', noRoute: 'Chưa có xe giữa hai điểm này. Nhắn tin cho chúng tôi để được tư vấn.' },
+  en: { fromLabel: 'From', toLabel: 'To', noRoute: 'We have no buses between these two places yet. Message us and we will help.' },
+  fr: { fromLabel: 'Départ', toLabel: 'Arrivée', noRoute: 'Pas encore de bus entre ces deux lieux. Écrivez-nous, nous vous aiderons.' },
+  de: { fromLabel: 'Von', toLabel: 'Nach', noRoute: 'Zwischen diesen Orten haben wir noch keine Busse. Schreiben Sie uns, wir helfen gern.' },
+  es: { fromLabel: 'Origen', toLabel: 'Destino', noRoute: 'Aún no tenemos autobuses entre estos dos lugares. Escríbenos y te ayudamos.' },
+  pt: { fromLabel: 'Origem', toLabel: 'Destino', noRoute: 'Ainda não temos ônibus entre esses dois lugares. Fale conosco e ajudamos.' },
+  zh: { fromLabel: '出发地', toLabel: '目的地', noRoute: '这两地之间暂无巴士，请给我们留言。' },
+  ja: { fromLabel: '出発地', toLabel: '目的地', noRoute: 'この2地点間のバスはまだありません。メッセージでご相談ください。' },
+  ko: { fromLabel: '출발지', toLabel: '도착지', noRoute: '두 곳 사이의 버스는 아직 없습니다. 메시지로 문의해 주세요.' },
+  th: { fromLabel: 'ต้นทาง', toLabel: 'ปลายทาง', noRoute: 'ยังไม่มีรถระหว่างสองที่นี้ ทักแชทหาเราได้เลย' },
+  ru: { fromLabel: 'Откуда', toLabel: 'Куда', noRoute: 'Между этими пунктами автобусов пока нет. Напишите нам, мы поможем.' },
+};
+for (const [l, x] of Object.entries(SEARCH_UI)) Object.assign(UI[l], x);
 // Phía Huế của một tuyến: 'pick' khi đi từ Huế, 'drop' khi về Huế
-export const hueSide = (fromCity, toCity) => (fromCity === 'hue' ? 'pick' : toCity === 'hue' ? 'drop' : null);
+// Chỉ tuyến Huế ⇄ Phong Nha: nhà xe tuyến này đều đón trả tận nơi trong TP Huế; tuyến khác chưa chắc nên không ghi.
+export const hueSide = (fromCity, toCity) => (fromCity === 'hue' && toCity === 'phong-nha' ? 'pick' : toCity === 'hue' && fromCity === 'phong-nha' ? 'drop' : null);
 
 export const ui = (lang) => UI[lang] || UI.vi;
 

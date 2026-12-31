@@ -12,7 +12,7 @@
 // - Cron mỗi giờ: đọc file chuyến Huế ⇄ Phong Nha (mọi nhà xe) do job trên VPS ghi từ Vexere, lưu vào D1
 //   (worker/vexere.js), xem ở /admin/vexere/. Vexere chặn IP Cloudflare nên trang không gọi Vexere.
 import { loadLive, rewrite, langOfPath, vehicleParts } from './live.js';
-import { scheduleFor, pickDate, apiPart } from './schedule.js';
+import { scheduleFor, pickDate, apiPart, mainIds } from './schedule.js';
 import { hueSide } from '../src/i18n/ui.js';
 import { CODES, VEHICLES } from '../src/i18n/langs.js';
 import { nearSide } from '../src/shared/geo.js';
@@ -135,9 +135,11 @@ async function handle(request, env, ctx) {
   try {
     const live = await loadLive(env.DB);
     // Chuyến theo ngày: trang chủ và trang chiều xe nhận ?date=, trang khác dùng hôm nay (giờ Việt Nam)
-    const { lang, key } = langOfPath(path);
+    const { lang, key, routeId } = langOfPath(path);
     const date = pickDate(url.searchParams.get('date'));
-    const sched = await scheduleFor(env.DB, live, date, lang);
+    // Chỉ đọc chuyến các tuyến trang cần: trang tuyến chỉ tuyến đó, trang Các chiều xe mọi tuyến, trang khác tuyến chính
+    const need = key === 'route' ? [routeId] : key === 'routes' ? null : mainIds(live);
+    const sched = await scheduleFor(env.DB, live, date, lang, need);
     const out = rewrite(new Response(res.body, res), live, path, { near: nearSide(request.cf?.latitude, request.cf?.longitude), sched, date });
     const headers = new Headers(out.headers);
     headers.delete('etag');
@@ -157,11 +159,14 @@ async function tripsApi(url, env) {
   const limit = Math.max(0, Math.min(50, Number.parseInt(url.searchParams.get('limit') || '0', 10) || 0));
   try {
     const live = await loadLive(env.DB);
-    const asked = (url.searchParams.get('routes') || '').split(',').filter((id) => live.routes.has(id));
-    const ids = asked.length ? asked : [...live.routes.keys()];
-    const sched = await scheduleFor(env.DB, live, date, lang);
+    const kindAsked = VEHICLES[url.searchParams.get('kind')] ? url.searchParams.get('kind') : '';
+    // Trang theo loại xe chỉ có tuyến chính Huế ⇄ Phong Nha
+    const allowed = kindAsked ? mainIds(live) : [...live.routes.keys()];
+    const asked = (url.searchParams.get('routes') || '').split(',').filter((id) => allowed.includes(id));
+    const ids = asked.length ? asked : allowed;
+    const sched = await scheduleFor(env.DB, live, date, lang, kindAsked ? mainIds(live) : ids);
+    const kind = kindAsked;
     // ?kind=sleeper|limousine (trang theo loại xe): chỉ chuyến loại xe đó, kèm số liệu, bảng nhà xe, điểm đón trả, câu hỏi nhanh
-    const kind = VEHICLES[url.searchParams.get('kind')] ? url.searchParams.get('kind') : '';
     const v = kind ? vehicleParts(live, sched, kind, lang, date) : null;
     const routes = Object.fromEntries(ids.map((id) => {
       const r = live.routes.get(id);

@@ -8,5 +8,20 @@
     "id": "phong-nha",
     "name": "Phong Nha",
     "region": "Quảng Bình"
+  },
+  {
+    "id": "da-nang",
+    "name": "Đà Nẵng",
+    "region": "Đà Nẵng"
+  },
+  {
+    "id": "hoi-an",
+    "name": "Hội An",
+    "region": "Quảng Nam"
+  },
+  {
+    "id": "ninh-binh",
+    "name": "Ninh Bình",
+    "region": "Ninh Bình"
   }
 ]

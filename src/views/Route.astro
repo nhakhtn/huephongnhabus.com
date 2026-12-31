@@ -39,7 +39,13 @@ const RELATED: Record<string, string[]> = {
   'hue-phong-nha': ['hue-to-phong-nha', 'hue-phong-nha-distance', 'hue-to-phong-nha-by-train', 'where-to-stay-in-phong-nha'],
   'phong-nha-hue': ['phong-nha-to-hue', 'hue-phong-nha-distance', 'hue', 'hue-imperial-city'],
 };
-const relatedGuides = (RELATED[route.id] || []).filter((id) => G.items[id]);
+// Tuyến khác: bài về điểm đến (Huế, Phong Nha) và bài chung về xe giường nằm
+const TO_GUIDES: Record<string, string[]> = { hue: ['hue', 'hue-imperial-city'], 'phong-nha': ['phong-nha', 'where-to-stay-in-phong-nha', 'things-to-do-in-phong-nha'] };
+const relatedGuides = (RELATED[route.id] || [...(TO_GUIDES[route.to] || []), 'sleeper-bus', 'bus-travel-tips'].slice(0, 4)).filter((id) => G.items[id]);
+// Thanh chọn chiều: tuyến chính chỉ hai chiều Huế ⇄ Phong Nha (như trước); tuyến khác: chiều ngược lại và các chiều cùng điểm đi
+const isMain = site.featuredRoutes.includes(route.id);
+const tabRoutes = isMain ? routes.filter((x) => site.featuredRoutes.includes(x.id))
+  : routes.filter((x) => x.id === route.id || (x.from === route.to && x.to === route.from) || x.from === route.from);
 const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
 ---
 <Base lang={lang} pageKey="route" routeId={route.id} title={title} description={description} jsonLd={jsonLd}>
@@ -49,7 +55,7 @@ const strings = { ...b, lookupUrl: pageUrl('lookup', lang) };
       <h1>{fillText(r.h1, lang, vars)}</h1>
       <p>{r.lead}</p>
       <nav class="tabs" aria-label={r.tabs}>
-        {routes.map((x) => <a href={pageUrl('route', lang, x.id)} aria-current={x.id === route.id ? 'page' : undefined}>{cn(x.from)} → {cn(x.to)}</a>)}
+        {tabRoutes.map((x) => <a href={pageUrl('route', lang, x.id)} aria-current={x.id === route.id ? 'page' : undefined}>{cn(x.from)} → {cn(x.to)}</a>)}
       </nav>
     </div>
   </section>

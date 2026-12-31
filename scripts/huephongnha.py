@@ -1,13 +1,15 @@
-"""Lay chuyen Hue <-> Phong Nha cua MOI nha xe tren VeXeRe, ghi huephongnhabus_DD-MM-YYYY.json cho
-huephongnhabus.com (15 ngay toi, moi ngay mot file, ca hai chieu trong mot file).
+"""Lay chuyen cua MOI nha xe tren VeXeRe cho huephongnhabus.com: Hue <-> Phong Nha (tuyen chinh) va cac chieu giua
+Hoi An, Da Nang, Hue, Phong Nha, Ninh Binh. Ghi huephongnhabus_DD-MM-YYYY.json (15 ngay toi, moi ngay mot file,
+moi chieu mot muc trong "chieu").
 
 Dat file nay trong /root/tao_klook, canh vexere.py, tao_json.py, cap_nhat.py. Khong sua file nao cua
 job Klook. Chay: cd /root/tao_klook && python3 huephongnha.py
 (Mac dinh ghi vao /var/www/klook, thu muc nginx phuc vu, giong cron cua cap_nhat.py. Dat KLOOK_OUT_DIR
 neu muon thu muc khac.)
-Cron 6 tieng mot lan, dung chung khoa /tmp/klook.lock voi cap_nhat.py de hai job khong goi VeXeRe cung luc:
-5 */6 * * * cd /root/tao_klook && KLOOK_OUT_DIR=/var/www/klook flock -w 600 /tmp/klook.lock /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
-Lay het 15 ngay mot lan (vd. lan dau): python3 huephongnha.py --all
+Cron 2 tieng mot lan, dung chung khoa /tmp/klook.lock voi cap_nhat.py de hai job khong goi VeXeRe cung luc:
+5 */2 * * * cd /root/tao_klook && KLOOK_OUT_DIR=/var/www/klook flock -w 600 /tmp/klook.lock /usr/bin/python3 huephongnha.py >> /var/log/huephongnha.log 2>&1
+Lay nhieu hon mot luot (vd. lan dau, ngoai gio cao diem): python3 huephongnha.py --max 120
+Chi lay mot vai chieu: python3 huephongnha.py --dir phongnha-hoian,hoian-phongnha --max 30
 
 Dung chung voi job Klook (cap_nhat.py):
 - Token: units/token.json (dung lai den khi con duoi 3 phut; lay moi thi ghi lai cho ca hai job).
@@ -15,17 +17,17 @@ Dung chung voi job Klook (cap_nhat.py):
   de job Klook cung nghi.
 - Gian cach goi 10-12 giay (vexere.make_pacer), 401 thi lay token moi mot lan (vexere.route_get).
 
-Khac job Klook: khong loc nha xe (lay moi nha xe), chi 2 chieu Hue <-> Phong Nha.
-Lich lay (moi luot cach nhau 6 tieng, slot = unix_time // 21600):
-- 3 ngay gan nhat (hom nay + 2): luot nao cung lay.
-- 4 ngay tiep (ngay thu 4-7): 2 luot lay 1 lan (12 tieng), khi so thu tu ngay % 2 == slot % 2.
-- 8 ngay sau (ngay thu 8-15): 4 luot lay 1 lan (1 ngay), khi so thu tu ngay % 4 == slot % 4.
-Chia nhu vay moi luot lay dung 3 + 2 + 2 = 7 ngay x 2 chieu = 14 luot goi (khoang 3 phut).
-Ngay nao chua co file thi lay luon, khong cho lich. File cua ngay khong toi luot thi de nguyen.
+Khac job Klook: khong loc nha xe (lay moi nha xe).
+Lich lay: moi chieu cua moi ngay co han lay lai (CADENCE_H), tinh tu luc lay lan truoc (fetched_at trong file):
+- Tuyen chinh Hue <-> Phong Nha: ngay 0-2 6 tieng, ngay 3-6 12 tieng, ngay 7-14 24 tieng (nhu truoc).
+- Chieu khac: ngay 0-2 12 tieng, ngay 3-6 24 tieng, ngay 7-14 48 tieng.
+Moi luot chi goi toi da MAX_CALLS = 30 lan (khoang 6 phut, duoi 10 phut cho cua flock cua job Klook).
+Chieu chua co du lieu lay truoc, roi chieu qua han lau nhat (tinh theo ti le), ngay gan truoc.
+Ca ngay khoang 280 lan goi (truoc day 56), chia ra 12 luot.
 
 Ghi vao cung thu muc voi klook_DD-MM-YYYY.json (tao_json.OUT_DIR), ghi tron tung file (.tmp roi doi
-ten). Chieu nao cua ngay nao loi thi giu du lieu cu cua chieu do. Xoa file cua nhung ngay da qua.
-Ma thoat: 0 on (hoac dang nghi vi bi chan), 1 co loi.
+ten). Chieu nao cua ngay nao loi hoac chua toi luot thi giu du lieu cu cua chieu do. Xoa file cua nhung ngay da qua.
+Ma thoat: 0 on (hoac dang nghi vi bi chan, hoac khong co gi toi han), 1 co loi.
 """
 import json
 import os
@@ -42,15 +44,29 @@ import cap_nhat
 import tao_json as t
 import vexere
 
-HUE, PHONG_NHA = 57, 114261
-DIRECTIONS = [
-    {"dir": "hue-phongnha", "label": "Huế → Phong Nha", "from": HUE, "to": PHONG_NHA},
-    {"dir": "phongnha-hue", "label": "Phong Nha → Huế", "from": PHONG_NHA, "to": HUE},
+# Ma diem VeXeRe. 24, 42, 57, 15, 580 lay tu tao_json.py cua job Klook (dang chay that); 114261 tu job nay.
+CITY = {"hue": 57, "phongnha": 114261, "danang": 15, "hoian": 580, "ninhbinh": 42}
+NAME = {"hue": "Huế", "phongnha": "Phong Nha", "danang": "Đà Nẵng", "hoian": "Hội An", "ninhbinh": "Ninh Bình"}
+MAIN = ("hue", "phongnha")
+# Cac cap diem (ca hai chieu). Bo Da Nang <-> Hoi An (30 km, khach di taxi, Grab). Them cap: them mot dong.
+PAIRS = [
+    ("hue", "phongnha"),
+    ("hue", "danang"), ("hue", "hoian"), ("hue", "ninhbinh"),
+    ("phongnha", "danang"), ("phongnha", "hoian"), ("phongnha", "ninhbinh"),
+    ("danang", "ninhbinh"), ("hoian", "ninhbinh"),
 ]
+DIRECTIONS = [
+    {"dir": f"{a}-{b}", "label": f"{NAME[a]} → {NAME[b]}", "from": CITY[a], "to": CITY[b],
+     "main": {a, b} == set(MAIN)}
+    for x, y in PAIRS for a, b in ((x, y), (y, x))
+]
+HUE, PHONG_NHA = CITY["hue"], CITY["phongnha"]
 DAYS = 15                   # hom nay + 14 ngay
 MAX_PAGES = 5
-SLOT_SEC = 6 * 3600         # mot luot cron
-NEAR_DAYS, MID_DAYS = 3, 7  # ngay 0-2 luot nao cung lay; 3-6 cach 2 luot; 7-14 cach 4 luot
+MAX_CALLS = 30              # toi da so lan goi VeXeRe moi luot (tru khi chay --max)
+NEAR_DAYS, MID_DAYS = 3, 7  # ngay 0-2 / 3-6 / 7-14
+CADENCE_H = {True: (6, 12, 24), False: (12, 24, 48)}   # main -> (gan, giua, xa), so tieng
+SLACK_SEC = 30 * 60         # lay som hon han 30 phut, de luot cron sau khong bi lo
 PREFIX = "huephongnhabus_"
 DATED_FILE = re.compile(r"^huephongnhabus_(\d{2}-\d{2}-\d{4})\.json$")
 VERSION = 1
@@ -195,19 +211,56 @@ def delete_old(today):
             continue
 
 
-def due_dates(dates, slot, all_days=False):
-    """Nhung ngay can lay o luot nay (xem lich o dau file)."""
-    due = []
+def cadence_sec(direction, k):
+    near, mid, far = CADENCE_H[direction["main"]]
+    return (near if k < NEAR_DAYS else mid if k < MID_DAYS else far) * 3600
+
+
+def due_tasks(dates, olds, now, only=None):
+    """(ngay, chieu) can lay o luot nay, viec gap truoc: chua co du lieu, roi qua han lau nhat (ti le), ngay gan."""
+    tasks = []
     for k, date_iso in enumerate(dates):
-        ordinal = datetime.fromisoformat(date_iso).toordinal()
-        if all_days or k < NEAR_DAYS or not day_path(date_iso).exists():
-            due.append(date_iso)
-        elif k < MID_DAYS:
-            if ordinal % 2 == slot % 2:
-                due.append(date_iso)
-        elif ordinal % 4 == slot % 4:
-            due.append(date_iso)
-    return due
+        for direction in DIRECTIONS:
+            if only and direction["dir"] not in only:
+                continue
+            old = olds[date_iso].get(direction["dir"])
+            age = now - int(old.get("fetched_at") or 0) if old else None
+            need = cadence_sec(direction, k)
+            if age is None:
+                tasks.append((0, k, -1e9, date_iso, direction))
+            elif age >= need - SLACK_SEC:
+                tasks.append((1, k if k < NEAR_DAYS else 9, -age / need, date_iso, direction))
+    tasks.sort(key=lambda x: (x[0], x[1], x[2], 0 if x[4]["main"] else 1))
+    return [(t[3], t[4]) for t in tasks]
+
+
+def arg_value(name):
+    args = sys.argv[1:]
+    for i, a in enumerate(args):
+        if a == name and i + 1 < len(args):
+            return args[i + 1]
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def write_day(date_iso, old, fresh, day_errors, sample, first_day):
+    """Ghi file mot ngay: chieu moi lay thay chieu cu, chieu khac giu nguyen (theo thu tu DIRECTIONS)."""
+    merged = dict(old)
+    merged.update(fresh)
+    chieu = [merged[d["dir"]] for d in DIRECTIONS if d["dir"] in merged]
+    data = {
+        "version": VERSION,
+        "ngay": date_iso,
+        "generated_at": int(time.time()),
+        "generated_at_vn": datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
+        "errors": day_errors,
+        "chieu": chieu,
+    }
+    if first_day and sample is not None:
+        data["mau_goc"] = sample   # mot chuyen goc rut gon, de xem ten truong
+    t.write_json(day_path(date_iso), data)
+    return sum(len(c.get("trips") or []) for c in chieu)
 
 
 def main():
@@ -218,8 +271,13 @@ def main():
     t.OUT_DIR.mkdir(parents=True, exist_ok=True)
     cap_nhat.UNITS_DIR.mkdir(parents=True, exist_ok=True)
     delete_old(today)
-    slot = int(time.time()) // SLOT_SEC
-    due = due_dates(dates, slot, all_days="--all" in sys.argv[1:])
+    only = set((arg_value("--dir") or "").split(",")) - {""} or None
+    max_calls = int(arg_value("--max") or MAX_CALLS)
+    olds = {d: load_old(d) for d in dates}
+    due = due_tasks(dates, olds, int(time.time()), only)
+    if not due:
+        log("Khong co chieu nao toi han, khong goi VeXeRe")
+        return 0
 
     try:
         until = json.loads(cap_nhat.COOLDOWN_FILE.read_text(encoding="utf-8"))["until"]
@@ -230,7 +288,7 @@ def main():
         pass
 
     try:
-        token, fresh = cap_nhat.load_token()
+        token, fresh_token = cap_nhat.load_token()
     except vexere.TokenStale as e:
         log(f"TOKEN CU: {e}. Bo qua luot nay")
         return 1
@@ -240,68 +298,59 @@ def main():
     box = {"token": token}
     pace = vexere.make_pacer(vexere.REQUEST_DELAY_SEC)
 
-    errors, written, trips_total, stop = [], 0, 0, False
-    for date_iso in due:
-        if stop:
-            break
-        old = load_old(date_iso)
-        chieu, fresh_dirs, day_errors, sample = [], 0, [], None
-        for direction in DIRECTIONS:
-            try:
-                items = fetch_day(direction, date_iso, box, pace)
-            except vexere.Blocked as e:
-                log(f"BI CHAN: {e}. Nghi {cap_nhat.COOLDOWN_SEC // 60} phut (ca job Klook cung nghi)")
-                t.write_json(cap_nhat.COOLDOWN_FILE, {"until": time.time() + cap_nhat.COOLDOWN_SEC})
-                day_errors.append(f"{direction['dir']}: bi chan")
-                stop = True
-            except vexere.TokenStale as e:
-                log(f"TOKEN CU: {e}. Dung luot nay")
-                day_errors.append(f"{direction['dir']}: token cu")
-                stop = True
-            except Exception as e:
-                log(f"LOI {direction['dir']} {date_iso}, giu du lieu cu: {e!r}")
-                day_errors.append(f"{direction['dir']}: {e!r}"[:200])
-            else:
-                if sample is None and items:
-                    sample = sample_raw(items[0])
-                trips = [x for item in items for x in reduce_item(item)]
-                chieu.append({"dir": direction["dir"], "label": direction["label"], "from": direction["from"],
-                              "to": direction["to"], "fetched_at": int(time.time()), "raw_count": len(items),
-                              "trips": trips})
-                fresh_dirs += 1
-                if not stop:
-                    continue
-            if direction["dir"] in old:
-                chieu.append(old[direction["dir"]])
-            if stop:
-                break
-        errors += [f"{date_iso} {e}" for e in day_errors]
-        if not fresh_dirs:
-            continue   # khong lay duoc chieu nao cua ngay nay: giu nguyen file cu
-        # chieu chua lay toi vi dung giua chung thi giu ban cu
-        have = {c["dir"] for c in chieu}
-        chieu += [old[d["dir"]] for d in DIRECTIONS if d["dir"] not in have and d["dir"] in old]
-        data = {
-            "version": VERSION,
-            "ngay": date_iso,
-            "generated_at": int(time.time()),
-            "generated_at_vn": datetime.now(timezone(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
-            "errors": day_errors,
-            "chieu": chieu,
-        }
-        if date_iso == dates[0] and sample is not None:
-            data["mau_goc"] = sample   # mot chuyen goc rut gon, de xem ten truong
-        t.write_json(day_path(date_iso), data)
-        written += 1
-        trips_total += sum(len(c["trips"]) for c in chieu)
+    # Goi VeXeRe theo thu tu viec gap, dem ca trang 2, 3...; het MAX_CALLS thi dung, luot sau lay tiep
+    calls = {"n": 0}
+    def counted_pace():
+        calls["n"] += 1
+        return pace()
 
-    if box["token"] != token or fresh:
+    errors, fresh, day_errs, samples, empty, done = [], {}, {}, {}, [], 0
+    for date_iso, direction in due:
+        if calls["n"] >= max_calls:
+            break
+        try:
+            items = fetch_day(direction, date_iso, box, counted_pace)
+        except vexere.Blocked as e:
+            log(f"BI CHAN: {e}. Nghi {cap_nhat.COOLDOWN_SEC // 60} phut (ca job Klook cung nghi)")
+            t.write_json(cap_nhat.COOLDOWN_FILE, {"until": time.time() + cap_nhat.COOLDOWN_SEC})
+            errors.append(f"{date_iso} {direction['dir']}: bi chan")
+            break
+        except vexere.TokenStale as e:
+            log(f"TOKEN CU: {e}. Dung luot nay")
+            errors.append(f"{date_iso} {direction['dir']}: token cu")
+            break
+        except Exception as e:
+            log(f"LOI {direction['dir']} {date_iso}, giu du lieu cu: {e!r}")
+            msg = f"{direction['dir']}: {e!r}"[:200]
+            errors.append(f"{date_iso} {msg}")
+            day_errs.setdefault(date_iso, []).append(msg)
+            continue
+        if date_iso not in samples and items:
+            samples[date_iso] = sample_raw(items[0])
+        trips = [x for item in items for x in reduce_item(item)]
+        if not trips:
+            empty.append(f"{direction['dir']} {date_iso}")
+        fresh.setdefault(date_iso, {})[direction["dir"]] = {
+            "dir": direction["dir"], "label": direction["label"], "from": direction["from"], "to": direction["to"],
+            "fetched_at": int(time.time()), "raw_count": len(items), "trips": trips}
+        done += 1
+
+    written, trips_total = 0, 0
+    for date_iso in dates:
+        if date_iso in fresh:
+            trips_total += write_day(date_iso, olds[date_iso], fresh[date_iso], day_errs.get(date_iso, []),
+                                     samples.get(date_iso), date_iso == dates[0])
+            written += 1
+
+    if box["token"] != token or fresh_token:
         t.write_json(cap_nhat.TOKEN_FILE, {"token": box["token"], "at": time.time()})
 
-    log(f"Luot {slot % 4 + 1}/4: lay {len(due)}/{len(dates)} ngay ({len(due) * len(DIRECTIONS)} luot goi), "
-        f"ghi {written}/{len(due)} file {PREFIX}*.json, {trips_total} chuyen, "
-        f"{time.monotonic() - started:.0f} giay" + (f". Loi: {'; '.join(errors)}" if errors else ""))
-    return 1 if errors or not written else 0
+    log(f"Lay {done}/{len(due)} viec toi han ({calls['n']} lan goi, toi da {max_calls}), ghi {written} file {PREFIX}*.json, "
+        f"{trips_total} chuyen trong cac file da ghi, con {len(due) - done} viec cho luot sau, "
+        f"{time.monotonic() - started:.0f} giay"
+        + (f". Khong co chuyen: {', '.join(empty[:12])}{' ...' if len(empty) > 12 else ''}" if empty else "")
+        + (f". Loi: {'; '.join(errors)}" if errors else ""))
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

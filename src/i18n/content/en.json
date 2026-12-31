@@ -114,10 +114,12 @@
     "view": "See departures →"
   },
   "routes": {
-    "title": "Hue ⇄ Phong Nha sleeper bus routes",
+    "title": "Bus routes: Hue, Phong Nha, Hoi An, Da Nang, Ninh Binh",
     "crumb": "Routes",
-    "desc": "Sleeper buses from Hue to Phong Nha and Phong Nha to Hue: timetables and fares of all bus companies.",
-    "lead": "Choose your direction to see today's departures."
+    "desc": "Sleeper buses Hue ⇄ Phong Nha and between Hoi An, Da Nang, Hue, Phong Nha and Ninh Binh: timetables and fares of all bus companies.",
+    "lead": "Choose your direction to see the day's departures.",
+    "all": "All routes",
+    "fromCity": "From {city}"
   },
   "route": {
     "title": "{from} to {to} Bus: Times, Fares and Tickets",

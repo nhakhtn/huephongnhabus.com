@@ -35,6 +35,11 @@ const u = ui(lang);
 const HOME_TRIPS = 8;
 const dirName = (r: { from: string; to: string }) => `${cityName(r.from, city(r.from).name, lang)} → ${cityName(r.to, city(r.to).name, lang)}`;
 const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
+const defaultRoute = featured.find((r) => r.id === defaultDir)!;
+// Ô tìm chuyến: điểm đi, điểm đến theo thứ tự Bắc → Nam; mã tuyến <đi>-<đến> -> địa chỉ trang tuyến
+const NORTH_SOUTH = ['ninh-binh', 'phong-nha', 'hue', 'da-nang', 'hoi-an'];
+const cityOrder = [...new Set(routes.flatMap((r) => [r.from, r.to]))].sort((a, b) => (NORTH_SOUTH.indexOf(a) + 1 || 99) - (NORTH_SOUTH.indexOf(b) + 1 || 99));
+const routeUrls = Object.fromEntries(routes.map((r) => [`${r.from}|${r.to}`, pageUrl('route', lang, r.id)]));
 ---
 <Base lang={lang} pageKey="home" title={siteName(lang)} description={fillText(c.meta.homeDesc, lang)} jsonLd={jsonLd}>
   <section class="hero">
@@ -43,10 +48,17 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
       <h1>{h.h1}</h1>
       <p class="hero-lead">{h.lead}</p>
       <ul class="hero-badges">{h.badges.map((b: string) => <li>{b}</li>)}</ul>
-      <form class="hero-search" id="hero-search" method="get" action={pageUrl('route', lang, defaultDir)}>
-        <label>{c.route.tabs}
-          <select name="dir">{featured.map((r) => <option value={r.id} data-url={pageUrl('route', lang, r.id)} selected={r.id === defaultDir}>{dirName(r)}</option>)}</select>
-        </label>
+      <form class="hero-search" id="hero-search" method="get" action={pageUrl('route', lang, defaultDir)} data-routes={JSON.stringify(routeUrls)}>
+        <div class="hero-pair">
+          <label>{u.fromLabel}
+            <select name="from">{cityOrder.map((id) => <option value={id} selected={id === defaultRoute.from}>{cityOf(id)}</option>)}</select>
+          </label>
+          <button type="button" class="hero-swap" aria-label="⇄">⇄</button>
+          <label>{u.toLabel}
+            <select name="to">{cityOrder.map((id) => <option value={id} selected={id === defaultRoute.to}>{cityOf(id)}</option>)}</select>
+          </label>
+        </div>
+        <p class="hero-noroute" hidden>{u.noRoute}</p>
         <label>{u.dateLabel}<input type="date" name="date" data-live="date" /></label>
         <button type="submit" class="btn btn-primary">{u.searchGo}</button>
       </form>
@@ -65,7 +77,7 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
         {featured.map((r) => <button type="button" role="tab" class="dir-tab" data-dir={r.id} aria-selected={r.id === defaultDir ? 'true' : 'false'}>{dirName(r)}</button>)}
       </div>
       {featured.map((r) => (
-        <div class="home-trip-panel" data-dir={r.id} data-url={pageUrl('route', lang, r.id)} hidden={r.id !== defaultDir}>
+        <div class="home-trip-panel" data-dir={r.id} data-pair={`${r.from}|${r.to}`} data-url={pageUrl('route', lang, r.id)} hidden={r.id !== defaultDir}>
           <div class="trips" data-live="home-trips" data-route={r.id} set:html={tripList(tripsOf(r.id).slice(0, HOME_TRIPS).map((x) => tripView(x, lang)), lang, hueSide(r.from, r.to))} />
           <p class="home-trips-more"><a class="btn btn-outline" href={pageUrl('route', lang, r.id)}>{h.tripsAll}</a></p>
         </div>
@@ -172,14 +184,21 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
     let chosen = false;
     // Ô tìm chuyến ở đầu trang: cùng chiều, cùng ngày với danh sách chuyến bên dưới
     const form = document.getElementById('hero-search') as HTMLFormElement | null;
-    const formDir = form?.elements.namedItem('dir') as HTMLSelectElement | null;
+    const formFrom = form?.elements.namedItem('from') as HTMLSelectElement | null;
+    const formTo = form?.elements.namedItem('to') as HTMLSelectElement | null;
+    const routeUrls: Record<string, string> = JSON.parse(form?.dataset.routes || '{}');
+    const noRoute = form?.querySelector<HTMLElement>('.hero-noroute');
+    // Tuyến chính (hai tab bên dưới) có mã <đi>-<đến>: hue-phong-nha, phong-nha-hue
+    const tabOf = (from: string, to: string) => panels.find((p) => p.dataset.dir === `${from}-${to}`)?.dataset.dir;
+    const checkPair = () => { if (noRoute && formFrom && formTo) noRoute.hidden = !!routeUrls[`${formFrom.value}|${formTo.value}`]; };
     const formDate = form?.elements.namedItem('date') as HTMLInputElement | null;
     const dirCards = document.getElementById('home-dirs');
     const pick = (id: string) => {
       if (!panels.some((p) => p.dataset.dir === id)) return;
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.dir === id)));
       panels.forEach((p) => (p.hidden = p.dataset.dir !== id));
-      if (formDir) formDir.value = id;
+      const [f, t] = panels.find((p) => p.dataset.dir === id)?.dataset.pair?.split('|') || [];
+      if (formFrom && formTo && f && t) { formFrom.value = f; formTo.value = t; checkPair(); }
     };
     pick(sec.dataset.default || '');
     tabs.forEach((t) => t.addEventListener('click', () => { chosen = true; pick(t.dataset.dir || ''); }));
@@ -211,16 +230,27 @@ const defaultDir = (featured.find((r) => r.from === 'hue') || featured[0]).id;
     });
     moreLinks();
     if (dirCards) updateDirCards(dirCards, dates.get(), null);
-    if (form && formDir && formDate) {
+    if (form && formFrom && formTo && formDate) {
       formDate.min = dates.today;
       formDate.max = sec.querySelector<HTMLInputElement>('[data-datebar] input[type=date]')?.max || '';
       formDate.value = dates.get();
       formDate.addEventListener('change', () => { if (formDate.value) dates.set(formDate.value); });
-      formDir.addEventListener('change', () => { chosen = true; pick(formDir.value); });
-      // Tìm chuyến: mở trang chiều xe đã chọn, đúng ngày đã chọn
+      const onPair = () => {
+        checkPair();
+        const tab = tabOf(formFrom.value, formTo.value);
+        if (tab) { chosen = true; pick(tab); }
+      };
+      formFrom.addEventListener('change', onPair);
+      formTo.addEventListener('change', onPair);
+      form.querySelector('.hero-swap')?.addEventListener('click', () => {
+        [formFrom.value, formTo.value] = [formTo.value, formFrom.value];
+        onPair();
+      });
+      // Tìm chuyến: mở trang chiều xe đã chọn, đúng ngày đã chọn; hai điểm chưa có xe thì báo, không mở
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const url = formDir.selectedOptions[0]?.dataset.url || form.action;
+        const url = routeUrls[`${formFrom.value}|${formTo.value}`];
+        if (!url) { checkPair(); return; }
         // Nhảy tới ô chọn ngày và bộ lọc của trang chiều xe (không nhảy qua danh sách chuyến)
         location.href = withDate(url, formDate.value || dates.get()) + '#route-page';
       });

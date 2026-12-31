@@ -7,8 +7,17 @@ import { placeName } from '../src/shared/places.js';
 import { toUsd, localName, ui } from '../src/i18n/ui.js';
 import { tripList, filterOptions, priceOrContact } from '../src/shared/render.js';
 
-// Mã tuyến của trang -> chiều trong vexere_trips
-export const ROUTE_DIR = { 'hue-phong-nha': 'hue-phongnha', 'phong-nha-hue': 'phongnha-hue' };
+import site from '../src/data/site.json';
+import routesJson from '../src/data/routes.json';
+
+// Mã tuyến của trang -> chiều trong vexere_trips: bỏ gạch trong mã điểm, vd hue-phong-nha -> hue-phongnha,
+// phong-nha-ninh-binh -> phongnha-ninhbinh (khớp DIRECTIONS trong scripts/huephongnha.py).
+export const dirOf = (from, to) => `${from.replace(/-/g, '')}-${to.replace(/-/g, '')}`;
+export const ROUTE_DIR = Object.fromEntries(routesJson.map((r) => [r.id, dirOf(r.from, r.to)]));
+// Tuyến chính Huế ⇄ Phong Nha (trang chủ, trang loại xe, menu). Tuyến khác chỉ hiện ở trang tuyến và trang Các chiều xe.
+export const MAIN_ROUTES = site.featuredRoutes;
+/** Mã tuyến chính có trong D1. */
+export const mainIds = (live) => MAIN_ROUTES.filter((id) => live.routes.has(id));
 export const MAX_DAYS = 180; // khớp hạn đặt vé trong worker/booking.js
 
 const vnClock = () => new Date(Date.now() + 7 * 3600 * 1000).toISOString();
@@ -134,8 +143,9 @@ export async function tripsForDate(db, live, routeId, date, lang) {
  * dayList: danh sách dùng cho số liệu "mỗi ngày" (số chuyến, số nhà xe, chuyến sớm nhất). Hôm nay Vexere đã bỏ
  * các chuyến chạy rồi nên danh sách hôm nay thiếu; khi đó lấy danh sách ngày mai cho số liệu cả ngày.
  */
-export async function scheduleFor(db, live, date, lang) {
-  const ids = [...live.routes.keys()];
+export async function scheduleFor(db, live, date, lang, only = null) {
+  // only: chỉ tính các tuyến này (trang chỉ cần vài tuyến, tránh đọc D1 cho cả 18 chiều)
+  const ids = only ? only.filter((id) => live.routes.has(id)) : [...live.routes.keys()];
   const out = await Promise.all(ids.map((id) => tripsForDate(db, live, id, date, lang)));
   if (date === vnToday()) {
     const next = await Promise.all(ids.map((id) => tripsForDate(db, live, id, addDays(date, 1), lang).catch(() => null)));

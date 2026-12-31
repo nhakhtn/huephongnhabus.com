@@ -1,10 +1,19 @@
 # huephongnhabus.com
 
-Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](https://astro.build) và chạy trên Cloudflare Workers.
+Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha** (tuyến chính), thêm các chiều giữa **Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình** (từ 31/12/2026), làm bằng [Astro](https://astro.build) và chạy trên Cloudflare Workers.
 
 - Trang được dựng sẵn thành HTML (tốt cho SEO).
 - Khi khách mở trang, Worker điền giờ chạy, giá vé, dòng thông báo **thật từ D1**, nên sửa trong trang quản trị là trang khách đổi ngay, không cần build lại.
 - Nút "Đặt chỗ" hiện hướng dẫn gọi hotline hoặc nhắn Zalo.
+
+## Các tuyến (31/12/2026)
+
+- Tuyến chính Huế ⇄ Phong Nha (`site.json` → `featuredRoutes`): trang chủ, menu, chân trang, trang theo loại xe, câu hỏi nhanh trang chủ chỉ dùng tuyến này, như trước.
+- 16 chiều mới giữa Hội An, Đà Nẵng, Huế, Phong Nha, Ninh Bình (bỏ Đà Nẵng ⇄ Hội An): có trang tuyến riêng ở `/routes/<đi>-<đến>/` (vd `/routes/phong-nha-hoi-an/`), nằm ở trang Các chiều xe (nhóm theo điểm đi), ô tìm chuyến trang chủ (Điểm đi, Điểm đến), `/api/v1/trips`, `/llms.txt` (3 ngày tới), sitemap.
+- Dữ liệu tuyến: `src/data/routes.json`, `src/data/cities.json` (bản build) và D1 (migration 0030). Thêm một cặp điểm: thêm vào `routes.json`, một migration cho D1 (thành phố, tuyến, chuyến giữ chỗ `vexere-<tuyến>`), cặp điểm trong `PAIRS` của `scripts/huephongnha.py`, tên điểm các ngôn ngữ ở `CITY_NAMES` (`src/i18n/ui.js`).
+- Mã chiều trong file VPS và bảng `vexere_trips`: bỏ gạch trong mã điểm (`phong-nha-hoi-an` → `phongnha-hoian`).
+- Dòng "đón, trả tận nơi trong TP Huế" chỉ hiện ở tuyến Huế ⇄ Phong Nha.
+- Mã điểm Vexere (trong `scripts/huephongnha.py`): Huế 57, Phong Nha 114261, Đà Nẵng 15, Hội An 580, Ninh Bình 42.
 
 ## Trang quản trị: `/admin/`
 
@@ -14,7 +23,7 @@ Trang bán vé xe khách tuyến **Huế ⇄ Phong Nha**, làm bằng [Astro](ht
 - **Nhà xe**, **Loại xe**: thêm, sửa; tắt nhà xe thì mọi chuyến của nhà xe đó ẩn.
 - **Dòng thông báo đầu trang**: sửa ở trang Tổng quan; để trống là ẩn.
 - **Tin nhắn**: lời nhắn khách gửi từ trang Liên hệ.
-- **Vexere**: chuyến Huế ⇄ Phong Nha của mọi nhà xe trên Vexere (15 ngày tới), nút "Cập nhật ngay" và xem dữ liệu gốc. Trang khách hiện các chuyến này theo ngày (xem mục Chuyến theo ngày bên dưới). Vexere chặn IP Cloudflare, nên VPS (thư mục `/root/tao_klook`, ghi vào `/var/www/klook`) chạy `scripts/huephongnha.py` 6 tiếng một lần (3 ngày gần mỗi lượt, 4 ngày sau 12 tiếng một lần, 8 ngày xa mỗi ngày một lần), ghi mỗi ngày một file `huephongnhabus_DD-MM-YYYY.json` vào thư mục https://klook.nicesupport.net/klook/. Worker đọc các file đó mỗi giờ ở phút 20 (cron `20 * * * *`), bỏ qua file chưa đổi. Ngày sau ngày xa nhất đã có thì `getVexereTrips` dùng chuyến của ngày xa nhất (ghế chưa rõ, `estimated: true`). Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026, 0027).
+- **Vexere**: chuyến Huế ⇄ Phong Nha của mọi nhà xe trên Vexere (15 ngày tới), nút "Cập nhật ngay" và xem dữ liệu gốc. Trang khách hiện các chuyến này theo ngày (xem mục Chuyến theo ngày bên dưới). Vexere chặn IP Cloudflare, nên VPS (thư mục `/root/tao_klook`, ghi vào `/var/www/klook`) chạy `scripts/huephongnha.py` 2 tiếng một lần, lấy lại chiều nào tới hạn (Huế ⇄ Phong Nha: 3 ngày gần 6 tiếng, 4 ngày sau 12 tiếng, 8 ngày xa 24 tiếng; chiều khác gấp đôi), tối đa 30 lượt gọi Vexere mỗi lần, ghi mỗi ngày một file `huephongnhabus_DD-MM-YYYY.json` vào thư mục https://klook.nicesupport.net/klook/. Worker đọc các file đó mỗi giờ ở phút 20 (cron `20 * * * *`), bỏ qua file chưa đổi. Ngày sau ngày xa nhất đã có thì `getVexereTrips` dùng chuyến của ngày xa nhất (ghế chưa rõ, `estimated: true`). Code ở `worker/vexere.js`, bảng `vexere_trips` (migration 0026, 0027).
 
 Đặt mật khẩu: thêm secret `ADMIN_PASSWORD` trong GitHub (Settings → Secrets and variables → Actions), rồi chạy lại Action deploy. Action chuyển mật khẩu sang Worker. Đổi mật khẩu thì mọi phiên đăng nhập cũ hết hiệu lực. Sai mật khẩu 10 lần trong 15 phút sẽ bị chặn 15 phút.
 

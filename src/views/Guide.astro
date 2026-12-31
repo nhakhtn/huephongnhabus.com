@@ -53,7 +53,7 @@ const related: string[] = (g.related || []).filter((r: string) => G.items[r]);
       <h2>{G.ui.ctaTitle}</h2>
       <p class="muted">{G.ui.ctaText}</p>
       <DateBar lang={lang} />
-      <div class="directions guide-dirs">{routes.map((r) => <DirCard route={r} lang={lang} />)}</div>
+      <div class="directions guide-dirs">{routes.filter((r) => site.featuredRoutes.includes(r.id)).map((r) => <DirCard route={r} lang={lang} />)}</div>
     </section>
     {related.length > 0 && (
       <section class="guide-section">

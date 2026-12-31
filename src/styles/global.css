@@ -361,9 +361,14 @@ dialog h3 { margin-top: 0; }
 .hero-search label { display: grid; gap: 4px; font-size: .8rem; font-weight: 600; color: var(--muted, #475569); }
 .hero-search select, .hero-search input { font: inherit; font-size: 1rem; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--text); min-width: 0; }
 .hero-search .btn { align-self: end; padding: 12px 20px; }
-@media (min-width: 760px) { .hero-search { grid-template-columns: 1.6fr 1.2fr auto; align-items: end; } }
+@media (min-width: 760px) { .hero-search { grid-template-columns: 2fr 1.1fr auto; align-items: end; } }
+.hero-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: end; min-width: 0; }
+.hero-swap { font: inherit; font-size: 1.1rem; line-height: 1; padding: 10px 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: var(--text); cursor: pointer; }
+.hero-noroute { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #b45309; }
 .dir-dates .directions, .guide-section .guide-dirs { margin-top: 14px; }
-.date-bar.loading ~ .directions { opacity: .55; transition: opacity .15s; }
+.date-bar.loading ~ .directions, .date-bar.loading ~ .route-group .directions { opacity: .55; transition: opacity .15s; }
+.route-group { margin-top: 22px; }
+.route-group h2 { font-size: 1.15rem; margin: 0; }
 
 /* Trang theo loại xe (xe giường nằm, xe limousine) */
 #vehicle-page { padding-bottom: 48px; }

@@ -14,5 +14,133 @@
     "distanceKm": 210,
     "durationMinutes": 270,
     "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Huế, quãng đường khoảng 210 km."
+  },
+  {
+    "id": "hue-da-nang",
+    "from": "hue",
+    "to": "da-nang",
+    "distanceKm": 100,
+    "durationMinutes": 165,
+    "description": "Xe khách tuyến Huế đi Đà Nẵng, quãng đường khoảng 100 km."
+  },
+  {
+    "id": "da-nang-hue",
+    "from": "da-nang",
+    "to": "hue",
+    "distanceKm": 100,
+    "durationMinutes": 165,
+    "description": "Xe khách tuyến Đà Nẵng đi Huế, quãng đường khoảng 100 km."
+  },
+  {
+    "id": "hue-hoi-an",
+    "from": "hue",
+    "to": "hoi-an",
+    "distanceKm": 130,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Huế đi Hội An, quãng đường khoảng 130 km."
+  },
+  {
+    "id": "hoi-an-hue",
+    "from": "hoi-an",
+    "to": "hue",
+    "distanceKm": 130,
+    "durationMinutes": 210,
+    "description": "Xe khách tuyến Hội An đi Huế, quãng đường khoảng 130 km."
+  },
+  {
+    "id": "hue-ninh-binh",
+    "from": "hue",
+    "to": "ninh-binh",
+    "distanceKm": 560,
+    "durationMinutes": 660,
+    "description": "Xe khách tuyến Huế đi Ninh Bình, quãng đường khoảng 560 km."
+  },
+  {
+    "id": "ninh-binh-hue",
+    "from": "ninh-binh",
+    "to": "hue",
+    "distanceKm": 560,
+    "durationMinutes": 660,
+    "description": "Xe khách tuyến Ninh Bình đi Huế, quãng đường khoảng 560 km."
+  },
+  {
+    "id": "phong-nha-da-nang",
+    "from": "phong-nha",
+    "to": "da-nang",
+    "distanceKm": 290,
+    "durationMinutes": 390,
+    "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Đà Nẵng, quãng đường khoảng 290 km."
+  },
+  {
+    "id": "da-nang-phong-nha",
+    "from": "da-nang",
+    "to": "phong-nha",
+    "distanceKm": 290,
+    "durationMinutes": 390,
+    "description": "Xe khách tuyến Đà Nẵng đi Phong Nha (Quảng Bình), quãng đường khoảng 290 km."
+  },
+  {
+    "id": "phong-nha-hoi-an",
+    "from": "phong-nha",
+    "to": "hoi-an",
+    "distanceKm": 320,
+    "durationMinutes": 450,
+    "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Hội An, quãng đường khoảng 320 km."
+  },
+  {
+    "id": "hoi-an-phong-nha",
+    "from": "hoi-an",
+    "to": "phong-nha",
+    "distanceKm": 320,
+    "durationMinutes": 450,
+    "description": "Xe khách tuyến Hội An đi Phong Nha (Quảng Bình), quãng đường khoảng 320 km."
+  },
+  {
+    "id": "phong-nha-ninh-binh",
+    "from": "phong-nha",
+    "to": "ninh-binh",
+    "distanceKm": 450,
+    "durationMinutes": 540,
+    "description": "Xe khách tuyến Phong Nha (Quảng Bình) đi Ninh Bình, quãng đường khoảng 450 km."
+  },
+  {
+    "id": "ninh-binh-phong-nha",
+    "from": "ninh-binh",
+    "to": "phong-nha",
+    "distanceKm": 450,
+    "durationMinutes": 540,
+    "description": "Xe khách tuyến Ninh Bình đi Phong Nha (Quảng Bình), quãng đường khoảng 450 km."
+  },
+  {
+    "id": "da-nang-ninh-binh",
+    "from": "da-nang",
+    "to": "ninh-binh",
+    "distanceKm": 660,
+    "durationMinutes": 780,
+    "description": "Xe khách tuyến Đà Nẵng đi Ninh Bình, quãng đường khoảng 660 km."
+  },
+  {
+    "id": "ninh-binh-da-nang",
+    "from": "ninh-binh",
+    "to": "da-nang",
+    "distanceKm": 660,
+    "durationMinutes": 780,
+    "description": "Xe khách tuyến Ninh Bình đi Đà Nẵng, quãng đường khoảng 660 km."
+  },
+  {
+    "id": "hoi-an-ninh-binh",
+    "from": "hoi-an",
+    "to": "ninh-binh",
+    "distanceKm": 690,
+    "durationMinutes": 840,
+    "description": "Xe khách tuyến Hội An đi Ninh Bình, quãng đường khoảng 690 km."
+  },
+  {
+    "id": "ninh-binh-hoi-an",
+    "from": "ninh-binh",
+    "to": "hoi-an",
+    "distanceKm": 690,
+    "durationMinutes": 840,
+    "description": "Xe khách tuyến Ninh Bình đi Hội An, quãng đường khoảng 690 km."
   }
 ]

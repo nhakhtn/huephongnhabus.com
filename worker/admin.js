@@ -91,7 +91,7 @@ async function dashboard(env, url) {
   const [routes, counts, notice, noticeEn] = await db.batch([
     db.prepare(`SELECT r.id, f.name AS f, d.name AS t, (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND active = 1) AS on_n,
                 (SELECT COUNT(*) FROM trips WHERE route_id = r.id AND id NOT LIKE 'vexere-%') AS all_n, (SELECT MIN(price) FROM trips WHERE route_id = r.id AND active = 1) AS min_p
-                FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
+                FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`),
     db.prepare(`SELECT (SELECT COUNT(*) FROM operators WHERE active = 1) AS ops, (SELECT COUNT(*) FROM contact_messages WHERE is_read = 0) AS unread,
                 (SELECT COUNT(*) FROM bookings WHERE status = 'moi') AS pending`),
     db.prepare(`SELECT value FROM settings WHERE key = 'notice'`),
@@ -132,7 +132,7 @@ async function saveSettings(env, form) {
 // ---- Chuyến xe ----
 async function tripsList(env, url) {
   const db = env.DB;
-  const routes = (await db.prepare(`SELECT r.id, f.name AS f, d.name AS t FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`).all()).results;
+  const routes = (await db.prepare(`SELECT r.id, f.name AS f, d.name AS t FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`).all()).results;
   const routeId = routes.some((r) => r.id === url.searchParams.get('route')) ? url.searchParams.get('route') : routes[0]?.id;
   const rate = await usdRate(env);
   const trips = (await db.prepare(`SELECT t.*, o.name AS op_name, o.active AS op_active, b.name AS bt_name FROM trips t
@@ -159,7 +159,7 @@ async function tripForm(env, url, id, values = null, error = '') {
   const db = env.DB;
   const rate = await usdRate(env);
   const [routes, ops, types] = await db.batch([
-    db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY r.id DESC`),
+    db.prepare(`SELECT r.id, f.name || ' → ' || d.name AS name FROM routes r JOIN cities f ON f.id = r.from_city JOIN cities d ON d.id = r.to_city ORDER BY CASE WHEN r.id IN ('hue-phong-nha', 'phong-nha-hue') THEN 0 ELSE 1 END, r.id DESC`),
     db.prepare("SELECT id, name, active FROM operators WHERE id != 'vexere' ORDER BY name"),
     db.prepare('SELECT id, name FROM bus_types ORDER BY name'),
   ]);

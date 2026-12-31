@@ -4,7 +4,7 @@ import site from '../src/data/site.json';
 import { tripList, filterOptions, priceOrContact, routeJsonLd, routeDescription, jsonForScript, esc } from '../src/shared/render.js';
 import { parsePath, pageUrl, CODES } from '../src/i18n/langs.js';
 import { cityName, localName, toUsd, hueSide, ui } from '../src/i18n/ui.js';
-import { listHtml, vnToday, addDays, MAX_DAYS, dayListOf } from './schedule.js';
+import { listHtml, vnToday, addDays, MAX_DAYS, dayListOf, mainIds } from './schedule.js';
 import { contactDefaults, effective, contactHref, contactText } from '../src/shared/contact.js';
 import { quickFaq, quickFaqHtml, faqJsonLd, siteJsonLd, routeStats } from '../src/shared/quickfacts.js';
 import { VEHICLES } from '../src/i18n/langs.js';
@@ -116,14 +116,14 @@ export function quickOf(live, id, trips, date, lang) {
  */
 export function vehicleParts(live, sched, kind, lang, date) {
   const V = vehicleText(lang);
-  const ids = [...live.routes.keys()];
+  const ids = mainIds(live); // trang loại xe chỉ có tuyến Huế ⇄ Phong Nha
   const per = Object.fromEntries(ids.map((id) => {
     const s = sched?.get(id);
     return [id, s ? filterSched(s, kind) : { all: live.tripsOf(id, lang).filter((t) => isKind(t, kind)), upcoming: null }];
   }));
   const all = ids.flatMap((id) => per[id].all);
   const byTo = (to) => ids.filter((id) => live.routes.get(id).to_city === to).flatMap((id) => per[id].all);
-  const hueR = [...live.routes.values()].find((r) => r.from_city === 'hue' || r.to_city === 'hue');
+  const hueR = ids.map((id) => live.routes.get(id)).find((r) => r.from_city === 'hue' || r.to_city === 'hue');
   const names = {
     hue: cityName('hue', hueR ? (hueR.from_city === 'hue' ? hueR.from_name : hueR.to_name) : 'Huế', lang),
     pn: cityName('phong-nha', hueR ? (hueR.from_city === 'hue' ? hueR.to_name : hueR.from_name) : 'Phong Nha', lang),
@@ -199,13 +199,14 @@ export function rewrite(response, live, pathname, opts = {}) {
       },
     });
     // Khách ở gần Phong Nha (đoán theo mạng): mở sẵn chiều Phong Nha → Huế
-    const pn = opts.near === 'phong-nha' ? [...live.routes].find(([, r]) => r.to_city === 'hue')?.[0] : null;
+    const pn = opts.near === 'phong-nha' ? mainIds(live).find((id) => live.routes.get(id).to_city === 'hue') : null;
     if (pn) {
       rw = rw
         .on('#home-trips', { element(el) { el.setAttribute('data-default', pn); } })
         .on('.dir-tab', { element(el) { el.setAttribute('aria-selected', String(el.getAttribute('data-dir') === pn)); } })
         .on('.home-trip-panel', { element(el) { if (el.getAttribute('data-dir') === pn) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); } })
-        .on('#hero-search option[data-dir]', { element(el) { if (el.getAttribute('data-dir') === pn) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } });
+        .on('#hero-search select[name="from"] option', { element(el) { if (el.getAttribute('value') === live.routes.get(pn).from_city) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } })
+        .on('#hero-search select[name="to"] option', { element(el) { if (el.getAttribute('value') === live.routes.get(pn).to_city) el.setAttribute('selected', ''); else el.removeAttribute('selected'); } });
     }
   }
 
@@ -217,7 +218,8 @@ export function rewrite(response, live, pathname, opts = {}) {
   // Câu hỏi nhanh có số liệu thật của ngày đang xem (trang chủ, Hỏi đáp: mọi chiều; trang chiều xe: chiều đó)
   const day = opts.date || null;
   const quickFor = (id) => quickOf(live, id, allOf(id), sched ? day : null, lang);
-  const routeIds = [...live.routes.keys()].sort((a, b) => (site.featuredRoutes.indexOf(a) + 1 || 99) - (site.featuredRoutes.indexOf(b) + 1 || 99));
+  // Trang chủ, Hỏi đáp: câu hỏi nhanh và dữ liệu có cấu trúc của tuyến chính Huế ⇄ Phong Nha
+  const routeIds = mainIds(live);
   rw = rw.on('[data-live="quick-faq"]', {
     element(el) {
       const id = el.getAttribute('data-route');

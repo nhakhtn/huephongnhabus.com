@@ -164,7 +164,9 @@ export async function notifyNewMessage(env, msg) {
 // trip_info ghi đủ chuyến Vexere (giờ, nhà xe, loại xe, điểm đón, trả) để quản trị xem.
 async function vexereBookingTrip(env, key, date) {
   let row = null;
-  for (const id of Object.keys(ROUTE_DIR)) {
+  // Chiều có chuyến này (trip_key) trong ngày, hoặc ngày xa nhất đã có (ngày ngoài 15 ngày VPS lấy dùng lịch ngày đó)
+  const dirs = (await env.DB.prepare('SELECT DISTINCT direction FROM vexere_trips WHERE trip_key = ? AND travel_date >= ?').bind(key, vnToday()).all()).results.map((x) => x.direction);
+  for (const id of Object.keys(ROUTE_DIR).filter((rid) => dirs.includes(ROUTE_DIR[rid]))) {
     const v = await getVexereTrips(env.DB, ROUTE_DIR[id], date);
     const t = v.trips.find((x) => x.trip_key === key);
     if (t) { row = { ...t, routeId: id }; break; }
